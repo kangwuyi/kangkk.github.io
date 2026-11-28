@@ -204,10 +204,8 @@ function Icon({ name, size = 18, ...props }) {
     search: <><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4 4" /></>,
     plus: <><path d="M12 5v14M5 12h14" /></>,
     arrow: <><path d="M7 17 17 7M7 7h10v10" /></>,
-    download: <><path d="M12 3v12m0 0 4-4m-4 4-4-4" /><path d="M5 17v3h14v-3" /></>,
     close: <><path d="m18 6-12 12M6 6l12 12" /></>,
     trash: <><path d="M4 7h16M10 11v6m4-6v6M5 7l1 14h12l1-14M9 7V4h6v3" /></>,
-    compass: <><circle cx="12" cy="12" r="9" /><path d="m15.7 8.3-2.2 5.2-5.2 2.2 2.2-5.2 5.2-2.2Z" /></>,
     globe: <><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></>,
     calendar: <><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 10h18" /></>,
     edit: <><path d="m14 5 5 5M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20Z" /></>,
@@ -442,41 +440,12 @@ function App() {
     setToast(`${selectedLocation.city}已从足迹中移除`);
   }
 
-  function exportLocations() {
-    const file = new Blob([JSON.stringify(locations, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(file);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "我的世界足迹.json";
-    link.click();
-    URL.revokeObjectURL(url);
-    setToast("足迹已导出为 JSON");
-  }
-
   function updateForm(field, value) {
     setForm((current) => ({ ...current, [field]: value }));
   }
 
   return (
     <main className="app-shell">
-      <header className="topbar">
-        <a className="brand" href="#" aria-label="行迹首页">
-          <span className="brand-mark"><Icon name="compass" size={21} /></span>
-          <span className="brand-name">行迹<span>FIELD NOTES</span></span>
-        </a>
-        <div className="topbar-center">
-          <span className="edition-dot" />
-          <span>把路过的地方，变成故事</span>
-        </div>
-        <div className="topbar-actions">
-          <button className="export-button" onClick={exportLocations}>
-            <Icon name="download" size={16} />
-            <span>导出足迹</span>
-          </button>
-          <button className="avatar" aria-label="个人空间">K</button>
-        </div>
-      </header>
-
       <section className="workspace">
         <section className="map-panel" aria-label="世界足迹地图">
           <div className="map-toolbar">
