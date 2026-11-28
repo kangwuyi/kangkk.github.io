@@ -143,27 +143,6 @@ const CONTINENT_LABELS = [
   { text: "OCEANIA", lng: 145, lat: -27 },
 ];
 
-const MAP_TILE_STEP_X = 48;
-const MAP_TILE_STEP_Y = 42;
-const MAP_TILE_COLUMNS = Math.ceil(1000 / MAP_TILE_STEP_X) + 1;
-const MAP_TILE_ROWS = Math.ceil(500 / MAP_TILE_STEP_Y) + 1;
-const MAP_TILES = Array.from({ length: MAP_TILE_COLUMNS * MAP_TILE_ROWS }, (_, index) => {
-  const column = index % MAP_TILE_COLUMNS;
-  const row = Math.floor(index / MAP_TILE_COLUMNS);
-  const variation = (column * 37 + row * 61 + column * row * 13) % 100;
-  if (variation < 24) return null;
-
-  return {
-    id: index,
-    x: column * MAP_TILE_STEP_X + (row % 2) * (MAP_TILE_STEP_X / 2) + ((column * 17 + row * 29) % 17) - 8,
-    y: row * MAP_TILE_STEP_Y + ((column * 31 + row * 13) % 13) - 6,
-    size: 25 + ((column * 11 + row * 19) % 14),
-    rotation: ((column * 13 + row * 17) % 17) - 8,
-    tone: (column * 7 + row * 11) % 4,
-    delay: (column + row) * 38 + ((column * 11 + row * 7) % 7) * 12,
-  };
-}).filter(Boolean);
-
 const DEFAULT_FORM = {
   city: "",
   country: "",
@@ -276,7 +255,7 @@ function FootprintMap({ locations, selectedId, zoom, onSelect, onMapClick }) {
           <stop offset=".52" stopColor="#e4ece8" />
           <stop offset="1" stopColor="#edf1ed" />
         </linearGradient>
-        <clipPath id="country-tile-mask">
+        <clipPath id="country-mask">
           {COUNTRIES.map((country, index) => (
             <path key={country.id ?? index} d={countryPath(country)} />
           ))}
@@ -298,34 +277,6 @@ function FootprintMap({ locations, selectedId, zoom, onSelect, onMapClick }) {
           </path>
         ))}
       </g>
-      <g className="animated-map-tiles" clipPath="url(#country-tile-mask)" aria-hidden="true">
-        {MAP_TILES.map((tile) => (
-          <g
-            key={tile.id}
-            className="comic-tile"
-            style={{ "--tile-delay": `${tile.delay}ms` }}
-          >
-            <g transform={`rotate(${tile.rotation} ${tile.x + tile.size / 2} ${tile.y + tile.size / 2})`}>
-              <rect
-                className="comic-tile-shadow"
-                x={tile.x + 1.5}
-                y={tile.y + 2}
-                width={tile.size}
-                height={tile.size}
-                rx="6"
-              />
-              <rect
-                className={`comic-tile-face tile-tone-${tile.tone}`}
-                x={tile.x}
-                y={tile.y}
-                width={tile.size}
-                height={tile.size}
-                rx="6"
-              />
-            </g>
-          </g>
-        ))}
-      </g>
       <rect
         className="comic-halftone-overlay"
         x="0"
@@ -333,7 +284,7 @@ function FootprintMap({ locations, selectedId, zoom, onSelect, onMapClick }) {
         width="1000"
         height="500"
         fill="url(#comic-halftone)"
-        clipPath="url(#country-tile-mask)"
+        clipPath="url(#country-mask)"
         aria-hidden="true"
       />
       <g className="map-labels" aria-hidden="true">
