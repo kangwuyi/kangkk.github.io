@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { geoEquirectangular, geoPath } from "d3-geo";
 import { feature, neighbors } from "topojson-client";
 import worldAtlas from "world-atlas/countries-110m.json";
@@ -12,7 +12,6 @@ const SAMPLE_LOCATIONS = [
     country: "中国",
     date: "2025-10-12",
     note: "从熟悉的街角开始，去看更大的世界。",
-    category: "visited",
     lat: 31.2304,
     lng: 121.4737,
   },
@@ -22,7 +21,6 @@ const SAMPLE_LOCATIONS = [
     country: "日本",
     date: "2025-08-21",
     note: "在巷子里找到一家很安静的咖啡店。",
-    category: "visited",
     lat: 35.6762,
     lng: 139.6503,
   },
@@ -32,7 +30,6 @@ const SAMPLE_LOCATIONS = [
     country: "法国",
     date: "2025-05-04",
     note: "傍晚沿着塞纳河散步，风刚刚好。",
-    category: "visited",
     lat: 48.8566,
     lng: 2.3522,
   },
@@ -42,7 +39,6 @@ const SAMPLE_LOCATIONS = [
     country: "美国",
     date: "2024-12-19",
     note: "下一站：布鲁克林的日落。",
-    category: "visited",
     lat: 40.7128,
     lng: -74.006,
   },
@@ -52,7 +48,6 @@ const SAMPLE_LOCATIONS = [
     country: "冰岛",
     date: "2026-02-01",
     note: "想在这里等一场极光。",
-    category: "wishlist",
     lat: 64.1466,
     lng: -21.9426,
   },
@@ -62,7 +57,6 @@ const SAMPLE_LOCATIONS = [
     country: "泰国",
     date: "2024-06-11",
     note: "夜市的香气和热带的雨都让人想念。",
-    category: "visited",
     lat: 13.7563,
     lng: 100.5018,
   },
@@ -148,7 +142,6 @@ const DEFAULT_FORM = {
   country: "",
   date: new Date().toLocaleDateString("sv-SE"),
   note: "",
-  category: "visited",
   lat: "",
   lng: "",
 };
@@ -294,7 +287,7 @@ function FootprintMap({ locations, selectedId, zoom, onSelect, onMapClick }) {
         return (
           <g
             key={location.id}
-            className={`map-marker ${active ? "is-selected" : ""} ${location.category}`}
+            className={`map-marker ${active ? "is-selected" : ""}`}
             transform={`translate(${x} ${y})`}
             onClick={(event) => {
               event.stopPropagation();
@@ -322,7 +315,6 @@ function App() {
   const searchInputRef = useRef(null);
   const [locations, setLocations] = useState(readLocations);
   const [selectedId, setSelectedId] = useState(null);
-  const [filter, setFilter] = useState("all");
   const [query, setQuery] = useState("");
   const [modalOpen, setModalOpen] = useState(false);
   const [form, setForm] = useState(DEFAULT_FORM);
@@ -356,16 +348,11 @@ function App() {
   }, []);
 
   const selectedLocation = locations.find((location) => location.id === selectedId);
-  const visitedLocations = locations.filter((location) => location.category === "visited");
-  const countriesCount = new Set(visitedLocations.map((location) => location.country).filter(Boolean)).size;
-  const totalDistance = visitedLocations.slice(1).reduce(
-    (total, location, index) => total + distanceBetween(visitedLocations[index], location),
+  const countriesCount = new Set(locations.map((location) => location.country).filter(Boolean)).size;
+  const totalDistance = locations.slice(1).reduce(
+    (total, location, index) => total + distanceBetween(locations[index], location),
     0,
   );
-
-  const visibleLocations = useMemo(() => {
-    return locations.filter((location) => filter === "all" || location.category === filter);
-  }, [filter, locations]);
 
   const searchTerm = query.trim().toLowerCase();
   const cityMatches = searchTerm
@@ -387,7 +374,6 @@ function App() {
   function chooseSuggestedCity(place) {
     if (place.saved) {
       setSelectedId(place.id);
-      setFilter(place.category);
       setQuery("");
       return;
     }
@@ -456,24 +442,9 @@ function App() {
               <span className="caption-muted">WORLD VIEW</span>
             </div>
             <div className="map-summary" aria-label="旅行统计">
-              <span><strong>{visitedLocations.length}</strong><small>到访地点</small></span>
+              <span><strong>{locations.length}</strong><small>足迹地点</small></span>
               <span><strong>{countriesCount}</strong><small>探索国家</small></span>
               <span><strong>{Math.round(totalDistance).toLocaleString()}</strong><small>旅途 km</small></span>
-            </div>
-            <div className="map-filter-tabs" role="group" aria-label="筛选地图足迹">
-              {[
-                ["all", "全部", locations.length],
-                ["visited", "去过", visitedLocations.length],
-                ["wishlist", "想去", locations.length - visitedLocations.length],
-              ].map(([value, label, count]) => (
-                <button
-                  key={value}
-                  className={filter === value ? "active" : ""}
-                  onClick={() => setFilter(value)}
-                >
-                  {label}<span>{count}</span>
-                </button>
-              ))}
             </div>
             <div className="map-search-wrap">
               <label className="map-search">
@@ -507,7 +478,7 @@ function App() {
 
           <div className="map-canvas">
             <FootprintMap
-              locations={visibleLocations}
+              locations={locations}
               selectedId={selectedId}
               zoom={zoom}
               onSelect={setSelectedId}
@@ -536,9 +507,6 @@ function App() {
                 <div className="map-card-content">
                   <div className="map-card-title">
                     <div><h3>{selectedLocation.city}</h3><span>{selectedLocation.country}</span></div>
-                    <span className={`status-pill ${selectedLocation.category}`}>
-                      {selectedLocation.category === "visited" ? "已到访" : "想去"}
-                    </span>
                   </div>
                   {selectedLocation.note && <p className="map-card-note">“{selectedLocation.note}”</p>}
                   <div className="map-card-bottom">
@@ -550,10 +518,6 @@ function App() {
                 </div>
               </article>
             )}
-            <div className="map-legend">
-              <span><i className="legend-visited" />已到访</span>
-              <span><i className="legend-wishlist" />想去</span>
-            </div>
             <div className="map-scale"><span /> EQUATORIAL SCALE</div>
           </div>
 
@@ -589,13 +553,6 @@ function App() {
                 <label className="form-field">
                   <span>日期</span>
                   <input type="date" value={form.date} onChange={(event) => updateForm("date", event.target.value)} />
-                </label>
-                <label className="form-field">
-                  <span>这趟旅程</span>
-                  <select value={form.category} onChange={(event) => updateForm("category", event.target.value)}>
-                    <option value="visited">已经去过</option>
-                    <option value="wishlist">列入心愿清单</option>
-                  </select>
                 </label>
                 <label className="form-field">
                   <span>纬度 <b>*</b></span>
