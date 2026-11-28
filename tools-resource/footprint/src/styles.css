@@ -93,16 +93,12 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .comic-halftone-overlay { opacity: .11; pointer-events: none; }
 .map-labels { fill: #8fa094; font: 600 8px "DM Sans", sans-serif; letter-spacing: 1.9px; opacity: .62; pointer-events: none; }
 .map-marker { cursor: pointer; outline: none; animation: marker-arrive .48s ease-out both; animation-delay: calc(var(--marker-order, 0) * 70ms); }
-.marker-ripple { fill: #71977a; opacity: 0; transform-box: fill-box; transform-origin: center; }
-.map-marker.is-selected .marker-ripple { animation: marker-ripple 2.4s ease-out infinite; }
-.marker-halo { fill: #f6f9f4; opacity: .86; stroke: #78937b; stroke-width: 1; }
-.marker-core { fill: #50785b; stroke: #f9fbf7; stroke-width: 2; transition: r .16s; }
-.map-marker.wishlist .marker-core { fill: #ba8f56; }
-.map-marker:hover .marker-core, .map-marker.is-selected .marker-core { r: 15; }
-.marker-number { fill: #fff; text-anchor: middle; dominant-baseline: middle; font: 700 9px "DM Sans", sans-serif; pointer-events: none; }
+.marker-hit-area { fill: transparent; pointer-events: all; }
+.marker-core { fill: #fff; stroke: #718078; stroke-width: .45; transform-box: fill-box; transform-origin: center; filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 3px #ffffffcc); }
+.map-marker.is-selected .marker-core, .map-marker:hover .marker-core { animation: marker-glow 1s ease-in-out infinite; }
 @keyframes country-arrive { from { opacity: .15; filter: saturate(.55); } to { opacity: 1; filter: saturate(1); } }
 @keyframes marker-arrive { from { opacity: 0; } to { opacity: 1; } }
-@keyframes marker-ripple { 0% { opacity: .38; transform: scale(.42); } 100% { opacity: 0; transform: scale(1.7); } }
+@keyframes marker-glow { 0%, 100% { opacity: .62; transform: scale(.85); filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 2px #ffffffcc); } 50% { opacity: 1; transform: scale(1.2); filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 6px #ffffff); } }
 .map-instruction { position: absolute; left: 18px; bottom: 17px; padding: 8px 11px; display: flex; align-items: center; gap: 8px; color: #75867a; background: rgba(255,255,255,.91); border: 1px solid #e8eee8; border-radius: 6px; box-shadow: 0 2px 6px #26382c0a; font-size: 10px; }
 .instruction-icon { width: 21px; height: 21px; display: grid; place-items: center; color: #628069; background: #edf3ed; border-radius: 5px; }
 .map-instruction strong { color: #526d58; font-weight: 600; }
@@ -221,4 +217,5 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .country-shapes path { opacity: 1; animation: none; }
   .map-marker { opacity: 1; }
+  .marker-core, .map-marker.is-selected .marker-core, .map-marker:hover .marker-core { animation: none; filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 3px #ffffffcc); }
 }

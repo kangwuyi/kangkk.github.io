@@ -260,9 +260,6 @@ function FootprintMap({ locations, selectedId, zoom, onSelect, onMapClick }) {
             <path key={country.id ?? index} d={countryPath(country)} />
           ))}
         </clipPath>
-        <filter id="pin-shadow" x="-80%" y="-80%" width="260%" height="260%">
-          <feDropShadow dx="0" dy="4" stdDeviation="5" floodColor="#25382f" floodOpacity=".18" />
-        </filter>
       </defs>
       <rect x="0" y="0" width="1000" height="500" fill="url(#ocean-gradient)" />
       <g className="country-shapes">
@@ -313,12 +310,9 @@ function FootprintMap({ locations, selectedId, zoom, onSelect, onMapClick }) {
             onKeyDown={(event) => {
               if (event.key === "Enter" || event.key === " ") onSelect(location.id);
             }}
-            filter="url(#pin-shadow)"
           >
-            <circle className="marker-ripple" r="20" />
-            <circle className="marker-halo" r={active ? 23 : 19} />
-            <circle className="marker-core" r={active ? 15 : 12} />
-            <text className="marker-number" y="1">{index + 1}</text>
+            <circle className="marker-hit-area" r="13" />
+            <circle className="marker-core" r="3" />
           </g>
         );
       })}
