@@ -23,30 +23,8 @@ button, input { font: inherit; }
 button { color: inherit; }
 
 .app-shell { min-height: 100vh; }
-.sidebar {
-  position: fixed; inset: 0 auto 0 0; z-index: 2; display: flex; flex-direction: column;
-  width: 238px; padding: 27px 17px 18px; background: #fff; border-right: 1px solid #eceff0;
-}
-.brand { display: flex; align-items: center; gap: 10px; padding: 0 9px; color: var(--ink); text-decoration: none; }
-.brand-mark { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 11px; color: #fff; background: #5b8678; }
-.brand-name { font-size: 19px; font-weight: 700; letter-spacing: -.8px; }
-.brand-dot { color: #78a090; }
-.workspace-label { margin: 47px 10px 12px; color: #a3aaad; font-size: 10px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; }
-.nav-item { display: flex; align-items: center; gap: 12px; width: 100%; padding: 11px 12px; border: 0; border-radius: 8px; color: #626c70; background: transparent; text-align: left; font-size: 13px; }
-.nav-item.active { color: #4a7567; background: #eff5f2; font-weight: 600; }
-.nav-count { margin-left: auto; padding: 2px 7px; border-radius: 10px; color: #638577; background: #e1ece7; font-size: 10px; }
-.sidebar-bottom { margin-top: auto; }
-.privacy-card { display: flex; gap: 10px; padding: 13px 10px; border: 1px solid #e8efeb; border-radius: 9px; background: #f8fbf9; }
-.privacy-icon { display: grid; flex: 0 0 28px; width: 28px; height: 28px; place-items: center; border-radius: 8px; color: #648e7c; background: #e6f0eb; }
-.privacy-card strong { display: block; padding-top: 2px; color: #53665e; font-size: 11px; font-weight: 600; }
-.privacy-card p { margin: 4px 0 0; color: #929e98; font-size: 10px; line-height: 1.7; }
-.sidebar-caption { padding: 20px 10px 0; color: #adb4b5; font-size: 10px; letter-spacing: .3px; }
-
-.main-content { min-height: 100vh; margin-left: 238px; }
-.topbar { display: flex; height: 64px; align-items: center; justify-content: space-between; padding: 0 46px; border-bottom: 1px solid #eceff0; background: rgba(255,255,255,.82); }
-.breadcrumbs { display: flex; align-items: center; gap: 11px; color: #9da5a8; font-size: 11px; }
-.breadcrumbs strong { color: #555f63; font-weight: 500; }
-.crumb-slash { color: #d3d8d8; }
+.main-content { min-height: 100vh; }
+.topbar { display: flex; height: 64px; align-items: center; justify-content: flex-end; padding: 0 46px; border-bottom: 1px solid #eceff0; background: rgba(255,255,255,.82); }
 .topbar-right { display: flex; align-items: center; gap: 16px; }
 .local-badge { display: flex; align-items: center; gap: 7px; color: #728078; font-size: 10px; }
 .status-dot, .footer-dot { width: 6px; height: 6px; border-radius: 50%; background: #80ae91; }
@@ -180,8 +158,6 @@ h1 { margin: 13px 0 7px; color: #25302d; font-size: clamp(24px, 2.5vw, 31px); fo
 }
 
 @media (max-width: 1100px) {
-  .sidebar { width: 205px; }
-  .main-content { margin-left: 205px; }
   .page-content { padding-right: 27px; padding-left: 27px; }
   .topbar { padding-right: 27px; padding-left: 27px; }
   .style-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -191,12 +167,6 @@ h1 { margin: 13px 0 7px; color: #25302d; font-size: clamp(24px, 2.5vw, 31px); fo
 }
 
 @media (max-width: 800px) {
-  .sidebar { position: static; width: 100%; height: 58px; flex-direction: row; align-items: center; justify-content: space-between; padding: 0 17px; border-right: 0; border-bottom: 1px solid #eceff0; }
-  .brand { padding: 0; }
-  .brand-mark { width: 30px; height: 30px; }
-  .workspace-label, .sidebar-bottom { display: none; }
-  .nav-item { width: auto; padding: 8px 10px; }
-  .main-content { margin-left: 0; }
   .topbar { height: 50px; padding: 0 19px; }
   .page-content { padding: 29px 19px 20px; }
   .heading-decoration { right: 0; opacity: .6; }

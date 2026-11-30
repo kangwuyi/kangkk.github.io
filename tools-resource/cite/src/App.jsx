@@ -1621,32 +1621,8 @@ function App() {
 
   return (
     <div className="app-shell">
-      <aside className="sidebar">
-        <a className="brand" href="#" aria-label="引文首页">
-          <span className="brand-mark"><Icon name="book" size={20} /></span>
-          <span className="brand-name">引文<span className="brand-dot">.</span></span>
-        </a>
-        <div className="workspace-label">工作区</div>
-        <button className="nav-item active" type="button">
-          <Icon name="quote" size={18} />
-          <span>引用生成器</span>
-          <span className="nav-count">{references.length}</span>
-        </button>
-        <div className="sidebar-bottom">
-          <div className="privacy-card">
-            <span className="privacy-icon"><Icon name="sparkle" size={17} /></span>
-            <div>
-              <strong>只保存在你的设备</strong>
-              <p>你的引用不会上传到任何服务器。</p>
-            </div>
-          </div>
-          <div className="sidebar-caption">简洁 · 专注 · 有据可引</div>
-        </div>
-      </aside>
-
       <main className="main-content">
         <header className="topbar">
-          <div className="breadcrumbs"><span>工作区</span><span className="crumb-slash">/</span><strong>引用生成器</strong></div>
           <div className="topbar-right">
             <span className="local-badge"><span className="status-dot" />本地工作区</span>
             <span className="avatar">引</span>
