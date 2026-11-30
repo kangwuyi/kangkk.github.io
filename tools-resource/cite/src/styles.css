@@ -134,6 +134,7 @@ h1 { margin: 13px 0 7px; color: #25302d; font-size: clamp(24px, 2.5vw, 31px); fo
 .reference-item { padding: 11px 12px 12px; border: 1px solid #edf0ef; border-radius: 7px; background: #fff; }
 .reference-item-top { display: flex; align-items: center; gap: 7px; }
 .reference-number { color: #7e9c8d; font-size: 9px; font-weight: 700; letter-spacing: .3px; }
+.reference-style { padding: 3px 6px; border-radius: 4px; color: #5d8a76; background: #eaf3ed; font-size: 8px; white-space: nowrap; }
 .reference-type { padding: 3px 6px; border-radius: 4px; color: #84938b; background: #f2f6f3; font-size: 8px; }
 .reference-actions { display: flex; gap: 2px; margin-left: auto; }
 .reference-actions button { display: grid; width: 25px; height: 25px; place-items: center; border: 0; border-radius: 5px; color: #9ca8a3; background: transparent; cursor: pointer; }

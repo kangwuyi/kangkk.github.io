@@ -2269,11 +2269,13 @@ function App() {
                 <div className="reference-list">
                   {filteredReferences.map((reference, index) => {
                     const citation = formattedCitation(reference, style);
+                    const referenceSource = TYPES.find((type) => type.id === reference.type)?.name || "其他文献";
                     return (
                       <article className="reference-item" key={reference.id}>
                         <div className="reference-item-top">
                           <span className="reference-number">{String(index + 1).padStart(2, "0")}</span>
-                          <span className="reference-type">{TYPES.find((type) => type.id === reference.type)?.name}</span>
+                          <span className="reference-style" aria-label={`引用格式：${styleName}`}>{styleName}</span>
+                          <span className="reference-type" aria-label={`引用来源：${referenceSource}`}>{referenceSource}</span>
                           <div className="reference-actions">
                             <button type="button" onClick={() => copyText(citation, reference.id)} aria-label="复制引用">
                               <Icon name={copied === reference.id ? "check" : "copy"} size={15} />
