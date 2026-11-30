@@ -1,174 +1,679 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-  <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="chrome=1">
-  <meta name="robots" content="noarchive">
-  <title>KK.</title>
-  <link href="./favicon.ico" type="image/x-icon" rel="shortcut icon">
-  <link crossorigin="anonymous" integrity="sha384-9Z9AuAj0Xi0z7WFOSgjjow8EnNY9wPNp925TVLlAyWhvZPsf5Ks23Ex0mxIrWJzJ"
-    href="https://s2.ssl.qhres2.com/baomitu/normalize/8.0.1/normalize.min.css" rel="stylesheet">
-  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
-  <link crossorigin="anonymous" integrity="sha384-9Z9AuAj0Xi0z7WFOSgjjow8EnNY9wPNp925TVLlAyWhvZPsf5Ks23Ex0mxIrWJzJ"
-    href="https://lib.baomitu.com/normalize/8.0.1/normalize.min.css" rel="stylesheet">
-  <script src="https://at.alicdn.com/t/c/font_4065255_s9ik94d734f.js" type="text/javascript"></script>
-
-
-  <style type="text/css">
-    .subunit.CHN {
-      fill: #e6e6e6;
-    }
-
-    .subunit.HKG {
-      fill: #cdcdcd;
-    }
-
-    .subunit.TWN {
-      fill: #dbdbdb;
-    }
-
-    .subunit.MAC {
-      fill: #bfbfbf;
-    }
-
-    .subunit-boundary {
-      fill: none;
-      stroke: #777;
-      stroke-dasharray: 2, 2;
-      stroke-linejoin: round;
-    }
-
-    .place-boundary {
-      fill: none;
-      stroke: #777;
-      stroke-dasharray: 2, 2;
-      stroke-linejoin: round;
-    }
-
-    .subunit-label {
-      fill: #777;
-      fill-opacity: .5;
-      font-size: 20px;
-      font-weight: 300;
-      text-anchor: middle;
-    }
-
-    .place,
-    .place-label {
-      fill: #444;
-    }
-
-    text {
-      font-size: 10px;
-      pointer-events: none;
-    }
-
-    .wrap {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      box-sizing: border-box;
-    }
-
-    .canvas {
-      width: 100%;
-      height: 100%;
-    }
-  </style>
-</head>
-
-<body>
-  <div class="wrap">
-    <div class="canvas"></div>
-  </div>
-  <script src="https://d3js.org/d3.v7.min.js"></script>
-  <script src="https://lib.baomitu.com/topojson/3.0.2/topojson.min.js"></script>
-  <script type="text/javascript">
-    const width = 850;
-    const height = 650;
-
-    const projection = d3.geoAlbers()
-      .center([0, 36])
-      .rotate([-105, 0])
-      .parallels([27, 45])
-      .scale(850)
-      .translate([width / 2, height / 2]);
-
-    const path = d3.geoPath()
-      .projection(projection)
-      .pointRadius(2);
-
-    const svg = d3.select(".canvas").append("svg")
-      .attr("width", width)
-      .attr("height", height);
-
-    const GEONAMESIDs = [];
-    const NE_IDs = [];
-    // 哈尔滨/北京/福州/天津/青岛/杭州/沈阳
-    const WOF_IDs = [102027921, 102027745, 102027611, 102027107, 102027571, 102027241, 102027875];
-
-    // geo.path geoPath
-    d3.json("./static/map/cn.json").then(function (data, error) {
-      const subunits = topojson.feature(data, data.objects.subunits);
-      const places = topojson.feature(data, data.objects.places);
-      const placePoints = {
-        ...places, features: places.features.filter(_ => (
-          GEONAMESIDs.includes(_.properties.GEONAMESID) ||
-          NE_IDs.includes(_.properties.NE_ID) ||
-          WOF_IDs.includes(_.properties.WOF_ID)
-        ))
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fff9ed">
+    <meta name="description" content="康健的小小星球。逛逛我的工具、地图和生活灵感。">
+    <title>康健的小小星球 · KangKK</title>
+    <link rel="icon" href="./favicon.ico" type="image/x-icon">
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #293744;
+        --paper: #fff9ed;
+        --mint: #c9efdf;
+        --green: #83c99d;
+        --coral: #ff896c;
+        --yellow: #ffd76f;
+        --blue: #a9dff0;
+        --line: 3px solid var(--ink);
+        --shadow: 5px 6px 0 var(--ink);
       }
 
-      // 根据 geojson 描绘地图轮廓
-      svg.append("path")
-        .datum(subunits)
-        .attr("d", path);
+      * {
+        box-sizing: border-box;
+      }
 
-      // 依据 ADM0_A3 划分区域并上色
-      svg.selectAll(".subunit")
-        .data(subunits.features)
-        .enter()
-        .append("path")
-        .attr("class", d => "subunit " + d.properties.ADM0_A3)
-        .attr("d", path);
+      html {
+        scroll-behavior: smooth;
+      }
 
-      // 对区域进行虚线描边
-      // topojson.mesh 从拓扑计算边界
-      svg.append("path")
-        .datum(topojson.mesh(data, data.objects.subunits, (a, b) => a.properties.ADM0_A3 !== "MAC"))
-        .attr("d", path)
-        .attr("class", (_d, i) => "subunit-boundary subunit-boundary" + i);
+      body {
+        margin: 0;
+        color: var(--ink);
+        background-color: var(--paper);
+        background-image: radial-gradient(#e9d8bd 1px, transparent 1px);
+        background-size: 22px 22px;
+        font-family: "Trebuchet MS", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+        line-height: 1.65;
+      }
 
-      // 添加区域标题
-      // svg.selectAll(".subunit-label")
-      //   .data(subunits.features)
-      //   .enter()
-      //   .append("text")
-      //   .attr("class", d => "subunit-label subunit-label" + d.properties.NAME_ZH)
-      //   .attr("transform", d => "translate(" + path.centroid(d) + ")")
-      //   .attr("dy", ".35em")
-      //   .text(d => d.properties.NAME_ZH);
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
 
-      // 计算地点
-      svg.append("path")
-        .datum(placePoints)
-        .attr("d", path)
-        .attr("class", "place");
+      a:focus-visible {
+        outline: 3px dashed #e45f49;
+        outline-offset: 4px;
+      }
 
-      // 计算地方文字
-      svg.selectAll(".place-label")
-        .data(placePoints.features)
-        .enter()
-        .append("text")
-        .attr("class", "place-label")
-        .attr("transform", d => "translate(" + projection(d.geometry.coordinates) + ")")
-        .attr("x", d => d.geometry.coordinates[0] > -1 ? 6 : -6)
-        .attr("dy", ".35em")
-        .text(d => d.properties.NAME_ZH);
-    });
-  </script>
-</body>
+      .skip-link {
+        position: absolute;
+        top: 8px;
+        left: 8px;
+        z-index: 5;
+        padding: 8px 12px;
+        transform: translateY(-150%);
+        border: var(--line);
+        border-radius: 12px;
+        background: white;
+      }
 
+      .skip-link:focus {
+        transform: translateY(0);
+      }
+
+      .site-shell {
+        width: min(1120px, calc(100% - 40px));
+        margin-inline: auto;
+      }
+
+      .site-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        min-height: 88px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 1.15rem;
+        font-weight: 900;
+        letter-spacing: -.04em;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 42px;
+        aspect-ratio: 1;
+        place-items: center;
+        transform: rotate(-8deg);
+        border: 2px solid var(--ink);
+        border-radius: 14px 18px 13px 17px;
+        background: var(--yellow);
+        box-shadow: 2px 3px 0 var(--ink);
+        font-size: 1.25rem;
+      }
+
+      .main-nav {
+        display: flex;
+        align-items: center;
+        gap: clamp(14px, 3vw, 32px);
+        font-size: .94rem;
+        font-weight: 800;
+      }
+
+      .main-nav a {
+        transition: color .18s ease, transform .18s ease;
+      }
+
+      .main-nav a:hover {
+        color: #d35e48;
+        transform: translateY(-2px);
+      }
+
+      .main-nav .nav-contact {
+        padding: 9px 16px;
+        border: 2px solid var(--ink);
+        border-radius: 999px;
+        background: white;
+        box-shadow: 2px 3px 0 var(--ink);
+      }
+
+      .hero {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        min-height: 490px;
+        overflow: hidden;
+        padding: clamp(28px, 5vw, 62px);
+        border: var(--line);
+        border-radius: 34px 30px 38px 28px;
+        background: var(--mint);
+        box-shadow: 8px 9px 0 var(--ink);
+      }
+
+      .hero-copy {
+        position: relative;
+        z-index: 1;
+        max-width: 500px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0 0 16px;
+        padding: 6px 13px;
+        border: 2px solid var(--ink);
+        border-radius: 999px;
+        background: #fffdf6;
+        font-size: .86rem;
+        font-weight: 800;
+      }
+
+      .eyebrow::before {
+        width: 10px;
+        height: 10px;
+        border: 1.5px solid var(--ink);
+        border-radius: 50%;
+        background: var(--coral);
+        content: "";
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1 {
+        max-width: 500px;
+        margin-bottom: 17px;
+        font-size: clamp(2.8rem, 6.8vw, 5rem);
+        font-weight: 1000;
+        letter-spacing: -.075em;
+        line-height: 1.08;
+      }
+
+      .hero-name {
+        position: relative;
+        display: inline-block;
+        z-index: 0;
+        white-space: nowrap;
+      }
+
+      .hero-name::after {
+        position: absolute;
+        right: -3px;
+        bottom: 3px;
+        left: -3px;
+        z-index: -1;
+        height: 15px;
+        transform: rotate(-2deg);
+        border-radius: 8px 13px 5px 10px;
+        background: var(--yellow);
+        content: "";
+      }
+
+      .hero-copy > p:not(.eyebrow) {
+        max-width: 430px;
+        margin-bottom: 26px;
+        color: #455660;
+        font-size: clamp(1rem, 2vw, 1.12rem);
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 13px;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        min-height: 48px;
+        padding: 10px 18px;
+        border: 2px solid var(--ink);
+        border-radius: 16px 18px 15px 19px;
+        box-shadow: 3px 4px 0 var(--ink);
+        font-weight: 900;
+        transition: transform .18s ease, box-shadow .18s ease;
+      }
+
+      .button:hover {
+        transform: translate(2px, 2px);
+        box-shadow: 1px 2px 0 var(--ink);
+      }
+
+      .button-primary {
+        background: var(--coral);
+      }
+
+      .button-secondary {
+        background: #fffdf6;
+      }
+
+      .hero-art {
+        width: 100%;
+        max-width: 500px;
+        justify-self: end;
+        overflow: visible;
+      }
+
+      .section {
+        padding: 78px 0 10px;
+        scroll-margin-top: 24px;
+      }
+
+      .section-heading {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 24px;
+      }
+
+      .section-heading h2 {
+        margin-bottom: 4px;
+        font-size: clamp(1.8rem, 4vw, 2.5rem);
+        letter-spacing: -.055em;
+      }
+
+      .section-heading p {
+        margin-bottom: 4px;
+        color: #66737b;
+      }
+
+      .card-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .card {
+        position: relative;
+        min-height: 235px;
+        padding: 24px;
+        border: var(--line);
+        border-radius: 24px 20px 27px 19px;
+        background: white;
+        box-shadow: 4px 5px 0 var(--ink);
+        transition: transform .2s ease, box-shadow .2s ease;
+      }
+
+      .card:nth-child(2) {
+        transform: rotate(1deg);
+        background: #fff0cf;
+      }
+
+      .card:nth-child(3) {
+        transform: rotate(-1deg);
+        background: #e0f0ff;
+      }
+
+      .card:hover {
+        transform: translateY(-5px) rotate(0);
+        box-shadow: 4px 10px 0 var(--ink);
+      }
+
+      .card-icon {
+        display: grid;
+        width: 54px;
+        height: 54px;
+        margin-bottom: 16px;
+        place-items: center;
+        border: 2px solid var(--ink);
+        border-radius: 17px 20px 16px 19px;
+        background: var(--yellow);
+        font-size: 1.65rem;
+      }
+
+      .card:nth-child(2) .card-icon {
+        background: var(--coral);
+      }
+
+      .card:nth-child(3) .card-icon {
+        background: var(--blue);
+      }
+
+      .card h3 {
+        margin-bottom: 6px;
+        font-size: 1.25rem;
+        letter-spacing: -.03em;
+      }
+
+      .card p {
+        min-height: 50px;
+        margin-bottom: 15px;
+        color: #5b6971;
+        font-size: .94rem;
+      }
+
+      .card-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .card-links a {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 6px 10px;
+        border: 1.5px solid var(--ink);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, .72);
+        font-size: .83rem;
+        font-weight: 800;
+      }
+
+      .card-links a:hover {
+        background: white;
+      }
+
+      .about {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+        gap: 20px;
+        margin: 76px 0 58px;
+        padding: 24px clamp(20px, 4vw, 38px);
+        border: var(--line);
+        border-radius: 26px;
+        background: #ffe9e0;
+        box-shadow: var(--shadow);
+      }
+
+      .about-sticker {
+        display: grid;
+        width: 66px;
+        aspect-ratio: 1;
+        place-items: center;
+        transform: rotate(-7deg);
+        border: 2px solid var(--ink);
+        border-radius: 50% 45% 50% 40%;
+        background: var(--yellow);
+        font-size: 2rem;
+      }
+
+      .about h2 {
+        margin-bottom: 4px;
+        font-size: 1.35rem;
+      }
+
+      .about p {
+        margin-bottom: 0;
+        color: #59646b;
+      }
+
+      .about-link {
+        white-space: nowrap;
+        font-weight: 900;
+      }
+
+      .about-link span {
+        display: inline-block;
+        transition: transform .18s ease;
+      }
+
+      .about-link:hover span {
+        transform: translateX(4px);
+      }
+
+      .site-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 22px 0 34px;
+        border-top: 2px dashed #d8cbb5;
+        color: #68757b;
+        font-size: .88rem;
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+
+      .footer-links a:hover {
+        color: #c95340;
+      }
+
+      @media (max-width: 780px) {
+        .hero {
+          grid-template-columns: 1fr;
+          gap: 12px;
+          min-height: auto;
+          padding: 34px clamp(24px, 6vw, 48px) 20px;
+        }
+
+        .hero-art {
+          width: min(100%, 430px);
+          justify-self: center;
+          margin-top: -6px;
+        }
+
+        .card-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .card:last-child {
+          grid-column: 1 / -1;
+          min-height: 190px;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .site-shell {
+          width: min(100% - 28px, 440px);
+        }
+
+        .site-header {
+          min-height: 74px;
+        }
+
+        .brand {
+          font-size: 1rem;
+        }
+
+        .brand-mark {
+          width: 36px;
+          border-radius: 12px;
+        }
+
+        .main-nav {
+          gap: 12px;
+          font-size: .82rem;
+        }
+
+        .main-nav .nav-contact {
+          padding: 7px 10px;
+        }
+
+        .hero {
+          border-radius: 26px;
+          box-shadow: 5px 6px 0 var(--ink);
+        }
+
+        .hero-copy > p:not(.eyebrow) {
+          max-width: 34ch;
+        }
+
+        .section {
+          padding-top: 62px;
+        }
+
+        .section-heading {
+          display: block;
+        }
+
+        .card-grid {
+          grid-template-columns: 1fr;
+          gap: 16px;
+        }
+
+        .card,
+        .card:nth-child(2),
+        .card:nth-child(3),
+        .card:last-child {
+          grid-column: auto;
+          min-height: 0;
+          transform: none;
+        }
+
+        .card p {
+          min-height: 0;
+        }
+
+        .about {
+          grid-template-columns: auto 1fr;
+          gap: 14px;
+          margin: 62px 0 42px;
+        }
+
+        .about-sticker {
+          width: 52px;
+          font-size: 1.6rem;
+        }
+
+        .about-link {
+          grid-column: 2;
+        }
+
+        .site-footer {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 8px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: .01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="brand" href="#top" aria-label="康健的小小星球，回到首页">
+          <span class="brand-mark" aria-hidden="true">K</span>
+          <span>KangKK 的小小星球</span>
+        </a>
+        <nav class="main-nav" aria-label="主导航">
+          <a href="#collection">逛逛小岛</a>
+          <a href="#about">关于我</a>
+          <a class="nav-contact" href="mailto:kang@kangkk.com">打个招呼 ↗</a>
+        </nav>
+      </header>
+
+      <main id="main">
+        <section class="hero" id="top" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <p class="eyebrow">欢迎来到我的小小星球</p>
+            <h1 id="hero-title">嗨，我是<br><span class="hero-name">康健！</span></h1>
+            <p>这里装着我做的小工具、走过的地方，还有生活里那些想好好收藏的小灵感。随便逛逛吧！</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#collection">开始探险 <span aria-hidden="true">✦</span></a>
+              <a class="button button-secondary" href="mailto:kang@kangkk.com">给我写信 <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+
+          <svg class="hero-art" viewBox="0 0 520 430" role="img" aria-labelledby="island-title island-desc">
+            <title id="island-title">漂浮在云朵上的卡通小岛</title>
+            <desc id="island-desc">一间温暖的小屋、一只屋顶上的猫咪、盛开的花和微笑的云朵。</desc>
+            <path d="M75 186c-18-68 31-133 104-139 48-53 147-25 160 31 69-5 116 47 93 105 27 44-1 84-49 90H120c-47-5-69-44-45-87Z" fill="#a9dff0"/>
+            <circle cx="384" cy="93" r="37" fill="#ffd76f" stroke="#293744" stroke-width="5"/>
+            <path d="M383 40v-13m48 67h15m-27-39 10-10m-91 11-10-10" fill="none" stroke="#293744" stroke-width="5" stroke-linecap="round"/>
+            <path d="M69 145c2-20 18-34 38-32 10-24 47-20 51 7 22-4 36 11 34 29H75c-5 0-7-1-6-4Z" fill="#fffdf7" stroke="#293744" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M70 286c47-21 98-30 159-27 79-32 162-18 223 12 23 11 32 26 19 43-42 51-342 58-414 8-20-14-12-27 13-36Z" fill="#75c98e" stroke="#293744" stroke-width="6" stroke-linejoin="round"/>
+            <path d="M118 306c83 25 245 22 331-3" fill="none" stroke="#4d9d70" stroke-width="5" stroke-linecap="round" stroke-dasharray="3 12"/>
+            <path d="M190 171h115v113H190z" fill="#fff1d2" stroke="#293744" stroke-width="6" stroke-linejoin="round"/>
+            <path d="m174 177 72-67 77 67Z" fill="#ff896c" stroke="#293744" stroke-width="7" stroke-linejoin="round"/>
+            <path d="m190 173 57-52 60 52" fill="none" stroke="#ffc3a9" stroke-width="5" stroke-linecap="round"/>
+            <path d="M231 225h38v59h-38z" fill="#77bde0" stroke="#293744" stroke-width="5"/>
+            <circle cx="259" cy="255" r="3" fill="#293744"/>
+            <path d="M202 197h18v20h-18zm71 0h18v20h-18z" fill="#a9dff0" stroke="#293744" stroke-width="4"/>
+            <path d="M208 198v18m73-18v18" stroke="#fffdf7" stroke-width="3"/>
+            <path d="M152 280c3-29 17-44 42-45 19 0 35 15 38 45" fill="#ff896c" stroke="#293744" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="197" cy="224" r="20" fill="#ffd0aa" stroke="#293744" stroke-width="5"/>
+            <path d="M178 221c0-22 16-31 31-21 6 4 9 10 8 18l-9-8-13 9-10-5-7 11Z" fill="#51404a" stroke="#293744" stroke-width="4" stroke-linejoin="round"/>
+            <circle cx="191" cy="226" r="2" fill="#293744"/>
+            <circle cx="204" cy="226" r="2" fill="#293744"/>
+            <path d="M193 233q5 5 10 0" fill="none" stroke="#293744" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M169 256c-13 0-19-9-21-19m68 20c13-2 17-10 18-19" fill="none" stroke="#293744" stroke-width="5" stroke-linecap="round"/>
+            <path d="M156 278v15m27-15v15" stroke="#293744" stroke-width="5" stroke-linecap="round"/>
+            <path d="M144 294h15m20 0h14" stroke="#293744" stroke-width="6" stroke-linecap="round"/>
+            <path d="M327 258c0-13 10-22 22-22 5-15 28-15 33 0 13 0 21 9 21 22h-76Z" fill="#fffdf7" stroke="#293744" stroke-width="5" stroke-linejoin="round"/>
+            <circle cx="354" cy="249" r="2.5" fill="#293744"/>
+            <circle cx="367" cy="249" r="2.5" fill="#293744"/>
+            <path d="M356 256q5 5 10 0" fill="none" stroke="#293744" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M114 272c-5-15 7-24 19-17 8-12 25-8 26 5 14 2 17 17 9 24h-47c-6-3-9-7-7-12Z" fill="#fffdf7" stroke="#293744" stroke-width="4"/>
+            <path d="M131 269v8m13-8v8m-8 4q4 4 8 0" fill="none" stroke="#293744" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M99 315c3-17 24-19 29-3 15-6 28 5 25 18h-53c-7-4-7-10-1-15Z" fill="#f3a5b4" stroke="#293744" stroke-width="4"/>
+            <path d="M105 323h38" stroke="#fff2df" stroke-width="4" stroke-linecap="round"/>
+            <path d="M395 300c4-19 27-21 33-4 17-5 28 9 22 23h-58c-6-5-5-13 3-19Z" fill="#f3a5b4" stroke="#293744" stroke-width="4"/>
+            <path d="M404 309h39" stroke="#fff2df" stroke-width="4" stroke-linecap="round"/>
+            <path d="m109 92 5 12 13 1-10 8 3 12-11-7-11 7 4-12-10-8 13-1Z" fill="#ffd76f" stroke="#293744" stroke-width="3" stroke-linejoin="round"/>
+            <path d="m347 171 4 9 10 1-8 6 3 10-9-6-9 6 3-10-8-6 10-1Z" fill="#ff896c" stroke="#293744" stroke-width="3" stroke-linejoin="round"/>
+          </svg>
+        </section>
+
+        <section class="section" id="collection" aria-labelledby="collection-title">
+          <div class="section-heading">
+            <div>
+              <h2 id="collection-title">岛上有什么？</h2>
+              <p>几个我亲手搭起来的小角落，欢迎来看看。</p>
+            </div>
+          </div>
+
+          <div class="card-grid">
+            <article class="card">
+              <div class="card-icon" aria-hidden="true">🧰</div>
+              <h3>工具小屋</h3>
+              <p>把重复的小麻烦，变成顺手的小工具。</p>
+              <div class="card-links">
+                <a href="./tools/cite/">引文格式生成器 <span aria-hidden="true">↗</span></a>
+                <a href="./tools/footprint/">世界足迹 <span aria-hidden="true">↗</span></a>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-icon" aria-hidden="true">📮</div>
+              <h3>灵感邮局</h3>
+              <p>随手记下的点子、想法和生活片段。</p>
+              <div class="card-links">
+                <a href="https://kangkk.notion.site" target="_blank" rel="noopener noreferrer">打开我的笔记 <span aria-hidden="true">↗</span></a>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-icon" aria-hidden="true">🗺️</div>
+              <h3>地图散步</h3>
+              <p>沿着地图走一走，看看世界有多大。</p>
+              <div class="card-links">
+                <a href="https://kangkk.com/map.html" target="_blank" rel="noopener noreferrer">打开地图 <span aria-hidden="true">↗</span></a>
+                <a href="https://github.com/kangwuyi" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="about" id="about" aria-labelledby="about-title">
+          <div class="about-sticker" aria-hidden="true">✿</div>
+          <div>
+            <h2 id="about-title">关于这颗小星球</h2>
+            <p>你好，我是康健，也常用 KangKK 这个名字。这里是我的个人小站，慢慢收集做过的东西和喜欢的日常。</p>
+          </div>
+          <a class="about-link" href="mailto:kang@kangkk.com">来信聊聊 <span aria-hidden="true">→</span></a>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <span>© 康健生活 · 用一点点好奇心搭建</span>
+        <nav class="footer-links" aria-label="其他链接">
+          <a href="https://kangkk.com/" target="_blank" rel="noopener noreferrer">KangKK.COM</a>
+          <a href="https://kangkk.cn/" target="_blank" rel="noopener noreferrer">KangKK.CN</a>
+          <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备16020839号-1</a>
+        </nav>
+      </footer>
+    </div>
+  </body>
 </html>
