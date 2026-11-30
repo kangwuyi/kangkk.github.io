@@ -2288,8 +2288,6 @@ function App() {
                             </button>
                           </div>
                         </div>
-                        <h3>{reference.title || reference.caseName}</h3>
-                        <p className="reference-meta">{[reference.author, reference.year].filter(Boolean).join(" · ") || "作者与年份未填写"}</p>
                         <p className="reference-citation">{citation}</p>
                       </article>
                     );

@@ -140,9 +140,7 @@ h1 { margin: 13px 0 7px; color: #25302d; font-size: clamp(24px, 2.5vw, 31px); fo
 .reference-actions button { display: grid; width: 25px; height: 25px; place-items: center; border: 0; border-radius: 5px; color: #9ca8a3; background: transparent; cursor: pointer; }
 .reference-actions button:hover { color: #58806e; background: #f1f6f3; }
 .reference-actions button:last-child:hover { color: #bb756d; background: #fbf2f0; }
-.reference-item h3 { margin: 8px 0 3px; color: #45514c; font-size: 11px; font-weight: 600; line-height: 1.5; }
-.reference-meta { margin: 0 0 8px; color: #a2aaa7; font-size: 9px; }
-.reference-citation { display: -webkit-box; overflow: hidden; margin: 0; color: #7b8581; font-family: Georgia, "Noto Sans SC", serif; font-size: 9px; line-height: 1.7; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+.reference-citation { display: -webkit-box; overflow: hidden; margin: 8px 0 0; color: #7b8581; font-family: Georgia, "Noto Sans SC", serif; font-size: 9px; line-height: 1.7; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
 .empty-state { display: flex; min-height: 360px; flex: 1; flex-direction: column; align-items: center; justify-content: center; padding: 22px 10px; text-align: center; }
 .empty-illustration { position: relative; width: 83px; height: 83px; margin-bottom: 15px; }
 .paper { position: absolute; display: block; width: 43px; height: 54px; border: 1px solid #dce7e1; border-radius: 5px; background: #f7faf8; }
