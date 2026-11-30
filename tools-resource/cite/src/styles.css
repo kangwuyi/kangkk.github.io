@@ -111,6 +111,8 @@ h1 { margin: 13px 0 7px; color: #25302d; font-size: clamp(24px, 2.5vw, 31px); fo
 .field input { width: 100%; height: 35px; padding: 0 10px; outline: 0; border: 1px solid #e8eceb; border-radius: 6px; color: #3c4844; background: #fff; font-size: 10px; transition: border-color .15s, box-shadow .15s; }
 .field input::placeholder { color: #c0c7c5; }
 .field input:focus { border-color: #8fb19f; box-shadow: 0 0 0 3px rgba(108,158,132,.1); }
+.field select { width: 100%; height: 35px; padding: 0 10px; outline: 0; border: 1px solid #e8eceb; border-radius: 6px; color: #3c4844; background: #fff; font-size: 10px; transition: border-color .15s, box-shadow .15s; }
+.field select:focus { border-color: #8fb19f; box-shadow: 0 0 0 3px rgba(108,158,132,.1); }
 .preview-box { margin-top: 17px; padding: 11px 12px 12px; border: 1px solid #edf0ef; border-radius: 7px; background: #fafbfa; }
 .preview-box-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; color: #a1aaa7; font-size: 9px; }
 .preview-live { display: flex; align-items: center; gap: 6px; color: #6e8d7e; font-weight: 600; }

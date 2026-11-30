@@ -48,6 +48,16 @@ const TYPES = [
   { id: "legal", name: "判例 / 法律案例", icon: "§" },
   { id: "legislation", name: "法规 / 法令", icon: "法" },
   { id: "government", name: "政府文件", icon: "府" },
+  { id: "monograph-extracted", name: "专著析出文献", icon: "A" },
+  { id: "serial", name: "连续出版物", icon: "G" },
+  { id: "serial-extracted", name: "连续出版物析出文献", icon: "J" },
+  { id: "ancient", name: "古籍", icon: "O" },
+  { id: "compilation", name: "汇编", icon: "G" },
+  { id: "reference-tool", name: "参考工具", icon: "K" },
+  { id: "search-tool", name: "检索工具", icon: "W" },
+  { id: "bulletin", name: "电子公告", icon: "EB" },
+  { id: "regulation", name: "条例", icon: "条例" },
+  { id: "other", name: "其他文献", icon: "Z" },
 ];
 
 const EMPTY_REFERENCE = {
@@ -84,6 +94,13 @@ const EMPTY_REFERENCE = {
   lawNumber: "",
   jurisdiction: "",
   communicator: "",
+  carrier: "OL",
+  databaseName: "",
+  seriesTitle: "",
+  serialTitle: "",
+  volumeRange: "",
+  catalogName: "",
+  conferenceName: "",
 };
 
 const STORAGE_KEY = "cite-tool-references-v1";
@@ -224,6 +241,13 @@ function formattedCitation(reference, style) {
     lawNumber,
     jurisdiction,
     communicator,
+    carrier,
+    databaseName,
+    seriesTitle,
+    serialTitle,
+    volumeRange,
+    catalogName,
+    conferenceName,
   } = reference;
   const name = authorsFor(style, author);
   const cleanUrl = normalizeUrl(url);
@@ -242,6 +266,37 @@ function formattedCitation(reference, style) {
     .filter(Boolean)
     .join(", ");
   const pageText = pages ? (style === "gbt" ? `: ${pages}` : `, ${pages}`) : "";
+  const gbtTypeCode = {
+    book: "M",
+    "monograph-extracted": "A",
+    chapter: "A",
+    conference: "C",
+    newspaper: "N",
+    article: "J",
+    serial: "J",
+    "serial-extracted": "J",
+    thesis: "D",
+    standard: "S",
+    report: "R",
+    patent: "P",
+    ancient: "O",
+    compilation: "G",
+    encyclopedia: "K",
+    "reference-tool": "K",
+    "search-tool": "W",
+    dataset: "DB",
+    software: "CP",
+    bulletin: "EB",
+    website: "EB",
+    legislation: "Z",
+    regulation: "Z",
+    government: "Z",
+    other: "Z",
+  }[type] || "Z";
+  const carrierCode = carrier && ["OL", "CD", "MT", "DK"].includes(carrier) ? carrier : "OL";
+  const gbtCarrierSuffix = ["website", "dataset", "software", "bulletin", "search-tool"].includes(type)
+    ? `/${carrierCode}`
+    : "";
 
   if (style === "apa") {
     const authorText = name ? `${name}. ` : "";
@@ -499,8 +554,14 @@ function formattedCitation(reference, style) {
   if (type === "article") {
     return `${gbtAuthor}${title || "标题"}[J]. ${journal || "期刊名"}, ${gbtYear}${volume ? `, ${volume}` : ""}${issue ? `(${issue})` : ""}${pageText}.${doiUrl ? ` DOI: ${doiUrl}` : ""}`;
   }
-  if (type === "website") {
-    return `${gbtAuthor}${title || "标题"}[EB/OL]. ${publisher ? `${publisher}, ` : ""}${gbtYear}${accessed ? ` [${accessed}]` : ""}.${cleanUrl ? ` ${cleanUrl}` : ""}`;
+  if (type === "serial") {
+    return `${gbtAuthor}${title || "连续出版物名称"}[J]. ${publisher || "出版单位"}, ${gbtYear}${volumeRange ? `, ${volumeRange}` : ""}.${cleanUrl ? ` ${cleanUrl}${gbtCarrierSuffix}` : ""}`;
+  }
+  if (type === "serial-extracted") {
+    return `${gbtAuthor}${title || "析出文献标题"}[J]. ${serialTitle || "连续出版物名称"}, ${gbtYear}${volume ? `, ${volume}` : ""}${issue ? `(${issue})` : ""}${pageText}.${cleanUrl ? ` ${cleanUrl}${gbtCarrierSuffix}` : ""}`;
+  }
+  if (type === "monograph-extracted") {
+    return `${gbtAuthor}${title || "析出文献标题"}[A]. ${editor ? `${editor}, 编. ` : ""}${containerTitle || "专著名称"}.${edition ? ` ${edition}版` : ""} ${city ? `${city}: ` : ""}${publisher || "出版商"}, ${gbtYear}${pageText}.${cleanUrl ? ` ${cleanUrl}${gbtCarrierSuffix}` : ""}`;
   }
   if (type === "thesis") {
     return `${gbtAuthor}${title || "标题"}[D]. ${city ? `${city}: ` : ""}${institution || publisher || "授予单位"}, ${gbtYear}.${cleanUrl ? ` ${cleanUrl}` : ""}`;
@@ -526,12 +587,6 @@ function formattedCitation(reference, style) {
   if (type === "patent") {
     return `${gbtAuthor}${title || "专利名称"}: ${country || "国家"}专利, ${patentNumber || "专利号"}[P]. ${gbtYear}.${cleanUrl ? ` ${cleanUrl}` : ""}`;
   }
-  if (type === "dataset") {
-    return `${gbtAuthor}${title || "数据集名称"}[DS]. ${publisher || organization || "发布机构"}, ${gbtYear}${version ? `. ${version}` : ""}.${doiUrl ? ` DOI: ${doiUrl}` : cleanUrl ? ` ${cleanUrl}` : ""}`;
-  }
-  if (type === "software") {
-    return `${gbtAuthor}${title || "软件名称"}${version ? ` ${version}` : ""}[CP]. ${publisher || organization || "开发机构"}, ${gbtYear}.${cleanUrl ? ` ${cleanUrl}` : ""}`;
-  }
   if (type === "encyclopedia") {
     return `${gbtAuthor}${title || "条目标题"}[M]//${editor ? `${editor}, 编. ` : ""}${containerTitle || "辞书名称"}. ${city ? `${city}: ` : ""}${publisher || "出版商"}, ${gbtYear}${pages ? `. ${pages}` : ""}.${cleanUrl ? ` ${cleanUrl}` : ""}`;
   }
@@ -541,7 +596,43 @@ function formattedCitation(reference, style) {
   if (type === "manuscript") {
     return `${gbtAuthor}${title || "手稿名称"}[G]. ${archive || "档案馆"}${institution ? `, ${institution}` : ""}${city ? `, ${city}` : ""}, ${gbtYear}.${cleanUrl ? ` ${cleanUrl}` : ""}`;
   }
-  return `${gbtAuthor}${title || "标题"}[M]. ${city ? `${city}: ` : ""}${publisher || "出版商"}, ${gbtYear}${edition ? `. ${edition}版` : ""}.`;
+  if (type === "ancient") {
+    return `${gbtAuthor}${title || "古籍名称"}[O]. ${city ? `${city}: ` : ""}${publisher || "出版商"}, ${gbtYear}${edition ? `. ${edition}版` : ""}.`;
+  }
+  if (type === "compilation") {
+    return `${gbtAuthor}${title || "汇编名称"}[G]. ${editor ? `${editor}, 编. ` : ""}${city ? `${city}: ` : ""}${publisher || "出版单位"}, ${gbtYear}${volumeRange ? `. ${volumeRange}` : ""}.${cleanUrl ? ` ${cleanUrl}${gbtCarrierSuffix}` : ""}`;
+  }
+  if (type === "reference-tool") {
+    return `${gbtAuthor}${title || "参考工具名称"}[K]. ${city ? `${city}: ` : ""}${publisher || "出版单位"}, ${gbtYear}${edition ? `. ${edition}版` : ""}.${cleanUrl ? ` ${cleanUrl}${gbtCarrierSuffix}` : ""}`;
+  }
+  if (type === "search-tool") {
+    return `${gbtAuthor}${title || "检索工具名称"}[W${gbtCarrierSuffix}]. ${publisher || "发布单位"}, ${gbtYear}.${cleanUrl ? ` ${cleanUrl}` : ""}`;
+  }
+  if (type === "bulletin") {
+    return `${gbtAuthor}${title || "电子公告"}[EB${gbtCarrierSuffix}]. ${publisher || "发布单位"}${dateText ? `, ${dateText}` : ""}[EB/OL].${cleanUrl ? ` ${cleanUrl}` : ""}`;
+  }
+  if (type === "dataset") {
+    return `${gbtAuthor}${title || "数据集名称"}[DB${gbtCarrierSuffix}]. ${publisher || organization || "发布机构"}, ${gbtYear}${version ? `. ${version}` : ""}.${doiUrl ? ` DOI: ${doiUrl}` : cleanUrl ? ` ${cleanUrl}` : ""}`;
+  }
+  if (type === "software") {
+    return `${gbtAuthor}${title || "软件名称"}${version ? ` ${version}` : ""}[CP${gbtCarrierSuffix}]. ${publisher || organization || "开发机构"}, ${gbtYear}.${cleanUrl ? ` ${cleanUrl}` : ""}`;
+  }
+  if (type === "website") {
+    return `${gbtAuthor}${title || "标题"}[EB${gbtCarrierSuffix}]. ${publisher ? `${publisher}, ` : ""}${gbtYear}${accessed ? ` [${accessed}]` : ""}.${cleanUrl ? ` ${cleanUrl}` : ""}`;
+  }
+  if (type === "legislation" || type === "regulation") {
+    return `${gbtAuthor}${title || caseName || "条例名称"}[Z]. ${jurisdiction || court || "发布机关"}${lawNumber ? `, ${lawNumber}` : ""}, ${gbtYear}.${cleanUrl ? ` ${cleanUrl}` : ""}`;
+  }
+  if (type === "government") {
+    return `${gbtAuthor}${title || "政府文件"}[Z]. ${organization || court || "政府机构"}${reportNumber ? `, ${reportNumber}` : ""}, ${gbtYear}.${cleanUrl ? ` ${cleanUrl}` : ""}`;
+  }
+  if (type === "legal") {
+    return `${gbtAuthor}${title || caseName || "判例名称"}[Z]. ${court || jurisdiction || "审判机关"}${caseNumber ? `, ${caseNumber}` : ""}, ${gbtYear}${pages ? `. ${pages}` : ""}.${cleanUrl ? ` ${cleanUrl}` : ""}`;
+  }
+  if (["blog", "social", "press", "interview", "lecture", "audiovisual", "email", "map", "artwork", "image"].includes(type)) {
+    return `${gbtAuthor}${title || "文献标题"}[${gbtTypeCode}${gbtCarrierSuffix}]. ${publisher || organization || "发布单位"}, ${gbtYear}${accessed ? ` [${accessed}]` : ""}.${cleanUrl ? ` ${cleanUrl}` : ""}`;
+  }
+  return `${gbtAuthor}${title || "标题"}[${gbtTypeCode}${gbtCarrierSuffix}]. ${city ? `${city}: ` : ""}${publisher || "出版商"}, ${gbtYear}${edition ? `. ${edition}版` : ""}.`;
 }
 
 function Icon({ name, size = 18 }) {
@@ -885,6 +976,61 @@ function App() {
                     <Field label="页码（选填）" value={form.pages} onChange={(value) => updateField("pages", value)} placeholder="页码" />
                     <Field label="链接（选填）" value={form.url} onChange={(value) => updateField("url", value)} placeholder="https://" />
                   </>}
+                  {["monograph-extracted", "chapter"].includes(form.type) && <>
+                    <Field label="专著 / 论文集名称" value={form.containerTitle} onChange={(value) => updateField("containerTitle", value)} placeholder="收录文献的专著或论文集" />
+                    <Field label="编者" value={form.editor} onChange={(value) => updateField("editor", value)} placeholder="编者" />
+                    <Field label="出版地" value={form.city} onChange={(value) => updateField("city", value)} placeholder="出版地" />
+                    <Field label="出版社" value={form.publisher} onChange={(value) => updateField("publisher", value)} placeholder="出版社" />
+                    <Field label="页码" value={form.pages} onChange={(value) => updateField("pages", value)} placeholder="如：24—38" />
+                  </>}
+                  {form.type === "serial" && <>
+                    <Field label="出版单位" value={form.publisher} onChange={(value) => updateField("publisher", value)} placeholder="出版单位" />
+                    <Field label="卷期范围" value={form.volumeRange} onChange={(value) => updateField("volumeRange", value)} placeholder="如：2023—2024 年第 1—6 期" />
+                    <Field label="ISSN（选填）" value={form.standardNumber} onChange={(value) => updateField("standardNumber", value)} placeholder="ISSN" />
+                    <Field label="链接（选填）" value={form.url} onChange={(value) => updateField("url", value)} placeholder="https://" />
+                  </>}
+                  {form.type === "serial-extracted" && <>
+                    <Field label="连续出版物名称" value={form.serialTitle} onChange={(value) => updateField("serialTitle", value)} placeholder="期刊或连续出版物名称" />
+                    <Field label="卷号" value={form.volume} onChange={(value) => updateField("volume", value)} placeholder="卷号" />
+                    <Field label="期号" value={form.issue} onChange={(value) => updateField("issue", value)} placeholder="期号" />
+                    <Field label="页码" value={form.pages} onChange={(value) => updateField("pages", value)} placeholder="如：24—38" />
+                    <Field label="DOI（选填）" value={form.doi} onChange={(value) => updateField("doi", value)} placeholder="10.xxxx/xxxxx" />
+                    <Field label="链接（选填）" value={form.url} onChange={(value) => updateField("url", value)} placeholder="https://" />
+                  </>}
+                  {["ancient", "compilation", "reference-tool", "search-tool"].includes(form.type) && <>
+                    <Field label="编者 / 责任者" value={form.editor} onChange={(value) => updateField("editor", value)} placeholder="编者、译者或责任者" />
+                    <Field label="出版单位" value={form.publisher} onChange={(value) => updateField("publisher", value)} placeholder="出版社或发布单位" />
+                    <Field label="出版地" value={form.city} onChange={(value) => updateField("city", value)} placeholder="出版地" />
+                    <Field label="版次" value={form.edition} onChange={(value) => updateField("edition", value)} placeholder="如：第 2 版" />
+                    <Field label="卷期范围（选填）" value={form.volumeRange} onChange={(value) => updateField("volumeRange", value)} placeholder="卷、册或版本范围" />
+                    <Field label="链接（选填）" value={form.url} onChange={(value) => updateField("url", value)} placeholder="https://" />
+                  </>}
+                  {form.type === "bulletin" && <>
+                    <Field label="发布单位" value={form.publisher} onChange={(value) => updateField("publisher", value)} placeholder="发布单位或平台" />
+                    <Field label="发布日期" value={form.month} onChange={(value) => updateField("month", value)} placeholder="完整日期" />
+                    <Field label="公告编号（选填）" value={form.reportNumber} onChange={(value) => updateField("reportNumber", value)} placeholder="公告编号" />
+                    <Field label="链接" value={form.url} onChange={(value) => updateField("url", value)} placeholder="https://" />
+                    <Field label="访问日期（选填）" value={form.accessed} onChange={(value) => updateField("accessed", value)} placeholder="如：2025年3月8日" />
+                  </>}
+                  {form.type === "regulation" && <>
+                    <Field label="条例名称" value={form.caseName} onChange={(value) => updateField("caseName", value)} placeholder="条例全称" />
+                    <Field label="发布机关" value={form.court} onChange={(value) => updateField("court", value)} placeholder="发布机关" />
+                    <Field label="条例编号" value={form.lawNumber} onChange={(value) => updateField("lawNumber", value)} placeholder="编号" />
+                    <Field label="施行日期" value={form.month} onChange={(value) => updateField("month", value)} placeholder="完整日期" />
+                    <Field label="管辖区" value={form.jurisdiction} onChange={(value) => updateField("jurisdiction", value)} placeholder="国家或地区" />
+                    <Field label="链接（选填）" value={form.url} onChange={(value) => updateField("url", value)} placeholder="https://" />
+                  </>}
+                  {["website", "dataset", "software", "bulletin", "search-tool"].includes(form.type) && (
+                    <label className="field">
+                      <span>电子资源载体</span>
+                      <select value={form.carrier} onChange={(event) => updateField("carrier", event.target.value)}>
+                        <option value="OL">OL（互联网）</option>
+                        <option value="CD">CD（光盘）</option>
+                        <option value="MT">MT（磁带）</option>
+                        <option value="DK">DK（磁盘）</option>
+                      </select>
+                    </label>
+                  )}
                 </div>
 
                 <div className="preview-box">
