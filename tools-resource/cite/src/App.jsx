@@ -1480,6 +1480,7 @@ function Icon({ name, size = 18 }) {
     search: <><circle cx="10.8" cy="10.8" r="6.3" /><path d="m16 16 4 4" /></>,
     plus: <><path d="M12 5v14M5 12h14" /></>,
     copy: <><rect x="8" y="8" width="12" height="12" rx="2" /><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3" /></>,
+    edit: <><path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z" /></>,
     trash: <><path d="M4 7h16M10 11v6M14 11v6M5 7l1 13h12l1-13M9 7V4h6v3" /></>,
     arrow: <><path d="M7 17 17 7M7 7h10v10" /></>,
     sparkle: <><path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-2-5.8L4 11l6-2.2zM19 15l1 2.5 2 1-2 1-1 2.5-1-2.5-2-1 2-1z" /></>,
@@ -1522,6 +1523,7 @@ function App() {
   const [form, setForm] = useState(EMPTY_REFERENCE);
   const [query, setQuery] = useState("");
   const [copied, setCopied] = useState("");
+  const [editingId, setEditingId] = useState("");
 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(references));
@@ -1587,14 +1589,52 @@ function App() {
     setForm((current) => ({ ...current, [key]: value }));
   }
 
-  function addReference(event) {
+  function saveReference(event) {
     event.preventDefault();
     if (!isReady) return;
-    setReferences((current) => [
-      ...current,
-      { ...form, id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}` },
-    ]);
+    if (editingId) {
+      setReferences((current) => current.map((reference) =>
+        reference.id === editingId ? { ...form, id: editingId } : reference,
+      ));
+      setEditingId("");
+      setQuery("");
+    } else {
+      setReferences((current) => [
+        ...current,
+        { ...form, id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}` },
+      ]);
+    }
     setForm(EMPTY_REFERENCE);
+  }
+
+  function startEditingReference(reference) {
+    const original = references.find((item) => item.id === editingId);
+    const hasUnsavedChanges = Object.keys(EMPTY_REFERENCE).some((key) =>
+      form[key] !== (editingId ? original?.[key] ?? EMPTY_REFERENCE[key] : EMPTY_REFERENCE[key]),
+    );
+    if (hasUnsavedChanges && !window.confirm("当前表单有未保存的更改，继续将丢弃这些更改。是否继续？")) return;
+
+    const { id, ...fields } = reference;
+    setForm({ ...EMPTY_REFERENCE, ...fields });
+    setEditingId(id);
+    document.querySelector(".editor-panel")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function cancelEditing() {
+    setEditingId("");
+    setForm(EMPTY_REFERENCE);
+  }
+
+  function deleteReference(id) {
+    setReferences((current) => current.filter((reference) => reference.id !== id));
+    if (editingId === id) cancelEditing();
+  }
+
+  function deleteAllReferences() {
+    if (!window.confirm(`确定删除全部 ${references.length} 条引用吗？此操作无法撤销。`)) return;
+    setReferences([]);
+    setQuery("");
+    if (editingId) cancelEditing();
   }
 
   async function copyText(text, id) {
@@ -1675,12 +1715,15 @@ function App() {
               <div className="panel-heading">
                 <div className="panel-title">
                   <span className="panel-step">01</span>
-                  <div><h2>添加来源</h2><p>填写文献信息，生成对应格式</p></div>
+                  <div>
+                    <h2>{editingId ? "编辑来源" : "添加来源"}</h2>
+                    <p>{editingId ? "修改文献信息后保存更新" : "填写文献信息，生成对应格式"}</p>
+                  </div>
                 </div>
                 <span className="optional-label">支持实时预览</span>
               </div>
 
-              <form onSubmit={addReference}>
+              <form onSubmit={saveReference}>
                 <div className="form-section-label"><span>来源类型</span><span className="form-section-line" /></div>
                 <div className="source-type-list">
                   {TYPES.map((type) => (
@@ -2179,11 +2222,18 @@ function App() {
                   <div className="preview-box-heading"><span className="preview-live"><span />实时预览</span><span>{styleName} · {sourceType?.name}</span></div>
                   <p>{preview}</p>
                 </div>
-                <button className="add-button" type="submit" disabled={!isReady}>
-                  <Icon name="plus" size={17} />
-                  <span>添加到引用列表</span>
-                  <span className="button-shortcut">↵</span>
-                </button>
+                <div className="form-actions">
+                  <button className="add-button" type="submit" disabled={!isReady}>
+                    <Icon name={editingId ? "check" : "plus"} size={17} />
+                    <span>{editingId ? "保存修改" : "添加到引用列表"}</span>
+                    {!editingId && <span className="button-shortcut">↵</span>}
+                  </button>
+                  {editingId && (
+                    <button className="cancel-edit-button" type="button" onClick={cancelEditing}>
+                      取消编辑
+                    </button>
+                  )}
+                </div>
               </form>
             </section>
 
@@ -2194,10 +2244,16 @@ function App() {
                   <div><h2>引用列表</h2><p>{references.length} 条参考文献</p></div>
                 </div>
                 {references.length > 0 && (
-                  <button className="copy-all-button" type="button" onClick={() => copyText(allCitations, "all")}>
-                    <Icon name={copied === "all" ? "check" : "copy"} size={15} />
-                    {copied === "all" ? "已复制" : "复制全部"}
-                  </button>
+                  <div className="list-header-actions">
+                    <button className="copy-all-button" type="button" onClick={() => copyText(allCitations, "all")}>
+                      <Icon name={copied === "all" ? "check" : "copy"} size={15} />
+                      {copied === "all" ? "已复制" : "复制全部"}
+                    </button>
+                    <button className="copy-all-button clear-all-button" type="button" onClick={deleteAllReferences}>
+                      <Icon name="trash" size={15} />
+                      清空列表
+                    </button>
+                  </div>
                 )}
               </div>
 
@@ -2222,7 +2278,10 @@ function App() {
                             <button type="button" onClick={() => copyText(citation, reference.id)} aria-label="复制引用">
                               <Icon name={copied === reference.id ? "check" : "copy"} size={15} />
                             </button>
-                            <button type="button" onClick={() => setReferences((current) => current.filter((item) => item.id !== reference.id))} aria-label="删除引用">
+                            <button type="button" onClick={() => startEditingReference(reference)} aria-label={`编辑引用：${reference.title || reference.caseName || "未命名文献"}`} title="编辑引用">
+                              <Icon name="edit" size={15} />
+                            </button>
+                            <button type="button" onClick={() => deleteReference(reference.id)} aria-label="删除引用" title="删除引用">
                               <Icon name="trash" size={15} />
                             </button>
                           </div>
