@@ -978,7 +978,7 @@ function formattedCitation(reference, style) {
   const container = containerTitle || journal || "";
   const organizationText = organization || institution || publisher || "";
   const websiteName = websiteTitle || publisher || organizationText;
-  const link = doiUrl ? `https://doi.org/${doiUrl}` : cleanUrl;
+  const link = doiUrl ? `DOI: ${doiUrl}` : cleanUrl;
   const linkSuffix = link ? ` ${link}` : "";
   const date = [
     year && `${year}年`,
@@ -1027,10 +1027,10 @@ function formattedCitation(reference, style) {
   if (style === "apa") {
     const authorText = name ? `${name}. ` : "";
     if (type === "article") {
-      return `${authorText}(${year || "n.d."}). ${title || "标题"}. ${journal || "期刊名"}${volume ? `, ${volume}` : ""}${issue ? `(${issue})` : ""}${pages ? `, ${pages}` : ""}.${doiUrl ? ` https://doi.org/${doiUrl}` : cleanUrl ? ` ${cleanUrl}` : ""}`;
+      return `${authorText}(${year || "n.d."}). ${title || "标题"}. ${journal || "期刊名"}${volume ? `, ${volume}` : ""}${issue ? `(${issue})` : ""}${pages ? `, ${pages}` : ""}.${doiUrl ? ` DOI: ${doiUrl}` : cleanUrl ? ` ${cleanUrl}` : ""}`;
     }
     if (type === "chapter") {
-      return `${authorText}(${year || "n.d."}). ${title || "章节标题"}。In ${editor ? `${editor} (Ed.)` : ""}, ${container || "图书名称"}${pages ? ` (pp. ${pages})` : ""}${edition ? ` (${edition} ed.)` : ""}. ${publisher || "出版商"}.${doiUrl ? ` https://doi.org/${doiUrl}` : cleanUrl ? ` ${cleanUrl}` : ""}`;
+      return `${authorText}(${year || "n.d."}). ${title || "章节标题"}。In ${editor ? `${editor} (Ed.)` : ""}, ${container || "图书名称"}${pages ? ` (pp. ${pages})` : ""}${edition ? ` (${edition} ed.)` : ""}. ${publisher || "出版商"}.${doiUrl ? ` DOI: ${doiUrl}` : cleanUrl ? ` ${cleanUrl}` : ""}`;
     }
     if (type === "newspaper" || type === "magazine") {
       return `${authorText}(${dateText || "n.d."}). ${title || "标题"}. ${container || "刊物名称"}${pages ? `, ${pages}` : ""}.${cleanUrl ? ` ${cleanUrl}` : ""}`;
@@ -1042,7 +1042,7 @@ function formattedCitation(reference, style) {
       return `${authorText}(${year || "n.d."}). ${title || "标题"} [${edition || "学位论文"}${institution ? `, ${institution}` : ""}].${cleanUrl ? ` ${cleanUrl}` : ""}`;
     }
     if (type === "conference") {
-      return `${authorText}(${year || "n.d."}). ${title || "标题"}. In ${journal || "会议名称"}${pages ? ` (pp. ${pages})` : ""}.${publisher ? ` ${publisher}.` : ""}${doiUrl ? ` https://doi.org/${doiUrl}` : cleanUrl ? ` ${cleanUrl}` : ""}`;
+      return `${authorText}(${year || "n.d."}). ${title || "标题"}. In ${journal || "会议名称"}${pages ? ` (pp. ${pages})` : ""}.${publisher ? ` ${publisher}.` : ""}${doiUrl ? ` DOI: ${doiUrl}` : cleanUrl ? ` ${cleanUrl}` : ""}`;
     }
     if (type === "report") {
       return `${authorText}(${year || "n.d."}). ${title || "报告标题"}${reportNumber ? ` (${reportNumber})` : ""}. ${organizationText || "机构"}${link ? `. ${link}` : "."}`;
@@ -1054,7 +1054,7 @@ function formattedCitation(reference, style) {
       return `${authorText}(${year || "n.d."}). ${title || "专利名称"}${patentNumber ? ` (Patent ${patentNumber})` : ""}.${link ? ` ${link}` : ""}`;
     }
     if (type === "dataset") {
-      return `${authorText}(${year || "n.d."}). ${title || "数据集名称"}${version ? ` (Version ${version})` : ""} [Data set]. ${publisher || organizationText || "发布机构"}.${doiUrl ? ` https://doi.org/${doiUrl}` : cleanUrl ? ` ${cleanUrl}` : ""}`;
+      return `${authorText}(${year || "n.d."}). ${title || "数据集名称"}${version ? ` (Version ${version})` : ""} [Data set]. ${publisher || organizationText || "发布机构"}.${doiUrl ? ` DOI: ${doiUrl}` : cleanUrl ? ` ${cleanUrl}` : ""}`;
     }
     if (type === "software") {
       return `${authorText}(${year || "n.d."}). ${title || "软件名称"}${version ? ` (Version ${version})` : ""} [Computer software]. ${publisher || organizationText || "开发机构"}${link ? `. ${link}` : "."}`;
@@ -1074,7 +1074,7 @@ function formattedCitation(reference, style) {
   if (style === "mla") {
     const authorText = name ? `${name}. ` : "";
     if (type === "article" || type === "conference") {
-      return `${authorText}"${title || "标题"}." ${journal || "期刊或会议名称"}${volume ? `, vol. ${volume}` : ""}${issue ? `, no. ${issue}` : ""}${year ? `, ${year}` : ""}${pages ? `, pp. ${pages}` : ""}.${doiUrl ? ` https://doi.org/${doiUrl}` : cleanUrl ? ` ${cleanUrl}` : ""}`;
+      return `${authorText}"${title || "标题"}." ${journal || "期刊或会议名称"}${volume ? `, vol. ${volume}` : ""}${issue ? `, no. ${issue}` : ""}${year ? `, ${year}` : ""}${pages ? `, pp. ${pages}` : ""}.${doiUrl ? ` DOI: ${doiUrl}` : cleanUrl ? ` ${cleanUrl}` : ""}`;
     }
     if (type === "website") {
       return `${authorText}"${title || "标题"}." ${websiteName || "网站名称"}${date ? `, ${date}` : ""}.${cleanUrl ? ` ${cleanUrl}` : ""}${accessed ? ` Accessed ${accessed}.` : ""}`;
@@ -1088,7 +1088,7 @@ function formattedCitation(reference, style) {
   if (style === "chicago") {
     const authorText = name ? `${name}. ` : "";
     if (type === "article" || type === "conference") {
-      return `${authorText}"${title || "标题"}." ${journal || "期刊或会议名称"}${volume ? ` ${volume}` : ""}${issue ? `, no. ${issue}` : ""}${year ? ` (${year})` : ""}${pages ? `: ${pages}` : ""}.${doiUrl ? ` https://doi.org/${doiUrl}` : cleanUrl ? ` ${cleanUrl}` : ""}`;
+      return `${authorText}"${title || "标题"}." ${journal || "期刊或会议名称"}${volume ? ` ${volume}` : ""}${issue ? `, no. ${issue}` : ""}${year ? ` (${year})` : ""}${pages ? `: ${pages}` : ""}.${doiUrl ? ` DOI: ${doiUrl}` : cleanUrl ? ` ${cleanUrl}` : ""}`;
     }
     if (type === "website") {
       return `${authorText}"${title || "标题"}." ${websiteName || "网站名称"}${date ? `, ${date}` : ""}.${cleanUrl ? ` ${cleanUrl}` : ""}${accessed ? ` Accessed ${accessed}.` : ""}`;
@@ -1126,7 +1126,7 @@ function formattedCitation(reference, style) {
       return `${authorText}(${year || "n.d."}) ${title || "专利名称"}${patentNumber ? `, 专利号 ${patentNumber}` : ""}. ${country || "国家"}${link ? `. Available at: ${link}` : "."}`;
     }
     if (type === "dataset") {
-      return `${authorText}(${year || "n.d."}) ${title || "数据集名称"}${version ? ` (版本 ${version})` : ""} [Dataset]. ${publisher || organizationText || "发布机构"}${doiUrl ? `. https://doi.org/${doiUrl}` : cleanUrl ? `. ${cleanUrl}` : "."}`;
+      return `${authorText}(${year || "n.d."}) ${title || "数据集名称"}${version ? ` (版本 ${version})` : ""} [Dataset]. ${publisher || organizationText || "发布机构"}${doiUrl ? `. DOI: ${doiUrl}` : cleanUrl ? `. ${cleanUrl}` : "."}`;
     }
     if (type === "software") {
       return `${authorText}(${year || "n.d."}) ${title || "软件名称"}${version ? ` (版本 ${version})` : ""} [Computer software]. ${publisher || organizationText || "开发机构"}${link ? `. ${link}` : "."}`;
@@ -1143,7 +1143,7 @@ function formattedCitation(reference, style) {
   if (style === "vancouver") {
     const authorText = name ? `${name}. ` : "";
     if (type === "article") {
-      return `${authorText}${title || "标题"}. ${container || "期刊名"} ${year || ""}${volume ? `;${volume}` : ""}${issue ? `(${issue})` : ""}${pages ? `:${pages}` : ""}.${doiUrl ? ` doi:${doiUrl}` : cleanUrl ? ` Available from: ${cleanUrl}` : ""}`;
+      return `${authorText}${title || "标题"}. ${container || "期刊名"} ${year || ""}${volume ? `;${volume}` : ""}${issue ? `(${issue})` : ""}${pages ? `:${pages}` : ""}.${doiUrl ? ` DOI: ${doiUrl}` : cleanUrl ? ` Available from: ${cleanUrl}` : ""}`;
     }
     if (type === "chapter") {
       return `${authorText}${title || "章节标题"}. In: ${editor ? `${editor}, editor. ` : ""}${container || "图书名称"}.${edition ? ` ${edition} ed.` : ""} ${city ? `${city}: ` : ""}${publisher || "出版商"}; ${year || ""}${pages ? `. p. ${pages}` : "."}`;
@@ -1167,7 +1167,7 @@ function formattedCitation(reference, style) {
       return `${authorText}${title || "专利名称"}${patentNumber ? `; patent ${patentNumber}` : ""}. ${country || ""}; ${year || ""}.`;
     }
     if (type === "dataset") {
-      return `${authorText}${title || "数据集名称"} [dataset]${version ? `; version ${version}` : ""}. ${publisher || organizationText || "发布机构"}; ${year || ""}.${doiUrl ? ` doi:${doiUrl}` : cleanUrl ? ` Available from: ${cleanUrl}` : ""}`;
+      return `${authorText}${title || "数据集名称"} [dataset]${version ? `; version ${version}` : ""}. ${publisher || organizationText || "发布机构"}; ${year || ""}.${doiUrl ? ` DOI: ${doiUrl}` : cleanUrl ? ` Available from: ${cleanUrl}` : ""}`;
     }
     if (type === "software") {
       return `${authorText}${title || "软件名称"} [computer software]${version ? `. Version ${version}` : ""}. ${publisher || organizationText || "开发机构"}; ${year || ""}.${cleanUrl ? ` Available from: ${cleanUrl}` : ""}`;
@@ -1181,10 +1181,10 @@ function formattedCitation(reference, style) {
   if (style === "ieee") {
     const authorText = name ? `${name}, ` : "";
     if (type === "article") {
-      return `[1] ${authorText}"${title || "标题"}," ${container || "期刊名"}${volume ? `, vol. ${volume}` : ""}${issue ? `, no. ${issue}` : ""}${pages ? `, pp. ${pages}` : ""}${year ? `, ${year}` : ""}.${doiUrl ? ` doi: ${doiUrl}` : cleanUrl ? ` ${cleanUrl}` : ""}`;
+      return `[1] ${authorText}"${title || "标题"}," ${container || "期刊名"}${volume ? `, vol. ${volume}` : ""}${issue ? `, no. ${issue}` : ""}${pages ? `, pp. ${pages}` : ""}${year ? `, ${year}` : ""}.${doiUrl ? ` DOI: ${doiUrl}` : cleanUrl ? ` ${cleanUrl}` : ""}`;
     }
     if (type === "conference") {
-      return `[1] ${authorText}"${title || "标题"}," in ${container || "会议名称"}${pages ? `, pp. ${pages}` : ""}${year ? `, ${year}` : ""}.${doiUrl ? ` doi: ${doiUrl}` : cleanUrl ? ` ${cleanUrl}` : ""}`;
+      return `[1] ${authorText}"${title || "标题"}," in ${container || "会议名称"}${pages ? `, pp. ${pages}` : ""}${year ? `, ${year}` : ""}.${doiUrl ? ` DOI: ${doiUrl}` : cleanUrl ? ` ${cleanUrl}` : ""}`;
     }
     if (type === "chapter") {
       return `[1] ${authorText}"${title || "章节标题"}," in ${container || "图书名称"}${editor ? `, ${editor}, Ed.` : ""}.${city ? ` ${city}:` : ""} ${publisher || "出版商"}${year ? `, ${year}` : ""}${pages ? `, pp. ${pages}` : ""}.`;
@@ -1207,21 +1207,21 @@ function formattedCitation(reference, style) {
   if (["ama", "cse", "acs"].includes(style)) {
     const authorText = name ? `${name}. ` : "";
     if (style === "ama") {
-      if (type === "article") return `${authorText}${title || "标题"}. ${container || "期刊名"}. ${year || ""}${volume ? `;${volume}` : ""}${issue ? `(${issue})` : ""}${pages ? `:${pages}` : ""}.${doiUrl ? ` doi:${doiUrl}` : ""}`;
+      if (type === "article") return `${authorText}${title || "标题"}. ${container || "期刊名"}. ${year || ""}${volume ? `;${volume}` : ""}${issue ? `(${issue})` : ""}${pages ? `:${pages}` : ""}.${doiUrl ? ` DOI: ${doiUrl}` : ""}`;
       if (type === "chapter") return `${authorText}${title || "章节标题"}. In: ${editor ? `${editor}, ed. ` : ""}${container || "图书名称"}.${edition ? ` ${edition} ed.` : ""} ${city ? `${city}: ` : ""}${publisher || "出版商"}; ${year || ""}${pages ? `:${pages}` : ""}.`;
       if (type === "website") return `${authorText}${title || "标题"}. ${websiteName || "网站名称"}. Published ${dateText || year || ""}. ${link ? `Accessed ${accessed || ""}. ${link}` : ""}`;
       if (type === "report") return `${authorText}${title || "报告标题"}${reportNumber ? `. ${reportNumber}` : ""}. ${organizationText || "机构"}; ${year || ""}.${link ? ` ${link}` : ""}`;
-      if (type === "dataset") return `${authorText}${title || "数据集名称"}${version ? `. Version ${version}` : ""}. ${publisher || organizationText || "发布机构"}; ${year || ""}.${doiUrl ? ` doi:${doiUrl}` : cleanUrl ? ` ${cleanUrl}` : ""}`;
+      if (type === "dataset") return `${authorText}${title || "数据集名称"}${version ? `. Version ${version}` : ""}. ${publisher || organizationText || "发布机构"}; ${year || ""}.${doiUrl ? ` DOI: ${doiUrl}` : cleanUrl ? ` ${cleanUrl}` : ""}`;
     }
     if (style === "cse") {
-      if (type === "article") return `${authorText}${title || "标题"}. ${container || "期刊名"}. ${year || ""}${volume ? `;${volume}` : ""}${issue ? `(${issue})` : ""}${pages ? `:${pages}` : ""}.${doiUrl ? ` doi:${doiUrl}` : cleanUrl ? ` ${cleanUrl}` : ""}`;
+      if (type === "article") return `${authorText}${title || "标题"}. ${container || "期刊名"}. ${year || ""}${volume ? `;${volume}` : ""}${issue ? `(${issue})` : ""}${pages ? `:${pages}` : ""}.${doiUrl ? ` DOI: ${doiUrl}` : cleanUrl ? ` ${cleanUrl}` : ""}`;
       if (type === "book" || type === "chapter") return `${authorText}${title || "书名或章节标题"}.${edition ? ` ${edition} ed.` : ""} ${city ? `${city}: ` : ""}${publisher || "出版商"}; ${year || ""}${pages ? `. ${pages} p` : ""}.`;
       if (type === "report") return `${authorText}${title || "报告标题"}${reportNumber ? `. ${reportNumber}` : ""}. ${organizationText || "机构"}; ${year || ""}.${link ? ` ${link}` : ""}`;
     }
     if (style === "acs") {
-      if (type === "article") return `${authorText}${title || "标题"}. ${container || "期刊名"} ${year || ""}, ${volume || ""}${issue ? ` (${issue})` : ""}${pages ? `, ${pages}` : ""}.${doiUrl ? ` https://doi.org/${doiUrl}` : cleanUrl ? ` ${cleanUrl}` : ""}`;
+      if (type === "article") return `${authorText}${title || "标题"}. ${container || "期刊名"} ${year || ""}, ${volume || ""}${issue ? ` (${issue})` : ""}${pages ? `, ${pages}` : ""}.${doiUrl ? ` DOI: ${doiUrl}` : cleanUrl ? ` ${cleanUrl}` : ""}`;
       if (type === "chapter") return `${authorText}${title || "章节标题"}. In ${container || "图书名称"}${editor ? `; ${editor}, Ed.` : ""}; ${publisher || "出版商"}: ${city || ""}, ${year || ""}${pages ? `; pp ${pages}` : ""}.`;
-      if (type === "dataset") return `${authorText}${title || "数据集名称"}${version ? `, ${version}` : ""}. ${publisher || organizationText || "发布机构"}, ${year || ""}.${doiUrl ? ` https://doi.org/${doiUrl}` : cleanUrl ? ` ${cleanUrl}` : ""}`;
+      if (type === "dataset") return `${authorText}${title || "数据集名称"}${version ? `, ${version}` : ""}. ${publisher || organizationText || "发布机构"}, ${year || ""}.${doiUrl ? ` DOI: ${doiUrl}` : cleanUrl ? ` ${cleanUrl}` : ""}`;
     }
     return `${authorText}${title || "标题"}.${edition ? ` ${edition} ed.` : ""} ${publisher || organizationText || "出版商"}; ${year || ""}.${link ? ` ${link}` : ""}`;
   }
