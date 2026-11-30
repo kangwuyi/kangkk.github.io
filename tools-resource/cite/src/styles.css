@@ -102,6 +102,13 @@ h1 { margin: 13px 0 7px; color: #25302d; font-size: clamp(24px, 2.5vw, 31px); fo
 .source-type:hover { border-color: #bdd1c7; }
 .source-type.selected { border-color: #a4c0b1; color: #537c69; background: #f3f8f5; }
 .source-type-icon { color: #8ca497; font-size: 12px; }
+.citation-guide { margin-top: 12px; padding: 11px 12px; border: 1px solid #e8efeb; border-radius: 7px; background: #f8fbf9; }
+.citation-guide-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px; color: #5b7468; font-size: 10px; }
+.citation-guide-heading span { flex: 0 0 auto; color: #96a39d; font-size: 9px; }
+.citation-guide-row { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 8px; padding-top: 7px; border-top: 1px solid #e9efeb; }
+.citation-guide-row + .citation-guide-row { margin-top: 7px; }
+.citation-guide-row > span { color: #8b9992; font-size: 9px; }
+.citation-guide-row p { overflow-wrap: anywhere; margin: 0; color: #65726c; font-family: Georgia, "Noto Sans SC", serif; font-size: 10px; line-height: 1.65; }
 .details-label { margin-top: 19px; }
 .field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px 12px; }
 .field-grid-full { grid-column: 1 / -1; }

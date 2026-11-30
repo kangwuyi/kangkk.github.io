@@ -60,6 +60,85 @@ const TYPES = [
   { id: "other", name: "其他文献", icon: "Z" },
 ];
 
+const GB_T_FORMATS = {
+  book: "著者. 题名[M]. 出版地: 出版者, 出版年.",
+  article: "著者. 题名[J]. 刊名, 出版年, 卷(期):页码. DOI.",
+  chapter: "析出文献著者. 析出题名[A]//专著编者. 专著名. 出版地: 出版者, 出版年: 页码.",
+  website: "著者. 网页题名[EB/OL]. 网站名, 发布日期[引用日期]. URL.",
+  newspaper: "著者. 篇名[N]. 报纸名, 出版日期(版次).",
+  magazine: "著者. 篇名[J]. 杂志名, 出版年, 卷(期):页码.",
+  thesis: "著者. 题名[D]. 出版地: 学位授予单位, 出版年.",
+  conference: "著者. 论文题名[C]//会议录名. 出版地: 出版者, 出版年: 页码.",
+  report: "著者. 报告题名[R]. 出版地: 报告机构, 出版年. 报告编号.",
+  standard: "标准编号. 标准名称[S]. 出版地: 发布机构, 出版年.",
+  patent: "专利权人. 专利题名: 国别, 专利号[P]. 公告日期.",
+  dataset: "著者. 数据集名称[DB/OL]. 版本. 发布机构, 出版年[引用日期]. DOI/URL.",
+  software: "著者. 软件名称: 版本[CP/OL]. 发布机构, 出版年[引用日期]. URL.",
+  encyclopedia: "条目著者. 条目名[K]//编者. 工具书名. 出版地: 出版者, 出版年: 页码.",
+  audiovisual: "责任者. 题名[Z]. 制作地: 制作者, 出版年.",
+  manuscript: "责任者. 档案题名[G]. 收藏机构, 收藏地, 年份. 档案号.",
+  blog: "著者. 博文题名[EB/OL]. 博客名, 发布日期[引用日期]. URL.",
+  social: "著者. 帖文内容[EB/OL]. 社交平台, 发布日期[引用日期]. URL.",
+  press: "发布机构. 新闻通稿题名[EB/OL]. 发布日期[引用日期]. URL.",
+  interview: "受访者. 访谈题名[Z]. 采访者, 访谈日期.",
+  lecture: "讲者. 讲座题名[Z]. 主办机构, 讲座日期, 地点.",
+  map: "制图者. 地图题名[Z]. 出版地: 出版者, 出版年.",
+  artwork: "创作者. 作品名[Z]. 创作年份, 收藏机构, 收藏地.",
+  image: "创作者. 图片题名[Z]. 发布机构, 出版年[引用日期]. URL.",
+  email: "发件人. 邮件主题[Z]. 收件人, 发送日期.",
+  legal: "案件名称. 案号, 审理法院, 裁判日期.",
+  legislation: "法规名称. 发布机关, 发布日期, 法规编号.",
+  government: "发布机构. 文件题名[Z]. 出版地: 发布机构, 出版年. 文件编号.",
+  "monograph-extracted": "析出文献著者. 析出题名[A]//专著编者. 专著名. 出版地: 出版者, 出版年: 页码.",
+  serial: "连续出版物名称[J]. 出版地: 出版者, 起止年, 卷(期).",
+  "serial-extracted": "析出文献著者. 析出题名[J]. 连续出版物名, 出版年, 卷(期):页码.",
+  ancient: "责任者. 古籍名[O]. 版本信息. 收藏机构或出版信息.",
+  compilation: "编者. 汇编名[G]. 出版地: 出版者, 出版年.",
+  "reference-tool": "责任者. 参考工具名[K]. 版本. 出版地: 出版者, 出版年.",
+  "search-tool": "责任者. 检索工具名[W/OL]. 发布机构, 出版年[引用日期]. URL.",
+  bulletin: "发布者. 公告题名[EB/OL]. 发布日期[引用日期]. URL.",
+  regulation: "条例名称. 发布机关, 发布日期, 条例编号.",
+  other: "著者. 文献题名[Z]. 出版地: 出版者, 出版年.",
+};
+
+const EXAMPLE_FIELDS = {
+  author: "张明",
+  title: "学术引用规范示例",
+  year: "2024",
+  month: "5",
+  day: "20",
+  publisher: "学术出版社",
+  journal: "学术研究",
+  containerTitle: "学术写作与研究方法",
+  editor: "李华",
+  volume: "12",
+  issue: "3",
+  pages: "25—36",
+  edition: "第2版",
+  url: "https://example.org/reference",
+  accessed: "2025年3月8日",
+  doi: "10.1234/example.2024.001",
+  institution: "示例大学",
+  city: "北京",
+  organization: "示例研究院",
+  reportNumber: "示例报告-2024-01",
+  standardNumber: "GB/T 7714—2015",
+  patentNumber: "CN 123456789 A",
+  country: "中国",
+  version: "2.0",
+  archive: "国家档案馆",
+  medium: "网络资源",
+  caseName: "张某诉某公司案",
+  court: "北京市第一中级人民法院",
+  caseNumber: "(2024)京01民终123号",
+  lawNumber: "主席令第1号",
+  jurisdiction: "中华人民共和国",
+  communicator: "李华",
+  carrier: "OL",
+  serialTitle: "学术研究",
+  volumeRange: "12(1—4)",
+};
+
 const EMPTY_REFERENCE = {
   type: "book",
   author: "",
@@ -287,6 +366,9 @@ function formattedCitation(reference, style) {
     dataset: "DB",
     software: "CP",
     bulletin: "EB",
+    blog: "EB",
+    social: "EB",
+    press: "EB",
     website: "EB",
     legislation: "Z",
     regulation: "Z",
@@ -294,7 +376,7 @@ function formattedCitation(reference, style) {
     other: "Z",
   }[type] || "Z";
   const carrierCode = carrier && ["OL", "CD", "MT", "DK"].includes(carrier) ? carrier : "OL";
-  const gbtCarrierSuffix = ["website", "dataset", "software", "bulletin", "search-tool"].includes(type)
+  const gbtCarrierSuffix = ["website", "dataset", "software", "bulletin", "search-tool", "blog", "social", "press"].includes(type)
     ? `/${carrierCode}`
     : "";
 
@@ -570,7 +652,7 @@ function formattedCitation(reference, style) {
     return `${gbtAuthor}${title || "标题"}[C]//${journal || "会议名称"}. ${city ? `${city}: ` : ""}${publisher || "出版者"}, ${gbtYear}${pageText}.${doiUrl ? ` DOI: ${doiUrl}` : cleanUrl ? ` ${cleanUrl}` : ""}`;
   }
   if (type === "chapter") {
-    return `${gbtAuthor}${title || "章节标题"}[M]//${editor ? `${editor}, 编. ` : ""}${containerTitle || "图书名称"}. ${city ? `${city}: ` : ""}${publisher || "出版商"}, ${gbtYear}${pageText}.${link ? ` ${link}` : ""}`;
+    return `${gbtAuthor}${title || "章节标题"}[A]//${editor ? `${editor}, 编. ` : ""}${containerTitle || "图书名称"}. ${city ? `${city}: ` : ""}${publisher || "出版商"}, ${gbtYear}${pageText}.${link ? ` ${link}` : ""}`;
   }
   if (type === "newspaper") {
     return `${gbtAuthor}${title || "标题"}[N]. ${journal || "报纸名称"}, ${dateText || gbtYear}${pages ? `(${pages})` : ""}.${cleanUrl ? ` ${cleanUrl}` : ""}`;
@@ -588,10 +670,10 @@ function formattedCitation(reference, style) {
     return `${gbtAuthor}${title || "专利名称"}: ${country || "国家"}专利, ${patentNumber || "专利号"}[P]. ${gbtYear}.${cleanUrl ? ` ${cleanUrl}` : ""}`;
   }
   if (type === "encyclopedia") {
-    return `${gbtAuthor}${title || "条目标题"}[M]//${editor ? `${editor}, 编. ` : ""}${containerTitle || "辞书名称"}. ${city ? `${city}: ` : ""}${publisher || "出版商"}, ${gbtYear}${pages ? `. ${pages}` : ""}.${cleanUrl ? ` ${cleanUrl}` : ""}`;
+    return `${gbtAuthor}${title || "条目标题"}[K]//${editor ? `${editor}, 编. ` : ""}${containerTitle || "辞书名称"}. ${city ? `${city}: ` : ""}${publisher || "出版商"}, ${gbtYear}${pages ? `. ${pages}` : ""}.${cleanUrl ? ` ${cleanUrl}` : ""}`;
   }
   if (type === "audiovisual") {
-    return `${gbtAuthor}${title || "音视频名称"}[${medium || "A/OL"}]. ${organization || publisher || "发布机构"}, ${gbtYear}.${cleanUrl ? ` ${cleanUrl}` : ""}`;
+    return `${gbtAuthor}${title || "音视频名称"}[Z]. ${organization || publisher || "发布机构"}, ${gbtYear}.${cleanUrl ? ` ${cleanUrl}` : ""}`;
   }
   if (type === "manuscript") {
     return `${gbtAuthor}${title || "手稿名称"}[G]. ${archive || "档案馆"}${institution ? `, ${institution}` : ""}${city ? `, ${city}` : ""}, ${gbtYear}.${cleanUrl ? ` ${cleanUrl}` : ""}`;
@@ -609,7 +691,7 @@ function formattedCitation(reference, style) {
     return `${gbtAuthor}${title || "检索工具名称"}[W${gbtCarrierSuffix}]. ${publisher || "发布单位"}, ${gbtYear}.${cleanUrl ? ` ${cleanUrl}` : ""}`;
   }
   if (type === "bulletin") {
-    return `${gbtAuthor}${title || "电子公告"}[EB${gbtCarrierSuffix}]. ${publisher || "发布单位"}${dateText ? `, ${dateText}` : ""}[EB/OL].${cleanUrl ? ` ${cleanUrl}` : ""}`;
+    return `${gbtAuthor}${title || "电子公告"}[EB${gbtCarrierSuffix}]. ${publisher || "发布单位"}${dateText ? `, ${dateText}` : ""}.${cleanUrl ? ` ${cleanUrl}` : ""}`;
   }
   if (type === "dataset") {
     return `${gbtAuthor}${title || "数据集名称"}[DB${gbtCarrierSuffix}]. ${publisher || organization || "发布机构"}, ${gbtYear}${version ? `. ${version}` : ""}.${doiUrl ? ` DOI: ${doiUrl}` : cleanUrl ? ` ${cleanUrl}` : ""}`;
@@ -679,11 +761,16 @@ function App() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(references));
   }, [references]);
 
+  const sourceType = TYPES.find((type) => type.id === form.type);
   const preview = useMemo(() => formattedCitation(form, style), [form, style]);
+  const sourceGuideFormat = GB_T_FORMATS[form.type];
+  const sourceGuideExample = formattedCitation(
+    { ...EXAMPLE_FIELDS, title: `${sourceType?.name || "文献"}示例`, type: form.type },
+    "gbt",
+  );
   const filteredReferences = references.filter((reference) =>
     `${reference.title} ${reference.author}`.toLowerCase().includes(query.toLowerCase()),
   );
-  const sourceType = TYPES.find((type) => type.id === form.type);
   const styleName = STYLES.find((item) => item.id === style)?.name;
   const isReady = Boolean(form.title.trim());
 
@@ -824,6 +911,21 @@ function App() {
                     </button>
                   ))}
                 </div>
+
+                <section className="citation-guide" aria-label={`${sourceType?.name}引用格式和示例`}>
+                  <div className="citation-guide-heading">
+                    <strong>{sourceType?.name} · 引用格式与示例</strong>
+                    <span>GB/T 7714—2015</span>
+                  </div>
+                  <div className="citation-guide-row">
+                    <span>著录格式</span>
+                    <p>{sourceGuideFormat}</p>
+                  </div>
+                  <div className="citation-guide-row">
+                    <span>引用示例</span>
+                    <p>{sourceGuideExample}</p>
+                  </div>
+                </section>
 
                 <div className="form-section-label details-label"><span>文献信息</span><span className="form-section-line" /></div>
                 <div className="field-grid">
