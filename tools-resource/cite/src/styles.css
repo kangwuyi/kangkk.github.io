@@ -101,7 +101,7 @@ h1 { margin: 13px 0 7px; color: #25302d; font-size: clamp(24px, 2.5vw, 31px); fo
 .source-type { display: flex; height: 31px; align-items: center; gap: 6px; padding: 0 9px; border: 1px solid #e9eded; border-radius: 6px; color: #78827f; background: #fff; font-size: 10px; cursor: pointer; transition: .15s; }
 .source-type:hover { border-color: #bdd1c7; }
 .source-type.selected { border-color: #a4c0b1; color: #537c69; background: #f3f8f5; }
-.source-type-icon { color: #8ca497; font-size: 12px; }
+.source-type-icon { color: #8ca497; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; font-weight: 700; white-space: nowrap; }
 .citation-guide { margin-top: 12px; padding: 11px 12px; border: 1px solid #e8efeb; border-radius: 7px; background: #f8fbf9; }
 .citation-guide-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px; color: #5b7468; font-size: 10px; }
 .citation-guide-heading span { flex: 0 0 auto; color: #96a39d; font-size: 9px; }
