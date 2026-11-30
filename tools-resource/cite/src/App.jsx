@@ -4,15 +4,50 @@ const STYLES = [
   { id: "apa", name: "APA", detail: "第 7 版", color: "lavender" },
   { id: "mla", name: "MLA", detail: "第 9 版", color: "peach" },
   { id: "chicago", name: "Chicago", detail: "第 17 版", color: "blue" },
+  { id: "harvard", name: "Harvard", detail: "Author–Date", color: "lavender" },
+  { id: "vancouver", name: "Vancouver", detail: "ICMJE", color: "peach" },
+  { id: "ieee", name: "IEEE", detail: "Citation Style", color: "blue" },
+  { id: "turabian", name: "Turabian", detail: "第 9 版", color: "lavender" },
+  { id: "ama", name: "AMA", detail: "第 11 版", color: "lavender" },
+  { id: "cse", name: "CSE", detail: "科学学术规范", color: "blue" },
+  { id: "acs", name: "ACS", detail: "化学规范", color: "peach" },
+  { id: "oscola", name: "OSCOLA", detail: "第 4 版", color: "lavender" },
+  { id: "mhra", name: "MHRA", detail: "第 4 版", color: "peach" },
+  { id: "apsa", name: "APSA", detail: "第 5 版", color: "blue" },
+  { id: "bluebook", name: "Bluebook", detail: "第 21 版", color: "lavender" },
+  { id: "aglc", name: "AGLC", detail: "第 4 版", color: "mint" },
   { id: "gbt", name: "GB/T 7714", detail: "2015", color: "mint" },
 ];
 
 const TYPES = [
   { id: "book", name: "书籍", icon: "▤" },
   { id: "article", name: "期刊文章", icon: "▥" },
+  { id: "chapter", name: "图书章节", icon: "§" },
   { id: "website", name: "网页", icon: "↗" },
+  { id: "newspaper", name: "报纸文章", icon: "▤" },
+  { id: "magazine", name: "杂志文章", icon: "▥" },
   { id: "thesis", name: "学位论文", icon: "⌂" },
   { id: "conference", name: "会议论文", icon: "▦" },
+  { id: "report", name: "技术报告", icon: "▧" },
+  { id: "standard", name: "标准", icon: "✓" },
+  { id: "patent", name: "专利", icon: "P" },
+  { id: "dataset", name: "数据集", icon: "DB" },
+  { id: "software", name: "软件", icon: "⌘" },
+  { id: "encyclopedia", name: "百科 / 手册", icon: "A" },
+  { id: "audiovisual", name: "音视频", icon: "▶" },
+  { id: "manuscript", name: "手稿 / 档案", icon: "≡" },
+  { id: "blog", name: "博客文章", icon: "B" },
+  { id: "social", name: "社交媒体", icon: "@" },
+  { id: "press", name: "新闻发布会 / 通稿", icon: "PR" },
+  { id: "interview", name: "访谈", icon: "说" },
+  { id: "lecture", name: "讲座 / 课堂材料", icon: "课" },
+  { id: "map", name: "地图", icon: "地" },
+  { id: "artwork", name: "艺术作品", icon: "画" },
+  { id: "image", name: "图片 / 图表", icon: "图" },
+  { id: "email", name: "电子邮件", icon: "✉" },
+  { id: "legal", name: "判例 / 法律案例", icon: "§" },
+  { id: "legislation", name: "法规 / 法令", icon: "法" },
+  { id: "government", name: "政府文件", icon: "府" },
 ];
 
 const EMPTY_REFERENCE = {
@@ -24,6 +59,8 @@ const EMPTY_REFERENCE = {
   day: "",
   publisher: "",
   journal: "",
+  containerTitle: "",
+  editor: "",
   volume: "",
   issue: "",
   pages: "",
@@ -33,6 +70,20 @@ const EMPTY_REFERENCE = {
   doi: "",
   institution: "",
   city: "",
+  organization: "",
+  reportNumber: "",
+  standardNumber: "",
+  patentNumber: "",
+  country: "",
+  version: "",
+  archive: "",
+  medium: "",
+  caseName: "",
+  court: "",
+  caseNumber: "",
+  lawNumber: "",
+  jurisdiction: "",
+  communicator: "",
 };
 
 const STORAGE_KEY = "cite-tool-references-v1";
@@ -47,6 +98,46 @@ function loadReferences() {
   }
 }
 
+function splitAuthors(value) {
+  return value
+    .split(/\s*;\s*|\s+\band\b\s+/i)
+    .map((author) => author.trim())
+    .filter(Boolean);
+}
+
+function splitPersonName(author) {
+  if (author.includes(",")) {
+    const [surname, given = ""] = author.split(",").map((part) => part.trim());
+    return { surname, given };
+  }
+  const parts = author.trim().split(/\s+/);
+  if (parts.length === 1) return { surname: parts[0], given: "" };
+  return { surname: parts.at(-1), given: parts.slice(0, -1).join(" ") };
+}
+
+function apaInitials(given) {
+  return given
+    .replace(/[.]/g, "")
+    .split(/[\s-]+/)
+    .filter(Boolean)
+    .map((part) => `${part[0].toUpperCase()}.`)
+    .join("- ");
+}
+
+function apaPerson(author) {
+  const { surname, given } = splitPersonName(author);
+  if (/[\u3400-\u9fff]/.test(surname) && !given) return surname;
+  if (!given) return surname;
+  return `${surname}, ${apaInitials(given)}`;
+}
+
+function mlaPerson(author, first = false) {
+  const { surname, given } = splitPersonName(author);
+  if (/[\u3400-\u9fff]/.test(surname) && !given) return surname;
+  if (!given) return surname;
+  return first ? `${surname}, ${given}` : `${given} ${surname}`;
+}
+
 function authorsFor(style, value) {
   const authors = value
     .split(/\s*;\s*|\s+\band\b\s+/i)
@@ -54,18 +145,48 @@ function authorsFor(style, value) {
     .filter(Boolean);
 
   if (!authors.length) return "";
-  if (style === "gbt") return authors.join(", ");
+  if (style === "gbt") {
+    if (authors.length <= 3) return authors.join(", ");
+    return `${authors.slice(0, 3).join(", ")}, 等`;
+  }
   if (style === "mla") {
-    return authors.length > 1
-      ? `${authors[0]}, and ${authors.slice(1).join(", ")}`
-      : authors[0];
+    if (authors.length === 1) return mlaPerson(authors[0], true);
+    if (authors.length === 2) return `${mlaPerson(authors[0], true)}, and ${mlaPerson(authors[1])}`;
+    return `${mlaPerson(authors[0], true)}, et al.`;
   }
   if (style === "chicago") {
-    return authors.length > 1
-      ? `${authors.slice(0, -1).join(", ")}, and ${authors.at(-1)}`
-      : authors[0];
+    if (authors.length === 1) return mlaPerson(authors[0], true);
+    if (authors.length === 2) return `${mlaPerson(authors[0], true)}, and ${mlaPerson(authors[1])}`;
+    if (authors.length <= 10) {
+      return `${authors.slice(0, -1).map((author, index) => index === 0 ? mlaPerson(author, true) : mlaPerson(author)).join(", ")}, and ${mlaPerson(authors.at(-1))}`;
+    }
+    return `${mlaPerson(authors[0], true)}, ${authors.slice(1, 7).map((author) => mlaPerson(author)).join(", ")}, …, ${mlaPerson(authors.at(-1))}`;
+  }
+  if (style === "apa") {
+    const formatted = authors.map(apaPerson);
+    if (authors.length === 1) return formatted[0];
+    if (authors.length === 2) return `${formatted[0]} & ${formatted[1]}`;
+    if (authors.length <= 20) {
+      return `${formatted.slice(0, -1).join(", ")}, & ${formatted.at(-1)}`;
+    }
+    return `${formatted.slice(0, 19).join(", ")}, … ${formatted.at(-1)}`;
   }
   return authors.join(", ");
+}
+
+function cleanDoi(value) {
+  return value ? value.trim().replace(/^https?:\/\/(dx\.)?doi\.org\//i, "") : "";
+}
+
+function normalizeUrl(value) {
+  return value ? value.trim() : "";
+}
+
+function bibliographySortKey(reference) {
+  const authors = splitAuthors(reference.author);
+  return (authors[0] || reference.title || "")
+    .trim()
+    .toLocaleLowerCase("zh-CN");
 }
 
 function formattedCitation(reference, style) {
@@ -87,8 +208,31 @@ function formattedCitation(reference, style) {
     doi,
     institution,
     city,
+    containerTitle,
+    editor,
+    organization,
+    reportNumber,
+    standardNumber,
+    patentNumber,
+    country,
+    version,
+    archive,
+    medium,
+    caseName,
+    court,
+    caseNumber,
+    lawNumber,
+    jurisdiction,
+    communicator,
   } = reference;
   const name = authorsFor(style, author);
+  const cleanUrl = normalizeUrl(url);
+  const doiUrl = cleanDoi(doi);
+  const dateText = [year, month, day].filter(Boolean).join("-");
+  const container = containerTitle || journal || "";
+  const organizationText = organization || institution || publisher || "";
+  const link = doiUrl ? `https://doi.org/${doiUrl}` : cleanUrl;
+  const linkSuffix = link ? ` ${link}` : "";
   const date = [
     year && `${year}年`,
     month && `${month}月`,
@@ -102,30 +246,60 @@ function formattedCitation(reference, style) {
   if (style === "apa") {
     const authorText = name ? `${name}. ` : "";
     if (type === "article") {
-      return `${authorText}(${year || "n.d."}). ${title || "标题"}. ${journal || "期刊名"}${volume ? `, ${volume}` : ""}${issue ? `(${issue})` : ""}${pageText}.${doi ? ` https://doi.org/${doi.replace(/^https?:\/\/(dx\.)?doi\.org\//, "")}` : url ? ` ${url}` : ""}`;
+      return `${authorText}(${year || "n.d."}). ${title || "标题"}. ${journal || "期刊名"}${volume ? `, ${volume}` : ""}${issue ? `(${issue})` : ""}${pages ? `, ${pages}` : ""}.${doiUrl ? ` https://doi.org/${doiUrl}` : cleanUrl ? ` ${cleanUrl}` : ""}`;
+    }
+    if (type === "chapter") {
+      return `${authorText}(${year || "n.d."}). ${title || "章节标题"}。In ${editor ? `${editor} (Ed.)` : ""}, ${container || "图书名称"}${pages ? ` (pp. ${pages})` : ""}${edition ? ` (${edition} ed.)` : ""}. ${publisher || "出版商"}.${doiUrl ? ` https://doi.org/${doiUrl}` : cleanUrl ? ` ${cleanUrl}` : ""}`;
+    }
+    if (type === "newspaper" || type === "magazine") {
+      return `${authorText}(${dateText || "n.d."}). ${title || "标题"}. ${container || "刊物名称"}${pages ? `, ${pages}` : ""}.${cleanUrl ? ` ${cleanUrl}` : ""}`;
     }
     if (type === "website") {
-      return `${authorText}(${apaDate || "n.d."}). ${title || "标题"}. ${publisher ? `${publisher}. ` : ""}${url}`;
+      return `${authorText}(${apaDate || "n.d."}). ${title || "标题"}. ${publisher ? `${publisher}. ` : ""}${cleanUrl}${accessed ? ` (检索于 ${accessed})` : ""}`;
     }
     if (type === "thesis") {
-      return `${authorText}(${year || "n.d."}). ${title || "标题"} [${edition || "学位论文"}${institution ? `, ${institution}` : ""}].${url ? ` ${url}` : ""}`;
+      return `${authorText}(${year || "n.d."}). ${title || "标题"} [${edition || "学位论文"}${institution ? `, ${institution}` : ""}].${cleanUrl ? ` ${cleanUrl}` : ""}`;
     }
     if (type === "conference") {
-      return `${authorText}(${year || "n.d."}). ${title || "标题"}. In ${journal || "会议名称"}${pages ? ` (pp. ${pages})` : ""}.${publisher ? ` ${publisher}.` : ""}${doi ? ` https://doi.org/${doi}` : url ? ` ${url}` : ""}`;
+      return `${authorText}(${year || "n.d."}). ${title || "标题"}. In ${journal || "会议名称"}${pages ? ` (pp. ${pages})` : ""}.${publisher ? ` ${publisher}.` : ""}${doiUrl ? ` https://doi.org/${doiUrl}` : cleanUrl ? ` ${cleanUrl}` : ""}`;
     }
-    return `${authorText}(${year || "n.d."}). ${title || "标题"}${edition ? ` (${edition} ed.)` : ""}. ${publisher || "出版商"}.${url ? ` ${url}` : ""}`;
+    if (type === "report") {
+      return `${authorText}(${year || "n.d."}). ${title || "报告标题"}${reportNumber ? ` (${reportNumber})` : ""}. ${organizationText || "机构"}${link ? `. ${link}` : "."}`;
+    }
+    if (type === "standard") {
+      return `${authorText}(${year || "n.d."}). ${standardNumber || "标准编号"}: ${title || "标准名称"}. ${organizationText || "机构"}${link ? `. ${link}` : "."}`;
+    }
+    if (type === "patent") {
+      return `${authorText}(${year || "n.d."}). ${title || "专利名称"}${patentNumber ? ` (Patent ${patentNumber})` : ""}.${link ? ` ${link}` : ""}`;
+    }
+    if (type === "dataset") {
+      return `${authorText}(${year || "n.d."}). ${title || "数据集名称"}${version ? ` (Version ${version})` : ""} [Data set]. ${publisher || organizationText || "发布机构"}.${doiUrl ? ` https://doi.org/${doiUrl}` : cleanUrl ? ` ${cleanUrl}` : ""}`;
+    }
+    if (type === "software") {
+      return `${authorText}(${year || "n.d."}). ${title || "软件名称"}${version ? ` (Version ${version})` : ""} [Computer software]. ${publisher || organizationText || "开发机构"}${link ? `. ${link}` : "."}`;
+    }
+    if (type === "audiovisual") {
+      return `${authorText}(${year || "n.d."}). ${title || "音视频名称"} [${medium || "Media"}]. ${organizationText || publisher || "发布机构"}${link ? `. ${link}` : "."}`;
+    }
+    if (type === "manuscript") {
+      return `${authorText}(${year || "n.d."}). ${title || "手稿名称"} [${medium || "Manuscript"}]. ${archive || "档案馆"}${institution ? `, ${institution}` : ""}.${link ? ` ${link}` : ""}`;
+    }
+    if (type === "encyclopedia") {
+      return `${authorText}(${year || "n.d."}). ${title || "条目标题"}. In ${editor ? `${editor} (Ed.)` : ""}, ${containerTitle || "辞书名称"}${edition ? ` (${edition})` : ""}${pages ? ` (pp. ${pages})` : ""}. ${publisher || organizationText || "出版商"}${link ? `. ${link}` : "."}`;
+    }
+    return `${authorText}(${year || "n.d."}). ${title || "标题"}${edition ? ` (${edition} ed.)` : ""}. ${publisher || "出版商"}.${cleanUrl ? ` ${cleanUrl}` : ""}`;
   }
 
   if (style === "mla") {
     const authorText = name ? `${name}. ` : "";
     if (type === "article" || type === "conference") {
-      return `${authorText}"${title || "标题"}." ${journal || "期刊或会议名称"}${volume ? `, vol. ${volume}` : ""}${issue ? `, no. ${issue}` : ""}${year ? `, ${year}` : ""}${pages ? `, pp. ${pages}` : ""}.${doi ? ` ${doi}` : url ? ` ${url}` : ""}`;
+      return `${authorText}"${title || "标题"}." ${journal || "期刊或会议名称"}${volume ? `, vol. ${volume}` : ""}${issue ? `, no. ${issue}` : ""}${year ? `, ${year}` : ""}${pages ? `, pp. ${pages}` : ""}.${doiUrl ? ` https://doi.org/${doiUrl}` : cleanUrl ? ` ${cleanUrl}` : ""}`;
     }
     if (type === "website") {
-      return `${authorText}"${title || "标题"}." ${publisher || "网站名称"}${date ? `, ${date}` : ""}.${url ? ` ${url}` : ""}${accessed ? ` Accessed ${accessed}.` : ""}`;
+      return `${authorText}"${title || "标题"}." ${publisher || "网站名称"}${date ? `, ${date}` : ""}.${cleanUrl ? ` ${cleanUrl}` : ""}${accessed ? ` Accessed ${accessed}.` : ""}`;
     }
     if (type === "thesis") {
-      return `${authorText}${title || "标题"}. ${institution || publisher || "授予单位"}${year ? `, ${year}` : ""}. ${edition || "学位论文"}.${url ? ` ${url}` : ""}`;
+      return `${authorText}${title || "标题"}. ${institution || publisher || "授予单位"}${year ? `, ${year}` : ""}. ${edition || "学位论文"}.${cleanUrl ? ` ${cleanUrl}` : ""}`;
     }
     return `${authorText}${title || "标题"}. ${publisher || "出版商"}${year ? `, ${year}` : ""}${edition ? `, ${edition} ed.` : ""}.`;
   }
@@ -133,30 +307,239 @@ function formattedCitation(reference, style) {
   if (style === "chicago") {
     const authorText = name ? `${name}. ` : "";
     if (type === "article" || type === "conference") {
-      return `${authorText}"${title || "标题"}." ${journal || "期刊或会议名称"} ${volume || ""}${issue ? `, no. ${issue}` : ""}${year ? ` (${year})` : ""}${pages ? `: ${pages}` : ""}.${doi ? ` ${doi}` : url ? ` ${url}` : ""}`;
+      return `${authorText}"${title || "标题"}." ${journal || "期刊或会议名称"}${volume ? ` ${volume}` : ""}${issue ? `, no. ${issue}` : ""}${year ? ` (${year})` : ""}${pages ? `: ${pages}` : ""}.${doiUrl ? ` https://doi.org/${doiUrl}` : cleanUrl ? ` ${cleanUrl}` : ""}`;
     }
     if (type === "website") {
-      return `${authorText}"${title || "标题"}." ${publisher || "网站名称"}${date ? `, ${date}` : ""}.${url ? ` ${url}` : ""}${accessed ? ` Accessed ${accessed}.` : ""}`;
+      return `${authorText}"${title || "标题"}." ${publisher || "网站名称"}${date ? `, ${date}` : ""}.${cleanUrl ? ` ${cleanUrl}` : ""}${accessed ? ` Accessed ${accessed}.` : ""}`;
     }
     if (type === "thesis") {
-      return `${authorText}"${title || "标题"}." ${edition || "学位论文"}, ${institution || publisher || "授予单位"}${year ? `, ${year}` : ""}.${url ? ` ${url}` : ""}`;
+      return `${authorText}"${title || "标题"}." ${edition || "学位论文"}, ${institution || publisher || "授予单位"}${year ? `, ${year}` : ""}.${cleanUrl ? ` ${cleanUrl}` : ""}`;
     }
     return `${authorText}${title || "标题"}.${edition ? ` ${edition} ed.` : ""} ${city ? `${city}: ` : ""}${publisher || "出版商"}${year ? `, ${year}` : ""}.`;
+  }
+
+  if (style === "harvard" || style === "turabian") {
+    const authorText = name ? `${name}. ` : "";
+    if (type === "article" || type === "magazine" || type === "newspaper") {
+      return `${authorText}(${year || "n.d."}) '${title || "标题"}', ${container || "刊名"}${volume ? `, ${volume}` : ""}${issue ? `(${issue})` : ""}${pages ? `, pp. ${pages}` : ""}.${link ? ` Available at: ${link}` : ""}${accessed ? ` (Accessed: ${accessed})` : ""}`;
+    }
+    if (type === "chapter") {
+      return `${authorText}(${year || "n.d."}) '${title || "章节标题"}', in ${editor ? `${editor} (ed.)` : "编者未填写"}, ${container || "图书名称"}.${edition ? ` ${edition} ed.` : ""} ${city ? `${city}: ` : ""}${publisher || "出版商"}${pages ? `, pp. ${pages}` : ""}.`;
+    }
+    if (type === "website") {
+      return `${authorText}(${year || "n.d."}) '${title || "标题"}'. ${publisher || organizationText || "网站名称"}${dateText ? `, ${dateText}` : ""}.${link ? ` Available at: ${link}` : ""}${accessed ? ` (Accessed: ${accessed})` : ""}`;
+    }
+    if (type === "report") {
+      return `${authorText}(${year || "n.d."}) ${title || "报告标题"}${reportNumber ? ` (${reportNumber})` : ""}. ${organizationText || "机构"}${link ? ` Available at: ${link}` : ""}`;
+    }
+    if (type === "thesis") {
+      return `${authorText}(${year || "n.d."}) '${title || "标题"}'. ${edition || "学位论文"}, ${institution || publisher || "授予单位"}${link ? `. Available at: ${link}` : "."}`;
+    }
+    if (type === "conference") {
+      return `${authorText}(${year || "n.d."}) '${title || "标题"}', ${container || "会议名称"}${pages ? `, pp. ${pages}` : ""}.${link ? ` Available at: ${link}` : ""}`;
+    }
+    if (type === "standard") {
+      return `${authorText}(${year || "n.d."}) ${standardNumber || "标准编号"}: ${title || "标准名称"}. ${organizationText || "标准发布机构"}${link ? `. Available at: ${link}` : "."}`;
+    }
+    if (type === "patent") {
+      return `${authorText}(${year || "n.d."}) ${title || "专利名称"}${patentNumber ? `, 专利号 ${patentNumber}` : ""}. ${country || "国家"}${link ? `. Available at: ${link}` : "."}`;
+    }
+    if (type === "dataset") {
+      return `${authorText}(${year || "n.d."}) ${title || "数据集名称"}${version ? ` (版本 ${version})` : ""} [Dataset]. ${publisher || organizationText || "发布机构"}${doiUrl ? `. https://doi.org/${doiUrl}` : cleanUrl ? `. ${cleanUrl}` : "."}`;
+    }
+    if (type === "software") {
+      return `${authorText}(${year || "n.d."}) ${title || "软件名称"}${version ? ` (版本 ${version})` : ""} [Computer software]. ${publisher || organizationText || "开发机构"}${link ? `. ${link}` : "."}`;
+    }
+    if (type === "audiovisual") {
+      return `${authorText}(${year || "n.d."}) ${title || "音视频名称"}${medium ? ` [${medium}]` : ""}. ${publisher || organizationText || "发布机构"}${link ? `. ${link}` : "."}`;
+    }
+    if (type === "manuscript") {
+      return `${authorText}(${year || "n.d."}) ${title || "手稿名称"} [Manuscript]. ${archive || "档案馆"}${institution ? `, ${institution}` : ""}.${link ? ` ${link}` : ""}`;
+    }
+    return `${authorText}(${year || "n.d."}) ${title || "标题"}${edition ? ` (${edition} ed.)` : ""}.${city ? ` ${city}:` : ""} ${publisher || organizationText || "出版商"}${link ? `. ${link}` : "."}`;
+  }
+
+  if (style === "vancouver") {
+    const authorText = name ? `${name}. ` : "";
+    if (type === "article") {
+      return `${authorText}${title || "标题"}. ${container || "期刊名"} ${year || ""}${volume ? `;${volume}` : ""}${issue ? `(${issue})` : ""}${pages ? `:${pages}` : ""}.${doiUrl ? ` doi:${doiUrl}` : cleanUrl ? ` Available from: ${cleanUrl}` : ""}`;
+    }
+    if (type === "chapter") {
+      return `${authorText}${title || "章节标题"}. In: ${editor ? `${editor}, editor. ` : ""}${container || "图书名称"}.${edition ? ` ${edition} ed.` : ""} ${city ? `${city}: ` : ""}${publisher || "出版商"}; ${year || ""}${pages ? `. p. ${pages}` : "."}`;
+    }
+    if (type === "conference") {
+      return `${authorText}${title || "标题"}. In: ${container || "会议名称"}${year ? `; ${year}` : ""}${city ? ` ${city}` : ""}.${publisher ? ` ${publisher};` : ""}${year ? ` ${year}` : ""}${pages ? `. p. ${pages}` : ""}.`;
+    }
+    if (type === "thesis") {
+      return `${authorText}${title || "标题"} [${edition || "dissertation"}]. ${city ? `${city}: ` : ""}${institution || publisher || "授予单位"}; ${year || ""}.${cleanUrl ? ` Available from: ${cleanUrl}` : ""}`;
+    }
+    if (type === "website") {
+      return `${authorText}${title || "标题"} [Internet]. ${organizationText || "网站名称"}; ${year || ""}${dateText ? ` [cited ${accessed || dateText}]` : ""}. Available from: ${cleanUrl || "链接未填写"}`;
+    }
+    if (type === "report") {
+      return `${authorText}${title || "报告标题"}${reportNumber ? `. Report No.: ${reportNumber}` : ""}. ${city ? `${city}: ` : ""}${organizationText || "机构"}; ${year || ""}.${cleanUrl ? ` Available from: ${cleanUrl}` : ""}`;
+    }
+    if (type === "standard") {
+      return `${organizationText || "标准发布机构"} ${standardNumber || ""}. ${title || "标准名称"}. ${city ? `${city}: ` : ""}${organizationText || "机构"}; ${year || ""}.`;
+    }
+    if (type === "patent") {
+      return `${authorText}${title || "专利名称"}${patentNumber ? `; patent ${patentNumber}` : ""}. ${country || ""}; ${year || ""}.`;
+    }
+    if (type === "dataset") {
+      return `${authorText}${title || "数据集名称"} [dataset]${version ? `; version ${version}` : ""}. ${publisher || organizationText || "发布机构"}; ${year || ""}.${doiUrl ? ` doi:${doiUrl}` : cleanUrl ? ` Available from: ${cleanUrl}` : ""}`;
+    }
+    if (type === "software") {
+      return `${authorText}${title || "软件名称"} [computer software]${version ? `. Version ${version}` : ""}. ${publisher || organizationText || "开发机构"}; ${year || ""}.${cleanUrl ? ` Available from: ${cleanUrl}` : ""}`;
+    }
+    if (["audiovisual", "manuscript", "encyclopedia", "magazine", "newspaper"].includes(type)) {
+      return `${authorText}${title || "标题"}${medium ? ` [${medium}]` : ""}. ${container || organizationText || publisher || "发布机构"}; ${year || ""}.${link ? ` Available from: ${link}` : ""}`;
+    }
+    return `${authorText}${title || "标题"}.${edition ? ` ${edition} ed.` : ""} ${city ? `${city}: ` : ""}${publisher || organizationText || "出版商"}; ${year || ""}.`;
+  }
+
+  if (style === "ieee") {
+    const authorText = name ? `${name}, ` : "";
+    if (type === "article") {
+      return `[1] ${authorText}"${title || "标题"}," ${container || "期刊名"}${volume ? `, vol. ${volume}` : ""}${issue ? `, no. ${issue}` : ""}${pages ? `, pp. ${pages}` : ""}${year ? `, ${year}` : ""}.${doiUrl ? ` doi: ${doiUrl}` : cleanUrl ? ` ${cleanUrl}` : ""}`;
+    }
+    if (type === "conference") {
+      return `[1] ${authorText}"${title || "标题"}," in ${container || "会议名称"}${pages ? `, pp. ${pages}` : ""}${year ? `, ${year}` : ""}.${doiUrl ? ` doi: ${doiUrl}` : cleanUrl ? ` ${cleanUrl}` : ""}`;
+    }
+    if (type === "chapter") {
+      return `[1] ${authorText}"${title || "章节标题"}," in ${container || "图书名称"}${editor ? `, ${editor}, Ed.` : ""}.${city ? ` ${city}:` : ""} ${publisher || "出版商"}${year ? `, ${year}` : ""}${pages ? `, pp. ${pages}` : ""}.`;
+    }
+    if (type === "thesis") {
+      return `[1] ${authorText}${title || "标题"}${edition ? `, ${edition}` : ", Ph.D. dissertation"}${institution ? `, ${institution}` : ""}${year ? `, ${year}` : ""}.${cleanUrl ? ` ${cleanUrl}` : ""}`;
+    }
+    if (type === "report" || type === "standard") {
+      return `[1] ${authorText}${type === "standard" ? `${standardNumber || ""} ` : ""}${title || "报告或标准标题"}${reportNumber ? `, Rep. ${reportNumber}` : ""}, ${organizationText || "机构"}${year ? `, ${year}` : ""}.${link ? ` ${link}` : ""}`;
+    }
+    if (type === "patent") {
+      return `[1] ${authorText}${title || "专利名称"}${patentNumber ? `, ${country || ""} Patent ${patentNumber}` : ""}${year ? `, ${year}` : ""}.`;
+    }
+    if (["dataset", "software", "audiovisual", "website", "manuscript", "encyclopedia", "magazine", "newspaper"].includes(type)) {
+      return `[1] ${authorText}${title || "标题"}${medium ? ` [${medium}]` : ""}${version ? `, ver. ${version}` : ""}.${publisher || organizationText ? ` ${publisher || organizationText}` : ""}${year ? `, ${year}` : ""}.${link ? ` ${link}` : ""}`;
+    }
+    return `[1] ${authorText}${title || "标题"}${edition ? `, ${edition} ed.` : ""}.${city ? ` ${city}:` : ""} ${publisher || "出版商"}${year ? `, ${year}` : ""}.`;
+  }
+
+  if (["ama", "cse", "acs"].includes(style)) {
+    const authorText = name ? `${name}. ` : "";
+    if (style === "ama") {
+      if (type === "article") return `${authorText}${title || "标题"}. ${container || "期刊名"}. ${year || ""}${volume ? `;${volume}` : ""}${issue ? `(${issue})` : ""}${pages ? `:${pages}` : ""}.${doiUrl ? ` doi:${doiUrl}` : ""}`;
+      if (type === "chapter") return `${authorText}${title || "章节标题"}. In: ${editor ? `${editor}, ed. ` : ""}${container || "图书名称"}.${edition ? ` ${edition} ed.` : ""} ${city ? `${city}: ` : ""}${publisher || "出版商"}; ${year || ""}${pages ? `:${pages}` : ""}.`;
+      if (type === "website") return `${authorText}${title || "标题"}. ${publisher || organizationText || "网站名称"}. Published ${dateText || year || ""}. ${link ? `Accessed ${accessed || ""}. ${link}` : ""}`;
+      if (type === "report") return `${authorText}${title || "报告标题"}${reportNumber ? `. ${reportNumber}` : ""}. ${organizationText || "机构"}; ${year || ""}.${link ? ` ${link}` : ""}`;
+      if (type === "dataset") return `${authorText}${title || "数据集名称"}${version ? `. Version ${version}` : ""}. ${publisher || organizationText || "发布机构"}; ${year || ""}.${doiUrl ? ` doi:${doiUrl}` : cleanUrl ? ` ${cleanUrl}` : ""}`;
+    }
+    if (style === "cse") {
+      if (type === "article") return `${authorText}${title || "标题"}. ${container || "期刊名"}. ${year || ""}${volume ? `;${volume}` : ""}${issue ? `(${issue})` : ""}${pages ? `:${pages}` : ""}.${doiUrl ? ` doi:${doiUrl}` : cleanUrl ? ` ${cleanUrl}` : ""}`;
+      if (type === "book" || type === "chapter") return `${authorText}${title || "书名或章节标题"}.${edition ? ` ${edition} ed.` : ""} ${city ? `${city}: ` : ""}${publisher || "出版商"}; ${year || ""}${pages ? `. ${pages} p` : ""}.`;
+      if (type === "report") return `${authorText}${title || "报告标题"}${reportNumber ? `. ${reportNumber}` : ""}. ${organizationText || "机构"}; ${year || ""}.${link ? ` ${link}` : ""}`;
+    }
+    if (style === "acs") {
+      if (type === "article") return `${authorText}${title || "标题"}. ${container || "期刊名"} ${year || ""}, ${volume || ""}${issue ? ` (${issue})` : ""}${pages ? `, ${pages}` : ""}.${doiUrl ? ` https://doi.org/${doiUrl}` : cleanUrl ? ` ${cleanUrl}` : ""}`;
+      if (type === "chapter") return `${authorText}${title || "章节标题"}. In ${container || "图书名称"}${editor ? `; ${editor}, Ed.` : ""}; ${publisher || "出版商"}: ${city || ""}, ${year || ""}${pages ? `; pp ${pages}` : ""}.`;
+      if (type === "dataset") return `${authorText}${title || "数据集名称"}${version ? `, ${version}` : ""}. ${publisher || organizationText || "发布机构"}, ${year || ""}.${doiUrl ? ` https://doi.org/${doiUrl}` : cleanUrl ? ` ${cleanUrl}` : ""}`;
+    }
+    return `${authorText}${title || "标题"}.${edition ? ` ${edition} ed.` : ""} ${publisher || organizationText || "出版商"}; ${year || ""}.${link ? ` ${link}` : ""}`;
+  }
+
+  if (["oscola", "mhra", "apsa", "bluebook", "aglc"].includes(style)) {
+    const authorText = name ? `${name}. ` : "";
+    if (style === "oscola" || style === "bluebook" || style === "aglc") {
+      if (type === "legal" || type === "legislation") {
+        if (style === "oscola") return `${title || caseName || "判例名称"}${caseNumber ? ` [${year || ""}] ${caseNumber}` : ""}${court ? ` (${court})` : ""}${pages ? ` [${pages}]` : ""}.`;
+        if (style === "bluebook") return `${title || caseName || "Case Name"}${caseNumber ? `, ${caseNumber}` : ""}${pages ? ` (${court || "Court"} ${year || ""})` : ""}.`;
+        return `${title || caseName || "判例名称"}${caseNumber ? ` (${caseNumber})` : ""}${court ? ` (${court})` : ""}${year ? ` [${year}]` : ""}${pages ? ` ${pages}` : ""}.`;
+      }
+      if (type === "legislation") return `${title || "法规名称"}${lawNumber ? ` (${lawNumber})` : ""}${jurisdiction ? ` (${jurisdiction})` : ""}${year ? ` ${year}` : ""}.`;
+      if (type === "book") return `${authorText}${title || "书名"}${edition ? ` (${edition} edn` : ""}${edition ? `, ` : " ("}${year || "年份未填写"}${edition ? ")" : ")"}.`;
+      if (type === "article") return `${authorText}'${title || "文章标题"}' (${year || "年份未填写"})${volume ? ` ${volume}` : ""}${issue ? `(${issue})` : ""}${journal ? ` ${journal}` : ""}${pages ? ` ${pages}` : ""}.`;
+    }
+    if (style === "mhra") {
+      if (type === "book") return `${authorText}${title || "书名"}${edition ? `, ${edition} edn` : ""}. ${city ? `${city}: ` : ""}${publisher || "出版商"}${year ? `, ${year}` : ""}.`;
+      if (type === "article") {
+        return authorText + '"' + (title || "文章标题") + '," ' +
+          (container || "期刊名") +
+          (volume ? ", " + volume : "") +
+          (issue ? "." + issue : "") +
+          (year ? " (" + year + ")" : "") +
+          (pages ? ", " + pages : "") +
+          "." + linkSuffix;
+      }
+      if (type === "chapter") {
+        return authorText + '"' + (title || "章节标题") + '," in ' +
+          (container || "图书名称") +
+          (editor ? ", ed. " + editor : "") +
+          ". " + (city ? city + ": " : "") +
+          (publisher || "出版商") +
+          (year ? ", " + year : "") +
+          (pages ? ", pp. " + pages : "") +
+          ".";
+      }
+    }
+    if (style === "apsa") {
+      if (type === "article") {
+        return authorText + (year || "n.d.") + '. "' + (title || "文章标题") + '." ' +
+          (container || "期刊名") +
+          (volume ? " " + volume : "") +
+          (issue ? " (" + issue + ")" : "") +
+          (pages ? ": " + pages : "") +
+          "." + linkSuffix;
+      }
+      if (type === "book") return `${authorText}${year || "n.d."}. ${title || "书名"}${edition ? `. ${edition} ed.` : "."} ${city ? `${city}: ` : ""}${publisher || "出版商"}.`;
+      if (type === "legal" || type === "legislation") return `${authorText}${title || caseName || "法律来源"}${year ? `. ${year}` : ""}${jurisdiction ? `. ${jurisdiction}` : ""}${caseNumber ? `, ${caseNumber}` : ""}.`;
+    }
+    return `${authorText}${title || "标题"}.${year ? ` ${year}` : ""}${container ? `. ${container}` : ""}${publisher ? `. ${publisher}` : ""}${link ? `. ${link}` : ""}`;
   }
 
   const gbtAuthor = name ? `${name}. ` : "";
   const gbtYear = year || "出版年不详";
   if (type === "article") {
-    return `${gbtAuthor}${title || "标题"}[J]. ${journal || "期刊名"}, ${gbtYear}${volume ? `, ${volume}` : ""}${issue ? `(${issue})` : ""}${pageText}.${doi ? ` DOI: ${doi}` : ""}`;
+    return `${gbtAuthor}${title || "标题"}[J]. ${journal || "期刊名"}, ${gbtYear}${volume ? `, ${volume}` : ""}${issue ? `(${issue})` : ""}${pageText}.${doiUrl ? ` DOI: ${doiUrl}` : ""}`;
   }
   if (type === "website") {
-    return `${gbtAuthor}${title || "标题"}[EB/OL]. ${publisher ? `${publisher}, ` : ""}${gbtYear}${accessed ? ` [${accessed}]` : ""}.${url ? ` ${url}` : ""}`;
+    return `${gbtAuthor}${title || "标题"}[EB/OL]. ${publisher ? `${publisher}, ` : ""}${gbtYear}${accessed ? ` [${accessed}]` : ""}.${cleanUrl ? ` ${cleanUrl}` : ""}`;
   }
   if (type === "thesis") {
-    return `${gbtAuthor}${title || "标题"}[D]. ${city ? `${city}: ` : ""}${institution || publisher || "授予单位"}, ${gbtYear}.${url ? ` ${url}` : ""}`;
+    return `${gbtAuthor}${title || "标题"}[D]. ${city ? `${city}: ` : ""}${institution || publisher || "授予单位"}, ${gbtYear}.${cleanUrl ? ` ${cleanUrl}` : ""}`;
   }
   if (type === "conference") {
-    return `${gbtAuthor}${title || "标题"}[C]//${journal || "会议名称"}. ${city ? `${city}: ` : ""}${publisher || "出版者"}, ${gbtYear}${pageText}.`;
+    return `${gbtAuthor}${title || "标题"}[C]//${journal || "会议名称"}. ${city ? `${city}: ` : ""}${publisher || "出版者"}, ${gbtYear}${pageText}.${doiUrl ? ` DOI: ${doiUrl}` : cleanUrl ? ` ${cleanUrl}` : ""}`;
+  }
+  if (type === "chapter") {
+    return `${gbtAuthor}${title || "章节标题"}[M]//${editor ? `${editor}, 编. ` : ""}${containerTitle || "图书名称"}. ${city ? `${city}: ` : ""}${publisher || "出版商"}, ${gbtYear}${pageText}.${link ? ` ${link}` : ""}`;
+  }
+  if (type === "newspaper") {
+    return `${gbtAuthor}${title || "标题"}[N]. ${journal || "报纸名称"}, ${dateText || gbtYear}${pages ? `(${pages})` : ""}.${cleanUrl ? ` ${cleanUrl}` : ""}`;
+  }
+  if (type === "magazine") {
+    return `${gbtAuthor}${title || "标题"}[J]. ${journal || "杂志名称"}, ${gbtYear}${issue ? `(${issue})` : ""}${pages ? `: ${pages}` : ""}.${cleanUrl ? ` ${cleanUrl}` : ""}`;
+  }
+  if (type === "report") {
+    return `${gbtAuthor}${title || "报告标题"}[R]. ${city ? `${city}: ` : ""}${organization || publisher || "机构"}, ${gbtYear}${reportNumber ? `. ${reportNumber}` : ""}.${cleanUrl ? ` ${cleanUrl}` : ""}`;
+  }
+  if (type === "standard") {
+    return `${gbtAuthor}${standardNumber || "标准编号"} ${title || "标准名称"}[S]. ${city ? `${city}: ` : ""}${organization || publisher || "标准发布机构"}, ${gbtYear}.${cleanUrl ? ` ${cleanUrl}` : ""}`;
+  }
+  if (type === "patent") {
+    return `${gbtAuthor}${title || "专利名称"}: ${country || "国家"}专利, ${patentNumber || "专利号"}[P]. ${gbtYear}.${cleanUrl ? ` ${cleanUrl}` : ""}`;
+  }
+  if (type === "dataset") {
+    return `${gbtAuthor}${title || "数据集名称"}[DS]. ${publisher || organization || "发布机构"}, ${gbtYear}${version ? `. ${version}` : ""}.${doiUrl ? ` DOI: ${doiUrl}` : cleanUrl ? ` ${cleanUrl}` : ""}`;
+  }
+  if (type === "software") {
+    return `${gbtAuthor}${title || "软件名称"}${version ? ` ${version}` : ""}[CP]. ${publisher || organization || "开发机构"}, ${gbtYear}.${cleanUrl ? ` ${cleanUrl}` : ""}`;
+  }
+  if (type === "encyclopedia") {
+    return `${gbtAuthor}${title || "条目标题"}[M]//${editor ? `${editor}, 编. ` : ""}${containerTitle || "辞书名称"}. ${city ? `${city}: ` : ""}${publisher || "出版商"}, ${gbtYear}${pages ? `. ${pages}` : ""}.${cleanUrl ? ` ${cleanUrl}` : ""}`;
+  }
+  if (type === "audiovisual") {
+    return `${gbtAuthor}${title || "音视频名称"}[${medium || "A/OL"}]. ${organization || publisher || "发布机构"}, ${gbtYear}.${cleanUrl ? ` ${cleanUrl}` : ""}`;
+  }
+  if (type === "manuscript") {
+    return `${gbtAuthor}${title || "手稿名称"}[G]. ${archive || "档案馆"}${institution ? `, ${institution}` : ""}${city ? `, ${city}` : ""}, ${gbtYear}.${cleanUrl ? ` ${cleanUrl}` : ""}`;
   }
   return `${gbtAuthor}${title || "标题"}[M]. ${city ? `${city}: ` : ""}${publisher || "出版商"}, ${gbtYear}${edition ? `. ${edition}版` : ""}.`;
 }
@@ -238,6 +621,14 @@ function App() {
   }
 
   const allCitations = references
+    .slice()
+    .sort((left, right) => {
+      const leftKey = bibliographySortKey(left);
+      const rightKey = bibliographySortKey(right);
+      const comparison = leftKey.localeCompare(rightKey, "zh-CN");
+      if (comparison !== 0) return comparison;
+      return (left.title || "").localeCompare(right.title || "", "zh-CN");
+    })
     .map((reference) => formattedCitation(reference, style))
     .join("\n\n");
 
@@ -306,7 +697,9 @@ function App() {
                   onClick={() => setStyle(item.id)}
                   aria-pressed={style === item.id}
                 >
-                  <span className={`style-icon ${item.color}`}>{item.id === "apa" ? "A" : item.id === "mla" ? "M" : item.id === "chicago" ? "C" : "中"}</span>
+                  <span className={`style-icon ${item.color}`}>
+                    {item.id === "apa" ? "A" : item.id === "mla" ? "M" : item.id === "chicago" ? "C" : item.id === "harvard" ? "H" : item.id === "vancouver" ? "V" : item.id === "ieee" ? "I" : item.id === "turabian" ? "T" : item.id === "ama" ? "AM" : item.id === "cse" ? "CS" : item.id === "acs" ? "AC" : item.id === "oscola" ? "O" : item.id === "mhra" ? "MH" : item.id === "apsa" ? "AP" : item.id === "bluebook" ? "B" : item.id === "aglc" ? "AG" : "中"}
+                  </span>
                   <span className="style-copy"><strong>{item.name}</strong><small>{item.detail}</small></span>
                   <span className="style-radio"><span /></span>
                 </button>
@@ -362,6 +755,16 @@ function App() {
                     <Field label="DOI（选填）" value={form.doi} onChange={(value) => updateField("doi", value)} placeholder="10.xxxx/xxxxx" />
                     <Field label="链接（选填）" value={form.url} onChange={(value) => updateField("url", value)} placeholder="https://" />
                   </>}
+                  {form.type === "chapter" && <>
+                    <Field label="图书名称" value={form.containerTitle} onChange={(value) => updateField("containerTitle", value)} placeholder="收录章节的图书名称" />
+                    <Field label="编者" value={form.editor} onChange={(value) => updateField("editor", value)} placeholder="如：张三; 李四" />
+                    <Field label="出版社" value={form.publisher} onChange={(value) => updateField("publisher", value)} placeholder="出版社" />
+                    <Field label="出版地" value={form.city} onChange={(value) => updateField("city", value)} placeholder="出版地" />
+                    <Field label="版次" value={form.edition} onChange={(value) => updateField("edition", value)} placeholder="如：2" />
+                    <Field label="页码" value={form.pages} onChange={(value) => updateField("pages", value)} placeholder="如：120–128" />
+                    <Field label="DOI（选填）" value={form.doi} onChange={(value) => updateField("doi", value)} placeholder="10.xxxx/xxxxx" />
+                    <Field label="链接（选填）" value={form.url} onChange={(value) => updateField("url", value)} placeholder="https://" />
+                  </>}
                   {form.type === "website" && <>
                     <Field label="网站名称" value={form.publisher} onChange={(value) => updateField("publisher", value)} placeholder="网站或组织名称" />
                     <Field label="发布日期" value={form.month} onChange={(value) => updateField("month", value)} placeholder="月份 / 日期" />
@@ -369,6 +772,14 @@ function App() {
                       <Field label="网页链接" value={form.url} onChange={(value) => updateField("url", value)} placeholder="https://example.com/article" />
                     </div>
                     <Field label="访问日期（选填）" value={form.accessed} onChange={(value) => updateField("accessed", value)} placeholder="如：2025年3月8日" />
+                  </>}
+                  {(form.type === "newspaper" || form.type === "magazine") && <>
+                    <Field label={form.type === "newspaper" ? "报纸名称" : "杂志名称"} value={form.journal} onChange={(value) => updateField("journal", value)} placeholder="刊物名称" />
+                    <Field label="出版月份" value={form.month} onChange={(value) => updateField("month", value)} placeholder="如：3" />
+                    <Field label="出版日期" value={form.day} onChange={(value) => updateField("day", value)} placeholder="如：8" />
+                    <Field label="版次 / 页码" value={form.pages} onChange={(value) => updateField("pages", value)} placeholder="如：A4 或 12–16" />
+                    <Field label="期号（选填）" value={form.issue} onChange={(value) => updateField("issue", value)} placeholder="期号" />
+                    <Field label="链接（选填）" value={form.url} onChange={(value) => updateField("url", value)} placeholder="https://" />
                   </>}
                   {form.type === "thesis" && <>
                     <Field label="授予单位" value={form.institution} onChange={(value) => updateField("institution", value)} placeholder="大学或研究机构" />
@@ -384,6 +795,95 @@ function App() {
                     <div className="field-grid-full">
                       <Field label="DOI 或链接（选填）" value={form.doi || form.url} onChange={(value) => updateField(value.startsWith("http") ? "url" : "doi", value)} placeholder="10.xxxx/xxxxx 或 https://" />
                     </div>
+                  </>}
+                  {form.type === "report" && <>
+                    <Field label="机构" value={form.organization} onChange={(value) => updateField("organization", value)} placeholder="发布机构" />
+                    <Field label="报告编号" value={form.reportNumber} onChange={(value) => updateField("reportNumber", value)} placeholder="如：No. 24-18" />
+                    <Field label="出版地" value={form.city} onChange={(value) => updateField("city", value)} placeholder="出版地" />
+                    <Field label="页码（选填）" value={form.pages} onChange={(value) => updateField("pages", value)} placeholder="页码" />
+                    <Field label="链接（选填）" value={form.url} onChange={(value) => updateField("url", value)} placeholder="https://" />
+                  </>}
+                  {form.type === "standard" && <>
+                    <Field label="标准编号" value={form.standardNumber} onChange={(value) => updateField("standardNumber", value)} placeholder="如：GB/T 7714—2015" />
+                    <Field label="发布机构" value={form.organization} onChange={(value) => updateField("organization", value)} placeholder="标准发布机构" />
+                    <Field label="出版地" value={form.city} onChange={(value) => updateField("city", value)} placeholder="出版地" />
+                    <Field label="链接（选填）" value={form.url} onChange={(value) => updateField("url", value)} placeholder="https://" />
+                  </>}
+                  {form.type === "patent" && <>
+                    <Field label="专利号" value={form.patentNumber} onChange={(value) => updateField("patentNumber", value)} placeholder="如：US 10,123,456 B2" />
+                    <Field label="国家 / 地区" value={form.country} onChange={(value) => updateField("country", value)} placeholder="如：美国" />
+                    <Field label="专利权人 / 机构" value={form.organization} onChange={(value) => updateField("organization", value)} placeholder="机构名称" />
+                    <Field label="链接（选填）" value={form.url} onChange={(value) => updateField("url", value)} placeholder="https://" />
+                  </>}
+                  {form.type === "dataset" && <>
+                    <Field label="发布机构" value={form.publisher} onChange={(value) => updateField("publisher", value)} placeholder="机构或平台名称" />
+                    <Field label="版本" value={form.version} onChange={(value) => updateField("version", value)} placeholder="如：v2.1" />
+                    <Field label="DOI（选填）" value={form.doi} onChange={(value) => updateField("doi", value)} placeholder="10.xxxx/xxxxx" />
+                    <Field label="链接（选填）" value={form.url} onChange={(value) => updateField("url", value)} placeholder="https://" />
+                    <Field label="访问日期（选填）" value={form.accessed} onChange={(value) => updateField("accessed", value)} placeholder="如：2025年3月8日" />
+                  </>}
+                  {form.type === "software" && <>
+                    <Field label="开发机构 / 出版商" value={form.publisher} onChange={(value) => updateField("publisher", value)} placeholder="机构名称" />
+                    <Field label="版本" value={form.version} onChange={(value) => updateField("version", value)} placeholder="如：4.3.0" />
+                    <Field label="软件平台" value={form.medium} onChange={(value) => updateField("medium", value)} placeholder="如：Windows / macOS" />
+                    <Field label="链接（选填）" value={form.url} onChange={(value) => updateField("url", value)} placeholder="https://" />
+                  </>}
+                  {form.type === "encyclopedia" && <>
+                    <Field label="辞书 / 手册名称" value={form.containerTitle} onChange={(value) => updateField("containerTitle", value)} placeholder="收录条目的辞书名称" />
+                    <Field label="编者 / 出版者" value={form.editor} onChange={(value) => updateField("editor", value)} placeholder="编者或出版者" />
+                    <Field label="版次" value={form.edition} onChange={(value) => updateField("edition", value)} placeholder="如：第 3 版" />
+                    <Field label="页码 / 条目" value={form.pages} onChange={(value) => updateField("pages", value)} placeholder="页码或条目名称" />
+                    <Field label="出版地" value={form.city} onChange={(value) => updateField("city", value)} placeholder="出版地" />
+                    <Field label="链接（选填）" value={form.url} onChange={(value) => updateField("url", value)} placeholder="https://" />
+                  </>}
+                  {form.type === "audiovisual" && <>
+                    <Field label="媒体形式" value={form.medium} onChange={(value) => updateField("medium", value)} placeholder="电影、播客、视频、音乐等" />
+                    <Field label="制作 / 发布机构" value={form.organization} onChange={(value) => updateField("organization", value)} placeholder="机构名称" />
+                    <Field label="出版商" value={form.publisher} onChange={(value) => updateField("publisher", value)} placeholder="发行商" />
+                    <Field label="时长（选填）" value={form.pages} onChange={(value) => updateField("pages", value)} placeholder="如：90 分钟" />
+                    <Field label="链接（选填）" value={form.url} onChange={(value) => updateField("url", value)} placeholder="https://" />
+                  </>}
+                  {form.type === "manuscript" && <>
+                    <Field label="档案馆 / 收藏机构" value={form.archive} onChange={(value) => updateField("archive", value)} placeholder="档案馆名称" />
+                    <Field label="馆藏号 / 档案号" value={form.reportNumber} onChange={(value) => updateField("reportNumber", value)} placeholder="馆藏编号" />
+                    <Field label="收藏地" value={form.city} onChange={(value) => updateField("city", value)} placeholder="收藏地" />
+                    <Field label="手稿类型" value={form.medium} onChange={(value) => updateField("medium", value)} placeholder="信件、日记、档案等" />
+                    <Field label="链接（选填）" value={form.url} onChange={(value) => updateField("url", value)} placeholder="https://" />
+                  </>}
+                  {(form.type === "blog" || form.type === "social" || form.type === "press" || form.type === "interview" || form.type === "lecture") && <>
+                    <Field label="发布平台 / 机构" value={form.publisher} onChange={(value) => updateField("publisher", value)} placeholder="平台、机构或主持人" />
+                    <Field label="发布日期" value={form.month} onChange={(value) => updateField("month", value)} placeholder="月份或完整日期" />
+                    <Field label="发布地点（选填）" value={form.city} onChange={(value) => updateField("city", value)} placeholder="发布地点" />
+                    <Field label="链接" value={form.url} onChange={(value) => updateField("url", value)} placeholder="https://" />
+                    <Field label="访问日期（选填）" value={form.accessed} onChange={(value) => updateField("accessed", value)} placeholder="如：2025年3月8日" />
+                  </>}
+                  {(form.type === "map" || form.type === "artwork" || form.type === "image") && <>
+                    <Field label="制作 / 出版机构" value={form.organization} onChange={(value) => updateField("organization", value)} placeholder="机构、博物馆或摄影者" />
+                    <Field label="出版地 / 收藏地" value={form.city} onChange={(value) => updateField("city", value)} placeholder="出版地或收藏地" />
+                    <Field label="媒介形式" value={form.medium} onChange={(value) => updateField("medium", value)} placeholder="如：油画、照片、地图、数字图像" />
+                    <Field label="馆藏单位（选填）" value={form.archive} onChange={(value) => updateField("archive", value)} placeholder="博物馆或档案馆" />
+                    <Field label="链接（选填）" value={form.url} onChange={(value) => updateField("url", value)} placeholder="https://" />
+                  </>}
+                  {form.type === "email" && <>
+                    <Field label="通信对象 / 收件人" value={form.communicator} onChange={(value) => updateField("communicator", value)} placeholder="收件人姓名" />
+                    <Field label="通信方式" value={form.medium} onChange={(value) => updateField("medium", value)} placeholder="电子邮件" />
+                    <Field label="通讯日期" value={form.month} onChange={(value) => updateField("month", value)} placeholder="完整日期" />
+                    <Field label="机构 / 所属单位（选填）" value={form.organization} onChange={(value) => updateField("organization", value)} placeholder="机构名称" />
+                  </>}
+                  {(form.type === "legal" || form.type === "legislation") && <>
+                    <Field label={form.type === "legal" ? "判例名称" : "法规名称"} value={form.caseName} onChange={(value) => updateField("caseName", value)} placeholder="名称或案名" />
+                    <Field label="法院 / 发布机关" value={form.court} onChange={(value) => updateField("court", value)} placeholder="法院、机关或机构" />
+                    <Field label="案号 / 法规编号" value={form.caseNumber} onChange={(value) => updateField("caseNumber", value)} placeholder="案号或编号" />
+                    <Field label="管辖区" value={form.jurisdiction} onChange={(value) => updateField("jurisdiction", value)} placeholder="国家、州或地区" />
+                    <Field label="卷号 / 页码（选填）" value={form.pages} onChange={(value) => updateField("pages", value)} placeholder="卷号或页码" />
+                    <Field label="链接（选填）" value={form.url} onChange={(value) => updateField("url", value)} placeholder="https://" />
+                  </>}
+                  {form.type === "government" && <>
+                    <Field label="政府机构" value={form.organization} onChange={(value) => updateField("organization", value)} placeholder="机构名称" />
+                    <Field label="文件编号" value={form.reportNumber} onChange={(value) => updateField("reportNumber", value)} placeholder="编号或序号" />
+                    <Field label="出版地" value={form.city} onChange={(value) => updateField("city", value)} placeholder="出版地" />
+                    <Field label="页码（选填）" value={form.pages} onChange={(value) => updateField("pages", value)} placeholder="页码" />
+                    <Field label="链接（选填）" value={form.url} onChange={(value) => updateField("url", value)} placeholder="https://" />
                   </>}
                 </div>
 

@@ -168,6 +168,7 @@ h1 { margin: 13px 0 7px; color: #25302d; font-size: clamp(24px, 2.5vw, 31px); fo
   .main-content { margin-left: 205px; }
   .page-content { padding-right: 27px; padding-left: 27px; }
   .topbar { padding-right: 27px; padding-left: 27px; }
+  .style-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .workspace-grid { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: 12px; }
   .editor-panel, .bibliography-panel { padding-right: 15px; padding-left: 15px; }
   .style-card { gap: 7px; padding: 9px 8px; }
