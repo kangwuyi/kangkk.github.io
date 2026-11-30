@@ -24,7 +24,10 @@ button { color: inherit; }
 
 .app-shell { min-height: 100vh; }
 .main-content { min-height: 100vh; }
-.topbar { display: flex; height: 64px; align-items: center; justify-content: flex-end; padding: 0 46px; border-bottom: 1px solid #eceff0; background: rgba(255,255,255,.82); }
+.topbar { display: flex; height: 64px; align-items: center; justify-content: space-between; padding: 0 46px; border-bottom: 1px solid #eceff0; background: rgba(255,255,255,.82); }
+.topbar-title { display: flex; min-width: 0; flex-direction: column; gap: 2px; }
+.topbar-title strong { color: #555f63; font-size: 11px; font-weight: 600; }
+.topbar-title span { color: #9da5a8; font-size: 9px; }
 .topbar-right { display: flex; align-items: center; gap: 16px; }
 .local-badge { display: flex; align-items: center; gap: 7px; color: #728078; font-size: 10px; }
 .status-dot, .footer-dot { width: 6px; height: 6px; border-radius: 50%; background: #80ae91; }
@@ -173,7 +176,8 @@ h1 { margin: 13px 0 7px; color: #25302d; font-size: clamp(24px, 2.5vw, 31px); fo
 }
 
 @media (max-width: 800px) {
-  .topbar { height: 50px; padding: 0 19px; }
+  .topbar { height: auto; min-height: 50px; padding: 8px 19px; }
+  .topbar-title strong { font-size: 10px; }
   .page-content { padding: 29px 19px 20px; }
   .heading-decoration { right: 0; opacity: .6; }
   .workspace-grid { grid-template-columns: 1fr; }
@@ -188,7 +192,7 @@ h1 { margin: 13px 0 7px; color: #25302d; font-size: clamp(24px, 2.5vw, 31px); fo
 @media (max-width: 520px) {
   body { min-width: 360px; }
   .page-content { padding: 24px 13px 16px; }
-  .topbar { padding: 0 13px; }
+  .topbar { padding: 8px 13px; }
   .topbar-right { gap: 9px; }
   .heading-decoration { top: -15px; right: -24px; transform: scale(.8); transform-origin: top right; opacity: .45; }
   h1 { max-width: 320px; font-size: 24px; }

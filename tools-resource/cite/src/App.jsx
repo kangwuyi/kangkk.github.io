@@ -1663,6 +1663,10 @@ function App() {
     <div className="app-shell">
       <main className="main-content">
         <header className="topbar">
+          <div className="topbar-title">
+            <strong>AI 助手 · Copilot SDK in VS Code</strong>
+            <span>模型版本：当前会话未提供</span>
+          </div>
           <div className="topbar-right">
             <span className="local-badge"><span className="status-dot" />本地工作区</span>
             <span className="avatar">引</span>
