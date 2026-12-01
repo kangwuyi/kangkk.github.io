@@ -177,26 +177,18 @@ function App() {
   const [zoom, setZoom] = useState(1);
 
   const selectedLocation = locations.find((location) => location.id === selectedId);
-  const countriesCount = new Set(locations.map((location) => location.country).filter(Boolean)).size;
+
+  function handleWheel(event) {
+    event.preventDefault();
+    const direction = event.deltaY < 0 ? 0.2 : -0.2;
+    setZoom((current) => Math.min(2.2, Math.max(0.8, current + direction)));
+  }
 
   return (
     <main className="app-shell">
       <section className="workspace">
         <section className="map-panel" aria-label="世界足迹地图">
-          <div className="map-toolbar">
-            <div className="map-caption">
-              <span className="map-live-dot" />
-              <span>我的世界地图</span>
-              <span className="caption-divider">/</span>
-              <span className="caption-muted">WORLD VIEW</span>
-            </div>
-            <div className="map-summary" aria-label="旅行统计">
-              <span><strong>{locations.length}</strong><small>足迹地点</small></span>
-              <span><strong>{countriesCount}</strong><small>探索国家</small></span>
-            </div>
-          </div>
-
-          <div className="map-canvas">
+          <div className="map-canvas" onWheel={handleWheel}>
             <FootprintMap
               locations={locations}
               selectedId={selectedId}
@@ -232,11 +224,6 @@ function App() {
             )}
             <div className="map-scale"><span /> EQUATORIAL SCALE</div>
           </div>
-
-          <footer className="map-footer">
-            <span>THE WORLD IS YOURS TO WANDER</span>
-            <span><Icon name="globe" size={14} /> {new Date().getFullYear()} · 始于一次出发</span>
-          </footer>
         </section>
       </section>
 
