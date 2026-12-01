@@ -93,5 +93,6 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .country-shapes path { opacity: 1; animation: none; }
   .map-marker { opacity: 1; }
+  .marker-pulse, .map-marker .marker-core { animation: none; }
   .marker-core, .map-marker.is-selected .marker-core, .map-marker:hover .marker-core { animation: none; filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 3px #ffffffcc); }
 }

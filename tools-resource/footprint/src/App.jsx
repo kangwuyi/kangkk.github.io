@@ -99,6 +99,7 @@ function FootprintMap({ locations, selectedId, zoom, onSelect }) {
     <svg
       className="world-map"
       viewBox={`${viewX} ${viewY} ${viewWidth} ${viewHeight}`}
+      preserveAspectRatio="none"
       role="img"
       aria-label="世界足迹地图"
     >
@@ -177,6 +178,22 @@ function App() {
   const [zoom, setZoom] = useState(1);
 
   const selectedLocation = locations.find((location) => location.id === selectedId);
+  let cardPosition = null;
+
+  if (selectedLocation) {
+    const { x, y } = mapPoint(selectedLocation.lat, selectedLocation.lng);
+    const viewWidth = 1000 / zoom;
+    const viewHeight = 500 / zoom;
+    const viewX = (1000 - viewWidth) / 2;
+    const viewY = (500 - viewHeight) / 2;
+    const cardLeft = ((x - viewX) / viewWidth) * 100;
+    const cardTop = ((y - viewY) / viewHeight) * 100;
+    cardPosition = {
+      left: `${Math.min(82, Math.max(2, cardLeft))}%`,
+      top: `${Math.min(82, Math.max(12, cardTop))}%`,
+      transform: cardLeft > 70 ? "translate(-268px, -50%)" : "translate(18px, -50%)",
+    };
+  }
 
   function handleWheel(event) {
     event.preventDefault();
@@ -201,7 +218,7 @@ function App() {
               <button aria-label="缩小地图" onClick={() => setZoom((current) => Math.max(0.8, current - 0.2))}>−</button>
             </div>
             {selectedLocation && (
-              <article className="map-card">
+              <article className="map-card" style={cardPosition}>
                 <button className="map-card-close" aria-label="关闭地点详情" onClick={() => setSelectedId(null)}>
                   <Icon name="close" size={15} />
                 </button>
