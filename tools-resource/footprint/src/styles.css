@@ -35,7 +35,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 
 .workspace { height: 100vh; min-height: 650px; }
 .map-panel { width: 100%; min-width: 0; min-height: 0; height: 100%; padding: 0; display: flex; flex-direction: column; justify-content: center; overflow: hidden; background: #f6f7f3; }
-.map-canvas { width: calc(100% - 34px); height: calc(100% - 28px); flex: 1 1 auto; min-height: 0; margin: 0; position: relative; overflow: hidden; background: #eaf1ed; border: 1px solid #e0e8e1; border-radius: 9px; box-shadow: 0 3px 10px #30443608; }
+.map-canvas { width: 100%; height: 100%; flex: 1 1 auto; min-height: 0; margin: 0; position: relative; overflow: hidden; background: #eaf1ed; border: 1px solid #e0e8e1; border-radius: 9px; box-shadow: 0 3px 10px #30443608; }
 .world-map { width: 100%; height: 100%; min-height: inherit; display: block; cursor: default; }
 .country-shapes path { stroke: #58665f; stroke-width: .8; stroke-linejoin: round; opacity: 0; animation: country-arrive .65s ease-out both; animation-delay: calc(var(--country-order) * 2ms); transition: filter .2s ease; }
 .country-shapes path:hover { filter: brightness(1.12) saturate(1.1); }
