@@ -46,6 +46,9 @@
     }
 
     .site-shell {
+      width: calc(100% - 40px);
+      max-width: 1120px;
+      margin: 0 auto;
       width: min(1120px, calc(100% - 40px));
       margin-inline: auto;
     }
@@ -79,13 +82,22 @@
 
     .hero-tudo,
     .hero-wiki {
+      cursor: -webkit-grab;
+      cursor: -moz-grab;
       cursor: grab;
+      -ms-touch-action: none;
       touch-action: none;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
       user-select: none;
+      -webkit-user-drag: none;
     }
 
     .hero-tudo:active,
     .hero-wiki:active {
+      cursor: -webkit-grabbing;
+      cursor: -moz-grabbing;
       cursor: grabbing;
     }
 
@@ -103,6 +115,7 @@
       border-right: 2px solid var(--coral);
       color: #455660;
       font-family: "KaiTi", "STKaiti", "Kaiti SC", serif;
+      font-size: 16px;
       font-size: clamp(14px, 1.8vw, 18px);
       font-style: italic;
       font-weight: 700;
@@ -138,6 +151,7 @@
     .brand-mark {
       display: grid;
       width: 42px;
+      height: 42px;
       aspect-ratio: 1;
       place-items: center;
       transform: rotate(-8deg);
@@ -201,6 +215,7 @@
 
     .hero-contact>li {
       justify-self: start;
+      width: auto;
       width: fit-content;
       max-width: 100%;
     }
@@ -239,6 +254,7 @@
     }
 
     .hero-contact-value {
+      word-wrap: break-word;
       overflow-wrap: anywhere;
       font-size: .9rem;
       font-weight: 700;
@@ -369,6 +385,7 @@
       color: #c95340;
       font-family: "KaiTi", "STKaiti", "Kaiti SC", serif;
       letter-spacing: .08em;
+      text-decoration: underline;
       text-decoration: underline wavy #ffd76f;
       text-decoration-thickness: 1px;
       text-underline-offset: 3px;
