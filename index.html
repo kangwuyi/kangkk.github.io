@@ -741,10 +741,19 @@
         const bounds = image.getBoundingClientRect();
         const offsetX = event.clientX - bounds.left;
         const offsetY = event.clientY - bounds.top;
+        const containingBlock = image.offsetParent;
+        if (!containingBlock) return;
 
-        image.style.position = 'fixed';
-        image.style.left = `${bounds.left}px`;
-        image.style.top = `${bounds.top}px`;
+        const getContainingBlockOffset = () => {
+          const parentBounds = containingBlock.getBoundingClientRect();
+          return {
+            left: parentBounds.left + containingBlock.clientLeft - containingBlock.scrollLeft,
+            top: parentBounds.top + containingBlock.clientTop - containingBlock.scrollTop,
+          };
+        };
+        const initialParentOffset = getContainingBlockOffset();
+        image.style.left = `${bounds.left - initialParentOffset.left}px`;
+        image.style.top = `${bounds.top - initialParentOffset.top}px`;
         image.style.right = 'auto';
         image.style.bottom = 'auto';
         image.setPointerCapture(event.pointerId);
@@ -754,8 +763,9 @@
           const maxTop = Math.max(0, window.innerHeight - bounds.height);
           const left = Math.min(maxLeft, Math.max(0, moveEvent.clientX - offsetX));
           const top = Math.min(maxTop, Math.max(0, moveEvent.clientY - offsetY));
-          image.style.left = `${left}px`;
-          image.style.top = `${top}px`;
+          const parentOffset = getContainingBlockOffset();
+          image.style.left = `${left - parentOffset.left}px`;
+          image.style.top = `${top - parentOffset.top}px`;
         };
 
         const stop = () => {
