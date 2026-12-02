@@ -77,6 +77,18 @@
       border-radius: 40% 60% 60% 40% / 60% 50% 70% 40%;
     }
 
+    .hero-tudo,
+    .hero-wiki {
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .hero-tudo:active,
+    .hero-wiki:active {
+      cursor: grabbing;
+    }
+
     .site-header>.brand {
       display: block;
       width: 36px;
@@ -550,7 +562,7 @@
       </svg>
       <blockquote class="profile-card-quote">我有一壶酒，足以慰风尘。尽倾江海里，赠饮天下人</blockquote>
       <img class="hero-wuyizhiyin" src="./seal-wuyizhiyin.png" />
-      <img class="hero-wiki" src="./wiki.png" />
+      <img class="hero-wiki" src="./wiki.png" draggable="false" />
     </header>
 
     <main id="main">
@@ -620,7 +632,7 @@
         </ul>
 
         <div class="hero-iframe-box">
-          <img class="hero-tudo" src="./tudou.jpg" />
+          <img class="hero-tudo" src="./tudou.jpg" draggable="false" />
           <iframe class="hero-iframe" src="./tools-resource/github-contribution/index.html" frameborder="0"></iframe>
         </div>
 
@@ -701,6 +713,46 @@
       </div>
     </footer>
   </div>
+  <script>
+    const draggableImages = document.querySelectorAll('.hero-tudo, .hero-wiki');
+
+    draggableImages.forEach((image) => {
+      image.addEventListener('pointerdown', (event) => {
+        if (event.button !== 0) return;
+
+        event.preventDefault();
+        const bounds = image.getBoundingClientRect();
+        const offsetX = event.clientX - bounds.left;
+        const offsetY = event.clientY - bounds.top;
+
+        image.style.position = 'fixed';
+        image.style.left = `${bounds.left}px`;
+        image.style.top = `${bounds.top}px`;
+        image.style.right = 'auto';
+        image.style.bottom = 'auto';
+        image.setPointerCapture(event.pointerId);
+
+        const move = (moveEvent) => {
+          const maxLeft = Math.max(0, window.innerWidth - bounds.width);
+          const maxTop = Math.max(0, window.innerHeight - bounds.height);
+          const left = Math.min(maxLeft, Math.max(0, moveEvent.clientX - offsetX));
+          const top = Math.min(maxTop, Math.max(0, moveEvent.clientY - offsetY));
+          image.style.left = `${left}px`;
+          image.style.top = `${top}px`;
+        };
+
+        const stop = () => {
+          image.removeEventListener('pointermove', move);
+          image.removeEventListener('pointerup', stop);
+          image.removeEventListener('pointercancel', stop);
+        };
+
+        image.addEventListener('pointermove', move);
+        image.addEventListener('pointerup', stop);
+        image.addEventListener('pointercancel', stop);
+      });
+    });
+  </script>
 </body>
 
 </html>
