@@ -1,12 +1,4 @@
-const media = [
-  {
-    src: "./share/2026/tudou.jpg",
-    name: "tudou.jpg",
-    folder: "2026",
-    type: "image",
-    year: "2026",
-  },
-];
+let media = [];
 
 const grid = document.querySelector("#media-grid");
 const searchInput = document.querySelector("#search-input");
@@ -20,6 +12,9 @@ const closeButton = dialog.querySelector(".dialog-close");
 const previousButton = dialog.querySelector(".dialog-prev");
 const nextButton = dialog.querySelector(".dialog-next");
 const toast = document.querySelector("#toast");
+const emptyTitle = emptyState.querySelector("h3");
+const emptyMessage = emptyState.querySelector("p");
+const retryButton = emptyState.querySelector("button");
 const MEDIA_BASE_URL = "https://365.kangwuyi.com/tools-resource/media-export/";
 
 let visibleMedia = media;
@@ -27,7 +22,9 @@ let activeIndex = 0;
 let toastTimer;
 
 function formatType(type) {
-  return type === "video" ? "VIDEO" : "IMAGE";
+  if (type === "video") return "VIDEO";
+  if (type === "image") return "IMAGE";
+  return "FILE";
 }
 
 function renderCard(item, index) {
@@ -42,16 +39,25 @@ function renderCard(item, index) {
   const preview = document.createElement("span");
   preview.className = "card-preview";
 
-  const image = document.createElement(item.type === "video" ? "video" : "img");
-  image.src = item.src;
-  image.alt = item.type === "image" ? item.name : "";
-  image.loading = "lazy";
-  if (item.type === "video") {
-    image.preload = "metadata";
-    image.muted = true;
-    image.playsInline = true;
+  if (item.type === "file") {
+    const fileIcon = document.createElement("span");
+    fileIcon.className = "file-preview-icon";
+    fileIcon.setAttribute("aria-hidden", "true");
+    fileIcon.innerHTML =
+      '<svg viewBox="0 0 24 24" fill="none"><path d="M6 3.5h8l4 4v13H6a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2Z"/><path d="M14 3.5v5h5M8 13h8M8 17h8"/></svg>';
+    preview.append(fileIcon);
+  } else {
+    const image = document.createElement(item.type === "video" ? "video" : "img");
+    image.src = item.src;
+    image.alt = item.type === "image" ? item.name : "";
+    image.loading = "lazy";
+    if (item.type === "video") {
+      image.preload = "metadata";
+      image.muted = true;
+      image.playsInline = true;
+    }
+    preview.append(image);
   }
-  preview.append(image);
 
   const type = document.createElement("span");
   type.className = "type-badge";
@@ -83,7 +89,8 @@ function renderCard(item, index) {
 }
 
 async function copyMediaAddress(item) {
-  const address = new URL(item.src.replace(/^\.\//, ""), MEDIA_BASE_URL).href;
+  const encodedPath = item.path.split("/").map(encodeURIComponent).join("/");
+  const address = new URL(encodedPath, MEDIA_BASE_URL).href;
   try {
     await navigator.clipboard.writeText(address);
     showToast(`已复制资源地址：${address}`);
@@ -108,7 +115,7 @@ function render() {
   const selectedYear = yearFilter.value;
 
   visibleMedia = media.filter((item) => {
-    const matchesQuery = `${item.name} ${item.folder}`
+    const matchesQuery = `${item.name} ${item.folder} ${item.path}`
       .toLocaleLowerCase()
       .includes(query);
     const matchesYear = selectedYear === "all" || item.year === selectedYear;
@@ -117,6 +124,9 @@ function render() {
 
   grid.replaceChildren(...visibleMedia.map(renderCard));
   emptyState.hidden = visibleMedia.length !== 0;
+  emptyTitle.textContent = "没有找到匹配的资源";
+  emptyMessage.textContent = "试试其他关键词，或切换年份筛选。";
+  retryButton.hidden = true;
   resultCount.textContent = `${visibleMedia.length} 个资源`;
 }
 
@@ -125,18 +135,26 @@ function openPreview(index) {
   const item = visibleMedia[activeIndex];
   dialogContent.replaceChildren();
 
-  const preview =
-    item.type === "video"
-      ? document.createElement("video")
-      : document.createElement("img");
-  preview.src = item.src;
-  preview.alt = item.type === "image" ? item.name : "";
-  if (item.type === "video") {
-    preview.controls = true;
-    preview.autoplay = true;
-    preview.playsInline = true;
+  if (item.type === "file") {
+    const filePreview = document.createElement("div");
+    filePreview.className = "dialog-file-preview";
+    filePreview.innerHTML =
+      '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3.5h8l4 4v13H6a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2Z"/><path d="M14 3.5v5h5M8 13h8M8 17h8"/></svg><span>此文件类型可下载</span>';
+    dialogContent.append(filePreview);
+  } else {
+    const preview =
+      item.type === "video"
+        ? document.createElement("video")
+        : document.createElement("img");
+    preview.src = item.src;
+    preview.alt = item.type === "image" ? item.name : "";
+    if (item.type === "video") {
+      preview.controls = true;
+      preview.autoplay = true;
+      preview.playsInline = true;
+    }
+    dialogContent.append(preview);
   }
-  dialogContent.append(preview);
 
   dialogCaption.replaceChildren();
   const info = document.createElement("div");
@@ -144,7 +162,7 @@ function openPreview(index) {
   const title = document.createElement("strong");
   title.textContent = item.name;
   const path = document.createElement("span");
-  path.textContent = `share/${item.folder}/${item.name}`;
+  path.textContent = `share/${item.path}`;
   info.append(title, path);
 
   const download = document.createElement("a");
@@ -168,12 +186,58 @@ function movePreview(direction) {
   openPreview(activeIndex);
 }
 
-const years = [...new Set(media.map((item) => item.year))].sort().reverse();
-for (const year of years) {
-  const option = document.createElement("option");
-  option.value = year;
-  option.textContent = year;
-  yearFilter.append(option);
+function populateYearFilter() {
+  yearFilter.replaceChildren(new Option("所有年份", "all"));
+  const years = [...new Set(media.map((item) => item.year))]
+    .filter((year) => year !== "其他")
+    .sort()
+    .reverse();
+  if (media.some((item) => item.year === "其他")) years.push("其他");
+  for (const year of years) {
+    yearFilter.append(new Option(year, year));
+  }
+}
+
+async function loadMedia() {
+  resultCount.textContent = "正在读取 share/ 资源…";
+  try {
+    const response = await fetch("./media-manifest.json", { cache: "no-store" });
+    if (!response.ok) {
+      throw new Error(`读取媒体资源清单失败：HTTP ${response.status}`);
+    }
+    const manifest = await response.json();
+    if (
+      !Array.isArray(manifest) ||
+      manifest.some(
+        (item) =>
+          typeof item.path !== "string" ||
+          typeof item.name !== "string" ||
+          typeof item.folder !== "string" ||
+          typeof item.year !== "string" ||
+          !["image", "video", "file"].includes(item.type),
+      )
+    ) {
+      throw new Error("媒体资源清单格式无效。");
+    }
+
+    media = manifest.map((item) => ({
+      ...item,
+      src: `./share/${item.path
+        .split("/")
+        .map(encodeURIComponent)
+        .join("/")}`,
+    }));
+    populateYearFilter();
+    render();
+  } catch (error) {
+    console.error("无法读取媒体资源清单。", error);
+    resultCount.textContent = "读取失败";
+    emptyTitle.textContent = "无法读取媒体资源";
+    emptyMessage.textContent = "请确认资源清单存在，然后重试。";
+    retryButton.hidden = false;
+    emptyState.hidden = false;
+    showToast("读取 share/ 资源失败。", true);
+  }
 }
 
 searchInput.addEventListener("input", render);
@@ -181,6 +245,7 @@ yearFilter.addEventListener("change", render);
 closeButton.addEventListener("click", () => dialog.close());
 previousButton.addEventListener("click", () => movePreview(-1));
 nextButton.addEventListener("click", () => movePreview(1));
+retryButton.addEventListener("click", loadMedia);
 
 dialog.addEventListener("click", (event) => {
   if (event.target === dialog) dialog.close();
@@ -196,4 +261,4 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "ArrowRight") movePreview(1);
 });
 
-render();
+loadMedia();
