@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Css画图三角形-3 · 源码与预览</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-width:320px;height:100vh;overflow:hidden;background:#11151e;color:#e5eaf2;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{scrollbar-width:thin;scrollbar-color:rgba(160,172,190,.4) transparent}*::-webkit-scrollbar{width:8px;height:8px}*::-webkit-scrollbar-track{background:transparent}*::-webkit-scrollbar-thumb{border:2px solid transparent;border-radius:999px;background:rgba(160,172,190,.38);background-clip:padding-box}*::-webkit-scrollbar-thumb:hover{background:rgba(180,193,211,.62);background-clip:padding-box}*::-webkit-scrollbar-corner{background:transparent}
+header{height:30px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid #29303d;background:#191f2a}
+.brand{font-size:14px;font-weight:750;letter-spacing:-.03em}.brand span{margin-right:6px;color:#8ce5b5;font-family:monospace}.title{max-width:60vw;overflow:hidden;color:#aab4c3;font-size:12px;text-overflow:ellipsis;white-space:nowrap}
+main{display:grid;height:calc(100vh - 30px);grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding-top:10px}
+.source,.preview{min-width:0;min-height:0;overflow:hidden;border:1px solid #2b3240;border-radius:0;background:#151a24}
+.source{display:flex;flex-direction:column}.source-tabs{display:flex;flex:0 0 30px;align-items:stretch;gap:3px;padding:0 8px;border-bottom:1px solid #2a3140;background:#191f2a}
+.source-tab{position:relative;display:flex;align-items:center;padding:0 9px;border:0;background:transparent;color:#8995a8;cursor:pointer;font-family:inherit;font-size:10px}
+.source-tab:hover{color:#d7dce5}.source-tab.active{color:#e5eaf2}.source-tab.active:after{position:absolute;right:9px;bottom:-1px;left:9px;height:2px;border-radius:2px 2px 0 0;background:#77dda9;content:""}
+.source-panel{flex:1;min-width:0;min-height:0;overflow:auto}.source-panel[hidden]{display:none}
+pre{margin:0;padding:14px 16px;overflow:auto;color:#d4dce8;font:12px/1.65 "SFMono-Regular",Consolas,"Liberation Mono",monospace;white-space:pre}
+pre code.hljs{display:block;overflow-x:auto;padding:1em}code.hljs{padding:3px 5px}.hljs{color:#c9d1d9;background:#0d1117}.hljs-doctag,.hljs-keyword,.hljs-meta .hljs-keyword,.hljs-template-tag,.hljs-template-variable,.hljs-type,.hljs-variable.language_{color:#ff7b72}.hljs-title,.hljs-title.class_,.hljs-title.class_.inherited__,.hljs-title.function_{color:#d2a8ff}.hljs-attr,.hljs-attribute,.hljs-literal,.hljs-meta,.hljs-number,.hljs-operator,.hljs-selector-attr,.hljs-selector-class,.hljs-selector-id,.hljs-variable{color:#79c0ff}.hljs-meta .hljs-string,.hljs-regexp,.hljs-string{color:#a5d6ff}.hljs-built_in,.hljs-symbol{color:#ffa657}.hljs-code,.hljs-comment,.hljs-formula{color:#8b949e}.hljs-name,.hljs-quote,.hljs-selector-pseudo,.hljs-selector-tag{color:#7ee787}.hljs-subst{color:#c9d1d9}.hljs-section{color:#1f6feb;font-weight:700}.hljs-bullet{color:#f2cc60}.hljs-emphasis{color:#c9d1d9;font-style:italic}.hljs-strong{color:#c9d1d9;font-weight:700}.hljs-addition{color:#aff5b4;background-color:#033a16}.hljs-deletion{color:#ffdcd7;background-color:#67060c}
+.source-panel pre code.hljs{display:block;overflow:visible;padding:0;background:transparent}
+.preview{display:flex;flex-direction:column}.preview h2{display:flex;flex:0 0 30px;align-items:center;gap:6px;margin:0;padding:0 12px;border-bottom:1px solid #2a3140;color:#d7dce5;font-size:11px}.live{color:#8ddbb1;font:9px monospace;letter-spacing:.05em}
+iframe{display:block;width:100%;height:100%;min-height:0;flex:1;border:0;background:#fff}
+@media(max-width:700px){body{height:auto;min-height:100vh;overflow:auto}header{position:sticky;top:0;z-index:1}.title{max-width:55%}main{height:auto;min-height:calc(100vh - 30px);grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(280px,48vh) minmax(360px,1fr)}.source{max-height:48vh}}
+</style>
+</head>
+<body>
+<header><div class="brand"><span>&lt;/&gt;</span>jsbin</div><div class="title">Css画图三角形-3</div></header>
+<main>
+  <div class="source" aria-label="只读源代码"><div class="source-tabs" role="tablist" aria-label="源码语言">
+      <button class="source-tab active" id="source-tab-html" role="tab" aria-selected="true" aria-controls="source-html" data-source-tab="html" type="button">
+        HTML
+      </button>
+      <button class="source-tab" id="source-tab-css" role="tab" aria-selected="false" aria-controls="source-css" data-source-tab="css" type="button">
+        CSS
+      </button>
+      <button class="source-tab" id="source-tab-js" role="tab" aria-selected="false" aria-controls="source-js" data-source-tab="js" type="button">
+        JavaScript
+      </button></div>
+      <section class="source-panel" id="source-html" role="tabpanel" aria-labelledby="source-tab-html">
+        <pre><code class="hljs language-html"><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;item&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></code></pre>
+      </section>
+      <section class="source-panel" id="source-css" role="tabpanel" aria-labelledby="source-tab-css" hidden>
+        <pre><code class="hljs language-css"><span class="hljs-selector-class">.item</span>{
+  <span class="hljs-attribute">width</span>: <span class="hljs-number">0</span>;
+  <span class="hljs-attribute">height</span>: <span class="hljs-number">0</span>;
+  <span class="hljs-attribute">border</span>: <span class="hljs-number">40px</span>;
+  <span class="hljs-attribute">border-style</span>: solid;
+  <span class="hljs-attribute">border-color</span>: red transparent transparent transparent
+}</code></pre>
+      </section>
+      <section class="source-panel" id="source-js" role="tabpanel" aria-labelledby="source-tab-js" hidden>
+        <pre><code class="hljs language-javascript"></code></pre>
+      </section></div>
+  <section class="preview" aria-label="代码运行预览"><h2>运行预览 <span class="live">LIVE</span></h2><iframe title="代码运行预览" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe></section>
+</main>
+<script>
+document.querySelector("iframe").srcdoc = "\u003c!doctype html\u003e\n\u003chtml lang=\"zh-CN\"\u003e\n\u003chead\u003e\n\u003cmeta charset=\"UTF-8\"\u003e\n\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\"\u003e\n\u003ctitle\u003eCss画图三角形-3\u003c/title\u003e\n\u003cstyle\u003e.item{\n  width: 0;\n  height: 0;\n  border: 40px;\n  border-style: solid;\n  border-color: red transparent transparent transparent\n}\n*{scrollbar-width:thin;scrollbar-color:rgba(100,116,139,.4) transparent}\n*::-webkit-scrollbar{width:8px;height:8px}\n*::-webkit-scrollbar-track{background:transparent}\n*::-webkit-scrollbar-thumb{border:2px solid transparent;border-radius:999px;background:rgba(100,116,139,.38);background-clip:padding-box}\n*::-webkit-scrollbar-thumb:hover{background:rgba(71,85,105,.62);background-clip:padding-box}\n*::-webkit-scrollbar-corner{background:transparent}\u003c/style\u003e\n\u003c/head\u003e\n\u003cbody\u003e\n\u003cdiv class=\"item\"\u003e\u003c/div\u003e\n\n\u003cscript\u003e\u003c/script\u003e\n\u003c/body\u003e\n\u003c/html\u003e";
+document.querySelectorAll("[data-source-tab]").forEach((tab) => tab.addEventListener("click", () => {
+  document.querySelectorAll("[data-source-tab]").forEach((item) => {
+    const selected = item === tab;
+    item.classList.toggle("active", selected);
+    item.setAttribute("aria-selected", String(selected));
+  });
+  document.querySelectorAll(".source-panel").forEach((panel) => {
+    panel.hidden = panel.id !== tab.getAttribute("aria-controls");
+  });
+}));
+</script>
+</body>
+</html>
