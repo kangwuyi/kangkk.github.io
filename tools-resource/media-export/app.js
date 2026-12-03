@@ -89,8 +89,7 @@ function renderCard(item, index) {
 }
 
 async function copyMediaAddress(item) {
-  const encodedPath = item.path.split("/").map(encodeURIComponent).join("/");
-  const address = new URL(encodedPath, MEDIA_BASE_URL).href;
+  const address = `${MEDIA_BASE_URL}${item.path}`;
   try {
     await navigator.clipboard.writeText(address);
     showToast(`已复制资源地址：${address}`);
