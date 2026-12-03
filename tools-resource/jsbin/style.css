@@ -77,6 +77,8 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px
 .icon-button:hover { background: #293141; color: #dce5f0; }
 #download-button { width: auto; padding: 0 9px; font-size: 11px; }
 #download-button svg { width: 14px; height: 14px; }
+#showcase-download-button { width: auto; padding: 0 9px; font-size: 11px; }
+#showcase-download-button svg { width: 14px; height: 14px; }
 
 .editor-toolbar { flex-basis: 48px; padding: 0 14px; }
 .editor-tabs { display: flex; height: 100%; align-items: stretch; gap: 4px; }
@@ -147,7 +149,12 @@ kbd { padding: 2px 4px; border: 1px solid #343c4b; border-radius: 4px; backgroun
   .button { padding: 0 8px; font-size: 11px; }
   .topbar-actions { gap: 3px; }
   .filebar { padding: 0 10px; }
-  #title-input { width: 120px; }
+  .file-title { gap: 6px; }
+  .file-actions { gap: 2px; }
+  #title-input { width: 80px; }
+  #download-button { width: 31px; padding: 0; }
+  #download-button span { display: none; }
+  #showcase-download-button { gap: 4px; padding: 0 6px; font-size: 10px; }
   .save-state { display: none; }
   .editor-toolbar { padding: 0 6px; }
   .editor-tab { gap: 5px; padding: 0 6px; font-size: 10px; }

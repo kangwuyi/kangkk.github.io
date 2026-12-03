@@ -171,6 +171,75 @@ ${data.html}
 </html>`;
   }
 
+  function createShowcaseDocument(data) {
+    const sections = [
+      ["HTML", "html", data.html],
+      ["CSS", "css", data.css],
+      ["JavaScript", "js", data.js],
+    ];
+    const sourceTabs = sections.map(([label, language], index) => `
+      <button class="source-tab${index === 0 ? " active" : ""}" id="source-tab-${language}" role="tab" aria-selected="${index === 0}" aria-controls="source-${language}" data-source-tab="${language}" type="button">
+        <span class="language-mark ${language}">${label === "HTML" ? "&lt;/&gt;" : label === "CSS" ? "#" : "JS"}</span>${label}
+      </button>`).join("");
+    const sourcePanels = sections.map(([label, language, code], index) => `
+      <section class="source-panel" id="source-${language}" role="tabpanel" aria-labelledby="source-tab-${language}"${index === 0 ? "" : " hidden"}>
+        <pre><code>${escapeHtml(code || "")}</code></pre>
+      </section>`).join("");
+    const previewDocument = JSON.stringify(createPreviewDocument(data)).replace(/[<>&\u2028\u2029]/g, (character) => ({
+      "<": "\\u003c",
+      ">": "\\u003e",
+      "&": "\\u0026",
+      "\u2028": "\\u2028",
+      "\u2029": "\\u2029",
+    })[character]);
+
+    return `<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${escapeHtml(data.title)} · 源码与预览</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-width:320px;height:100vh;overflow:hidden;background:#11151e;color:#e5eaf2;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{scrollbar-width:thin;scrollbar-color:rgba(160,172,190,.4) transparent}*::-webkit-scrollbar{width:8px;height:8px}*::-webkit-scrollbar-track{background:transparent}*::-webkit-scrollbar-thumb{border:2px solid transparent;border-radius:999px;background:rgba(160,172,190,.38);background-clip:padding-box}*::-webkit-scrollbar-thumb:hover{background:rgba(180,193,211,.62);background-clip:padding-box}*::-webkit-scrollbar-corner{background:transparent}
+header{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;border-bottom:1px solid #29303d;background:#191f2a}
+.brand{font-weight:750;letter-spacing:-.03em}.brand span{margin-right:9px;color:#8ce5b5;font-family:monospace}.title{overflow:hidden;color:#aab4c3;font-size:13px;text-overflow:ellipsis;white-space:nowrap}
+main{display:grid;height:calc(100vh - 58px);grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;padding:14px}
+.source,.preview{min-width:0;min-height:0;overflow:hidden;border:1px solid #2b3240;border-radius:9px;background:#151a24}
+.source{display:flex;flex-direction:column}.source-tabs{display:flex;flex:0 0 47px;align-items:stretch;gap:3px;padding:0 10px;border-bottom:1px solid #2a3140;background:#191f2a}
+.source-tab{position:relative;display:flex;align-items:center;gap:7px;padding:0 11px;border:0;background:transparent;color:#8995a8;cursor:pointer;font-family:inherit;font-size:11px}
+.source-tab:hover{color:#d7dce5}.source-tab.active{color:#e5eaf2}.source-tab.active:after{position:absolute;right:9px;bottom:-1px;left:9px;height:2px;border-radius:2px 2px 0 0;background:#77dda9;content:""}
+.source-panel{flex:1;min-width:0;min-height:0;overflow:auto}.source-panel[hidden]{display:none}
+.language-mark{display:grid;width:22px;height:22px;place-items:center;border-radius:5px;background:#293344;color:#9eb0ca;font:11px monospace}.language-mark.html{background:#512e29;color:#f09171}.language-mark.css{background:#283b5a;color:#8bb8ff}.language-mark.js{background:#514523;color:#f1d46b}
+pre{margin:0;padding:14px 16px;overflow:auto;color:#d4dce8;font:12px/1.65 "SFMono-Regular",Consolas,"Liberation Mono",monospace;white-space:pre}
+.preview{display:flex;flex-direction:column}.preview h2{display:flex;flex:0 0 43px;align-items:center;gap:8px;margin:0;padding:0 15px;border-bottom:1px solid #2a3140;color:#d7dce5;font-size:12px}.live{color:#8ddbb1;font:9px monospace;letter-spacing:.05em}
+iframe{display:block;width:100%;height:100%;min-height:0;flex:1;border:0;background:#fff}
+@media(max-width:700px){body{height:auto;min-height:100vh;overflow:auto}header{position:sticky;top:0;z-index:1}.title{max-width:55%}main{height:auto;min-height:calc(100vh - 58px);grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(280px,48vh) minmax(360px,1fr)}.source{max-height:48vh}}
+</style>
+</head>
+<body>
+<header><div class="brand"><span>&lt;/&gt;</span>jsbin</div><div class="title">${escapeHtml(data.title)}</div></header>
+<main>
+  <div class="source" aria-label="只读源代码"><div class="source-tabs" role="tablist" aria-label="源码语言">${sourceTabs}</div>${sourcePanels}</div>
+  <section class="preview" aria-label="代码运行预览"><h2>运行预览 <span class="live">LIVE</span></h2><iframe title="代码运行预览" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe></section>
+</main>
+<script>
+document.querySelector("iframe").srcdoc = ${previewDocument};
+document.querySelectorAll("[data-source-tab]").forEach((tab) => tab.addEventListener("click", () => {
+  document.querySelectorAll("[data-source-tab]").forEach((item) => {
+    const selected = item === tab;
+    item.classList.toggle("active", selected);
+    item.setAttribute("aria-selected", String(selected));
+  });
+  document.querySelectorAll(".source-panel").forEach((panel) => {
+    panel.hidden = panel.id !== tab.getAttribute("aria-controls");
+  });
+}));
+<\/script>
+</body>
+</html>`;
+  }
+
   function escapeHtml(value) {
     return value.replace(/[&<>"']/g, (character) => ({
       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
@@ -346,6 +415,11 @@ ${data.html}
     const data = getDocument();
     downloadFile(safeFilename(data.title, ".html"), createPreviewDocument(data), "text/html;charset=utf-8");
     showToast("独立预览页面已下载");
+  });
+  document.querySelector("#showcase-download-button").addEventListener("click", () => {
+    const data = getDocument();
+    downloadFile(safeFilename(data.title, "-展示页.html"), createShowcaseDocument(data), "text/html;charset=utf-8");
+    showToast("源码与预览展示页已下载");
   });
   document.querySelector("#new-button").addEventListener("click", () => {
     if (!window.confirm("新建实验？未保存的代码会被替换。")) return;
