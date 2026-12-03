@@ -1,0 +1,9 @@
+<includeonly><iframe
+src="<!--{$url|allowedprefixes:'https://'|escape:'html'}-->"
+width="<!--{$width|escape:'html'}-->"
+height="<!--{$height|escape:'html'}-->"
+title="<!--{$title|escape:'html'}-->"
+loading="lazy"
+referrerpolicy="strict-origin-when-cross-origin"
+allowfullscreen>
+</iframe></includeonly>

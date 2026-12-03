@@ -1,0 +1,28 @@
+<noinclude>
+== Remote iframe ==
+
+Embeds a remote page using the Widgets extension. Copy this page's source into
+<code>Template:Remote iframe</code> on your MediaWiki site, and create the
+companion <code>Widget:Remote iframe</code> page from
+<code>Widget:Remote iframe.wikitext</code>.
+
+Parameters:
+* <code>url</code> (required): HTTPS URL to embed.
+* <code>width</code> (optional): iframe width; defaults to <code>100%</code>.
+* <code>height</code> (optional): iframe height; defaults to <code>450</code>.
+* <code>title</code> (optional): accessible iframe title.
+
+Example:
+<pre>{{Remote iframe
+ |url=https://example.com/embed
+ |width=100%
+ |height=600
+ |title=Example content
+}}</pre>
+
+This template requires the Widgets extension to be installed and enabled.
+The widget only allows HTTPS URLs. The remote site must also permit being
+embedded by your wiki (for example, through its CSP <code>frame-ancestors</code>
+or compatible framing policy), and your wiki's CSP must allow its host in
+<code>frame-src</code>.
+</noinclude><includeonly>{{#widget:Remote iframe|url={{{url|}}}|width={{{width|100%}}}|height={{{height|450}}}|title={{{title|Embedded content}}}}}</includeonly>
