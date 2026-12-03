@@ -39,7 +39,7 @@ function showStatus(message, isError = false, retry = false) {
 
 function buildUrl(path) {
   const encodedPath = path.split("/").map(encodeURIComponent).join("/");
-  return `${ADDRESS_BASE}${encodedPath}`;
+  return `${ADDRESS_BASE}share/${encodedPath}`;
 }
 
 function showToast(message, isError = false) {
