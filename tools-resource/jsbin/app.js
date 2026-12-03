@@ -339,19 +339,6 @@ const count = ref(0);
     saveState.lastChild.textContent = state === "saving" ? "保存中" : state === "error" ? "保存失败" : "已保存";
   }
 
-  function encodeBase64Url(value) {
-    const bytes = new TextEncoder().encode(value);
-    let binary = "";
-    bytes.forEach((byte) => { binary += String.fromCharCode(byte); });
-    return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
-  }
-
-  function decodeBase64Url(value) {
-    const base64 = value.replace(/-/g, "+").replace(/_/g, "/");
-    const binary = atob(base64.padEnd(Math.ceil(base64.length / 4) * 4, "="));
-    return new TextDecoder().decode(Uint8Array.from(binary, (character) => character.charCodeAt(0)));
-  }
-
   function getHighlightLanguage(category, data) {
     if (category === "html") return templateHighlightLanguages[data?.templateLanguage || templateLanguage];
     if (category === "css") return cssHighlightLanguages[data?.cssLanguage || cssLanguage];
@@ -616,7 +603,7 @@ ${runtimeScripts}
     ];
     const sourceTabs = sections.map(([label, category], index) => `
       <button class="source-tab${index === 0 ? " active" : ""}" id="source-tab-${category}" role="tab" aria-selected="${index === 0}" aria-controls="source-${category}" data-source-tab="${category}" type="button">
-        <span class="language-mark ${category}">${category === "html" ? "&lt;/&gt;" : category === "css" ? "#" : "JS"}</span>${label}
+        ${label}
       </button>`).join("");
     const sourcePanels = sections.map(([label, category, code], index) => `
       <section class="source-panel" id="source-${category}" role="tabpanel" aria-labelledby="source-tab-${category}"${index === 0 ? "" : " hidden"}>
@@ -639,21 +626,20 @@ ${runtimeScripts}
 <style>
 *{box-sizing:border-box}body{margin:0;min-width:320px;height:100vh;overflow:hidden;background:#11151e;color:#e5eaf2;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 *{scrollbar-width:thin;scrollbar-color:rgba(160,172,190,.4) transparent}*::-webkit-scrollbar{width:8px;height:8px}*::-webkit-scrollbar-track{background:transparent}*::-webkit-scrollbar-thumb{border:2px solid transparent;border-radius:999px;background:rgba(160,172,190,.38);background-clip:padding-box}*::-webkit-scrollbar-thumb:hover{background:rgba(180,193,211,.62);background-clip:padding-box}*::-webkit-scrollbar-corner{background:transparent}
-header{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;border-bottom:1px solid #29303d;background:#191f2a}
-.brand{font-weight:750;letter-spacing:-.03em}.brand span{margin-right:9px;color:#8ce5b5;font-family:monospace}.title{overflow:hidden;color:#aab4c3;font-size:13px;text-overflow:ellipsis;white-space:nowrap}
-main{display:grid;height:calc(100vh - 58px);grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;padding:14px}
-.source,.preview{min-width:0;min-height:0;overflow:hidden;border:1px solid #2b3240;border-radius:9px;background:#151a24}
-.source{display:flex;flex-direction:column}.source-tabs{display:flex;flex:0 0 47px;align-items:stretch;gap:3px;padding:0 10px;border-bottom:1px solid #2a3140;background:#191f2a}
-.source-tab{position:relative;display:flex;align-items:center;gap:7px;padding:0 11px;border:0;background:transparent;color:#8995a8;cursor:pointer;font-family:inherit;font-size:11px}
+header{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid #29303d;background:#191f2a}
+.brand{font-size:14px;font-weight:750;letter-spacing:-.03em}.brand span{margin-right:6px;color:#8ce5b5;font-family:monospace}.title{max-width:60vw;overflow:hidden;color:#aab4c3;font-size:12px;text-overflow:ellipsis;white-space:nowrap}
+main{display:grid;height:calc(100vh - 44px);grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding-top:10px}
+.source,.preview{min-width:0;min-height:0;overflow:hidden;border:1px solid #2b3240;border-radius:0;background:#151a24}
+.source{display:flex;flex-direction:column}.source-tabs{display:flex;flex:0 0 36px;align-items:stretch;gap:3px;padding:0 8px;border-bottom:1px solid #2a3140;background:#191f2a}
+.source-tab{position:relative;display:flex;align-items:center;padding:0 9px;border:0;background:transparent;color:#8995a8;cursor:pointer;font-family:inherit;font-size:10px}
 .source-tab:hover{color:#d7dce5}.source-tab.active{color:#e5eaf2}.source-tab.active:after{position:absolute;right:9px;bottom:-1px;left:9px;height:2px;border-radius:2px 2px 0 0;background:#77dda9;content:""}
 .source-panel{flex:1;min-width:0;min-height:0;overflow:auto}.source-panel[hidden]{display:none}
-.language-mark{display:grid;width:22px;height:22px;place-items:center;border-radius:5px;background:#293344;color:#9eb0ca;font:11px monospace}.language-mark.html{background:#512e29;color:#f09171}.language-mark.css{background:#283b5a;color:#8bb8ff}.language-mark.js{background:#514523;color:#f1d46b}
 pre{margin:0;padding:14px 16px;overflow:auto;color:#d4dce8;font:12px/1.65 "SFMono-Regular",Consolas,"Liberation Mono",monospace;white-space:pre}
 ${standaloneHighlightTheme}
 .source-panel pre code.hljs{display:block;overflow:visible;padding:0;background:transparent}
-.preview{display:flex;flex-direction:column}.preview h2{display:flex;flex:0 0 43px;align-items:center;gap:8px;margin:0;padding:0 15px;border-bottom:1px solid #2a3140;color:#d7dce5;font-size:12px}.live{color:#8ddbb1;font:9px monospace;letter-spacing:.05em}
+.preview{display:flex;flex-direction:column}.preview h2{display:flex;flex:0 0 36px;align-items:center;gap:6px;margin:0;padding:0 12px;border-bottom:1px solid #2a3140;color:#d7dce5;font-size:11px}.live{color:#8ddbb1;font:9px monospace;letter-spacing:.05em}
 iframe{display:block;width:100%;height:100%;min-height:0;flex:1;border:0;background:#fff}
-@media(max-width:700px){body{height:auto;min-height:100vh;overflow:auto}header{position:sticky;top:0;z-index:1}.title{max-width:55%}main{height:auto;min-height:calc(100vh - 58px);grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(280px,48vh) minmax(360px,1fr)}.source{max-height:48vh}}
+@media(max-width:700px){body{height:auto;min-height:100vh;overflow:auto}header{position:sticky;top:0;z-index:1}.title{max-width:55%}main{height:auto;min-height:calc(100vh - 44px);grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(280px,48vh) minmax(360px,1fr)}.source{max-height:48vh}}
 </style>
 </head>
 <body>
@@ -822,41 +808,6 @@ document.querySelectorAll("[data-source-tab]").forEach((tab) => tab.addEventList
     }
   }
 
-  function loadShareFromHash() {
-    const match = window.location.hash.match(/^#share=(.+)$/);
-    if (!match) return false;
-    try {
-      applyDocument(JSON.parse(decodeBase64Url(match[1])));
-      showToast("已载入分享的实验");
-      return true;
-    } catch (error) {
-      showToast(`分享链接无效：${error.message}`, true);
-      return false;
-    }
-  }
-
-  function shareExperiment() {
-    try {
-      const url = new URL(window.location.href);
-      url.hash = `share=${encodeBase64Url(JSON.stringify(getDocument()))}`;
-      if (!navigator.clipboard || typeof navigator.clipboard.writeText !== "function") {
-        showShareDialog(url.href);
-        return;
-      }
-      navigator.clipboard.writeText(url.href).then(
-        () => showToast("分享链接已复制"),
-        () => showShareDialog(url.href),
-      );
-    } catch (error) {
-      showToast(`无法生成分享链接：${error.message}`, true);
-    }
-  }
-
-  function showShareDialog(url) {
-    const shareUrl = window.prompt("复制此链接以分享实验：", url);
-    if (shareUrl !== null) showToast("请复制对话框中的链接以分享");
-  }
-
   document.querySelectorAll(".editor-tab").forEach((tab) => {
     tab.addEventListener("click", () => {
       fields[activeLanguage] = editor.value;
@@ -984,7 +935,6 @@ document.querySelectorAll("[data-source-tab]").forEach((tab) => tab.addEventList
   document.querySelector("#save-button").addEventListener("click", saveMarkdown);
   document.querySelector("#open-button").addEventListener("click", () => fileInput.click());
   fileInput.addEventListener("change", () => openMarkdownFile(fileInput.files[0]));
-  document.querySelector("#share-button").addEventListener("click", shareExperiment);
   document.querySelector("#download-button").addEventListener("click", async () => {
     const data = getDocument();
     try {
@@ -1049,6 +999,6 @@ document.querySelectorAll("[data-source-tab]").forEach((tab) => tab.addEventList
   } catch (error) {
     showToast(`读取本地草稿失败：${error.message}`, true);
   }
-  if (!loadShareFromHash() && !restored) applyDocument({ title: "我的第一个实验", ...fields });
+  if (!restored) applyDocument({ title: "我的第一个实验", ...fields });
   runPreview();
 })();

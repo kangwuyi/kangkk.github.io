@@ -35,10 +35,9 @@
   ```
   ````
 
-- “分享”会把代码嵌入链接的 URL 片段并复制到剪贴板；链接接收者可在相同页面打开实验。
-- “导出预览”会生成一个独立的 HTML 页面，可离线打开或部署分享。
+- “导出预览”会生成一个独立的 HTML 页面，可离线打开或部署。
 - “导出展示页”会生成一个独立的双栏 HTML 页面：左侧通过横向标签切换只读的 HTML、CSS、JavaScript 源码，右侧运行预览。源码会按 HTML 文本转义后展示，执行区与源码展示区相互隔离。
-- Markdown frontmatter 中的 `template`、`script` 和 `style` 字段保存 HTML 模板、JavaScript 编译模式和 CSS 预处理器；旧 Markdown 和旧分享链接缺少这些字段时按 HTML/JavaScript/CSS 处理。之前版本中保存的 Vue、Vue SFC、React HTML 模式会迁移到新的 JavaScript 选项。
+- Markdown frontmatter 中的 `template`、`script` 和 `style` 字段保存 HTML 模板、JavaScript 编译模式和 CSS 预处理器；旧 Markdown 缺少这些字段时按 HTML/JavaScript/CSS 处理。之前版本中保存的 Vue、Vue SFC、React HTML 模式会迁移到新的 JavaScript 选项。
 
 ## 本地编译器资源
 
@@ -46,4 +45,4 @@
 
 若修改 `package.json` 中的依赖版本，可运行 `npm install` 后执行 `npm run build:vendors` 重新生成 `vendor/` 中的本地资源与许可证清单。第三方依赖的版本及许可证信息见 [`vendor/THIRD-PARTY-NOTICES.md`](./vendor/THIRD-PARTY-NOTICES.md)。
 
-浏览器出于安全限制无法静默写入任意目录。支持文件系统访问 API 的浏览器可选择保存位置；其他浏览器会下载 `.md` 文件。分享链接内含完整代码，较大的实验可能产生较长链接。
+浏览器出于安全限制无法静默写入任意目录。支持文件系统访问 API 的浏览器可选择保存位置；其他浏览器会下载 `.md` 文件。

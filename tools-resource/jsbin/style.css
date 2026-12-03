@@ -56,8 +56,6 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px
 .button { display: inline-flex; height: 34px; align-items: center; justify-content: center; gap: 7px; padding: 0 11px; border: 1px solid transparent; border-radius: 7px; background: transparent; color: #adb7c7; cursor: pointer; font-size: 12px; font-weight: 600; transition: background .16s, color .16s, border-color .16s; }
 .button:hover { background: #262d3b; color: #f0f3f8; }
 .button svg, .icon-button svg, .run-button svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.6; }
-.button-share { padding: 0 14px; border-color: #375d50; background: #24463a; color: #9ce8bf; }
-.button-share:hover { border-color: #4a8069; background: #2b5746; color: #c1f5d6; }
 
 .workspace { display: flex; flex: 1; min-height: 0; gap: 16px; padding: 18px 22px 15px; }
 .workbench, .preview-panel { display: flex; min-width: 0; flex-direction: column; overflow: hidden; border: 1px solid #2b3240; border-radius: 11px; background: #151a24; box-shadow: 0 12px 35px #05070b26; }
