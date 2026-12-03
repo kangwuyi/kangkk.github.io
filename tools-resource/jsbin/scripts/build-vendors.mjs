@@ -14,6 +14,7 @@ for (const [source, target] of [
   ["vue/dist/vue.global.prod.js", "vue.global.prod.js"],
   ["react/umd/react.production.min.js", "react.production.min.js"],
   ["react-dom/umd/react-dom.production.min.js", "react-dom.production.min.js"],
+  ["jszip/dist/jszip.min.js", "jszip.min.js"],
   ["@babel/standalone/babel.min.js", "babel.min.js"],
   ["less/dist/less.min.js", "less.min.js"],
   ["sass.js/dist/sass.sync.js", "sass.sync.js"],
@@ -27,6 +28,7 @@ for (const [source, target] of [
   ["svelte/LICENSE.md", "svelte-MIT.txt"],
   ["react/LICENSE", "react-MIT.txt"],
   ["react-dom/LICENSE", "react-dom-MIT.txt"],
+  ["jszip/LICENSE.markdown", "jszip-MIT.txt"],
   ["@babel/standalone/LICENSE", "babel-MIT.txt"],
   ["sass.js/LICENSE", "sass-js-MIT.txt"],
 ]) {
@@ -64,6 +66,7 @@ const bundledPackages = [
   ["less", "Apache-2.0", "https://www.apache.org/licenses/LICENSE-2.0"],
   ["react", "MIT", "licenses/react-MIT.txt"],
   ["react-dom", "MIT", "licenses/react-dom-MIT.txt"],
+  ["jszip", "MIT", "licenses/jszip-MIT.txt"],
   ["sass.js", "MIT", "licenses/sass-js-MIT.txt"],
   ["svelte", "MIT", "licenses/svelte-MIT.txt"],
   ["vue", "MIT", "licenses/vue-MIT.txt"],

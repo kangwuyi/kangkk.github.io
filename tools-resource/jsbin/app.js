@@ -807,6 +807,30 @@ document.querySelectorAll("[data-source-tab]").forEach((tab) => tab.addEventList
     }
   }
 
+  async function saveAll() {
+    const data = getDocument();
+    try {
+      await loadVendorScript("jszip.min.js", "JSZip");
+      const compiled = await compileDocument(data);
+      const folderName = safeFilename(data.title, "");
+      const archive = new window.JSZip();
+      const folder = archive.folder(folderName);
+      if (!folder) throw new Error("无法创建实验文件夹。");
+      folder.file(safeFilename(data.title, ".md"), createMarkdown(data));
+      folder.file(safeFilename(data.title, ".html"), createPreviewDocument(compiled));
+      folder.file(safeFilename(data.title, "-展示页.html"), createShowcaseDocument(data, compiled));
+      const blob = await archive.generateAsync({
+        type: "blob",
+        compression: "DEFLATE",
+        compressionOptions: { level: 6 },
+      });
+      downloadFile(safeFilename(data.title, ".zip"), blob, "application/zip");
+      showToast("全部文件已打包下载");
+    } catch (error) {
+      showToast(`保存全部失败：${error.message}`, true);
+    }
+  }
+
   async function openMarkdownFile(file) {
     if (!file) return;
     try {
@@ -946,6 +970,7 @@ document.querySelectorAll("[data-source-tab]").forEach((tab) => tab.addEventList
   document.querySelector("#run-button").addEventListener("click", runPreview);
   document.querySelector("#refresh-button").addEventListener("click", runPreview);
   document.querySelector("#save-button").addEventListener("click", saveMarkdown);
+  document.querySelector("#save-all-button").addEventListener("click", saveAll);
   document.querySelector("#open-button").addEventListener("click", () => fileInput.click());
   fileInput.addEventListener("change", () => openMarkdownFile(fileInput.files[0]));
   document.querySelector("#download-button").addEventListener("click", async () => {
