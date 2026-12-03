@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111827" />
+    <meta
+      name="description"
+      content="一个轻量的 HTML、CSS、JavaScript 在线实验台，使用 Markdown 文件保存代码。"
+    />
+    <title>JSBin · 在线代码实验室</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="JSBin 首页">
+        <span class="brand-mark">&lt;/&gt;</span>
+        <span>jsbin</span>
+        <span class="brand-tag">PLAYGROUND</span>
+      </a>
+      <div class="topbar-center">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>在浏览器中编写 · 本地保存</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="button button-quiet" id="open-button" type="button" title="打开 Markdown 文件">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.75 5.75A1.75 1.75 0 0 1 5.5 4h4l2 2h7A1.75 1.75 0 0 1 20.25 7.75v10.5A1.75 1.75 0 0 1 18.5 20h-13a1.75 1.75 0 0 1-1.75-1.75z" /><path d="M4.5 9h15" /></svg>
+          <span>打开</span>
+        </button>
+        <button class="button button-quiet" id="save-button" type="button" title="保存为 Markdown 文件">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.75h12l3.25 3.5v13H3.75V5A1.25 1.25 0 0 1 5 3.75Z" /><path d="M7.75 3.75v5h8.5v-5M7.5 20.25v-7h9v7" /></svg>
+          <span>保存 MD</span>
+        </button>
+        <button class="button button-share" id="share-button" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.75 12a3.25 3.25 0 0 0 3.25 3.25h2.25a3.25 3.25 0 0 0 0-6.5H13" /><path d="M15.25 12A3.25 3.25 0 0 0 12 8.75H9.75a3.25 3.25 0 0 0 0 6.5H11" /></svg>
+          <span>分享</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="workbench" aria-label="代码编辑器">
+        <div class="filebar">
+          <div class="file-title">
+            <span class="file-icon" aria-hidden="true">⌘</span>
+            <input id="title-input" type="text" value="我的第一个实验" aria-label="实验名称" maxlength="80" />
+            <span class="save-state" id="save-state"><span class="state-dot"></span>已保存</span>
+          </div>
+          <div class="file-actions">
+            <button class="icon-button" id="new-button" type="button" title="新建实验" aria-label="新建实验">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+            </button>
+            <button class="icon-button" id="download-button" type="button" title="下载独立预览页面">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.75v11.5m0 0 4-4m-4 4-4-4M4.75 16.25v3A1.75 1.75 0 0 0 6.5 21h11a1.75 1.75 0 0 0 1.75-1.75v-3" /></svg>
+              <span>导出预览</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="editor-toolbar">
+          <div class="editor-tabs" role="tablist" aria-label="代码语言">
+            <button class="editor-tab active" id="tab-html" role="tab" aria-selected="true" aria-controls="editor" data-language="html" type="button">
+              <span class="language-icon html-icon">&lt;/&gt;</span>HTML<span class="tab-count">1</span>
+            </button>
+            <button class="editor-tab" id="tab-css" role="tab" aria-selected="false" aria-controls="editor" data-language="css" type="button">
+              <span class="language-icon css-icon">#</span>CSS<span class="tab-count">2</span>
+            </button>
+            <button class="editor-tab" id="tab-js" role="tab" aria-selected="false" aria-controls="editor" data-language="js" type="button">
+              <span class="language-icon js-icon">JS</span>JavaScript<span class="tab-count">3</span>
+            </button>
+          </div>
+          <div class="editor-options">
+            <span class="keyboard-hint"><kbd>⌘</kbd> <kbd>↵</kbd> 运行</span>
+            <button class="run-button" id="run-button" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5.75 10 6.25-10 6.25z" /></svg>
+              <span>运行</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="editor-surface">
+          <div class="line-numbers" id="line-numbers" aria-hidden="true">1</div>
+          <label class="sr-only" for="editor">代码</label>
+          <textarea
+            id="editor"
+            class="code-editor"
+            role="tabpanel"
+            aria-labelledby="tab-html"
+            spellcheck="false"
+            autocapitalize="off"
+            autocomplete="off"
+            autocorrect="off"
+            wrap="off"
+            aria-label="HTML 代码编辑器"
+          ></textarea>
+          <div class="editor-caret" aria-hidden="true"><span></span>编辑器已就绪</div>
+        </div>
+        <div class="editor-footer">
+          <span><span class="footer-dot"></span>Vanilla JS</span>
+          <span id="line-count">1 行</span>
+        </div>
+      </section>
+
+      <section class="preview-panel" aria-label="运行预览">
+        <div class="preview-toolbar">
+          <div class="preview-heading">
+            <span class="preview-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.75" y="4.75" width="16.5" height="14.5" rx="2" /><path d="M3.75 9h16.5M7 6.9h.01M9.5 6.9h.01" /></svg>
+            </span>
+            <span>预览</span>
+            <span class="preview-live"><span></span>LIVE</span>
+          </div>
+          <div class="preview-actions">
+            <button class="icon-button" id="refresh-button" type="button" title="刷新预览" aria-label="刷新预览">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.25 8.5A7.75 7.75 0 1 0 20 12m-.75-7v4h-4" /></svg>
+            </button>
+            <button class="icon-button" id="fullscreen-button" type="button" title="全屏预览" aria-label="全屏预览">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4.75h-3A.75.75 0 0 0 4.75 5.5v3m10.75-3.75h3a.75.75 0 0 1 .75.75v3m-14.5 6v3a.75.75 0 0 0 .75.75h3m10.75-3.75v3a.75.75 0 0 1-.75.75h-3" /></svg>
+            </button>
+            <button class="icon-button" id="popout-button" type="button" title="在新窗口打开预览" aria-label="在新窗口打开预览">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.25 4.75h6v6m-.5-5.5L11 13m-2.5-5.25h-3A1.75 1.75 0 0 0 3.75 9.5v9A1.75 1.75 0 0 0 5.5 20.25h9A1.75 1.75 0 0 0 16.25 18.5v-3" /></svg>
+            </button>
+          </div>
+        </div>
+        <div class="preview-canvas" id="preview-canvas">
+          <iframe
+            id="preview-frame"
+            title="代码运行预览"
+            sandbox="allow-scripts"
+            referrerpolicy="no-referrer"
+          ></iframe>
+        </div>
+        <div class="preview-footer">
+          <div class="preview-url"><span class="url-lock">⌑</span><span id="preview-url">localhost / preview</span></div>
+          <span class="preview-size">100%</span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="statusbar">
+      <div class="status-left">
+        <span class="status-branch"><span class="branch-icon">⑂</span>main</span>
+        <span class="status-divider"></span>
+        <span>UTF-8</span>
+        <span>Markdown</span>
+      </div>
+      <div class="status-right">
+        <span id="toast" role="status" aria-live="polite"></span>
+        <span>由 <strong>jsbin</strong> 驱动</span>
+        <span class="status-heart">♥</span>
+      </div>
+    </footer>
+    <input id="file-input" class="sr-only" type="file" accept=".md,.markdown,text/markdown,text/plain" />
+    <script src="./app.js"></script>
+  </body>
+</html>
