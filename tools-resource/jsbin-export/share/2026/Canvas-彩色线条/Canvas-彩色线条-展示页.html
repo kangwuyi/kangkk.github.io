@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canvas-彩色线条 · 源码与预览</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-width:320px;height:100vh;overflow:hidden;background:#11151e;color:#e5eaf2;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{scrollbar-width:thin;scrollbar-color:rgba(160,172,190,.4) transparent}*::-webkit-scrollbar{width:8px;height:8px}*::-webkit-scrollbar-track{background:transparent}*::-webkit-scrollbar-thumb{border:2px solid transparent;border-radius:999px;background:rgba(160,172,190,.38);background-clip:padding-box}*::-webkit-scrollbar-thumb:hover{background:rgba(180,193,211,.62);background-clip:padding-box}*::-webkit-scrollbar-corner{background:transparent}
+header{height:30px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid #29303d;background:#191f2a}
+.brand{font-size:14px;font-weight:750;letter-spacing:-.03em}.brand span{margin-right:6px;color:#8ce5b5;font-family:monospace}.title{max-width:60vw;overflow:hidden;color:#aab4c3;font-size:12px;text-overflow:ellipsis;white-space:nowrap}
+main{display:grid;height:calc(100vh - 30px);grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding-top:10px}
+.source,.preview{min-width:0;min-height:0;overflow:hidden;border:1px solid #2b3240;border-radius:0;background:#151a24}
+.source{display:flex;flex-direction:column}.source-tabs{display:flex;flex:0 0 30px;align-items:stretch;gap:3px;padding:0 8px;border-bottom:1px solid #2a3140;background:#191f2a}
+.source-tab{position:relative;display:flex;align-items:center;padding:0 9px;border:0;background:transparent;color:#8995a8;cursor:pointer;font-family:inherit;font-size:10px}
+.source-tab:hover{color:#d7dce5}.source-tab.active{color:#e5eaf2}.source-tab.active:after{position:absolute;right:9px;bottom:-1px;left:9px;height:2px;border-radius:2px 2px 0 0;background:#77dda9;content:""}
+.source-panel{flex:1;min-width:0;min-height:0;overflow:auto}.source-panel[hidden]{display:none}
+pre{margin:0;padding:14px 16px;overflow:auto;color:#d4dce8;font:12px/1.65 "SFMono-Regular",Consolas,"Liberation Mono",monospace;white-space:pre}
+pre code.hljs{display:block;overflow-x:auto;padding:1em}code.hljs{padding:3px 5px}.hljs{color:#c9d1d9;background:#0d1117}.hljs-doctag,.hljs-keyword,.hljs-meta .hljs-keyword,.hljs-template-tag,.hljs-template-variable,.hljs-type,.hljs-variable.language_{color:#ff7b72}.hljs-title,.hljs-title.class_,.hljs-title.class_.inherited__,.hljs-title.function_{color:#d2a8ff}.hljs-attr,.hljs-attribute,.hljs-literal,.hljs-meta,.hljs-number,.hljs-operator,.hljs-selector-attr,.hljs-selector-class,.hljs-selector-id,.hljs-variable{color:#79c0ff}.hljs-meta .hljs-string,.hljs-regexp,.hljs-string{color:#a5d6ff}.hljs-built_in,.hljs-symbol{color:#ffa657}.hljs-code,.hljs-comment,.hljs-formula{color:#8b949e}.hljs-name,.hljs-quote,.hljs-selector-pseudo,.hljs-selector-tag{color:#7ee787}.hljs-subst{color:#c9d1d9}.hljs-section{color:#1f6feb;font-weight:700}.hljs-bullet{color:#f2cc60}.hljs-emphasis{color:#c9d1d9;font-style:italic}.hljs-strong{color:#c9d1d9;font-weight:700}.hljs-addition{color:#aff5b4;background-color:#033a16}.hljs-deletion{color:#ffdcd7;background-color:#67060c}
+.source-panel pre code.hljs{display:block;overflow:visible;padding:0;background:transparent}
+.preview{display:flex;flex-direction:column}.preview h2{display:flex;flex:0 0 30px;align-items:center;gap:6px;margin:0;padding:0 12px;border-bottom:1px solid #2a3140;color:#d7dce5;font-size:11px}.live{color:#8ddbb1;font:9px monospace;letter-spacing:.05em}
+iframe{display:block;width:100%;height:100%;min-height:0;flex:1;border:0;background:#fff}
+@media(max-width:700px){body{height:auto;min-height:100vh;overflow:auto}header{position:sticky;top:0;z-index:1}.title{max-width:55%}main{height:auto;min-height:calc(100vh - 30px);grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(280px,48vh) minmax(360px,1fr)}.source{max-height:48vh}}
+</style>
+</head>
+<body>
+<header><div class="brand"><span>&lt;/&gt;</span>jsbin</div><div class="title">Canvas-彩色线条</div></header>
+<main>
+  <div class="source" aria-label="只读源代码"><div class="source-tabs" role="tablist" aria-label="源码语言">
+      <button class="source-tab active" id="source-tab-html" role="tab" aria-selected="true" aria-controls="source-html" data-source-tab="html" type="button">
+        HTML
+      </button>
+      <button class="source-tab" id="source-tab-css" role="tab" aria-selected="false" aria-controls="source-css" data-source-tab="css" type="button">
+        CSS
+      </button>
+      <button class="source-tab" id="source-tab-js" role="tab" aria-selected="false" aria-controls="source-js" data-source-tab="js" type="button">
+        JavaScript
+      </button></div>
+      <section class="source-panel" id="source-html" role="tabpanel" aria-labelledby="source-tab-html">
+        <pre><code class="hljs language-html"><span class="hljs-tag">&lt;<span class="hljs-name">canvas</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">canvas</span>&gt;</span></code></pre>
+      </section>
+      <section class="source-panel" id="source-css" role="tabpanel" aria-labelledby="source-tab-css" hidden>
+        <pre><code class="hljs language-css"><span class="hljs-selector-tag">html</span>,
+<span class="hljs-selector-tag">body</span> {
+	<span class="hljs-attribute">width</span>: <span class="hljs-number">100%</span>;
+	<span class="hljs-attribute">height</span>: <span class="hljs-number">100%</span>;
+	<span class="hljs-attribute">overflow</span>: hidden;
+}
+
+<span class="hljs-selector-tag">body</span> {
+	<span class="hljs-attribute">margin</span>: <span class="hljs-number">0</span>;
+	<span class="hljs-attribute">padding</span>: <span class="hljs-number">0</span>;
+	<span class="hljs-attribute">color</span>: <span class="hljs-number">#fff</span>;
+	<span class="hljs-attribute">background-color</span>: <span class="hljs-number">#000</span>;
+}
+
+<span class="hljs-selector-tag">canvas</span> {
+	-webkit-tap-highlight-<span class="hljs-attribute">color</span>: transparent;
+	tap-highlight-<span class="hljs-attribute">color</span>: transparent;
+	-webkit-<span class="hljs-attribute">user-select</span>: none;
+	<span class="hljs-attribute">user-select</span>: none;
+	<span class="hljs-attribute">cursor</span>: pointer;
+}</code></pre>
+      </section>
+      <section class="source-panel" id="source-js" role="tabpanel" aria-labelledby="source-tab-js" hidden>
+        <pre><code class="hljs language-javascript"><span class="hljs-comment">// Imagination by @neave</span>
+
+<span class="hljs-variable language_">window</span>.<span class="hljs-property">requestAnimationFrame</span> =
+	<span class="hljs-variable language_">window</span>.<span class="hljs-property">requestAnimationFrame</span> ||
+	<span class="hljs-variable language_">window</span>.<span class="hljs-property">webkitRequestAnimationFrame</span> ||
+	<span class="hljs-variable language_">window</span>.<span class="hljs-property">mozRequestAnimationFrame</span> ||
+	<span class="hljs-variable language_">window</span>.<span class="hljs-property">msRequestAnimationFrame</span> ||
+	<span class="hljs-keyword">function</span>(<span class="hljs-params">callback</span>) {
+		<span class="hljs-built_in">setTimeout</span>(callback, <span class="hljs-number">1000</span> / <span class="hljs-number">60</span>);
+	};
+
+<span class="hljs-keyword">var</span> get = <span class="hljs-variable language_">document</span>.<span class="hljs-property">querySelector</span>.<span class="hljs-title function_">bind</span>(<span class="hljs-variable language_">document</span>),
+	on = <span class="hljs-variable language_">document</span>.<span class="hljs-property">addEventListener</span>.<span class="hljs-title function_">bind</span>(<span class="hljs-variable language_">document</span>),
+	context,
+	canvas,
+	mouseX,
+	mouseY,
+	px,
+	py,
+	points = [],
+	size = <span class="hljs-number">0</span>,
+	red = <span class="hljs-number">0</span>,
+	green = <span class="hljs-number">255</span>,
+	blue = <span class="hljs-number">255</span>,
+	spread,
+	<span class="hljs-variable constant_">SPEED_X</span> = <span class="hljs-number">0.15</span>,
+	<span class="hljs-variable constant_">SPEED_Y</span> = <span class="hljs-number">0.15</span>,
+	<span class="hljs-variable constant_">MAX_LENGTH</span> = <span class="hljs-number">120</span>,
+	<span class="hljs-variable constant_">RED_STEP</span> = <span class="hljs-number">0.02</span>,
+	<span class="hljs-variable constant_">GREEN_STEP</span> = <span class="hljs-number">0.015</span>,
+	<span class="hljs-variable constant_">BLUE_STEP</span> = <span class="hljs-number">0.025</span>;
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">Point</span>(<span class="hljs-params">x, y, dx, dy, size, color</span>) {
+	<span class="hljs-variable language_">this</span>.<span class="hljs-property">x</span> = x;
+	<span class="hljs-variable language_">this</span>.<span class="hljs-property">y</span> = y;
+	<span class="hljs-variable language_">this</span>.<span class="hljs-property">dx</span> = dx;
+	<span class="hljs-variable language_">this</span>.<span class="hljs-property">dy</span> = dy;
+	<span class="hljs-variable language_">this</span>.<span class="hljs-property">size</span> = size;
+	<span class="hljs-variable language_">this</span>.<span class="hljs-property">color</span> = color;
+}
+
+<span class="hljs-title class_">Point</span>.<span class="hljs-property"><span class="hljs-keyword">prototype</span></span>.<span class="hljs-property">spread</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+	<span class="hljs-variable language_">this</span>.<span class="hljs-property">x</span> += <span class="hljs-variable language_">this</span>.<span class="hljs-property">dx</span>;
+	<span class="hljs-variable language_">this</span>.<span class="hljs-property">y</span> += <span class="hljs-variable language_">this</span>.<span class="hljs-property">dy</span>;
+};
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">drawLines</span>(<span class="hljs-params"></span>) {
+	<span class="hljs-keyword">var</span> p0,
+		p1,
+		p2,
+		total = points.<span class="hljs-property">length</span>;
+
+	<span class="hljs-keyword">for</span> (<span class="hljs-keyword">var</span> i = total - <span class="hljs-number">1</span>; i &gt; <span class="hljs-number">1</span>; i--) {
+		p0 = points[i];
+		p1 = points[i - <span class="hljs-number">1</span>];
+		p2 = points[i - <span class="hljs-number">2</span>];
+
+		context.<span class="hljs-title function_">beginPath</span>();
+		context.<span class="hljs-property">strokeStyle</span> = p0.<span class="hljs-property">color</span>;
+		context.<span class="hljs-property">lineWidth</span> = p0.<span class="hljs-property">size</span>;
+		context.<span class="hljs-property">globalAlpha</span> = i / total;
+		context.<span class="hljs-title function_">moveTo</span>((p1.<span class="hljs-property">x</span> + p0.<span class="hljs-property">x</span>) / <span class="hljs-number">2</span>, (p1.<span class="hljs-property">y</span> + p0.<span class="hljs-property">y</span>) / <span class="hljs-number">2</span>);
+		context.<span class="hljs-title function_">quadraticCurveTo</span>(p1.<span class="hljs-property">x</span>, p1.<span class="hljs-property">y</span>, (p1.<span class="hljs-property">x</span> + p2.<span class="hljs-property">x</span>) / <span class="hljs-number">2</span>, (p1.<span class="hljs-property">y</span> + p2.<span class="hljs-property">y</span>) / <span class="hljs-number">2</span>);
+
+		context.<span class="hljs-title function_">stroke</span>();
+
+		p0.<span class="hljs-title function_">spread</span>();
+	}
+
+	points[<span class="hljs-number">0</span>].<span class="hljs-title function_">spread</span>();
+	points[total - <span class="hljs-number">1</span>].<span class="hljs-title function_">spread</span>();
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">draw</span>(<span class="hljs-params"></span>) {
+	<span class="hljs-comment">// Line movement</span>
+	<span class="hljs-keyword">var</span> dx = (mouseX - px) * <span class="hljs-variable constant_">SPEED_X</span>,
+		dy = (mouseY - py) * <span class="hljs-variable constant_">SPEED_Y</span>;
+
+	<span class="hljs-comment">// Limit the amount of movement</span>
+	<span class="hljs-keyword">if</span> (dx &lt; -spread) {
+		dx = -spread;
+	} <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (dx &gt; spread) {
+		dx = spread;
+	}
+
+	<span class="hljs-keyword">if</span> (dy &lt; -spread) {
+		dy = -spread;
+	} <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (dy &gt; spread) {
+		dy = spread;
+	}
+
+	<span class="hljs-comment">// Store the mouse position</span>
+	px = mouseX;
+	py = mouseY;
+
+	<span class="hljs-comment">// Create a new point on the line</span>
+	points.<span class="hljs-title function_">push</span>(<span class="hljs-keyword">new</span> <span class="hljs-title class_">Point</span>(
+		px, py,
+		dx, dy,
+		<span class="hljs-title class_">Math</span>.<span class="hljs-title function_">abs</span>(<span class="hljs-title class_">Math</span>.<span class="hljs-title function_">sin</span>(size += <span class="hljs-number">0.125</span>) * <span class="hljs-number">10</span>) + <span class="hljs-number">1</span>,
+		<span class="hljs-string">&#x27;rgb(&#x27;</span> +
+			(<span class="hljs-title class_">Math</span>.<span class="hljs-title function_">floor</span>(<span class="hljs-title class_">Math</span>.<span class="hljs-title function_">sin</span>(red += <span class="hljs-variable constant_">RED_STEP</span>) * <span class="hljs-number">128</span> + <span class="hljs-number">128</span>)) + <span class="hljs-string">&#x27;,&#x27;</span> +
+			(<span class="hljs-title class_">Math</span>.<span class="hljs-title function_">floor</span>(<span class="hljs-title class_">Math</span>.<span class="hljs-title function_">sin</span>(green += <span class="hljs-variable constant_">GREEN_STEP</span>) * <span class="hljs-number">128</span> + <span class="hljs-number">128</span>)) + <span class="hljs-string">&#x27;,&#x27;</span> +
+			(<span class="hljs-title class_">Math</span>.<span class="hljs-title function_">floor</span>(<span class="hljs-title class_">Math</span>.<span class="hljs-title function_">sin</span>(blue += <span class="hljs-variable constant_">BLUE_STEP</span>) * <span class="hljs-number">128</span> + <span class="hljs-number">128</span>)) + <span class="hljs-string">&#x27;)&#x27;</span>
+	));
+
+	<span class="hljs-comment">// Remove the last point from the list if we&#x27;ve reached the maximum length</span>
+	<span class="hljs-keyword">if</span> (points.<span class="hljs-property">length</span> &gt; <span class="hljs-variable constant_">MAX_LENGTH</span>) points.<span class="hljs-title function_">shift</span>();
+
+	<span class="hljs-comment">// Fade out</span>
+	context.<span class="hljs-property">globalCompositeOperation</span> = <span class="hljs-string">&#x27;source-over&#x27;</span>;
+	context.<span class="hljs-property">globalAlpha</span> = <span class="hljs-number">1</span>;
+	context.<span class="hljs-property">fillStyle</span> = <span class="hljs-string">&#x27;rgba(0, 0, 0, 0.05)&#x27;</span>;
+	context.<span class="hljs-title function_">fillRect</span>(<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, canvas.<span class="hljs-property">width</span>, canvas.<span class="hljs-property">height</span>);
+
+	<span class="hljs-comment">// Draw the lines</span>
+	context.<span class="hljs-property">globalCompositeOperation</span> = <span class="hljs-string">&#x27;lighter&#x27;</span>;
+	<span class="hljs-title function_">drawLines</span>();
+	<span class="hljs-title function_">drawLines</span>();
+	<span class="hljs-title function_">drawLines</span>();
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">update</span>(<span class="hljs-params"></span>) {
+	<span class="hljs-title function_">requestAnimationFrame</span>(update);
+	<span class="hljs-title function_">draw</span>();
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">resize</span>(<span class="hljs-params"></span>) {
+	canvas.<span class="hljs-property">width</span> = innerWidth;
+	canvas.<span class="hljs-property">height</span> = innerHeight;
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">init</span>(<span class="hljs-params"></span>) {
+	canvas = <span class="hljs-title function_">get</span>(<span class="hljs-string">&#x27;canvas&#x27;</span>);
+	context = canvas.<span class="hljs-title function_">getContext</span>(<span class="hljs-string">&#x27;2d&#x27;</span>);
+
+	canvas.<span class="hljs-property">onmousemove</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params">event</span>) {
+		mouseX = event.<span class="hljs-property">pageX</span>;
+		mouseY = event.<span class="hljs-property">pageY</span>;
+	};
+
+	<span class="hljs-variable language_">document</span>.<span class="hljs-property">onmouseenter</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params">event</span>) {
+		mouseX = event.<span class="hljs-property">pageX</span>;
+		mouseY = event.<span class="hljs-property">pageY</span>;
+		<span class="hljs-keyword">for</span> (<span class="hljs-keyword">var</span> i = points.<span class="hljs-property">length</span>; i--; ) {
+			points[i].<span class="hljs-property">x</span> = mouseX;
+			points[i].<span class="hljs-property">y</span> = mouseY;
+		}
+	};
+
+	canvas.<span class="hljs-property">ontouchmove</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params">event</span>) {
+		mouseX = event.<span class="hljs-property">targetTouches</span>[<span class="hljs-number">0</span>].<span class="hljs-property">pageX</span>;
+		mouseY = event.<span class="hljs-property">targetTouches</span>[<span class="hljs-number">0</span>].<span class="hljs-property">pageY</span>;
+		spread = <span class="hljs-number">1</span>;
+	};
+
+	canvas.<span class="hljs-property">ontouchstart</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params">event</span>) {
+		spread = <span class="hljs-number">0</span>;
+		mouseX = event.<span class="hljs-property">targetTouches</span>[<span class="hljs-number">0</span>].<span class="hljs-property">pageX</span>;
+		mouseY = event.<span class="hljs-property">targetTouches</span>[<span class="hljs-number">0</span>].<span class="hljs-property">pageY</span>;
+		<span class="hljs-keyword">for</span> (<span class="hljs-keyword">var</span> i = points.<span class="hljs-property">length</span>; i--; ) {
+			points[i].<span class="hljs-property">x</span> = mouseX;
+			points[i].<span class="hljs-property">y</span> = mouseY;
+		}
+		<span class="hljs-keyword">if</span> (!event.<span class="hljs-property">target</span>.<span class="hljs-property">href</span>) {
+			event.<span class="hljs-title function_">preventDefault</span>();
+		}
+	};
+
+	<span class="hljs-variable language_">window</span>.<span class="hljs-property">onresize</span> = resize;
+	<span class="hljs-title function_">resize</span>();
+
+	mouseX = canvas.<span class="hljs-property">width</span> / <span class="hljs-number">2</span>;
+	mouseY = canvas.<span class="hljs-property">height</span> / <span class="hljs-number">2</span>;
+
+	<span class="hljs-title function_">update</span>();
+}
+
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&#x27;canvas&#x27;</span>,canvas);
+<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;DOMContentLoaded&#x27;</span>, init);</code></pre>
+      </section></div>
+  <section class="preview" aria-label="代码运行预览"><h2>运行预览 <span class="live">LIVE</span></h2><iframe title="代码运行预览" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe></section>
+</main>
+<script>
+document.querySelector("iframe").srcdoc = "\u003c!doctype html\u003e\n\u003chtml lang=\"zh-CN\"\u003e\n\u003chead\u003e\n\u003cmeta charset=\"UTF-8\"\u003e\n\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\"\u003e\n\u003ctitle\u003eCanvas-彩色线条\u003c/title\u003e\n\u003cstyle\u003ehtml,\nbody {\n\twidth: 100%;\n\theight: 100%;\n\toverflow: hidden;\n}\n\nbody {\n\tmargin: 0;\n\tpadding: 0;\n\tcolor: #fff;\n\tbackground-color: #000;\n}\n\ncanvas {\n\t-webkit-tap-highlight-color: transparent;\n\ttap-highlight-color: transparent;\n\t-webkit-user-select: none;\n\tuser-select: none;\n\tcursor: pointer;\n}\n*{scrollbar-width:thin;scrollbar-color:rgba(100,116,139,.4) transparent}\n*::-webkit-scrollbar{width:8px;height:8px}\n*::-webkit-scrollbar-track{background:transparent}\n*::-webkit-scrollbar-thumb{border:2px solid transparent;border-radius:999px;background:rgba(100,116,139,.38);background-clip:padding-box}\n*::-webkit-scrollbar-thumb:hover{background:rgba(71,85,105,.62);background-clip:padding-box}\n*::-webkit-scrollbar-corner{background:transparent}\u003c/style\u003e\n\u003c/head\u003e\n\u003cbody\u003e\n\u003ccanvas\u003e\u003c/canvas\u003e\n\n\u003cscript\u003e// Imagination by @neave\n\nwindow.requestAnimationFrame =\n\twindow.requestAnimationFrame ||\n\twindow.webkitRequestAnimationFrame ||\n\twindow.mozRequestAnimationFrame ||\n\twindow.msRequestAnimationFrame ||\n\tfunction(callback) {\n\t\tsetTimeout(callback, 1000 / 60);\n\t};\n\nvar get = document.querySelector.bind(document),\n\ton = document.addEventListener.bind(document),\n\tcontext,\n\tcanvas,\n\tmouseX,\n\tmouseY,\n\tpx,\n\tpy,\n\tpoints = [],\n\tsize = 0,\n\tred = 0,\n\tgreen = 255,\n\tblue = 255,\n\tspread,\n\tSPEED_X = 0.15,\n\tSPEED_Y = 0.15,\n\tMAX_LENGTH = 120,\n\tRED_STEP = 0.02,\n\tGREEN_STEP = 0.015,\n\tBLUE_STEP = 0.025;\n\nfunction Point(x, y, dx, dy, size, color) {\n\tthis.x = x;\n\tthis.y = y;\n\tthis.dx = dx;\n\tthis.dy = dy;\n\tthis.size = size;\n\tthis.color = color;\n}\n\nPoint.prototype.spread = function() {\n\tthis.x += this.dx;\n\tthis.y += this.dy;\n};\n\nfunction drawLines() {\n\tvar p0,\n\t\tp1,\n\t\tp2,\n\t\ttotal = points.length;\n\n\tfor (var i = total - 1; i \u003e 1; i--) {\n\t\tp0 = points[i];\n\t\tp1 = points[i - 1];\n\t\tp2 = points[i - 2];\n\n\t\tcontext.beginPath();\n\t\tcontext.strokeStyle = p0.color;\n\t\tcontext.lineWidth = p0.size;\n\t\tcontext.globalAlpha = i / total;\n\t\tcontext.moveTo((p1.x + p0.x) / 2, (p1.y + p0.y) / 2);\n\t\tcontext.quadraticCurveTo(p1.x, p1.y, (p1.x + p2.x) / 2, (p1.y + p2.y) / 2);\n\n\t\tcontext.stroke();\n\n\t\tp0.spread();\n\t}\n\n\tpoints[0].spread();\n\tpoints[total - 1].spread();\n}\n\nfunction draw() {\n\t// Line movement\n\tvar dx = (mouseX - px) * SPEED_X,\n\t\tdy = (mouseY - py) * SPEED_Y;\n\n\t// Limit the amount of movement\n\tif (dx \u003c -spread) {\n\t\tdx = -spread;\n\t} else if (dx \u003e spread) {\n\t\tdx = spread;\n\t}\n\n\tif (dy \u003c -spread) {\n\t\tdy = -spread;\n\t} else if (dy \u003e spread) {\n\t\tdy = spread;\n\t}\n\n\t// Store the mouse position\n\tpx = mouseX;\n\tpy = mouseY;\n\n\t// Create a new point on the line\n\tpoints.push(new Point(\n\t\tpx, py,\n\t\tdx, dy,\n\t\tMath.abs(Math.sin(size += 0.125) * 10) + 1,\n\t\t'rgb(' +\n\t\t\t(Math.floor(Math.sin(red += RED_STEP) * 128 + 128)) + ',' +\n\t\t\t(Math.floor(Math.sin(green += GREEN_STEP) * 128 + 128)) + ',' +\n\t\t\t(Math.floor(Math.sin(blue += BLUE_STEP) * 128 + 128)) + ')'\n\t));\n\n\t// Remove the last point from the list if we've reached the maximum length\n\tif (points.length \u003e MAX_LENGTH) points.shift();\n\n\t// Fade out\n\tcontext.globalCompositeOperation = 'source-over';\n\tcontext.globalAlpha = 1;\n\tcontext.fillStyle = 'rgba(0, 0, 0, 0.05)';\n\tcontext.fillRect(0, 0, canvas.width, canvas.height);\n\n\t// Draw the lines\n\tcontext.globalCompositeOperation = 'lighter';\n\tdrawLines();\n\tdrawLines();\n\tdrawLines();\n}\n\nfunction update() {\n\trequestAnimationFrame(update);\n\tdraw();\n}\n\nfunction resize() {\n\tcanvas.width = innerWidth;\n\tcanvas.height = innerHeight;\n}\n\nfunction init() {\n\tcanvas = get('canvas');\n\tcontext = canvas.getContext('2d');\n\n\tcanvas.onmousemove = function(event) {\n\t\tmouseX = event.pageX;\n\t\tmouseY = event.pageY;\n\t};\n\n\tdocument.onmouseenter = function(event) {\n\t\tmouseX = event.pageX;\n\t\tmouseY = event.pageY;\n\t\tfor (var i = points.length; i--; ) {\n\t\t\tpoints[i].x = mouseX;\n\t\t\tpoints[i].y = mouseY;\n\t\t}\n\t};\n\n\tcanvas.ontouchmove = function(event) {\n\t\tmouseX = event.targetTouches[0].pageX;\n\t\tmouseY = event.targetTouches[0].pageY;\n\t\tspread = 1;\n\t};\n\n\tcanvas.ontouchstart = function(event) {\n\t\tspread = 0;\n\t\tmouseX = event.targetTouches[0].pageX;\n\t\tmouseY = event.targetTouches[0].pageY;\n\t\tfor (var i = points.length; i--; ) {\n\t\t\tpoints[i].x = mouseX;\n\t\t\tpoints[i].y = mouseY;\n\t\t}\n\t\tif (!event.target.href) {\n\t\t\tevent.preventDefault();\n\t\t}\n\t};\n\n\twindow.onresize = resize;\n\tresize();\n\n\tmouseX = canvas.width / 2;\n\tmouseY = canvas.height / 2;\n\n\tupdate();\n}\n\nconsole.log('canvas',canvas);\non('DOMContentLoaded', init);\u003c/script\u003e\n\u003c/body\u003e\n\u003c/html\u003e";
+document.querySelectorAll("[data-source-tab]").forEach((tab) => tab.addEventListener("click", () => {
+  document.querySelectorAll("[data-source-tab]").forEach((item) => {
+    const selected = item === tab;
+    item.classList.toggle("active", selected);
+    item.setAttribute("aria-selected", String(selected));
+  });
+  document.querySelectorAll(".source-panel").forEach((panel) => {
+    panel.hidden = panel.id !== tab.getAttribute("aria-controls");
+  });
+}));
+</script>
+</body>
+</html>
