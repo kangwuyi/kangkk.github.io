@@ -5,7 +5,7 @@ export default defineConfig({
   base: "./",
   plugins: [react()],
   build: {
-    outDir: "../../tools/footprint",
+    outDir: "../../tools-build/footprint",
     emptyOutDir: true,
   },
 });

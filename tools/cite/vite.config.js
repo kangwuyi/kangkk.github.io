@@ -5,7 +5,7 @@ export default defineConfig({
   base: "./",
   plugins: [react()],
   build: {
-    outDir: "../../tools/cite",
+    outDir: "../../tools-build/cite",
     emptyOutDir: true,
   },
 });
