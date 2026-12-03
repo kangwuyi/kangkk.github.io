@@ -42,8 +42,8 @@
     "vue-sfc": "vue-sfc",
     react: "react",
   };
-  const cssLanguageLabels = { css: "CSS", less: "Less", scss: "SCSS" };
-  const cssHighlightLanguages = { css: "css", less: "less", scss: "scss" };
+  const cssLanguageLabels = { css: "CSS", less: "Less", sass: "Sass", scss: "SCSS" };
+  const cssHighlightLanguages = { css: "css", less: "less", sass: "scss", scss: "scss" };
   const previousJavaScriptSample = `document.querySelector("#hello-button").addEventListener("click", () => {
   document.querySelector("h1").innerHTML = 'Hello,<br><span>you.</span>';
 });`;
@@ -448,10 +448,13 @@ const count = ref(0);
     return result.css;
   }
 
-  async function compileScss(source) {
+  async function compileScss(source, syntax = "scss") {
     await loadVendorScript("sass.sync.js", "Sass");
     return new Promise((resolve, reject) => {
-      window.Sass.compile(source, { style: window.Sass.style.expanded }, (result) => {
+      window.Sass.compile(source, {
+        style: window.Sass.style.expanded,
+        indentedSyntax: syntax === "indented" ? 1 : 0,
+      }, (result) => {
         if (result.status !== 0) reject(new Error(result.formatted || result.message || "SCSS 编译失败。"));
         else resolve(result.text);
       });
@@ -460,7 +463,11 @@ const count = ref(0);
 
   async function compileStyles(data) {
     if (data.cssLanguage === "css" || !data.css.trim()) return data.css;
-    return data.cssLanguage === "less" ? compileLess(data.css) : compileScss(data.css);
+    if (data.cssLanguage === "less") return compileLess(data.css);
+    if (data.cssLanguage === "scss" || data.cssLanguage === "sass") {
+      return compileScss(data.css, data.cssLanguage === "sass" ? "indented" : "scss");
+    }
+    throw new Error(`${cssLanguageLabels[data.cssLanguage] || data.cssLanguage} 预处理器暂不支持。`);
   }
 
   async function compileVueComponent(source, legacyCode = "") {
@@ -479,7 +486,9 @@ const count = ref(0);
     const styles = await Promise.all(descriptor.styles.map(async (style) => {
       let styleSource = style.content;
       if (style.lang === "less") styleSource = await compileLess(styleSource);
-      else if (style.lang === "scss") styleSource = await compileScss(styleSource);
+      else if (style.lang === "scss" || style.lang === "sass") {
+        styleSource = await compileScss(styleSource, style.lang === "sass" ? "indented" : "scss");
+      }
       else if (style.lang && style.lang !== "css") throw new Error(`Vue SFC 暂不支持 ${style.lang} 样式预处理器。`);
       const compiledStyle = window.JSBIN_COMPILERS.VueSfcCompiler.compileStyle({
         source: styleSource,
@@ -990,9 +999,9 @@ ${runtimeScripts}
 
   function createShowcaseDocument(data, compiledData) {
     const sections = [
-      [templateLanguageLabels[data.templateLanguage], "html", data.html],
-      [cssLanguageLabels[data.cssLanguage], "css", data.css],
-      [javascriptLanguageLabels[data.javascriptLanguage], "js", [data.js, data.legacyJavaScript].filter(Boolean).join("\n")],
+      [templateLanguageLabels[data.templateLanguage], "html", compiledData.html],
+      [cssLanguageLabels[data.cssLanguage], "css", compiledData.css],
+      [javascriptLanguageLabels[data.javascriptLanguage], "js", compiledData.js],
     ];
     const sourceTabs = sections.map(([label, category], index) => `
       <button class="source-tab${index === 0 ? " active" : ""}" id="source-tab-${category}" role="tab" aria-selected="${index === 0}" aria-controls="source-${category}" data-source-tab="${category}" type="button">

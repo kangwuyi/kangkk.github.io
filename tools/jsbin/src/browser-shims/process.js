@@ -1,5 +1,5 @@
 globalThis.JSBIN_PROCESS_ENV = {};
-globalThis.process = globalThis.process || {
+globalThis.JSBIN_PROCESS = globalThis.JSBIN_PROCESS || {
   env: globalThis.JSBIN_PROCESS_ENV,
   browser: true,
   version: "v22.0.0",

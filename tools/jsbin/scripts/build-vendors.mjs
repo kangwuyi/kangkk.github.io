@@ -58,7 +58,7 @@ for (const [entry, outfile] of [
     },
     define: {
       "process.env": "globalThis.JSBIN_PROCESS_ENV",
-      process: "globalThis.process",
+      process: "globalThis.JSBIN_PROCESS",
     },
     inject: [resolve(root, "src/browser-shims/process.js")],
   });
