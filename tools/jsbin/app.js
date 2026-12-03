@@ -379,7 +379,7 @@ const count = ref(0);
 
   async function compileLess(source) {
     await loadVendorScript("less.min.js", "less");
-    const result = await window.less.render(source, { javascriptEnabled: false });
+    const result = await window.less.render(source, { javascriptEnabled: false, math: "always" });
     return result.css;
   }
 
