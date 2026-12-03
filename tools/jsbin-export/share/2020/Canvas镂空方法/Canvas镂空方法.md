@@ -3,7 +3,7 @@ title: "Canvas镂空方法"
 template: html
 script: javascript
 style: css
-updated: 2026-12-03T14:30:19.526Z
+updated: 2026-12-03T17:25:08.740Z
 ---
 
 ## 模板

@@ -1051,7 +1051,10 @@ iframe{display:block;width:100%;height:100%;min-height:0;flex:1;border:0;backgro
   <section class="preview" aria-label="代码运行预览"><h2>运行预览 <span class="live">LIVE</span></h2><iframe title="代码运行预览" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe></section>
 </main>
 <script>
-document.querySelector("iframe").srcdoc = ${previewDocument};
+const previewFrame = document.querySelector("iframe");
+requestAnimationFrame(() => {
+  previewFrame.srcdoc = ${previewDocument};
+});
 document.querySelectorAll("[data-source-tab]").forEach((tab) => tab.addEventListener("click", () => {
   document.querySelectorAll("[data-source-tab]").forEach((item) => {
     const selected = item === tab;
