@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f7fb" />
+    <meta
+      name="description"
+      content="浏览并复制 JSBin Export share 文件的访问地址。"
+    />
+    <title>Share 文件浏览器 · JSBin Export</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <main class="page">
+      <header class="page-header">
+        <a class="brand" href="./">JSBin Export <span>/ Share</span></a>
+        <p>浏览 share 目录，点击文件即可复制访问地址。</p>
+      </header>
+
+      <section class="browser" aria-label="Share 文件浏览器">
+        <div class="toolbar">
+          <label class="search">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <span class="visually-hidden">搜索文件</span>
+            <input
+              id="search-input"
+              type="search"
+              placeholder="搜索文件或目录…"
+              autocomplete="off"
+            />
+            <kbd>/</kbd>
+          </label>
+          <span class="result-count" id="result-count" aria-live="polite">正在载入…</span>
+        </div>
+
+        <div id="status" class="status" role="status" aria-live="polite">
+          正在读取 share 目录…
+        </div>
+        <div id="tree-container" class="tree-container" hidden></div>
+
+        <nav id="pagination" class="pagination" aria-label="文件列表分页" hidden>
+          <button id="previous-page" class="page-button" type="button">上一页</button>
+          <span id="page-indicator" class="page-indicator"></span>
+          <button id="next-page" class="page-button" type="button">下一页</button>
+        </nav>
+      </section>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </main>
+  </body>
+</html>
