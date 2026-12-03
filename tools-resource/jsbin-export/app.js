@@ -1,7 +1,9 @@
 const FILES_PER_PAGE = 100;
 const SHARE_PATH = "tools-resource/jsbin-export/share/";
 const ADDRESS_BASE = "https://365.kangwuyi.com/tools-resource/jsbin-export/";
-const TREE_API =
+const JSDELIVR_FILE_LIST_API =
+  "https://data.jsdelivr.com/v1/packages/gh/kangwuyi/kangkk.github.io@master?structure=flat";
+const GITHUB_TREE_API =
   "https://api.github.com/repos/kangwuyi/kangkk.github.io/git/trees/master?recursive=1";
 
 const elements = {
@@ -72,7 +74,7 @@ async function copyFileAddress(path, button) {
   }, 1500);
 }
 
-function makeFolder(name, parent, isRoot = false) {
+function makeFolder(name, parent, depth) {
   const item = document.createElement("li");
   const row = document.createElement("div");
   row.className = "tree-row";
@@ -86,7 +88,12 @@ function makeFolder(name, parent, isRoot = false) {
   const icon = document.createElement("span");
   icon.className = "folder-icon";
   icon.setAttribute("aria-hidden", "true");
-  icon.textContent = isRoot ? "⌂" : "▰";
+  if (depth === 2) {
+    icon.classList.add("calendar-icon");
+  } else if (depth > 2) {
+    icon.classList.add("directory-icon");
+  }
+  icon.textContent = depth === 1 ? "⌂" : "";
   toggle.prepend(icon);
 
   const children = document.createElement("ul");
@@ -119,7 +126,6 @@ function makeFile(path, parent) {
   const icon = document.createElement("span");
   icon.className = "file-icon";
   icon.setAttribute("aria-hidden", "true");
-  icon.textContent = "▤";
   button.prepend(icon);
 
   const hint = document.createElement("span");
@@ -135,18 +141,20 @@ function renderTree(pageFiles) {
   elements.tree.replaceChildren();
   const tree = document.createElement("ul");
   tree.className = "tree";
-  const root = makeFolder("share", tree, true);
+  const root = makeFolder("share", tree, 1);
   const folders = new Map([["", root]]);
 
   for (const file of pageFiles) {
     const segments = file.split("/");
     let parentPath = "";
     let parent = root;
+    let depth = 1;
 
     for (const segment of segments.slice(0, -1)) {
+      depth += 1;
       const path = parentPath ? `${parentPath}/${segment}` : segment;
       if (!folders.has(path)) {
-        folders.set(path, makeFolder(segment, parent));
+        folders.set(path, makeFolder(segment, parent, depth));
       }
       parent = folders.get(path);
       parentPath = path;
@@ -187,24 +195,40 @@ function render() {
 async function loadFiles() {
   showStatus("正在读取 share 目录…");
   try {
-    const response = await fetch(TREE_API, {
-      headers: { Accept: "application/vnd.github+json" },
-    });
-    if (!response.ok) {
-      throw new Error(`GitHub API 返回 HTTP ${response.status}`);
+    let paths;
+    try {
+      const response = await fetch(JSDELIVR_FILE_LIST_API);
+      if (!response.ok) {
+        throw new Error(`jsDelivr API 返回 HTTP ${response.status}`);
+      }
+      const data = await response.json();
+      if (!Array.isArray(data.files)) {
+        throw new Error("jsDelivr API 返回了无效的文件列表。");
+      }
+      paths = data.files.map((entry) => entry.name.replace(/^\//, ""));
+    } catch (error) {
+      console.warn("jsDelivr 文件列表读取失败，尝试 GitHub API", error);
+      const response = await fetch(GITHUB_TREE_API, {
+        headers: { Accept: "application/vnd.github+json" },
+      });
+      if (!response.ok) {
+        throw new Error(`GitHub API 返回 HTTP ${response.status}`);
+      }
+      const data = await response.json();
+      if (data.truncated) {
+        throw new Error("仓库文件树超出 API 返回上限，无法完整读取。");
+      }
+      if (!Array.isArray(data.tree)) {
+        throw new Error("GitHub API 返回了无效的文件树。");
+      }
+      paths = data.tree
+        .filter((entry) => entry.type === "blob")
+        .map((entry) => entry.path);
     }
 
-    const data = await response.json();
-    if (data.truncated) {
-      throw new Error("仓库文件树超出 API 返回上限，无法完整读取。");
-    }
-
-    files = data.tree
-      .filter(
-        (entry) =>
-          entry.type === "blob" && entry.path.startsWith(SHARE_PATH),
-      )
-      .map((entry) => entry.path.slice(SHARE_PATH.length))
+    files = paths
+      .filter((path) => path.startsWith(SHARE_PATH))
+      .map((path) => path.slice(SHARE_PATH.length))
       .filter(Boolean)
       .sort((left, right) => left.localeCompare(right, "zh-CN"));
     currentPage = 1;
