@@ -89,7 +89,7 @@ function renderCard(item, index) {
 }
 
 async function copyMediaAddress(item) {
-  const address = `${MEDIA_BASE_URL}${item.path}`;
+  const address = `${MEDIA_BASE_URL}share/${item.path}`;
   try {
     await navigator.clipboard.writeText(address);
     showToast(`已复制资源地址：${address}`);
