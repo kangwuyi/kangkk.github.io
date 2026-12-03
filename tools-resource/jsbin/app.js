@@ -2,17 +2,28 @@
   "use strict";
 
   const STORAGE_KEY = "jsbin.markdown-playground.v1";
-  const languages = ["html", "css", "js"];
-  const languageLabels = { html: "HTML", css: "CSS", js: "JavaScript" };
-  const templateLanguageLabels = {
-    html: "HTML",
+  const templateLanguageLabels = { html: "HTML", svelte: "Svelte" };
+  const javascriptLanguageLabels = {
+    javascript: "JavaScript",
     vue: "Vue",
     "vue-sfc": "Vue SFC",
-    svelte: "Svelte",
-    react: "React JSX",
+    react: "React",
+    "react-sfc": "React SFC",
+  };
+  const templateHighlightLanguages = { html: "html", svelte: "xml" };
+  const javascriptHighlightLanguages = {
+    javascript: "javascript",
+    vue: "javascript",
+    "vue-sfc": "xml",
+    react: "javascript",
+    "react-sfc": "javascript",
+  };
+  const legacyTemplateLanguages = {
+    vue: "vue",
+    "vue-sfc": "vue-sfc",
+    react: "react",
   };
   const cssLanguageLabels = { css: "CSS", less: "Less", scss: "SCSS" };
-  const templateHighlightLanguages = { html: "html", vue: "html", "vue-sfc": "xml", svelte: "xml", react: "javascript" };
   const cssHighlightLanguages = { css: "css", less: "less", scss: "scss" };
   const samples = {
     html: `<main class="card">
@@ -58,7 +69,9 @@ button span { margin-left: 16px; }`,
   const standaloneHighlightTheme = `pre code.hljs{display:block;overflow-x:auto;padding:1em}code.hljs{padding:3px 5px}.hljs{color:#c9d1d9;background:#0d1117}.hljs-doctag,.hljs-keyword,.hljs-meta .hljs-keyword,.hljs-template-tag,.hljs-template-variable,.hljs-type,.hljs-variable.language_{color:#ff7b72}.hljs-title,.hljs-title.class_,.hljs-title.class_.inherited__,.hljs-title.function_{color:#d2a8ff}.hljs-attr,.hljs-attribute,.hljs-literal,.hljs-meta,.hljs-number,.hljs-operator,.hljs-selector-attr,.hljs-selector-class,.hljs-selector-id,.hljs-variable{color:#79c0ff}.hljs-meta .hljs-string,.hljs-regexp,.hljs-string{color:#a5d6ff}.hljs-built_in,.hljs-symbol{color:#ffa657}.hljs-code,.hljs-comment,.hljs-formula{color:#8b949e}.hljs-name,.hljs-quote,.hljs-selector-pseudo,.hljs-selector-tag{color:#7ee787}.hljs-subst{color:#c9d1d9}.hljs-section{color:#1f6feb;font-weight:700}.hljs-bullet{color:#f2cc60}.hljs-emphasis{color:#c9d1d9;font-style:italic}.hljs-strong{color:#c9d1d9;font-weight:700}.hljs-addition{color:#aff5b4;background-color:#033a16}.hljs-deletion{color:#ffdcd7;background-color:#67060c}`;
   let activeLanguage = "html";
   let templateLanguage = "html";
+  let javascriptLanguage = "javascript";
   let cssLanguage = "css";
+  let legacyJavaScript = "";
   let saveTimer;
   let previewTimer;
   let previewRequest = 0;
@@ -72,7 +85,9 @@ button span { margin-left: 16px; }`,
       css: fields.css,
       js: fields.js,
       templateLanguage,
+      javascriptLanguage,
       cssLanguage,
+      legacyJavaScript,
     };
   }
 
@@ -87,22 +102,27 @@ button span { margin-left: 16px; }`,
       ["CSS", "css", data.css],
       ["JavaScript", "js", data.js],
     ];
+    if (data.legacyJavaScript) sections.push(["Legacy JavaScript", "js", data.legacyJavaScript]);
     const fence = sections.reduce((longest, [, , content]) => {
       const runs = content.match(/`+/g) || [];
       return Math.max(longest, ...runs.map((run) => run.length + 1));
     }, 3);
     const marker = "`".repeat(fence);
     const body = sections.map(([heading, language, content]) => `## ${heading}\n${marker}${language}\n${content}\n${marker}`).join("\n\n");
-    return `---\ntitle: ${JSON.stringify(data.title)}\ntemplate: ${data.templateLanguage}\nstyle: ${data.cssLanguage}\nupdated: ${new Date().toISOString()}\n---\n\n${body}\n`;
+    return `---\ntitle: ${JSON.stringify(data.title)}\ntemplate: ${data.templateLanguage}\nscript: ${data.javascriptLanguage}\nstyle: ${data.cssLanguage}\nupdated: ${new Date().toISOString()}\n---\n\n${body}\n`;
   }
 
   function parseMarkdown(markdown) {
     const metadata = markdown.match(/^---\s*\r?\n([\s\S]*?)\r?\n---\s*(?:\r?\n|$)/);
     const templateLine = metadata && metadata[1].match(/^template:\s*(\S+)\s*$/m);
+    const scriptLine = metadata && metadata[1].match(/^script:\s*(\S+)\s*$/m);
     const styleLine = metadata && metadata[1].match(/^style:\s*(\S+)\s*$/m);
     const parsedTemplateLanguage = templateLine ? templateLine[1] : "html";
+    const parsedJavascriptLanguage = scriptLine ? scriptLine[1] : "javascript";
     const parsedCssLanguage = styleLine ? styleLine[1] : "css";
-    if (!Object.prototype.hasOwnProperty.call(templateLanguageLabels, parsedTemplateLanguage)
+    if ((!Object.prototype.hasOwnProperty.call(templateLanguageLabels, parsedTemplateLanguage)
+      && !(!scriptLine && Object.prototype.hasOwnProperty.call(legacyTemplateLanguages, parsedTemplateLanguage)))
+      || (scriptLine && !Object.prototype.hasOwnProperty.call(javascriptLanguageLabels, parsedJavascriptLanguage))
       || !Object.prototype.hasOwnProperty.call(cssLanguageLabels, parsedCssLanguage)) {
       throw new Error("Markdown 文件中包含不支持的模板语言或 CSS 预处理器。");
     }
@@ -120,10 +140,10 @@ button span { margin-left: 16px; }`,
     }
 
     const sections = {};
-    const sectionPattern = /^##\s+(HTML|CSS|JavaScript|JS)\s*\r?\n(`{3,})(?:html|css|javascript|js)?\s*\r?\n([\s\S]*?)^\2\s*$/gim;
+    const sectionPattern = /^##\s+(Legacy JavaScript|HTML|CSS|JavaScript|JS)\s*\r?\n(`{3,})(?:html|css|javascript|js)?\s*\r?\n([\s\S]*?)^\2\s*$/gim;
     for (const match of markdown.matchAll(sectionPattern)) {
       const name = match[1].toLowerCase();
-      const key = name === "html" ? "html" : name === "css" ? "css" : "js";
+      const key = name === "html" ? "html" : name === "css" ? "css" : name === "legacy javascript" ? "legacyJavaScript" : "js";
       sections[key] = match[3].replace(/\r\n/g, "\n").replace(/\n$/, "");
     }
     if (Object.keys(sections).length === 0) {
@@ -134,6 +154,8 @@ button span { margin-left: 16px; }`,
       html: sections.html || "",
       css: sections.css || "",
       js: sections.js || "",
+      ...(scriptLine ? { javascriptLanguage: parsedJavascriptLanguage } : {}),
+      ...(sections.legacyJavaScript ? { legacyJavaScript: sections.legacyJavaScript } : {}),
       templateLanguage: parsedTemplateLanguage,
       cssLanguage: parsedCssLanguage,
     };
@@ -177,7 +199,7 @@ button span { margin-left: 16px; }`,
   function getHighlightLanguage(category, data) {
     if (category === "html") return templateHighlightLanguages[data?.templateLanguage || templateLanguage];
     if (category === "css") return cssHighlightLanguages[data?.cssLanguage || cssLanguage];
-    return "javascript";
+    return javascriptHighlightLanguages[data?.javascriptLanguage || javascriptLanguage];
   }
 
   function highlightCode(source, category, data) {
@@ -220,118 +242,155 @@ button span { margin-left: 16px; }`,
     return data.cssLanguage === "less" ? compileLess(data.css) : compileScss(data.css);
   }
 
-  async function compileTemplate(data) {
-    const result = { html: data.html, js: data.js, runtimeScripts: [], styles: [] };
-    if (data.templateLanguage === "html") return result;
-
-    if (data.templateLanguage === "vue") {
-      await Promise.all([
-        loadVendorScript("vue.global.prod.js", "Vue"),
-        loadVendorScript("framework-runtime-sources.js", "JSBIN_RUNTIME_SOURCES"),
-      ]);
-      result.html = '<div id="jsbin-app"></div>';
-      result.js = `Vue.createApp({ template: ${JSON.stringify(data.html)} }).mount("#jsbin-app");\n${data.js}`;
-      result.runtimeScripts.push(window.JSBIN_RUNTIME_SOURCES.vue);
-      return result;
-    }
-
-    if (data.templateLanguage === "vue-sfc") {
-      await Promise.all([
-        loadVendorScript("vue.global.prod.js", "Vue"),
-        loadVendorScript("compiler-bundle.js", "JSBIN_COMPILERS"),
-        loadVendorScript("framework-runtime-sources.js", "JSBIN_RUNTIME_SOURCES"),
-      ]);
-      const source = /<script(?:\s|>)/i.test(data.html) ? data.html : `<script setup>\n</script>\n${data.html}`;
-      const { descriptor, errors } = window.JSBIN_COMPILERS.VueSfcCompiler.parse(source, { filename: "Jsbin.vue" });
-      if (errors.length) throw new Error(errors.map((error) => error.message || String(error)).join("\n"));
-      let hasScopedStyle = false;
-      result.styles = await Promise.all(descriptor.styles.map(async (style) => {
-        let styleSource = style.content;
-        if (style.lang === "less") styleSource = await compileLess(styleSource);
-        else if (style.lang === "scss") styleSource = await compileScss(styleSource);
-        else if (style.lang && style.lang !== "css") throw new Error(`Vue SFC 暂不支持 ${style.lang} 样式预处理器。`);
-        const compiledStyle = window.JSBIN_COMPILERS.VueSfcCompiler.compileStyle({
-          source: styleSource,
-          filename: "Jsbin.vue",
-          id: "data-v-jsbin",
-          scoped: style.scoped,
-        });
-        if (compiledStyle.errors.length) throw new Error(compiledStyle.errors.map((error) => error.message || String(error)).join("\n"));
-        hasScopedStyle ||= style.scoped;
-        return compiledStyle.code;
-      }));
-      const compiled = window.JSBIN_COMPILERS.VueSfcCompiler.compileScript(descriptor, {
-        id: "jsbin-vue-sfc",
-        inlineTemplate: true,
-      }).content;
-      const componentCode = compiled.replace(/import\s*\{([^}]+)\}\s*from\s*["']vue["'];?/g, (_, bindings) => {
-        const properties = bindings.replace(/\bas\b/g, ":");
-        return `const {${properties}} = Vue;`;
+  async function compileVueComponent(source, legacyCode = "") {
+    await Promise.all([
+      loadVendorScript("vue.global.prod.js", "Vue"),
+      loadVendorScript("compiler-bundle.js", "JSBIN_COMPILERS"),
+      loadVendorScript("framework-runtime-sources.js", "JSBIN_RUNTIME_SOURCES"),
+    ]);
+    let componentSource = source.replace(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/i, (block, attributes, content) => (
+      content.trim() ? block : `<script${attributes}>void 0;</script>`
+    ));
+    if (!/<script(?:\s|>)/i.test(componentSource)) componentSource = `<script setup>void 0;</script>\n${componentSource}`;
+    const { descriptor, errors } = window.JSBIN_COMPILERS.VueSfcCompiler.parse(componentSource, { filename: "Jsbin.vue" });
+    if (errors.length) throw new Error(errors.map((error) => error.message || String(error)).join("\n"));
+    let hasScopedStyle = false;
+    const styles = await Promise.all(descriptor.styles.map(async (style) => {
+      let styleSource = style.content;
+      if (style.lang === "less") styleSource = await compileLess(styleSource);
+      else if (style.lang === "scss") styleSource = await compileScss(styleSource);
+      else if (style.lang && style.lang !== "css") throw new Error(`Vue SFC 暂不支持 ${style.lang} 样式预处理器。`);
+      const compiledStyle = window.JSBIN_COMPILERS.VueSfcCompiler.compileStyle({
+        source: styleSource,
+        filename: "Jsbin.vue",
+        id: "data-v-jsbin",
+        scoped: style.scoped,
       });
-      if (/\bimport\s/.test(componentCode)) {
-        throw new Error("Vue SFC 暂不支持从外部模块导入；请使用 Vue 内置 API。");
-      }
-      if (!/\bexport\s+default\b/.test(componentCode)) throw new Error("Vue SFC 中未找到默认组件。");
-      result.html = '<div id="jsbin-app"></div>';
-      result.js = `const __jsbinComponent = (new Function("Vue", ${JSON.stringify(componentCode.replace(/\bexport\s+default\b/, "return"))}))(Vue);
+      if (compiledStyle.errors.length) throw new Error(compiledStyle.errors.map((error) => error.message || String(error)).join("\n"));
+      hasScopedStyle ||= style.scoped;
+      return compiledStyle.code;
+    }));
+    const compiled = window.JSBIN_COMPILERS.VueSfcCompiler.compileScript(descriptor, {
+      id: "jsbin-vue-sfc",
+      inlineTemplate: true,
+    }).content;
+    const componentCode = compiled.replace(/import\s*\{([^}]+)\}\s*from\s*["']vue["'];?/g, (_, bindings) => {
+      const properties = bindings.replace(/\bas\b/g, ":");
+      return `const {${properties}} = Vue;`;
+    });
+    if (/\bimport\s/.test(componentCode)) {
+      throw new Error("Vue SFC 暂不支持从外部模块导入；请使用 Vue 内置 API。");
+    }
+    if (!/\bexport\s+default\b/.test(componentCode)) throw new Error("Vue SFC 中未找到默认组件。");
+    return {
+      html: '<div id="jsbin-app"></div>',
+      js: `const __jsbinComponent = (new Function("Vue", ${JSON.stringify(componentCode.replace(/\bexport\s+default\b/, "return"))}))(Vue);
 ${hasScopedStyle ? '__jsbinComponent.__scopeId = "data-v-jsbin";' : ""}
 Vue.createApp(__jsbinComponent).mount("#jsbin-app");
-${data.js}`;
-      result.runtimeScripts.push(window.JSBIN_RUNTIME_SOURCES.vue);
-      return result;
-    }
+${legacyCode}`,
+      runtimeScripts: [window.JSBIN_RUNTIME_SOURCES.vue],
+      styles,
+    };
+  }
 
-    if (data.templateLanguage === "svelte") {
-      await Promise.all([
-        loadVendorScript("compiler-bundle.js", "JSBIN_COMPILERS"),
-        loadVendorScript("svelte-runtime.js", "JSBIN_SVELTE_RUNTIME"),
-        loadVendorScript("framework-runtime-sources.js", "JSBIN_RUNTIME_SOURCES"),
-      ]);
-      const compiled = window.JSBIN_COMPILERS.compileSvelte(data.html, {
-        filename: "Jsbin.svelte",
-        generate: "client",
-        css: "injected",
-      }).js.code;
-      let componentCode = compiled
-        .replace(/^import\s+["']svelte\/internal\/[^"']+["'];?\s*$/gm, "")
-        .replace(/^import\s+\*\s+as\s+\$\s+from\s+["']svelte\/internal\/client["'];?\s*$/m, "const $ = JSBIN_SVELTE_RUNTIME;");
-      if (/\bimport\s/.test(componentCode)) {
-        throw new Error("Svelte 组件暂不支持从外部模块导入。");
-      }
-      componentCode = componentCode.replace(/export\s+default\s+function\s+[\w$]+/, (declaration) => `const __jsbinComponent = ${declaration.replace("export default ", "")}`);
-      if (!componentCode.includes("const __jsbinComponent")) throw new Error("Svelte 编译器未生成可运行的组件。");
-      result.html = '<div id="jsbin-app"></div>';
-      result.js = `const __jsbinSvelteComponent = (new Function("JSBIN_SVELTE_RUNTIME", ${JSON.stringify(`${componentCode}\nreturn __jsbinComponent;`)}))(JSBIN_SVELTE_RUNTIME);
-JSBIN_SVELTE_RUNTIME.mount(__jsbinSvelteComponent, { target: document.querySelector("#jsbin-app") });
-${data.js}`;
-      result.runtimeScripts.push(window.JSBIN_RUNTIME_SOURCES.svelteRuntime);
-      return result;
+  async function compileTemplate(data) {
+    if (data.templateLanguage === "html") return { html: data.html, js: "", runtimeScripts: [], styles: [] };
+    await Promise.all([
+      loadVendorScript("compiler-bundle.js", "JSBIN_COMPILERS"),
+      loadVendorScript("svelte-runtime.js", "JSBIN_SVELTE_RUNTIME"),
+      loadVendorScript("framework-runtime-sources.js", "JSBIN_RUNTIME_SOURCES"),
+    ]);
+    const compiled = window.JSBIN_COMPILERS.compileSvelte(data.html, {
+      filename: "Jsbin.svelte",
+      generate: "client",
+      css: "injected",
+    }).js.code;
+    let componentCode = compiled
+      .replace(/^import\s+["']svelte\/internal\/[^"']+["'];?\s*$/gm, "")
+      .replace(/^import\s+\*\s+as\s+\$\s+from\s+["']svelte\/internal\/client["'];?\s*$/m, "const $ = JSBIN_SVELTE_RUNTIME;");
+    if (/\bimport\s/.test(componentCode)) {
+      throw new Error("Svelte 组件暂不支持从外部模块导入。");
     }
+    componentCode = componentCode.replace(/export\s+default\s+function\s+[\w$]+/, (declaration) => `const __jsbinComponent = ${declaration.replace("export default ", "")}`);
+    if (!componentCode.includes("const __jsbinComponent")) throw new Error("Svelte 编译器未生成可运行的组件。");
+    return {
+      html: '<div id="jsbin-app"></div>',
+      js: `const __jsbinSvelteComponent = (new Function("JSBIN_SVELTE_RUNTIME", ${JSON.stringify(`${componentCode}\nreturn __jsbinComponent;`)}))(JSBIN_SVELTE_RUNTIME);
+JSBIN_SVELTE_RUNTIME.mount(__jsbinSvelteComponent, { target: document.querySelector("#jsbin-app") });`,
+      runtimeScripts: [window.JSBIN_RUNTIME_SOURCES.svelteRuntime],
+      styles: [],
+    };
+  }
 
+  async function compileReact(data, requireComponent) {
     await loadVendorScript("react.production.min.js", "React");
     await Promise.all([
       loadVendorScript("react-dom.production.min.js", "ReactDOM"),
       loadVendorScript("babel.min.js", "Babel"),
       loadVendorScript("framework-runtime-sources.js", "JSBIN_RUNTIME_SOURCES"),
     ]);
-    const source = data.html.trimStart().startsWith("<")
-      ? `function App() { return (${data.html}); }`
-      : data.html;
+    let source = data.js.trim();
+    if (!source && requireComponent) throw new Error("React SFC JavaScript 面板中需要一个 React 函数组件。");
+    if (!source && !requireComponent) {
+      return {
+        html: data.html || '<div id="root"></div>',
+        js: data.legacyJavaScript || "",
+        runtimeScripts: [window.JSBIN_RUNTIME_SOURCES.react, window.JSBIN_RUNTIME_SOURCES.reactDOM],
+        styles: [],
+      };
+    }
+    if (!requireComponent && source.startsWith("<")) {
+      source = `function App() { return (${source.replace(/;\s*$/, "")}); }`;
+    }
+    source = source
+      .replace(/^import\s+React\s*,\s*\{([^}]+)\}\s*from\s*["']react["'];?\s*$/gm, (_, bindings) => `const {${bindings.replace(/\bas\b/g, ":")}} = React;`)
+      .replace(/^import\s*\{([^}]+)\}\s*from\s*["']react["'];?\s*$/gm, (_, bindings) => `const {${bindings.replace(/\bas\b/g, ":")}} = React;`)
+      .replace(/^import\s+React\s+from\s*["']react["'];?\s*$/gm, "")
+      .replace(/^\s*export\s+default\s+function\s+([\w$]*)/m, (_, name) => `function ${name || "App"}`)
+      .replace(/^\s*export\s+default\s+(?=\()/m, "const App = ")
+      .replace(/^\s*export\s+default\s+/m, "const App = ")
+      .replace(/^\s*export\s+(?=(?:const|let|var|function|class)\b)/gm, "");
+    if (/\bimport\s/.test(source)) throw new Error("React JSX 暂不支持从外部模块导入；React 本身可直接使用。");
+    const componentMatch = source.match(/\bfunction\s+([\w$]+)\s*\(/)
+      || source.match(/\bclass\s+([\w$]+)\s+extends\b/)
+      || source.match(/\b(?:const|let|var)\s+([\w$]+)\s*=\s*(?:async\s*)?(?:\([^)]*\)|[\w$]+)\s*=>/);
+    if (!componentMatch) throw new Error(requireComponent
+      ? "React SFC 中未找到函数组件，请定义 App 组件。"
+      : "React 模式需要 JSX 表达式或函数组件。");
+    const componentName = componentMatch[1];
     const transformed = window.Babel.transform(source, { presets: ["react"], sourceType: "script" }).code;
-    result.html = '<div id="jsbin-app"></div>';
-    result.js = `${transformed}
-const __jsbinRoot = ReactDOM.createRoot(document.querySelector("#jsbin-app"));
-if (typeof App === "function") __jsbinRoot.render(React.createElement(App));
-${data.js}`;
-    result.runtimeScripts.push(window.JSBIN_RUNTIME_SOURCES.react, window.JSBIN_RUNTIME_SOURCES.reactDOM);
-    return result;
+    return {
+      html: data.html || '<div id="root"></div>',
+      js: `${transformed}
+const __jsbinRoot = document.querySelector("#root, #jsbin-root") || document.body.appendChild(document.createElement("div"));
+ReactDOM.createRoot(__jsbinRoot).render(React.createElement(${componentName}));
+${data.legacyJavaScript || ""}`,
+      runtimeScripts: [window.JSBIN_RUNTIME_SOURCES.react, window.JSBIN_RUNTIME_SOURCES.reactDOM],
+      styles: [],
+    };
   }
 
   async function compileDocument(data) {
-    const template = await compileTemplate(data);
-    const cssInput = [data.css, ...template.styles].filter(Boolean).join("\n");
+    if (data.javascriptLanguage !== "javascript" && data.templateLanguage !== "html") {
+      throw new Error("Vue/React JavaScript 模式不能与 Svelte HTML 模板同时使用。");
+    }
+    let compiled;
+    if (data.javascriptLanguage === "vue") {
+      const source = `<script setup>\n${data.js.trim() || "void 0;"}\n</script>\n<template>\n${data.html}\n</template>`;
+      compiled = await compileVueComponent(source, data.legacyJavaScript);
+    } else if (data.javascriptLanguage === "vue-sfc") {
+      compiled = await compileVueComponent(data.js, data.legacyJavaScript);
+    } else if (data.javascriptLanguage === "react" || data.javascriptLanguage === "react-sfc") {
+      compiled = await compileReact(data, data.javascriptLanguage === "react-sfc");
+    } else {
+      compiled = data.templateLanguage === "svelte"
+        ? await compileTemplate(data)
+        : { html: data.html, js: "", runtimeScripts: [], styles: [] };
+      compiled.js = [compiled.js, data.js, data.legacyJavaScript].filter(Boolean).join("\n");
+    }
+    const cssInput = [data.css, ...compiled.styles].filter(Boolean).join("\n");
     const css = await compileStyles({ ...data, css: cssInput });
-    return { ...data, ...template, css };
+    return { ...data, ...compiled, css };
   }
 
   function renderHighlightedCode(source, language) {
@@ -346,14 +405,14 @@ ${data.js}`;
       ? `${templateLanguageLabels[templateLanguage]} 模板代码编辑器`
       : activeLanguage === "css"
         ? `${cssLanguageLabels[cssLanguage]} 代码编辑器`
-        : "JavaScript 代码编辑器";
+        : `${javascriptLanguageLabels[javascriptLanguage]} 代码编辑器`;
     editor.setAttribute("aria-label", activeEditorLabel);
     editor.setAttribute("aria-labelledby", `tab-${activeLanguage}`);
     document.querySelector("#editor-mode").textContent = activeLanguage === "html"
       ? templateLanguageLabels[templateLanguage]
       : activeLanguage === "css"
         ? cssLanguageLabels[cssLanguage]
-        : "JavaScript";
+        : javascriptLanguageLabels[javascriptLanguage];
     document.querySelectorAll(".editor-tab").forEach((tab) => {
       const selected = tab.dataset.language === activeLanguage;
       tab.classList.toggle("active", selected);
@@ -397,7 +456,7 @@ ${runtimeScripts}
     const sections = [
       [templateLanguageLabels[data.templateLanguage], "html", data.html],
       [cssLanguageLabels[data.cssLanguage], "css", data.css],
-      ["JavaScript", "js", data.js],
+      [javascriptLanguageLabels[data.javascriptLanguage], "js", [data.js, data.legacyJavaScript].filter(Boolean).join("\n")],
     ];
     const sourceTabs = sections.map(([label, category], index) => `
       <button class="source-tab${index === 0 ? " active" : ""}" id="source-tab-${category}" role="tab" aria-selected="${index === 0}" aria-controls="source-${category}" data-source-tab="${category}" type="button">
@@ -478,6 +537,7 @@ document.querySelectorAll("[data-source-tab]").forEach((tab) => tab.addEventList
       if (request !== previewRequest) return;
       previewFrame.srcdoc = createPreviewDocument(compiled);
       previewError.hidden = true;
+      previewError.textContent = "";
       document.querySelector("#preview-url").textContent = `${safeFilename(data.title, ".html")} / preview`;
       previewFrame.dataset.updatedAt = String(Date.now());
     } catch (error) {
@@ -512,17 +572,41 @@ document.querySelectorAll("[data-source-tab]").forEach((tab) => tab.addEventList
   }
 
   function applyDocument(data) {
-    const nextTemplateLanguage = data.templateLanguage || "html";
+    let nextTemplateLanguage = data.templateLanguage || "html";
+    let nextJavascriptLanguage = data.javascriptLanguage || "javascript";
     const nextCssLanguage = data.cssLanguage || "css";
+    let html = data.html || "";
+    let js = data.js || "";
+    let nextLegacyJavaScript = data.legacyJavaScript || "";
+    if (!data.javascriptLanguage && Object.prototype.hasOwnProperty.call(legacyTemplateLanguages, nextTemplateLanguage)) {
+      nextJavascriptLanguage = legacyTemplateLanguages[nextTemplateLanguage];
+      nextLegacyJavaScript = js;
+      if (nextTemplateLanguage === "vue") {
+        js = "";
+      } else if (nextTemplateLanguage === "vue-sfc") {
+        js = html;
+        html = "";
+      } else {
+        js = html;
+        html = '<div id="root"></div>';
+      }
+      nextTemplateLanguage = "html";
+    }
     if (!Object.prototype.hasOwnProperty.call(templateLanguageLabels, nextTemplateLanguage)
+      || !Object.prototype.hasOwnProperty.call(javascriptLanguageLabels, nextJavascriptLanguage)
       || !Object.prototype.hasOwnProperty.call(cssLanguageLabels, nextCssLanguage)) {
       throw new Error("实验中包含不支持的模板语言或 CSS 预处理器。");
     }
     titleInput.value = data.title || "未命名实验";
-    languages.forEach((language) => { fields[language] = data[language] || ""; });
+    fields.html = html;
+    fields.css = data.css || "";
+    fields.js = js;
     templateLanguage = nextTemplateLanguage;
+    javascriptLanguage = nextJavascriptLanguage;
     cssLanguage = nextCssLanguage;
+    legacyJavaScript = nextLegacyJavaScript;
     document.querySelector("#template-language").value = templateLanguage;
+    document.querySelector("#javascript-language").value = javascriptLanguage;
     document.querySelector("#css-language").value = cssLanguage;
     renderEditor();
     schedulePreview();
@@ -635,12 +719,29 @@ document.querySelectorAll("[data-source-tab]").forEach((tab) => tab.addEventList
 
   document.querySelector("#template-language").addEventListener("change", (event) => {
     templateLanguage = event.currentTarget.value;
+    if (templateLanguage !== "html" && javascriptLanguage !== "javascript") {
+      javascriptLanguage = "javascript";
+      document.querySelector("#javascript-language").value = javascriptLanguage;
+    }
+    activeLanguage = "html";
+    renderEditor();
+    scheduleSave();
+    schedulePreview();
+  });
+  document.querySelector("#javascript-language").addEventListener("change", (event) => {
+    javascriptLanguage = event.currentTarget.value;
+    if (javascriptLanguage !== "javascript") {
+      templateLanguage = "html";
+      document.querySelector("#template-language").value = templateLanguage;
+    }
+    activeLanguage = "js";
     renderEditor();
     scheduleSave();
     schedulePreview();
   });
   document.querySelector("#css-language").addEventListener("change", (event) => {
     cssLanguage = event.currentTarget.value;
+    activeLanguage = "css";
     renderEditor();
     scheduleSave();
     schedulePreview();

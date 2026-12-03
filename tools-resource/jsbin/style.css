@@ -174,10 +174,13 @@ kbd { padding: 2px 4px; border: 1px solid #343c4b; border-radius: 4px; backgroun
   #download-button span { display: none; }
   #showcase-download-button { gap: 4px; padding: 0 6px; font-size: 10px; }
   .save-state { display: none; }
-  .editor-toolbar { padding: 0 6px; }
-  .editor-tab { gap: 5px; padding: 0 6px; font-size: 10px; }
-  .language-picker select { max-width: 72px; padding: 0 3px; font-size: 9px; }
-  .keyboard-hint { display: none; }
+  .editor-toolbar { flex-basis: 76px; flex-wrap: wrap; justify-content: center; align-content: center; gap: 2px; padding: 0 6px; }
+  .editor-tabs, .editor-options { flex: 0 0 100%; justify-content: center; }
+  .editor-tabs { height: 32px; gap: 0; }
+  .editor-tab { gap: 0; padding: 0 3px; font-size: 0; }
+  .tab-count, .keyboard-hint { display: none; }
+  .language-picker { margin-left: 0; }
+  .language-picker select { max-width: 70px; padding: 0 3px; font-size: 9px; }
   .preview-canvas { padding: 8px; }
   .status-right > span:last-child, .status-right > strong, .status-left > span:nth-last-child(-n+2) { display: none; }
 }

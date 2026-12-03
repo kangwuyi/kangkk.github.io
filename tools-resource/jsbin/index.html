@@ -66,22 +66,19 @@
           <div class="editor-tabs" role="tablist" aria-label="代码语言">
             <div class="editor-tab-group">
               <button class="editor-tab active" id="tab-html" role="tab" aria-selected="true" aria-controls="editor" data-language="html" type="button">
-                <span class="language-icon html-icon">&lt;/&gt;</span>HTML<span class="tab-count">1</span>
+                模板<span class="tab-count">1</span>
               </button>
               <label class="language-picker">
                 <span class="sr-only">HTML 模板语言</span>
                 <select id="template-language" aria-label="HTML 模板语言">
                   <option value="html">HTML</option>
-                  <option value="vue">Vue</option>
-                  <option value="vue-sfc">Vue SFC</option>
                   <option value="svelte">Svelte</option>
-                  <option value="react">React JSX</option>
                 </select>
               </label>
             </div>
             <div class="editor-tab-group">
               <button class="editor-tab" id="tab-css" role="tab" aria-selected="false" aria-controls="editor" data-language="css" type="button">
-                <span class="language-icon css-icon">#</span>CSS<span class="tab-count">2</span>
+                样式<span class="tab-count">2</span>
               </button>
               <label class="language-picker">
                 <span class="sr-only">CSS 预处理器</span>
@@ -92,9 +89,21 @@
                 </select>
               </label>
             </div>
-            <button class="editor-tab" id="tab-js" role="tab" aria-selected="false" aria-controls="editor" data-language="js" type="button">
-              <span class="language-icon js-icon">JS</span>JavaScript<span class="tab-count">3</span>
-            </button>
+            <div class="editor-tab-group">
+              <button class="editor-tab" id="tab-js" role="tab" aria-selected="false" aria-controls="editor" data-language="js" type="button">
+                脚本<span class="tab-count">3</span>
+              </button>
+              <label class="language-picker">
+                <span class="sr-only">JavaScript 语言或框架</span>
+                <select id="javascript-language" aria-label="JavaScript 语言或框架">
+                  <option value="javascript">JavaScript</option>
+                  <option value="vue">Vue</option>
+                  <option value="vue-sfc">Vue SFC</option>
+                  <option value="react">React</option>
+                  <option value="react-sfc">React SFC</option>
+                </select>
+              </label>
+            </div>
           </div>
           <div class="editor-options">
             <span class="keyboard-hint"><kbd>⌘</kbd> <kbd>↵</kbd> 运行</span>
