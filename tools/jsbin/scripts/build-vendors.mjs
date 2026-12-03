@@ -31,6 +31,7 @@ for (const [source, target] of [
   ["jszip/LICENSE.markdown", "jszip-MIT.txt"],
   ["@babel/standalone/LICENSE", "babel-MIT.txt"],
   ["sass.js/LICENSE", "sass-js-MIT.txt"],
+  ["pug/LICENSE", "pug-MIT.txt"],
 ]) {
   copy(source, `licenses/${target}`);
 }
@@ -47,6 +48,19 @@ for (const [entry, outfile] of [
     target: "es2020",
     outfile: resolve(vendor, outfile),
     minify: true,
+    alias: {
+      fs: resolve(root, "src/browser-shims/fs.js"),
+      path: "path-browserify",
+      os: "os-browserify/browser",
+      assert: "assert",
+      util: "util",
+      process: "process/browser",
+    },
+    define: {
+      "process.env": "globalThis.JSBIN_PROCESS_ENV",
+      process: "globalThis.process",
+    },
+    inject: [resolve(root, "src/browser-shims/process.js")],
   });
 }
 
@@ -64,6 +78,8 @@ const bundledPackages = [
   ["@babel/standalone", "MIT", "licenses/babel-MIT.txt"],
   ["@vue/compiler-sfc", "MIT", "licenses/vue-compiler-MIT.txt"],
   ["less", "Apache-2.0", "https://www.apache.org/licenses/LICENSE-2.0"],
+  ["hamljs", "MIT", "https://github.com/visionmedia/haml.js"],
+  ["pug", "MIT", "licenses/pug-MIT.txt"],
   ["react", "MIT", "licenses/react-MIT.txt"],
   ["react-dom", "MIT", "licenses/react-dom-MIT.txt"],
   ["jszip", "MIT", "licenses/jszip-MIT.txt"],

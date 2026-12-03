@@ -2,7 +2,13 @@
   "use strict";
 
   const STORAGE_KEY = "jsbin.markdown-playground.v1";
-  const templateLanguageLabels = { html: "HTML", svelte: "Svelte" };
+  const templateLanguageLabels = {
+    html: "HTML",
+    haml: "Haml",
+    slim: "Slim",
+    pug: "Pug",
+    svelte: "Svelte",
+  };
   const javascriptLanguageLabels = {
     javascript: "JavaScript",
     vue: "Vue",
@@ -10,7 +16,13 @@
     react: "React",
     "react-sfc": "React SFC",
   };
-  const templateHighlightLanguages = { html: "html", svelte: "xml" };
+  const templateHighlightLanguages = {
+    html: "html",
+    haml: "ruby",
+    slim: "ruby",
+    pug: "javascript",
+    svelte: "xml",
+  };
   const javascriptHighlightLanguages = {
     javascript: "javascript",
     vue: "javascript",
@@ -43,6 +55,27 @@
   <p>A tiny idea, brought to life with HTML, CSS and JavaScript.</p>
   <button id="hello-button">Say hello <span aria-hidden="true">↗</span></button>
 </main>`,
+      haml: `%main.card
+  %span.eyebrow A LITTLE EXPERIMENT
+  %h1
+    Make something
+    %span wonderful.
+  %p A tiny idea, brought to life with Haml.
+  %button#hello-button Say hello`,
+      slim: `main.card
+  span.eyebrow A LITTLE EXPERIMENT
+  h1
+    | Make something
+    span wonderful.
+  p A tiny idea, brought to life with Slim.
+  button#hello-button Say hello`,
+      pug: `main.card
+  span.eyebrow A LITTLE EXPERIMENT
+  h1
+    | Make something
+    span wonderful.
+  p A tiny idea, brought to life with Pug.
+  button#hello-button Say hello`,
       svelte: `<script>
   let count = 0;
 </script>
@@ -358,7 +391,39 @@ const count = ref(0);
     return javascriptHighlightLanguages[data?.javascriptLanguage || javascriptLanguage];
   }
 
+  function highlightTemplateSource(source, language) {
+    const escape = (value) => value.replace(/[&<>"']/g, (character) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;",
+    })[character]);
+    return source.split("\n").map((line) => {
+      if (/^\s*(?:-#|\/|\/\/)/.test(line)) return `<span class="hljs-comment">${escape(line)}</span>`;
+      const indent = line.match(/^\s*/)[0];
+      let rest = line.slice(indent.length);
+      rest = escape(rest)
+        .replace(language === "haml"
+          ? /(%[\w-]+)|([.#][\w-]+)|(\([^)]*\)|\{[^}]*\})/g
+          : /([A-Za-z][\w-]*(?=[.#(\s]|$))|([.#][\w-]+)|(\([^)]*\))/g,
+        (match, tag, selector, attribute) => {
+          if (attribute) return `<span class="hljs-attr">${attribute}</span>`;
+          if (selector) return `<span class="hljs-selector-class">${selector}</span>`;
+          if (tag) return `<span class="hljs-name">${tag}</span>`;
+          return match;
+        });
+      return `${escape(indent)}${rest}`;
+    }).join("\n");
+  }
+
   function highlightCode(source, category, data) {
+    if (category === "html") {
+      const template = data?.templateLanguage || templateLanguage;
+      if (template === "haml" || template === "slim" || template === "pug") {
+        return highlightTemplateSource(source, template);
+      }
+    }
     return window.hljs.highlight(source, { language: getHighlightLanguage(category, data) }).value;
   }
 
@@ -449,6 +514,291 @@ ${legacyCode}`,
     };
   }
 
+  function escapeTemplateText(value) {
+    return value.replace(/[&<>"']/g, (character) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;",
+    })[character]);
+  }
+
+  function parseTemplateAttributes(source) {
+    const attributes = [];
+    if (!source) return attributes;
+    const wrapper = source.match(/^(?:\(|\[)([\s\S]*)(?:\)|\])$/);
+    const body = wrapper ? wrapper[1] : source;
+    const paired = /([:#\w-]+)\s*(?:=|:)\s*(?:"([^"]*)"|'([^']*)'|([^\s,]+))/g;
+    for (const match of body.matchAll(paired)) {
+      attributes.push([match[1].replace(/^:/, ""), match[2] ?? match[3] ?? match[4] ?? ""]);
+    }
+    const flags = body.match(/(?:^|[\s,])([:#\w-]+)(?=[\s,]|$)/g) || [];
+    for (const match of flags) {
+      const name = match.trim().replace(/,$/, "").replace(/^:/, "");
+      if (name && !/^(?:true|false|null)$/i.test(name)
+        && !attributes.some(([attributeName]) => attributeName === name)) {
+        attributes.push([name, null]);
+      }
+    }
+    return attributes;
+  }
+
+  function compileSlimTemplate(source) {
+    const voidTags = new Set([
+      "area", "base", "br", "col", "embed", "hr", "img", "input",
+      "link", "meta", "param", "source", "track", "wbr",
+    ]);
+    const output = [];
+    const stack = [];
+
+    const closeTo = (indent) => {
+      while (stack.length && stack[stack.length - 1].indent >= indent) {
+        const open = stack.pop();
+        if (!voidTags.has(open.tag)) output.push(`</${open.tag}>`);
+      }
+    };
+
+    const extractAttributes = (text) => {
+      const attributes = [];
+      const paired = /([:#\w-]+)\s*(?:=|:)\s*(?:"([^"]*)"|'([^']*)'|([^\s,\}]+))/g;
+      for (const match of text.matchAll(paired)) {
+        attributes.push([match[1].replace(/^:/, ""), match[2] ?? match[3] ?? match[4] ?? ""]);
+      }
+      for (const match of text.matchAll(/(?:^|[\s,])([.#]?[\w-]+)\s*([=!])\s*(?:"([^"]*)"|'([^']*)'|([^\s,\}]+))/g)) {
+        const name = match[1];
+        if (name && !attributes.some(([existing]) => existing === name)) {
+          attributes.push([name, match[3] ?? match[4] ?? match[5] ?? ""]);
+        }
+      }
+      return attributes;
+    };
+
+    const parseLine = (line) => {
+      if (/^doctype\b/i.test(line)) {
+        const version = line.replace(/^doctype\b\s*/i, "").trim();
+        if (!version || /^html5?$/i.test(version)) return "<!DOCTYPE html>";
+        if (/xml/i.test(version)) return '<?xml version="1.0" encoding="utf-8" ?>';
+      }
+      if (line.startsWith("| ")) return escapeTemplateText(line.slice(2));
+      if (line.startsWith("' ")) return escapeTemplateText(line.slice(2));
+      if (line.startsWith("/")) return "";
+      if (/^[-=]/.test(line)) return "";
+
+      let rest = line;
+      let attributeSource = "";
+      const wrapper = rest.match(/^(.+?)(?:\s+)(\([^)]*\)|\[[^\]]*\]|\{[^}]*\})(?:\s+(.*))?$/)
+        || rest.match(/^(.+?)(\([^)]*\)|\[[^\]]*\]|\{[^}]*\})(?:\s+(.*))?$/);
+      if (wrapper) {
+        rest = wrapper[1];
+        attributeSource = wrapper[2];
+        if (wrapper[3]) rest += ` ${wrapper[3]}`;
+      }
+
+      const segment = rest.match(/^([A-Za-z][\w:-]*|[.#][^\s]+)(.*)$/);
+      if (!segment) return escapeTemplateText(rest);
+
+      const first = segment[1];
+      let trailing = segment[2].trim();
+      let tag;
+      let shorthand;
+      if (/^[.#]/.test(first)) {
+        tag = "div";
+        shorthand = first;
+      } else {
+        tag = first;
+        shorthand = "";
+      }
+      const classAndId = trailing.match(/^([.#][^\s]+)(?:\s+(.*))?$/);
+      if (classAndId) {
+        shorthand += classAndId[1];
+        trailing = classAndId[2] || "";
+      }
+
+      let text = trailing;
+      if (!attributeSource) {
+        const oldAttributes = text.match(/^((?:[\w:-]+\s*=\s*(?:\"[^\"]*\"|'[^']*'|[^\s]+)\s*)+)(.*)$/);
+        if (oldAttributes) {
+          attributeSource = oldAttributes[1];
+          text = oldAttributes[2].trim();
+        }
+      }
+
+      const attributes = extractAttributes(attributeSource);
+      const ids = [...shorthand.matchAll(/#([\w-]+)/g)].map((match) => match[1]);
+      const classes = [...shorthand.matchAll(/\.[\w-]+/g)].map((match) => match[0].slice(1));
+      if (ids.length) attributes.push(["id", ids.join(" ")]);
+      if (classes.length) attributes.push(["class", classes.join(" ")]);
+
+      const attributeText = attributes.map(([name, value]) => (
+        ` ${escapeTemplateText(name)}="${escapeTemplateText(String(value))}"`
+      )).join("");
+      const opening = `<${tag}${attributeText}>`;
+      if (voidTags.has(tag)) return { inline: opening };
+      return {
+        inline: opening,
+        text,
+        tag,
+      };
+    };
+
+    for (const rawLine of source.replace(/\r\n/g, "\n").split("\n")) {
+      if (!rawLine.trim()) continue;
+      const indent = rawLine.match(/^ */)[0].length;
+      closeTo(indent);
+      const line = rawLine.trim();
+      const parsed = parseLine(line);
+      if (!parsed) continue;
+      if (typeof parsed === "string") {
+        output.push(parsed);
+        continue;
+      }
+      output.push(parsed.inline);
+      if (parsed.text) output.push(escapeTemplateText(parsed.text));
+      if (parsed.tag) stack.push({ indent, tag: parsed.tag });
+    }
+    closeTo(-1);
+    return output.join("\n");
+  }
+
+  function compileIndentedTemplate(source, language) {
+    const output = [];
+    const stack = [];
+    const voidTags = new Set([
+      "area", "base", "br", "col", "embed", "hr", "img", "input",
+      "link", "meta", "param", "source", "track", "wbr",
+    ]);
+
+    const closeTo = (indent) => {
+      while (stack.length && stack[stack.length - 1].indent >= indent) {
+        const open = stack.pop();
+        if (!voidTags.has(open.tag)) output.push(`</${open.tag}>`);
+      }
+    };
+
+    const lines = source.replace(/\r\n/g, "\n").split("\n");
+    for (const rawLine of lines) {
+      if (!rawLine.trim()) continue;
+      const indent = rawLine.match(/^(?: {2})*/)[0].length;
+      const line = rawLine.trim();
+      closeTo(indent);
+      if (line === "/") continue;
+      if (language === "haml" && (line.startsWith("/") || line.startsWith("-#"))) continue;
+      if (language === "slim" && (line.startsWith("/!") || line.startsWith("/") || line.startsWith("-#"))) continue;
+      if (language === "pug" && (line.startsWith("//") || line.startsWith("-#"))) continue;
+      if (/^doctype(?:\s+|$)/i.test(line)) {
+        output.push("<!doctype html>");
+        continue;
+      }
+
+      let tag = "";
+      let shorthand = "";
+      let text = "";
+      let attributeSource = "";
+
+      if (language === "haml") {
+        const hamlMatch = line.match(/^%([A-Za-z][\w-]*)([.#][^\s(/{]*)?(?:\s*\(([^)]*)\)|\s*(\{[^}]*\}))?(?:\s+(.*))?$|^([.#][^\s]+)(?:\s+(.*))?$|^([|=])(.*)$/);
+        if (hamlMatch) {
+          if (hamlMatch[7]) {
+            text = hamlMatch[8] ? `${hamlMatch[7]} ${hamlMatch[8]}` : hamlMatch[7];
+          } else if (hamlMatch[5]) {
+            tag = "div";
+            shorthand = hamlMatch[5];
+            text = hamlMatch[6] || "";
+          } else if (hamlMatch[1]) {
+            tag = hamlMatch[1];
+            shorthand = hamlMatch[2] || "";
+            attributeSource = hamlMatch[3] || hamlMatch[4] || "";
+            text = hamlMatch[6] || "";
+          }
+        } else if (line.startsWith("=") || line.startsWith("&=")) {
+          text = line.replace(/^&?=\s*/, "");
+        } else {
+          text = line;
+        }
+      } else if (language === "pug") {
+        if (line.startsWith("| ")) {
+          text = line.slice(2);
+        } else if (line.startsWith("=")) {
+          text = line.replace(/^=\s*/, "");
+        } else if (/^-(?:\s|$)/.test(line)) {
+          continue;
+        } else {
+          const pugMatch = line.match(/^([A-Za-z][\w-]*|[.#][^\s]+)([.#][^\s(]*)?(?:\(([^)]*)\))?(?:\s+(.+))?$|^([.#][^\s]+)(?:\s+(.+))?$/);
+          if (pugMatch) {
+            if (pugMatch[5]) {
+              tag = "div";
+              shorthand = pugMatch[5];
+              text = pugMatch[6] || "";
+            } else {
+              const selector = pugMatch[1] || "";
+              if (/^[.#]/.test(selector)) {
+                tag = "div";
+                shorthand = selector;
+              } else {
+                tag = selector || "div";
+                shorthand = pugMatch[2] || "";
+              }
+              attributeSource = pugMatch[3] || "";
+              text = pugMatch[4] || "";
+            }
+          } else {
+            text = line;
+          }
+        }
+      } else {
+        if (line.startsWith("| ")) {
+          text = line.slice(2);
+        } else if (line.startsWith("'")) {
+          text = line.slice(1).trim();
+        } else if (line.startsWith("=")) {
+          text = line.replace(/^=\s*/, "");
+        } else if (/^-/.test(line)) {
+          continue;
+        } else {
+          const slimMatch = line.match(/^([A-Za-z][\w-]*|[.#][^\s]+)([^\s]*)(?:\s+(.+))?$|^([.#][^\s]+)(?:\s+(.+))?$/);
+          if (slimMatch) {
+            const selector = slimMatch[1] || slimMatch[4] || "";
+            if (/^[.#]/.test(selector)) {
+              tag = "div";
+              shorthand = selector;
+              text = slimMatch[5] || "";
+            } else {
+              tag = selector;
+              shorthand = slimMatch[2] || "";
+              text = slimMatch[3] || "";
+            }
+          } else {
+            text = line;
+          }
+        }
+      }
+
+      if (!tag && text) {
+        output.push(escapeTemplateText(text));
+        continue;
+      }
+      if (!tag) continue;
+
+      const ids = [...shorthand.matchAll(/#([\w-]+)/g)].map((match) => match[1]);
+      const classes = [...shorthand.matchAll(/\.[\w-]+/g)].map((match) => match[0].slice(1));
+      const attributes = parseTemplateAttributes(attributeSource);
+      if (ids.length) attributes.push(["id", ids.join(" ")]);
+      if (classes.length) attributes.push(["class", classes.join(" ")]);
+
+      const attributeText = attributes.map(([name, value]) => {
+        if (value === null) return ` ${name}`;
+        return ` ${name}="${escapeTemplateText(String(value))}"`;
+      }).join("");
+      output.push(`<${tag}${attributeText}${voidTags.has(tag) ? ">" : ">"}`);
+      if (text) output.push(escapeTemplateText(text));
+      if (!voidTags.has(tag)) stack.push({ indent, tag });
+    }
+
+    closeTo(-1);
+    return output.join("\n");
+  }
+
   async function compileTemplate(data) {
     if (data.templateLanguage === "html") return { html: data.html, js: "", runtimeScripts: [], styles: [] };
     await Promise.all([
@@ -456,6 +806,36 @@ ${legacyCode}`,
       loadVendorScript("svelte-runtime.js", "JSBIN_SVELTE_RUNTIME"),
       loadVendorScript("framework-runtime-sources.js", "JSBIN_RUNTIME_SOURCES"),
     ]);
+    if (data.templateLanguage === "pug") {
+      if (!window.JSBIN_COMPILERS.PugCompiler) throw new Error("Pug 编译器未能初始化。");
+      return {
+        html: window.JSBIN_COMPILERS.PugCompiler.render(data.html, {
+          filename: "Jsbin.pug",
+          pretty: true,
+          doctype: "html",
+        }),
+        js: "",
+        runtimeScripts: [],
+        styles: [],
+      };
+    }
+    if (data.templateLanguage === "haml") {
+      if (!window.JSBIN_COMPILERS.HamlCompiler) throw new Error("Haml 编译器未能初始化。");
+      return {
+        html: window.JSBIN_COMPILERS.HamlCompiler.render(data.html, { locals: {} }),
+        js: "",
+        runtimeScripts: [],
+        styles: [],
+      };
+    }
+    if (data.templateLanguage === "slim") {
+      return {
+        html: compileSlimTemplate(data.html),
+        js: "",
+        runtimeScripts: [],
+        styles: [],
+      };
+    }
     const compiled = window.JSBIN_COMPILERS.compileSvelte(data.html, {
       filename: "Jsbin.svelte",
       generate: "client",
@@ -539,7 +919,7 @@ ${data.legacyJavaScript || ""}`,
     } else if (data.javascriptLanguage === "react" || data.javascriptLanguage === "react-sfc") {
       compiled = await compileReact(data, data.javascriptLanguage === "react-sfc");
     } else {
-      compiled = data.templateLanguage === "svelte"
+      compiled = data.templateLanguage !== "html"
         ? await compileTemplate(data)
         : { html: data.html, js: "", runtimeScripts: [], styles: [] };
       compiled.js = [compiled.js, data.js, data.legacyJavaScript].filter(Boolean).join("\n");
