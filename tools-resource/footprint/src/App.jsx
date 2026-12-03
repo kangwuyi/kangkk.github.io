@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { memo, useRef, useState } from "react";
 import { geoEquirectangular, geoPath } from "d3-geo";
 import { feature, neighbors } from "topojson-client";
 import worldAtlas from "world-atlas/countries-110m.json";
@@ -49,6 +49,7 @@ const countryProjection = geoEquirectangular()
   .translate([500, 265])
   .rotate([-105, -35]);
 const countryPath = geoPath(countryProjection);
+const COUNTRY_PATHS = COUNTRIES.map((country) => countryPath(country));
 const CONTINENT_LABELS = [
   { text: "NORTH AMERICA", lng: -105, lat: 42 },
   { text: "SOUTH AMERICA", lng: -61, lat: -20 },
@@ -63,20 +64,19 @@ function mapPoint(lat, lng) {
   return { x, y };
 }
 
-function FootprintMap({ locations, zoom, center, isDragging }) {
-  const viewWidth = 1000 / zoom;
-  const viewHeight = 500 / zoom;
-  const viewX = center.x - viewWidth / 2;
-  const viewY = center.y - viewHeight / 2;
+const MAP_LABELS = CONTINENT_LABELS.map((label) => ({
+  ...label,
+  ...mapPoint(label.lat, label.lng),
+}));
+const MAP_LOCATIONS = locations.map((location, index) => ({
+  ...location,
+  ...mapPoint(location.lat, location.lng),
+  order: index,
+}));
 
+const MapArtwork = memo(function MapArtwork() {
   return (
-    <svg
-      className={`world-map ${isDragging ? "is-dragging" : ""}`}
-      viewBox={`${viewX} ${viewY} ${viewWidth} ${viewHeight}`}
-      preserveAspectRatio="xMidYMid meet"
-      role="img"
-      aria-label="世界足迹地图"
-    >
+    <>
       <defs>
         <pattern id="comic-halftone" width="9" height="9" patternUnits="userSpaceOnUse">
           <circle cx="2" cy="2" r=".75" fill="#394644" fillOpacity=".22" />
@@ -87,8 +87,8 @@ function FootprintMap({ locations, zoom, center, isDragging }) {
           <stop offset="1" stopColor="#edf1ed" />
         </linearGradient>
         <clipPath id="country-mask">
-          {COUNTRIES.map((country, index) => (
-            <path key={country.id ?? index} d={countryPath(country)} />
+          {COUNTRY_PATHS.map((path, index) => (
+            <path key={COUNTRIES[index].id ?? index} d={path} />
           ))}
         </clipPath>
       </defs>
@@ -97,7 +97,7 @@ function FootprintMap({ locations, zoom, center, isDragging }) {
         {COUNTRIES.map((country, index) => (
           <path
             key={country.id ?? index}
-            d={countryPath(country)}
+            d={COUNTRY_PATHS[index]}
             fill={country.fill}
             style={{ "--country-order": index }}
           >
@@ -116,28 +116,43 @@ function FootprintMap({ locations, zoom, center, isDragging }) {
         aria-hidden="true"
       />
       <g className="map-labels" aria-hidden="true">
-        {CONTINENT_LABELS.map((label) => {
-          const { x, y } = mapPoint(label.lat, label.lng);
-          return <text key={label.text} x={x} y={y}>{label.text}</text>;
-        })}
+        {MAP_LABELS.map((label) => (
+          <text key={label.text} x={label.x} y={label.y}>{label.text}</text>
+        ))}
       </g>
-      {locations.map((location, index) => {
-        const { x, y } = mapPoint(location.lat, location.lng);
-        return (
-          <g
-            key={location.id}
-            className="map-marker"
-            transform={`translate(${x} ${y})`}
-            role="img"
-            tabIndex="0"
-            style={{ "--marker-order": index }}
-            aria-label={location.city}
-          >
-            <circle className="marker-core" r="2" />
-            <text className="marker-label" x="9" y="-8">{location.city}</text>
-          </g>
-        );
-      })}
+      {MAP_LOCATIONS.map((location) => (
+        <g
+          key={location.id}
+          className="map-marker"
+          transform={`translate(${location.x} ${location.y})`}
+          role="img"
+          tabIndex="0"
+          style={{ "--marker-order": location.order }}
+          aria-label={location.city}
+        >
+          <circle className="marker-core" r="2" />
+          <text className="marker-label" x="9" y="-8">{location.city}</text>
+        </g>
+      ))}
+    </>
+  );
+});
+
+function FootprintMap({ zoom, center, isDragging }) {
+  const viewWidth = 1000 / zoom;
+  const viewHeight = 500 / zoom;
+  const viewX = center.x - viewWidth / 2;
+  const viewY = center.y - viewHeight / 2;
+
+  return (
+    <svg
+      className={`world-map ${isDragging ? "is-dragging" : ""}`}
+      viewBox={`${viewX} ${viewY} ${viewWidth} ${viewHeight}`}
+      preserveAspectRatio="xMidYMid meet"
+      role="img"
+      aria-label="世界足迹地图"
+    >
+      <MapArtwork />
     </svg>
   );
 }
@@ -145,17 +160,23 @@ function FootprintMap({ locations, zoom, center, isDragging }) {
 function App() {
   const [zoom, setZoom] = useState(1);
   const [center, setCenter] = useState({ x: 500, y: 250 });
+  const [dragEnabled, setDragEnabled] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const dragRef = useRef(null);
 
   function handlePointerDown(event) {
-    if (event.button !== 0 || event.target.closest(".map-zoom")) return;
+    if (!dragEnabled || event.button !== 0 || event.target.closest(".map-controls")) return;
     event.preventDefault();
     event.currentTarget.setPointerCapture(event.pointerId);
+    const svg = event.currentTarget.querySelector(".world-map");
+    const { width, height } = svg.getBoundingClientRect();
+    const viewWidth = 1000 / zoom;
+    const viewHeight = 500 / zoom;
     dragRef.current = {
       pointerId: event.pointerId,
       x: event.clientX,
       y: event.clientY,
+      scale: Math.min(width / viewWidth, height / viewHeight),
     };
     setIsDragging(true);
   }
@@ -164,13 +185,8 @@ function App() {
     const drag = dragRef.current;
     if (!drag || drag.pointerId !== event.pointerId) return;
 
-    const svg = event.currentTarget.querySelector(".world-map");
-    const { width, height } = svg.getBoundingClientRect();
-    const viewWidth = 1000 / zoom;
-    const viewHeight = 500 / zoom;
-    const scale = Math.min(width / viewWidth, height / viewHeight);
-    const deltaX = (event.clientX - drag.x) / scale;
-    const deltaY = (event.clientY - drag.y) / scale;
+    const deltaX = (event.clientX - drag.x) / drag.scale;
+    const deltaY = (event.clientY - drag.y) / drag.scale;
 
     setCenter((current) => ({
       x: current.x - deltaX,
@@ -197,7 +213,7 @@ function App() {
       <section className="workspace">
         <section className="map-panel" aria-label="世界足迹地图">
           <div
-            className={`map-canvas ${isDragging ? "is-dragging" : ""}`}
+            className={`map-canvas ${dragEnabled ? "is-draggable" : ""} ${isDragging ? "is-dragging" : ""}`}
             onWheel={handleWheel}
             onPointerDown={handlePointerDown}
             onPointerMove={handlePointerMove}
@@ -205,15 +221,39 @@ function App() {
             onPointerCancel={handlePointerEnd}
           >
             <FootprintMap
-              locations={locations}
               zoom={zoom}
               center={center}
               isDragging={isDragging}
             />
-            <div className="map-zoom">
-              <button aria-label="放大地图" onClick={() => setZoom((current) => Math.min(2.2, current + 0.2))}>+</button>
-              <span>{Math.round(zoom * 100)}%</span>
-              <button aria-label="缩小地图" onClick={() => setZoom((current) => Math.max(0.8, current - 0.2))}>−</button>
+            <div className="map-controls">
+              <button
+                type="button"
+                className={`map-drag-toggle ${dragEnabled ? "is-enabled" : ""}`}
+                aria-label={dragEnabled ? "关闭地图拖拽" : "开启地图拖拽"}
+                aria-pressed={dragEnabled}
+                title={dragEnabled ? "关闭地图拖拽" : "开启地图拖拽"}
+                onClick={() => setDragEnabled((current) => !current)}
+              >
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 3v18M3 12h18" />
+                  <path d="m8 7 4-4 4 4m-8 10 4 4 4-4m3-9 4 4-4 4M7 8l-4 4 4 4" />
+                </svg>
+              </button>
+              <div className="map-zoom">
+                <button aria-label="放大地图" onClick={() => setZoom((current) => Math.min(2.2, current + 0.2))}>+</button>
+                <span>{Math.round(zoom * 100)}%</span>
+                <button aria-label="缩小地图" onClick={() => setZoom((current) => Math.max(0.8, current - 0.2))}>−</button>
+              </div>
             </div>
             <div className="map-scale"><span /> EQUATORIAL SCALE</div>
           </div>
