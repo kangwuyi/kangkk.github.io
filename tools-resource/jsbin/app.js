@@ -34,6 +34,8 @@ button span { margin-left: 16px; }`,
   };
 
   const editor = document.querySelector("#editor");
+  const highlightedCode = document.querySelector("#highlighted-code");
+  const codeHighlight = document.querySelector("#code-highlight");
   const titleInput = document.querySelector("#title-input");
   const lineNumbers = document.querySelector("#line-numbers");
   const lineCount = document.querySelector("#line-count");
@@ -42,6 +44,8 @@ button span { margin-left: 16px; }`,
   const previewFrame = document.querySelector("#preview-frame");
   const fileInput = document.querySelector("#file-input");
   const fields = { html: samples.html, css: samples.css, js: samples.js };
+  const highlightLanguages = { html: "html", css: "css", js: "javascript" };
+  const standaloneHighlightTheme = `pre code.hljs{display:block;overflow-x:auto;padding:1em}code.hljs{padding:3px 5px}.hljs{color:#c9d1d9;background:#0d1117}.hljs-doctag,.hljs-keyword,.hljs-meta .hljs-keyword,.hljs-template-tag,.hljs-template-variable,.hljs-type,.hljs-variable.language_{color:#ff7b72}.hljs-title,.hljs-title.class_,.hljs-title.class_.inherited__,.hljs-title.function_{color:#d2a8ff}.hljs-attr,.hljs-attribute,.hljs-literal,.hljs-meta,.hljs-number,.hljs-operator,.hljs-selector-attr,.hljs-selector-class,.hljs-selector-id,.hljs-variable{color:#79c0ff}.hljs-meta .hljs-string,.hljs-regexp,.hljs-string{color:#a5d6ff}.hljs-built_in,.hljs-symbol{color:#ffa657}.hljs-code,.hljs-comment,.hljs-formula{color:#8b949e}.hljs-name,.hljs-quote,.hljs-selector-pseudo,.hljs-selector-tag{color:#7ee787}.hljs-subst{color:#c9d1d9}.hljs-section{color:#1f6feb;font-weight:700}.hljs-bullet{color:#f2cc60}.hljs-emphasis{color:#c9d1d9;font-style:italic}.hljs-strong{color:#c9d1d9;font-weight:700}.hljs-addition{color:#aff5b4;background-color:#033a16}.hljs-deletion{color:#ffdcd7;background-color:#67060c}`;
   let activeLanguage = "html";
   let saveTimer;
   let previewTimer;
@@ -140,6 +144,16 @@ button span { margin-left: 16px; }`,
     return new TextDecoder().decode(Uint8Array.from(binary, (character) => character.charCodeAt(0)));
   }
 
+  function highlightCode(source, language) {
+    return window.hljs.highlight(source, { language: highlightLanguages[language] }).value;
+  }
+
+  function renderHighlightedCode(source, language) {
+    const highlightLanguage = highlightLanguages[language];
+    highlightedCode.className = `hljs language-${highlightLanguage}`;
+    highlightedCode.innerHTML = highlightCode(source, language);
+  }
+
   function renderEditor() {
     editor.value = fields[activeLanguage];
     editor.setAttribute("aria-label", `${languageLabels[activeLanguage]} 代码编辑器`);
@@ -151,6 +165,7 @@ button span { margin-left: 16px; }`,
       tab.tabIndex = selected ? 0 : -1;
     });
     updateLineNumbers();
+    renderHighlightedCode(editor.value, activeLanguage);
   }
 
   function createPreviewDocument(data) {
@@ -183,7 +198,7 @@ ${data.html}
       </button>`).join("");
     const sourcePanels = sections.map(([label, language, code], index) => `
       <section class="source-panel" id="source-${language}" role="tabpanel" aria-labelledby="source-tab-${language}"${index === 0 ? "" : " hidden"}>
-        <pre><code>${escapeHtml(code || "")}</code></pre>
+        <pre><code class="hljs language-${highlightLanguages[language]}">${highlightCode(code || "", language)}</code></pre>
       </section>`).join("");
     const previewDocument = JSON.stringify(createPreviewDocument(data)).replace(/[<>&\u2028\u2029]/g, (character) => ({
       "<": "\\u003c",
@@ -212,6 +227,8 @@ main{display:grid;height:calc(100vh - 58px);grid-template-columns:minmax(0,1fr) 
 .source-panel{flex:1;min-width:0;min-height:0;overflow:auto}.source-panel[hidden]{display:none}
 .language-mark{display:grid;width:22px;height:22px;place-items:center;border-radius:5px;background:#293344;color:#9eb0ca;font:11px monospace}.language-mark.html{background:#512e29;color:#f09171}.language-mark.css{background:#283b5a;color:#8bb8ff}.language-mark.js{background:#514523;color:#f1d46b}
 pre{margin:0;padding:14px 16px;overflow:auto;color:#d4dce8;font:12px/1.65 "SFMono-Regular",Consolas,"Liberation Mono",monospace;white-space:pre}
+${standaloneHighlightTheme}
+.source-panel pre code.hljs{display:block;overflow:visible;padding:0;background:transparent}
 .preview{display:flex;flex-direction:column}.preview h2{display:flex;flex:0 0 43px;align-items:center;gap:8px;margin:0;padding:0 15px;border-bottom:1px solid #2a3140;color:#d7dce5;font-size:12px}.live{color:#8ddbb1;font:9px monospace;letter-spacing:.05em}
 iframe{display:block;width:100%;height:100%;min-height:0;flex:1;border:0;background:#fff}
 @media(max-width:700px){body{height:auto;min-height:100vh;overflow:auto}header{position:sticky;top:0;z-index:1}.title{max-width:55%}main{height:auto;min-height:calc(100vh - 58px);grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(280px,48vh) minmax(360px,1fr)}.source{max-height:48vh}}
@@ -381,10 +398,15 @@ document.querySelectorAll("[data-source-tab]").forEach((tab) => tab.addEventList
   editor.addEventListener("input", () => {
     fields[activeLanguage] = editor.value;
     updateLineNumbers();
+    renderHighlightedCode(editor.value, activeLanguage);
     scheduleSave();
     schedulePreview();
   });
-  editor.addEventListener("scroll", () => { lineNumbers.scrollTop = editor.scrollTop; });
+  editor.addEventListener("scroll", () => {
+    lineNumbers.scrollTop = editor.scrollTop;
+    codeHighlight.scrollTop = editor.scrollTop;
+    codeHighlight.scrollLeft = editor.scrollLeft;
+  });
   editor.addEventListener("keydown", (event) => {
     if ((event.metaKey || event.ctrlKey) && event.key === "Enter") {
       event.preventDefault();
@@ -396,6 +418,7 @@ document.querySelectorAll("[data-source-tab]").forEach((tab) => tab.addEventList
       editor.setRangeText("  ", start, end, "end");
       fields[activeLanguage] = editor.value;
       updateLineNumbers();
+      renderHighlightedCode(editor.value, activeLanguage);
       scheduleSave();
       schedulePreview();
     }

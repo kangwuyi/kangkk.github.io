@@ -99,7 +99,9 @@ kbd { padding: 2px 4px; border: 1px solid #343c4b; border-radius: 4px; backgroun
 
 .editor-surface { position: relative; display: flex; flex: 1; min-height: 0; padding: 18px 0 10px; background-color: #121721; background-image: linear-gradient(#1b2230 1px, transparent 1px); background-position: 0 18px; background-size: 100% 24px; }
 .line-numbers { flex: 0 0 52px; height: 100%; overflow: hidden; padding-right: 15px; color: #566174; text-align: right; white-space: pre; user-select: none; font: 12px/24px var(--mono); }
-.code-editor { flex: 1; width: 0; height: 100%; resize: none; overflow: auto; padding: 0 19px 24px 0; border: 0; outline: 0; background: transparent; color: #d3dae6; caret-color: #8af0bf; tab-size: 2; white-space: pre; font: 12px/24px var(--mono); }
+.code-highlight { position: absolute; z-index: 0; inset: 18px 0 10px 52px; overflow: hidden; margin: 0; padding: 0 19px 24px 0; color: #d3dae6; pointer-events: none; tab-size: 2; white-space: pre; font: 12px/24px var(--mono); }
+.code-highlight code.hljs { display: inline; overflow: visible; padding: 0; background: transparent; font: inherit; }
+.code-editor { position: relative; z-index: 1; flex: 1; width: 0; height: 100%; resize: none; overflow: auto; padding: 0 19px 24px 0; border: 0; outline: 0; background: transparent; color: transparent; -webkit-text-fill-color: transparent; caret-color: #8af0bf; tab-size: 2; white-space: pre; font: 12px/24px var(--mono); }
 .code-editor::selection { background: #3e735b88; }
 .editor-caret { position: absolute; right: 15px; bottom: 12px; display: flex; align-items: center; gap: 6px; padding: 5px 8px; border: 1px solid #303848; border-radius: 5px; background: #1c2330e8; color: #7c8799; font-size: 9px; pointer-events: none; }
 .editor-caret span { width: 6px; height: 6px; border-radius: 50%; background: #70dcab; }

@@ -1,10 +1,11 @@
 # jsbin · 在线代码实验室
 
-轻量的 HTML、CSS、JavaScript 在线实验台，参考 JSBin 的多面板编辑与运行预览体验。无需安装依赖或启动后端，直接打开 `index.html` 即可使用；也可以通过任意静态 Web 服务器部署此目录。
+轻量的 HTML、CSS、JavaScript 在线实验台，参考 JSBin 的多面板编辑与运行预览体验。无需安装依赖或启动后端，直接打开 `index.html` 即可使用；也可以通过任意静态 Web 服务器部署此目录。代码高亮由本地打包的 highlight.js 11.11.1 提供，无需联网加载；其 BSD 3-Clause 许可证见 [`vendor/LICENSE`](./vendor/LICENSE)。
 
 ## 功能
 
 - 在 HTML、CSS 和 JavaScript 面板中编写代码，并在隔离的预览窗口中运行。
+- 编辑器与导出展示页均对 HTML、CSS、JavaScript 源码进行语法高亮。
 - 自动将当前草稿保存在浏览器本地；编辑内容不会上传到服务器。
 - 通过“保存 MD”导出 Markdown 文件，或打开已有 Markdown 文件继续编辑。支持的格式如下：
 
