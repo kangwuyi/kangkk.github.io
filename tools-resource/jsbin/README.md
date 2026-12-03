@@ -19,18 +19,18 @@
   updated: 2026-01-01T00:00:00.000Z
   ---
 
-  ## HTML
+  ## 模板
   ```html
   <h1>Hello</h1>
   ```
 
-  ## CSS
+  ## 样式
   ```css
   h1 { color: seagreen; }
   ```
 
-  ## JavaScript
-  ```js
+  ## 脚本
+  ```javascript
   console.log("hello");
   ```
   ````

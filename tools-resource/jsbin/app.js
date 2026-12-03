@@ -18,6 +18,13 @@
     react: "javascript",
     "react-sfc": "javascript",
   };
+  const javascriptMarkdownLanguages = {
+    javascript: "javascript",
+    vue: "javascript",
+    "vue-sfc": "vue",
+    react: "jsx",
+    "react-sfc": "jsx",
+  };
   const legacyTemplateLanguages = {
     vue: "vue",
     "vue-sfc": "vue-sfc",
@@ -254,11 +261,11 @@ const count = ref(0);
 
   function createMarkdown(data) {
     const sections = [
-      ["HTML", "html", data.html],
-      ["CSS", "css", data.css],
-      ["JavaScript", "js", data.js],
+      ["模板", data.templateLanguage, data.html],
+      ["样式", data.cssLanguage, data.css],
+      ["脚本", javascriptMarkdownLanguages[data.javascriptLanguage], data.js],
     ];
-    if (data.legacyJavaScript) sections.push(["Legacy JavaScript", "js", data.legacyJavaScript]);
+    if (data.legacyJavaScript) sections.push(["Legacy JavaScript", "javascript", data.legacyJavaScript]);
     const fence = sections.reduce((longest, [, , content]) => {
       const runs = content.match(/`+/g) || [];
       return Math.max(longest, ...runs.map((run) => run.length + 1));
@@ -296,14 +303,20 @@ const count = ref(0);
     }
 
     const sections = {};
-    const sectionPattern = /^##\s+(Legacy JavaScript|HTML|CSS|JavaScript|JS)\s*\r?\n(`{3,})(?:html|css|javascript|js)?\s*\r?\n([\s\S]*?)^\2\s*$/gim;
+    const sectionPattern = /^##\s+(Legacy JavaScript|HTML|CSS|JavaScript|JS|模板|样式|脚本)\s*\r?\n(`{3,})(?:[a-z0-9_+-]+)?\s*\r?\n([\s\S]*?)^\2\s*$/gim;
     for (const match of markdown.matchAll(sectionPattern)) {
       const name = match[1].toLowerCase();
-      const key = name === "html" ? "html" : name === "css" ? "css" : name === "legacy javascript" ? "legacyJavaScript" : "js";
+      const key = name === "html" || name === "模板"
+        ? "html"
+        : name === "css" || name === "样式"
+          ? "css"
+          : name === "legacy javascript"
+            ? "legacyJavaScript"
+            : "js";
       sections[key] = match[3].replace(/\r\n/g, "\n").replace(/\n$/, "");
     }
     if (Object.keys(sections).length === 0) {
-      throw new Error("未找到代码区块。请使用 ## HTML、## CSS、## JavaScript 标题和对应的 fenced code block。");
+      throw new Error("未找到代码区块。请使用 ## 模板、## 样式、## 脚本标题和对应的 fenced code block。");
     }
     return {
       title,
