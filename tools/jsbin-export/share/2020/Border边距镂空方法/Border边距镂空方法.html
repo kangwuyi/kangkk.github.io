@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Border边距镂空方法</title>
+<style>:root {
+  --x: 100px;
+  --y: 100px;
+  --w: 100px;
+  --h: 100px;
+}
+.border {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--w);
+  height: var(--h);
+  border-style: solid;
+  border-color: rgba(0, 0, 0, 0.5);
+  border-top-width: var(--y);
+  border-right-width: calc(100vw - var(--x) - var(--w));
+  border-bottom-width: calc(100vh - var(--y) - var(--h));
+  border-left-width: var(--x);
+}</style>
+</head>
+<body>
+<div class="box">
+  <div class="text" onclick="alert('点击事件')">border边距镂空方法</div>
+  <div class="border"></div>
+</div>
+
+<script>document.querySelectorAll('.text').forEach(item => {
+  item.textContent = 'border边距镂空方法'.repeat(50)
+})</script>
+</body>
+</html>
