@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>圆形加载条-4</title>
+<style>:root {
+  --width: 100px;
+}
+.loading {
+  display: inline-block;
+  width: var(--width);
+  height: var(--width);
+  border: 2px solid rgba(0,0,0,.3);
+  border-radius: 50%;
+  border-top-color: black;
+  animation: spin 1s ease-in-out infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}</style>
+</head>
+<body>
+
+<div class="loading"></div>
+
+<script></script>
+</body>
+</html>
