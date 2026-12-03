@@ -46,7 +46,7 @@ const COUNTRIES = countryFeatures.map((country, index) => ({
 }));
 const countryProjection = geoEquirectangular()
   .scale(1000 / (2 * Math.PI))
-  .translate([500, 250])
+  .translate([500, 265])
   .rotate([-105, -35]);
 const countryPath = geoPath(countryProjection);
 const CONTINENT_LABELS = [
@@ -58,38 +58,12 @@ const CONTINENT_LABELS = [
   { text: "OCEANIA", lng: 145, lat: -27 },
 ];
 
-function formatCoordinates(lat, lng) {
-  const latitude = `${Math.abs(lat).toFixed(1)}°${lat >= 0 ? "N" : "S"}`;
-  const longitude = `${Math.abs(lng).toFixed(1)}°${lng >= 0 ? "E" : "W"}`;
-  return `${latitude} · ${longitude}`;
-}
-
 function mapPoint(lat, lng) {
   const [x, y] = countryProjection([lng, lat]);
   return { x, y };
 }
 
-function Icon({ name, size = 18, ...props }) {
-  const shared = {
-    width: size,
-    height: size,
-    viewBox: "0 0 24 24",
-    fill: "none",
-    stroke: "currentColor",
-    strokeWidth: 1.7,
-    strokeLinecap: "round",
-    strokeLinejoin: "round",
-    "aria-hidden": true,
-    ...props,
-  };
-  const paths = {
-    close: <><path d="m18 6-12 12M6 6l12 12" /></>,
-    globe: <><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></>,
-  };
-  return <svg {...shared}>{paths[name]}</svg>;
-}
-
-function FootprintMap({ locations, selectedId, zoom, onSelect }) {
+function FootprintMap({ locations, zoom }) {
   const viewWidth = 1000 / zoom;
   const viewHeight = 500 / zoom;
   const viewX = (1000 - viewWidth) / 2;
@@ -99,7 +73,7 @@ function FootprintMap({ locations, selectedId, zoom, onSelect }) {
     <svg
       className="world-map"
       viewBox={`${viewX} ${viewY} ${viewWidth} ${viewHeight}`}
-      preserveAspectRatio="none"
+      preserveAspectRatio="xMidYMid meet"
       role="img"
       aria-label="世界足迹地图"
     >
@@ -149,23 +123,18 @@ function FootprintMap({ locations, selectedId, zoom, onSelect }) {
       </g>
       {locations.map((location, index) => {
         const { x, y } = mapPoint(location.lat, location.lng);
-        const active = selectedId === location.id;
         return (
           <g
             key={location.id}
-            className={`map-marker ${active ? "is-selected" : ""}`}
+            className="map-marker"
             transform={`translate(${x} ${y})`}
-            onClick={() => onSelect(location.id)}
-            role="button"
+            role="img"
             tabIndex="0"
             style={{ "--marker-order": index }}
-            aria-label={`查看${location.city}足迹`}
-            onKeyDown={(event) => {
-              if (event.key === "Enter" || event.key === " ") onSelect(location.id);
-            }}
+            aria-label={location.city}
           >
-            <circle className="marker-hit-area" r="13" />
-            <circle className="marker-core" r="3" />
+            <circle className="marker-core" r="2" />
+            <text className="marker-label" x="9" y="-8">{location.city}</text>
           </g>
         );
       })}
@@ -174,26 +143,7 @@ function FootprintMap({ locations, selectedId, zoom, onSelect }) {
 }
 
 function App() {
-  const [selectedId, setSelectedId] = useState(null);
   const [zoom, setZoom] = useState(1);
-
-  const selectedLocation = locations.find((location) => location.id === selectedId);
-  let cardPosition = null;
-
-  if (selectedLocation) {
-    const { x, y } = mapPoint(selectedLocation.lat, selectedLocation.lng);
-    const viewWidth = 1000 / zoom;
-    const viewHeight = 500 / zoom;
-    const viewX = (1000 - viewWidth) / 2;
-    const viewY = (500 - viewHeight) / 2;
-    const cardLeft = ((x - viewX) / viewWidth) * 100;
-    const cardTop = ((y - viewY) / viewHeight) * 100;
-    cardPosition = {
-      left: `${Math.min(82, Math.max(2, cardLeft))}%`,
-      top: `${Math.min(82, Math.max(12, cardTop))}%`,
-      transform: cardLeft > 70 ? "translate(-268px, -50%)" : "translate(18px, -50%)",
-    };
-  }
 
   function handleWheel(event) {
     event.preventDefault();
@@ -208,37 +158,13 @@ function App() {
           <div className="map-canvas" onWheel={handleWheel}>
             <FootprintMap
               locations={locations}
-              selectedId={selectedId}
               zoom={zoom}
-              onSelect={setSelectedId}
             />
             <div className="map-zoom">
               <button aria-label="放大地图" onClick={() => setZoom((current) => Math.min(2.2, current + 0.2))}>+</button>
               <span>{Math.round(zoom * 100)}%</span>
               <button aria-label="缩小地图" onClick={() => setZoom((current) => Math.max(0.8, current - 0.2))}>−</button>
             </div>
-            {selectedLocation && (
-              <article className="map-card" style={cardPosition}>
-                <button className="map-card-close" aria-label="关闭地点详情" onClick={() => setSelectedId(null)}>
-                  <Icon name="close" size={15} />
-                </button>
-                <div className="map-card-image">
-                  <span className="photo-sun" />
-                  <span className="photo-ridge ridge-back" />
-                  <span className="photo-ridge ridge-front" />
-                  <span className="photo-label">POSTCARD NO. {String(locations.indexOf(selectedLocation) + 1).padStart(2, "0")}</span>
-                </div>
-                <div className="map-card-content">
-                  <div className="map-card-title">
-                    <div><h3>{selectedLocation.city}</h3><span>{selectedLocation.country}</span></div>
-                  </div>
-                  {selectedLocation.note && <p className="map-card-note">“{selectedLocation.note}”</p>}
-                  <div className="map-card-bottom">
-                    <span>{formatCoordinates(selectedLocation.lat, selectedLocation.lng)}</span>
-                  </div>
-                </div>
-              </article>
-            )}
             <div className="map-scale"><span /> EQUATORIAL SCALE</div>
           </div>
         </section>
