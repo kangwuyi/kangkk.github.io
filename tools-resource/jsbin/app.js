@@ -25,14 +25,39 @@
   };
   const cssLanguageLabels = { css: "CSS", less: "Less", scss: "SCSS" };
   const cssHighlightLanguages = { css: "css", less: "less", scss: "scss" };
+  const previousJavaScriptSample = `document.querySelector("#hello-button").addEventListener("click", () => {
+  document.querySelector("h1").innerHTML = 'Hello,<br><span>you.</span>';
+});`;
   const samples = {
-    html: `<main class="card">
+    html: {
+      html: `<main class="card">
   <span class="eyebrow">A LITTLE EXPERIMENT</span>
   <h1>Make something<br><span>wonderful.</span></h1>
   <p>A tiny idea, brought to life with HTML, CSS and JavaScript.</p>
   <button id="hello-button">Say hello <span aria-hidden="true">↗</span></button>
 </main>`,
-    css: `* { box-sizing: border-box; }
+      svelte: `<script>
+  let count = 0;
+</script>
+
+<main class="card">
+  <span class="eyebrow">SVELTE EXPERIMENT</span>
+  <h1>Make something<br /><span>wonderful.</span></h1>
+  <p>A tiny idea, brought to life with Svelte.</p>
+  <button on:click={() => count += 1}>Clicked {count} times</button>
+</main>`,
+      vue: `<main class="card">
+  <span class="eyebrow">VUE EXPERIMENT</span>
+  <h1>{{ greeting }}</h1>
+  <p>A tiny idea, brought to life with Vue.</p>
+  <button @click="count += 1">Clicked {{ count }} times</button>
+</main>`,
+      "vue-sfc": "",
+      react: '<div id="root"></div>',
+      "react-sfc": '<div id="root"></div>',
+    },
+    css: {
+      css: `* { box-sizing: border-box; }
 body {
   display: grid;
   min-height: 100vh;
@@ -49,9 +74,136 @@ h1 span { color: #55866b; }
 p { max-width: 300px; color: #7a8079; font-size: 14px; line-height: 1.8; }
 button { margin-top: 22px; padding: 13px 17px; border: 0; border-radius: 7px; background: #253e31; color: white; font: inherit; cursor: pointer; }
 button span { margin-left: 16px; }`,
-    js: `document.querySelector("#hello-button").addEventListener("click", () => {
+      less: `@surface: #f4f1eb;
+@ink: #222b26;
+@accent: #55866b;
+
+* { box-sizing: border-box; }
+body {
+  display: grid;
+  min-height: 100vh;
+  margin: 0;
+  place-items: center;
+  background: @surface;
+  color: @ink;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+}
+.card {
+  width: 90vw;
+  max-width: 440px;
+  padding: 52px 48px;
+  h1 {
+    margin: 24px 0 14px;
+    font-size: clamp(42px, 9vw, 64px);
+    letter-spacing: -.07em;
+    line-height: .98;
+    span { color: @accent; }
+  }
+}
+.eyebrow { color: #718176; font-size: 10px; letter-spacing: .18em; }
+p { max-width: 300px; color: #7a8079; font-size: 14px; line-height: 1.8; }
+button {
+  margin-top: 22px;
+  padding: 13px 17px;
+  border: 0;
+  border-radius: 7px;
+  background: #253e31;
+  color: white;
+  font: inherit;
+  cursor: pointer;
+  &:hover { background: lighten(#253e31, 8%); }
+}`,
+      scss: `$surface: #f4f1eb;
+$ink: #222b26;
+$accent: #55866b;
+
+* { box-sizing: border-box; }
+body {
+  display: grid;
+  min-height: 100vh;
+  margin: 0;
+  place-items: center;
+  background: $surface;
+  color: $ink;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+}
+.card {
+  width: 90vw;
+  max-width: 440px;
+  padding: 52px 48px;
+  h1 {
+    margin: 24px 0 14px;
+    font-size: clamp(42px, 9vw, 64px);
+    letter-spacing: -.07em;
+    line-height: .98;
+    span { color: $accent; }
+  }
+}
+.eyebrow { color: #718176; font-size: 10px; letter-spacing: .18em; }
+p { max-width: 300px; color: #7a8079; font-size: 14px; line-height: 1.8; }
+button {
+  margin-top: 22px;
+  padding: 13px 17px;
+  border: 0;
+  border-radius: 7px;
+  background: #253e31;
+  color: white;
+  font: inherit;
+  cursor: pointer;
+  &:hover { background: lighten(#253e31, 8%); }
+}`,
+    },
+    js: {
+      javascript: `document.querySelector("#hello-button")?.addEventListener("click", () => {
   document.querySelector("h1").innerHTML = 'Hello,<br><span>you.</span>';
 });`,
+      vue: `import { ref } from "vue";
+
+const greeting = ref("Make something wonderful.");
+const count = ref(0);`,
+      "vue-sfc": `<script setup>
+import { ref } from "vue";
+
+const count = ref(0);
+</script>
+
+<template>
+  <main class="card">
+    <span class="eyebrow">VUE SFC EXPERIMENT</span>
+    <h1>Make something<br /><span>wonderful.</span></h1>
+    <p>A tiny idea, brought to life with Vue SFC.</p>
+    <button @click="count += 1">Clicked {{ count }} times</button>
+  </main>
+</template>`,
+      react: `function App() {
+  const [count, setCount] = React.useState(0);
+
+  return (
+    <main className="card">
+      <span className="eyebrow">REACT EXPERIMENT</span>
+      <h1>Make something<br /><span>wonderful.</span></h1>
+      <p>A tiny idea, brought to life with React.</p>
+      <button onClick={() => setCount((value) => value + 1)}>
+        Clicked {count} times
+      </button>
+    </main>
+  );
+}`,
+      "react-sfc": `export default function App() {
+  const [count, setCount] = React.useState(0);
+
+  return (
+    <main className="card">
+      <span className="eyebrow">REACT SFC EXPERIMENT</span>
+      <h1>Make something<br /><span>wonderful.</span></h1>
+      <p>A tiny idea, brought to life with React.</p>
+      <button onClick={() => setCount((value) => value + 1)}>
+        Clicked {count} times
+      </button>
+    </main>
+  );
+}`,
+    },
   };
 
   const editor = document.querySelector("#editor");
@@ -65,7 +217,11 @@ button span { margin-left: 16px; }`,
   const previewFrame = document.querySelector("#preview-frame");
   const previewError = document.querySelector("#preview-error");
   const fileInput = document.querySelector("#file-input");
-  const fields = { html: samples.html, css: samples.css, js: samples.js };
+  const fields = {
+    html: samples.html.html,
+    css: samples.css.css,
+    js: samples.js.javascript,
+  };
   const standaloneHighlightTheme = `pre code.hljs{display:block;overflow-x:auto;padding:1em}code.hljs{padding:3px 5px}.hljs{color:#c9d1d9;background:#0d1117}.hljs-doctag,.hljs-keyword,.hljs-meta .hljs-keyword,.hljs-template-tag,.hljs-template-variable,.hljs-type,.hljs-variable.language_{color:#ff7b72}.hljs-title,.hljs-title.class_,.hljs-title.class_.inherited__,.hljs-title.function_{color:#d2a8ff}.hljs-attr,.hljs-attribute,.hljs-literal,.hljs-meta,.hljs-number,.hljs-operator,.hljs-selector-attr,.hljs-selector-class,.hljs-selector-id,.hljs-variable{color:#79c0ff}.hljs-meta .hljs-string,.hljs-regexp,.hljs-string{color:#a5d6ff}.hljs-built_in,.hljs-symbol{color:#ffa657}.hljs-code,.hljs-comment,.hljs-formula{color:#8b949e}.hljs-name,.hljs-quote,.hljs-selector-pseudo,.hljs-selector-tag{color:#7ee787}.hljs-subst{color:#c9d1d9}.hljs-section{color:#1f6feb;font-weight:700}.hljs-bullet{color:#f2cc60}.hljs-emphasis{color:#c9d1d9;font-style:italic}.hljs-strong{color:#c9d1d9;font-weight:700}.hljs-addition{color:#aff5b4;background-color:#033a16}.hljs-deletion{color:#ffdcd7;background-color:#67060c}`;
   let activeLanguage = "html";
   let templateLanguage = "html";
@@ -717,30 +873,81 @@ document.querySelectorAll("[data-source-tab]").forEach((tab) => tab.addEventList
     schedulePreview();
   });
 
-  document.querySelector("#template-language").addEventListener("change", (event) => {
-    templateLanguage = event.currentTarget.value;
-    if (templateLanguage !== "html" && javascriptLanguage !== "javascript") {
-      javascriptLanguage = "javascript";
-      document.querySelector("#javascript-language").value = javascriptLanguage;
+  function getHtmlSample(template, script) {
+    if (script === "vue" || script === "vue-sfc" || script === "react" || script === "react-sfc") {
+      return samples.html[script];
     }
+    return samples.html[template];
+  }
+
+  function replaceSampleIfDefault(field, previousSample, nextSample, previousSamples = []) {
+    const current = fields[field];
+    if (!current.trim() || current === previousSample || previousSamples.includes(current)) {
+      fields[field] = nextSample;
+    }
+  }
+
+  document.querySelector("#template-language").addEventListener("change", (event) => {
+    fields[activeLanguage] = editor.value;
+    const previousTemplate = templateLanguage;
+    const previousScript = javascriptLanguage;
+    const nextTemplate = event.currentTarget.value;
+    let nextScript = previousScript;
+    if (nextTemplate !== "html" && nextScript !== "javascript") {
+      nextScript = "javascript";
+    }
+    replaceSampleIfDefault(
+      "html",
+      getHtmlSample(previousTemplate, previousScript),
+      getHtmlSample(nextTemplate, nextScript),
+    );
+    if (nextScript !== previousScript) {
+      replaceSampleIfDefault(
+        "js",
+        samples.js[previousScript],
+        samples.js[nextScript],
+        previousScript === "javascript" ? [previousJavaScriptSample] : [],
+      );
+    }
+    templateLanguage = nextTemplate;
+    javascriptLanguage = nextScript;
+    document.querySelector("#javascript-language").value = javascriptLanguage;
     activeLanguage = "html";
     renderEditor();
     scheduleSave();
     schedulePreview();
   });
   document.querySelector("#javascript-language").addEventListener("change", (event) => {
-    javascriptLanguage = event.currentTarget.value;
-    if (javascriptLanguage !== "javascript") {
-      templateLanguage = "html";
-      document.querySelector("#template-language").value = templateLanguage;
-    }
+    fields[activeLanguage] = editor.value;
+    const previousTemplate = templateLanguage;
+    const previousScript = javascriptLanguage;
+    const nextScript = event.currentTarget.value;
+    const nextTemplate = nextScript === "javascript" ? previousTemplate : "html";
+    replaceSampleIfDefault(
+      "html",
+      getHtmlSample(previousTemplate, previousScript),
+      getHtmlSample(nextTemplate, nextScript),
+    );
+    replaceSampleIfDefault(
+      "js",
+      samples.js[previousScript],
+      samples.js[nextScript],
+      previousScript === "javascript" ? [previousJavaScriptSample] : [],
+    );
+    javascriptLanguage = nextScript;
+    templateLanguage = nextTemplate;
+    document.querySelector("#template-language").value = templateLanguage;
     activeLanguage = "js";
     renderEditor();
     scheduleSave();
     schedulePreview();
   });
   document.querySelector("#css-language").addEventListener("change", (event) => {
-    cssLanguage = event.currentTarget.value;
+    fields[activeLanguage] = editor.value;
+    const previousStyle = cssLanguage;
+    const nextStyle = event.currentTarget.value;
+    replaceSampleIfDefault("css", samples.css[previousStyle], samples.css[nextStyle]);
+    cssLanguage = nextStyle;
     activeLanguage = "css";
     renderEditor();
     scheduleSave();

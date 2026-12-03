@@ -4,7 +4,7 @@
 
 ## 功能
 
-- 在 HTML、CSS 和 JavaScript 面板中编写代码，并在隔离的预览窗口中运行。HTML 面板可选 HTML 或 Svelte；JavaScript 面板可选 JavaScript、Vue、Vue SFC、React 或 React SFC；CSS 可选 CSS、Less 或 SCSS。切换模式后会即时编译并更新预览，错误会显示在预览区。
+- 在 HTML、CSS 和 JavaScript 面板中编写代码，并在隔离的预览窗口中运行。HTML 面板可选 HTML 或 Svelte；JavaScript 面板可选 JavaScript、Vue、Vue SFC、React 或 React SFC；CSS 可选 CSS、Less 或 SCSS。切换模式时会载入对应示例，但只在面板内容为空或仍为原内置示例时替换；自定义代码会保留。切换后会即时编译并更新预览，错误会显示在预览区。
 - Vue 模式使用 HTML 面板编写 template、JavaScript 面板编写 `<script setup>` 内容；Vue SFC 模式把完整 `.vue` 单文件组件写在 JavaScript 面板。React 模式在 JavaScript 面板写 JSX 表达式，React SFC 模式写 `App` 函数组件；HTML 面板提供 `#root` 挂载节点。
 - 编辑器与导出展示页按当前模板/预处理器对源码进行语法高亮。
 - 自动将当前草稿保存在浏览器本地；编辑内容不会上传到服务器。
