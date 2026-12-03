@@ -82,6 +82,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px
 
 .editor-toolbar { flex-basis: 48px; padding: 0 14px; }
 .editor-tabs { display: flex; height: 100%; align-items: stretch; gap: 4px; }
+.editor-tab-group { display: flex; flex: 0 0 auto; align-items: center; }
 .editor-tab { position: relative; display: flex; align-items: center; gap: 7px; padding: 0 10px; border: 0; background: transparent; color: #8b96a8; cursor: pointer; font-size: 11px; transition: color .16s; }
 .editor-tab:hover { color: #d7dce5; }
 .editor-tab.active { color: #e9edf4; }
@@ -91,6 +92,10 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px
 .css-icon { background: #283b5a; color: #8bb8ff; font-size: 13px; }
 .js-icon { background: #514523; color: #f1d46b; font-size: 8px; }
 .tab-count { display: grid; width: 15px; height: 15px; place-items: center; border-radius: 50%; background: #252c39; color: #7e899c; font: 9px var(--mono); }
+.language-picker { display: inline-flex; height: 27px; align-items: center; margin-left: -3px; }
+.language-picker select { max-width: 90px; height: 26px; padding: 0 5px; border: 1px solid #343c4b; border-radius: 5px; background: #202633; color: #aab5c5; cursor: pointer; font-size: 10px; }
+.language-picker select:hover { border-color: #536176; color: #e4e9f2; }
+.language-picker select:focus-visible { outline: 2px solid #70dcab; outline-offset: 1px; }
 .keyboard-hint { display: flex; align-items: center; gap: 3px; margin-right: 7px; color: #697488; font-size: 10px; }
 kbd { padding: 2px 4px; border: 1px solid #343c4b; border-radius: 4px; background: #202633; color: #a1aabc; font: 9px var(--mono); }
 .run-button { display: inline-flex; height: 30px; align-items: center; gap: 6px; padding: 0 11px; border: 1px solid #3b5f51; border-radius: 6px; background: #244437; color: #a8edc6; cursor: pointer; font-size: 11px; font-weight: 600; transition: background .16s; }
@@ -118,6 +123,8 @@ kbd { padding: 2px 4px; border: 1px solid #343c4b; border-radius: 4px; backgroun
 .preview-actions { gap: 2px; }
 .preview-canvas { position: relative; flex: 1; min-height: 0; padding: 14px; background-color: #111620; background-image: radial-gradient(#303849 0.8px, transparent .8px); background-size: 15px 15px; }
 #preview-frame { display: block; width: 100%; height: 100%; border: 0; border-radius: 6px; background: white; box-shadow: 0 8px 26px #05070b40; }
+.preview-error { position: absolute; z-index: 1; inset: 14px; display: flex; align-items: flex-start; padding: 18px; border: 1px solid #663a45; border-radius: 6px; background: #211820; color: #ffb6b6; font: 12px/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.preview-error[hidden] { display: none; }
 .preview-url { display: flex; align-items: center; gap: 6px; min-width: 0; font-family: var(--mono); }
 .preview-url > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .url-lock { color: #63cb98; font-size: 13px; }
@@ -144,6 +151,15 @@ kbd { padding: 2px 4px; border: 1px solid #343c4b; border-radius: 4px; backgroun
   .status-left { gap: 9px; }
 }
 
+@media (min-width: 851px) and (max-width: 1000px) {
+  .editor-toolbar { padding: 0 8px; }
+  .editor-tabs { gap: 0; }
+  .editor-tab { gap: 4px; padding: 0 4px; }
+  .tab-count, .keyboard-hint { display: none; }
+  .language-picker select { max-width: 60px; padding: 0 3px; }
+  .run-button { padding: 0 8px; }
+}
+
 @media (max-width: 520px) {
   .topbar { flex-basis: 55px; }
   .brand { gap: 6px; }
@@ -160,6 +176,7 @@ kbd { padding: 2px 4px; border: 1px solid #343c4b; border-radius: 4px; backgroun
   .save-state { display: none; }
   .editor-toolbar { padding: 0 6px; }
   .editor-tab { gap: 5px; padding: 0 6px; font-size: 10px; }
+  .language-picker select { max-width: 72px; padding: 0 3px; font-size: 9px; }
   .keyboard-hint { display: none; }
   .preview-canvas { padding: 8px; }
   .status-right > span:last-child, .status-right > strong, .status-left > span:nth-last-child(-n+2) { display: none; }

@@ -64,12 +64,34 @@
 
         <div class="editor-toolbar">
           <div class="editor-tabs" role="tablist" aria-label="代码语言">
-            <button class="editor-tab active" id="tab-html" role="tab" aria-selected="true" aria-controls="editor" data-language="html" type="button">
-              <span class="language-icon html-icon">&lt;/&gt;</span>HTML<span class="tab-count">1</span>
-            </button>
-            <button class="editor-tab" id="tab-css" role="tab" aria-selected="false" aria-controls="editor" data-language="css" type="button">
-              <span class="language-icon css-icon">#</span>CSS<span class="tab-count">2</span>
-            </button>
+            <div class="editor-tab-group">
+              <button class="editor-tab active" id="tab-html" role="tab" aria-selected="true" aria-controls="editor" data-language="html" type="button">
+                <span class="language-icon html-icon">&lt;/&gt;</span>HTML<span class="tab-count">1</span>
+              </button>
+              <label class="language-picker">
+                <span class="sr-only">HTML 模板语言</span>
+                <select id="template-language" aria-label="HTML 模板语言">
+                  <option value="html">HTML</option>
+                  <option value="vue">Vue</option>
+                  <option value="vue-sfc">Vue SFC</option>
+                  <option value="svelte">Svelte</option>
+                  <option value="react">React JSX</option>
+                </select>
+              </label>
+            </div>
+            <div class="editor-tab-group">
+              <button class="editor-tab" id="tab-css" role="tab" aria-selected="false" aria-controls="editor" data-language="css" type="button">
+                <span class="language-icon css-icon">#</span>CSS<span class="tab-count">2</span>
+              </button>
+              <label class="language-picker">
+                <span class="sr-only">CSS 预处理器</span>
+                <select id="css-language" aria-label="CSS 预处理器">
+                  <option value="css">CSS</option>
+                  <option value="less">Less</option>
+                  <option value="scss">SCSS</option>
+                </select>
+              </label>
+            </div>
             <button class="editor-tab" id="tab-js" role="tab" aria-selected="false" aria-controls="editor" data-language="js" type="button">
               <span class="language-icon js-icon">JS</span>JavaScript<span class="tab-count">3</span>
             </button>
@@ -102,7 +124,7 @@
           <div class="editor-caret" aria-hidden="true"><span></span>编辑器已就绪</div>
         </div>
         <div class="editor-footer">
-          <span><span class="footer-dot"></span>Vanilla JS</span>
+          <span><span class="footer-dot"></span><span id="editor-mode">HTML</span></span>
           <span id="line-count">1 行</span>
         </div>
       </section>
@@ -129,6 +151,7 @@
           </div>
         </div>
         <div class="preview-canvas" id="preview-canvas">
+          <div class="preview-error" id="preview-error" role="alert" hidden></div>
           <iframe
             id="preview-frame"
             title="代码运行预览"

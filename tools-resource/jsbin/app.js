@@ -4,6 +4,16 @@
   const STORAGE_KEY = "jsbin.markdown-playground.v1";
   const languages = ["html", "css", "js"];
   const languageLabels = { html: "HTML", css: "CSS", js: "JavaScript" };
+  const templateLanguageLabels = {
+    html: "HTML",
+    vue: "Vue",
+    "vue-sfc": "Vue SFC",
+    svelte: "Svelte",
+    react: "React JSX",
+  };
+  const cssLanguageLabels = { css: "CSS", less: "Less", scss: "SCSS" };
+  const templateHighlightLanguages = { html: "html", vue: "html", "vue-sfc": "xml", svelte: "xml", react: "javascript" };
+  const cssHighlightLanguages = { css: "css", less: "less", scss: "scss" };
   const samples = {
     html: `<main class="card">
   <span class="eyebrow">A LITTLE EXPERIMENT</span>
@@ -42,13 +52,16 @@ button span { margin-left: 16px; }`,
   const saveState = document.querySelector("#save-state");
   const toast = document.querySelector("#toast");
   const previewFrame = document.querySelector("#preview-frame");
+  const previewError = document.querySelector("#preview-error");
   const fileInput = document.querySelector("#file-input");
   const fields = { html: samples.html, css: samples.css, js: samples.js };
-  const highlightLanguages = { html: "html", css: "css", js: "javascript" };
   const standaloneHighlightTheme = `pre code.hljs{display:block;overflow-x:auto;padding:1em}code.hljs{padding:3px 5px}.hljs{color:#c9d1d9;background:#0d1117}.hljs-doctag,.hljs-keyword,.hljs-meta .hljs-keyword,.hljs-template-tag,.hljs-template-variable,.hljs-type,.hljs-variable.language_{color:#ff7b72}.hljs-title,.hljs-title.class_,.hljs-title.class_.inherited__,.hljs-title.function_{color:#d2a8ff}.hljs-attr,.hljs-attribute,.hljs-literal,.hljs-meta,.hljs-number,.hljs-operator,.hljs-selector-attr,.hljs-selector-class,.hljs-selector-id,.hljs-variable{color:#79c0ff}.hljs-meta .hljs-string,.hljs-regexp,.hljs-string{color:#a5d6ff}.hljs-built_in,.hljs-symbol{color:#ffa657}.hljs-code,.hljs-comment,.hljs-formula{color:#8b949e}.hljs-name,.hljs-quote,.hljs-selector-pseudo,.hljs-selector-tag{color:#7ee787}.hljs-subst{color:#c9d1d9}.hljs-section{color:#1f6feb;font-weight:700}.hljs-bullet{color:#f2cc60}.hljs-emphasis{color:#c9d1d9;font-style:italic}.hljs-strong{color:#c9d1d9;font-weight:700}.hljs-addition{color:#aff5b4;background-color:#033a16}.hljs-deletion{color:#ffdcd7;background-color:#67060c}`;
   let activeLanguage = "html";
+  let templateLanguage = "html";
+  let cssLanguage = "css";
   let saveTimer;
   let previewTimer;
+  let previewRequest = 0;
   let toastTimer;
   let currentFileHandle = null;
 
@@ -58,6 +71,8 @@ button span { margin-left: 16px; }`,
       html: fields.html,
       css: fields.css,
       js: fields.js,
+      templateLanguage,
+      cssLanguage,
     };
   }
 
@@ -78,11 +93,19 @@ button span { margin-left: 16px; }`,
     }, 3);
     const marker = "`".repeat(fence);
     const body = sections.map(([heading, language, content]) => `## ${heading}\n${marker}${language}\n${content}\n${marker}`).join("\n\n");
-    return `---\ntitle: ${JSON.stringify(data.title)}\nupdated: ${new Date().toISOString()}\n---\n\n${body}\n`;
+    return `---\ntitle: ${JSON.stringify(data.title)}\ntemplate: ${data.templateLanguage}\nstyle: ${data.cssLanguage}\nupdated: ${new Date().toISOString()}\n---\n\n${body}\n`;
   }
 
   function parseMarkdown(markdown) {
     const metadata = markdown.match(/^---\s*\r?\n([\s\S]*?)\r?\n---\s*(?:\r?\n|$)/);
+    const templateLine = metadata && metadata[1].match(/^template:\s*(\S+)\s*$/m);
+    const styleLine = metadata && metadata[1].match(/^style:\s*(\S+)\s*$/m);
+    const parsedTemplateLanguage = templateLine ? templateLine[1] : "html";
+    const parsedCssLanguage = styleLine ? styleLine[1] : "css";
+    if (!Object.prototype.hasOwnProperty.call(templateLanguageLabels, parsedTemplateLanguage)
+      || !Object.prototype.hasOwnProperty.call(cssLanguageLabels, parsedCssLanguage)) {
+      throw new Error("Markdown 文件中包含不支持的模板语言或 CSS 预处理器。");
+    }
     let title = "未命名实验";
     if (metadata) {
       const titleLine = metadata[1].match(/^title:\s*(.*)$/m);
@@ -106,7 +129,14 @@ button span { margin-left: 16px; }`,
     if (Object.keys(sections).length === 0) {
       throw new Error("未找到代码区块。请使用 ## HTML、## CSS、## JavaScript 标题和对应的 fenced code block。");
     }
-    return { title, html: sections.html || "", css: sections.css || "", js: sections.js || "" };
+    return {
+      title,
+      html: sections.html || "",
+      css: sections.css || "",
+      js: sections.js || "",
+      templateLanguage: parsedTemplateLanguage,
+      cssLanguage: parsedCssLanguage,
+    };
   }
 
   function updateLineNumbers() {
@@ -144,20 +174,186 @@ button span { margin-left: 16px; }`,
     return new TextDecoder().decode(Uint8Array.from(binary, (character) => character.charCodeAt(0)));
   }
 
-  function highlightCode(source, language) {
-    return window.hljs.highlight(source, { language: highlightLanguages[language] }).value;
+  function getHighlightLanguage(category, data) {
+    if (category === "html") return templateHighlightLanguages[data?.templateLanguage || templateLanguage];
+    if (category === "css") return cssHighlightLanguages[data?.cssLanguage || cssLanguage];
+    return "javascript";
+  }
+
+  function highlightCode(source, category, data) {
+    return window.hljs.highlight(source, { language: getHighlightLanguage(category, data) }).value;
+  }
+
+  const vendorScripts = new Map();
+  function loadVendorScript(filename, globalName) {
+    if (window[globalName]) return Promise.resolve();
+    if (vendorScripts.has(filename)) return vendorScripts.get(filename);
+    const promise = new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = new URL(`./vendor/${filename}`, document.baseURI).href;
+      script.onload = () => window[globalName] ? resolve() : reject(new Error(`${filename} 未能初始化。`));
+      script.onerror = () => reject(new Error(`无法加载本地编译器资源：${filename}`));
+      document.head.append(script);
+    });
+    vendorScripts.set(filename, promise);
+    return promise;
+  }
+
+  async function compileLess(source) {
+    await loadVendorScript("less.min.js", "less");
+    const result = await window.less.render(source, { javascriptEnabled: false });
+    return result.css;
+  }
+
+  async function compileScss(source) {
+    await loadVendorScript("sass.sync.js", "Sass");
+    return new Promise((resolve, reject) => {
+      window.Sass.compile(source, { style: window.Sass.style.expanded }, (result) => {
+        if (result.status !== 0) reject(new Error(result.formatted || result.message || "SCSS 编译失败。"));
+        else resolve(result.text);
+      });
+    });
+  }
+
+  async function compileStyles(data) {
+    if (data.cssLanguage === "css" || !data.css.trim()) return data.css;
+    return data.cssLanguage === "less" ? compileLess(data.css) : compileScss(data.css);
+  }
+
+  async function compileTemplate(data) {
+    const result = { html: data.html, js: data.js, runtimeScripts: [], styles: [] };
+    if (data.templateLanguage === "html") return result;
+
+    if (data.templateLanguage === "vue") {
+      await Promise.all([
+        loadVendorScript("vue.global.prod.js", "Vue"),
+        loadVendorScript("framework-runtime-sources.js", "JSBIN_RUNTIME_SOURCES"),
+      ]);
+      result.html = '<div id="jsbin-app"></div>';
+      result.js = `Vue.createApp({ template: ${JSON.stringify(data.html)} }).mount("#jsbin-app");\n${data.js}`;
+      result.runtimeScripts.push(window.JSBIN_RUNTIME_SOURCES.vue);
+      return result;
+    }
+
+    if (data.templateLanguage === "vue-sfc") {
+      await Promise.all([
+        loadVendorScript("vue.global.prod.js", "Vue"),
+        loadVendorScript("compiler-bundle.js", "JSBIN_COMPILERS"),
+        loadVendorScript("framework-runtime-sources.js", "JSBIN_RUNTIME_SOURCES"),
+      ]);
+      const source = /<script(?:\s|>)/i.test(data.html) ? data.html : `<script setup>\n</script>\n${data.html}`;
+      const { descriptor, errors } = window.JSBIN_COMPILERS.VueSfcCompiler.parse(source, { filename: "Jsbin.vue" });
+      if (errors.length) throw new Error(errors.map((error) => error.message || String(error)).join("\n"));
+      let hasScopedStyle = false;
+      result.styles = await Promise.all(descriptor.styles.map(async (style) => {
+        let styleSource = style.content;
+        if (style.lang === "less") styleSource = await compileLess(styleSource);
+        else if (style.lang === "scss") styleSource = await compileScss(styleSource);
+        else if (style.lang && style.lang !== "css") throw new Error(`Vue SFC 暂不支持 ${style.lang} 样式预处理器。`);
+        const compiledStyle = window.JSBIN_COMPILERS.VueSfcCompiler.compileStyle({
+          source: styleSource,
+          filename: "Jsbin.vue",
+          id: "data-v-jsbin",
+          scoped: style.scoped,
+        });
+        if (compiledStyle.errors.length) throw new Error(compiledStyle.errors.map((error) => error.message || String(error)).join("\n"));
+        hasScopedStyle ||= style.scoped;
+        return compiledStyle.code;
+      }));
+      const compiled = window.JSBIN_COMPILERS.VueSfcCompiler.compileScript(descriptor, {
+        id: "jsbin-vue-sfc",
+        inlineTemplate: true,
+      }).content;
+      const componentCode = compiled.replace(/import\s*\{([^}]+)\}\s*from\s*["']vue["'];?/g, (_, bindings) => {
+        const properties = bindings.replace(/\bas\b/g, ":");
+        return `const {${properties}} = Vue;`;
+      });
+      if (/\bimport\s/.test(componentCode)) {
+        throw new Error("Vue SFC 暂不支持从外部模块导入；请使用 Vue 内置 API。");
+      }
+      if (!/\bexport\s+default\b/.test(componentCode)) throw new Error("Vue SFC 中未找到默认组件。");
+      result.html = '<div id="jsbin-app"></div>';
+      result.js = `const __jsbinComponent = (new Function("Vue", ${JSON.stringify(componentCode.replace(/\bexport\s+default\b/, "return"))}))(Vue);
+${hasScopedStyle ? '__jsbinComponent.__scopeId = "data-v-jsbin";' : ""}
+Vue.createApp(__jsbinComponent).mount("#jsbin-app");
+${data.js}`;
+      result.runtimeScripts.push(window.JSBIN_RUNTIME_SOURCES.vue);
+      return result;
+    }
+
+    if (data.templateLanguage === "svelte") {
+      await Promise.all([
+        loadVendorScript("compiler-bundle.js", "JSBIN_COMPILERS"),
+        loadVendorScript("svelte-runtime.js", "JSBIN_SVELTE_RUNTIME"),
+        loadVendorScript("framework-runtime-sources.js", "JSBIN_RUNTIME_SOURCES"),
+      ]);
+      const compiled = window.JSBIN_COMPILERS.compileSvelte(data.html, {
+        filename: "Jsbin.svelte",
+        generate: "client",
+        css: "injected",
+      }).js.code;
+      let componentCode = compiled
+        .replace(/^import\s+["']svelte\/internal\/[^"']+["'];?\s*$/gm, "")
+        .replace(/^import\s+\*\s+as\s+\$\s+from\s+["']svelte\/internal\/client["'];?\s*$/m, "const $ = JSBIN_SVELTE_RUNTIME;");
+      if (/\bimport\s/.test(componentCode)) {
+        throw new Error("Svelte 组件暂不支持从外部模块导入。");
+      }
+      componentCode = componentCode.replace(/export\s+default\s+function\s+[\w$]+/, (declaration) => `const __jsbinComponent = ${declaration.replace("export default ", "")}`);
+      if (!componentCode.includes("const __jsbinComponent")) throw new Error("Svelte 编译器未生成可运行的组件。");
+      result.html = '<div id="jsbin-app"></div>';
+      result.js = `const __jsbinSvelteComponent = (new Function("JSBIN_SVELTE_RUNTIME", ${JSON.stringify(`${componentCode}\nreturn __jsbinComponent;`)}))(JSBIN_SVELTE_RUNTIME);
+JSBIN_SVELTE_RUNTIME.mount(__jsbinSvelteComponent, { target: document.querySelector("#jsbin-app") });
+${data.js}`;
+      result.runtimeScripts.push(window.JSBIN_RUNTIME_SOURCES.svelteRuntime);
+      return result;
+    }
+
+    await loadVendorScript("react.production.min.js", "React");
+    await Promise.all([
+      loadVendorScript("react-dom.production.min.js", "ReactDOM"),
+      loadVendorScript("babel.min.js", "Babel"),
+      loadVendorScript("framework-runtime-sources.js", "JSBIN_RUNTIME_SOURCES"),
+    ]);
+    const source = data.html.trimStart().startsWith("<")
+      ? `function App() { return (${data.html}); }`
+      : data.html;
+    const transformed = window.Babel.transform(source, { presets: ["react"], sourceType: "script" }).code;
+    result.html = '<div id="jsbin-app"></div>';
+    result.js = `${transformed}
+const __jsbinRoot = ReactDOM.createRoot(document.querySelector("#jsbin-app"));
+if (typeof App === "function") __jsbinRoot.render(React.createElement(App));
+${data.js}`;
+    result.runtimeScripts.push(window.JSBIN_RUNTIME_SOURCES.react, window.JSBIN_RUNTIME_SOURCES.reactDOM);
+    return result;
+  }
+
+  async function compileDocument(data) {
+    const template = await compileTemplate(data);
+    const cssInput = [data.css, ...template.styles].filter(Boolean).join("\n");
+    const css = await compileStyles({ ...data, css: cssInput });
+    return { ...data, ...template, css };
   }
 
   function renderHighlightedCode(source, language) {
-    const highlightLanguage = highlightLanguages[language];
+    const highlightLanguage = getHighlightLanguage(language);
     highlightedCode.className = `hljs language-${highlightLanguage}`;
     highlightedCode.innerHTML = highlightCode(source, language);
   }
 
   function renderEditor() {
     editor.value = fields[activeLanguage];
-    editor.setAttribute("aria-label", `${languageLabels[activeLanguage]} 代码编辑器`);
+    const activeEditorLabel = activeLanguage === "html"
+      ? `${templateLanguageLabels[templateLanguage]} 模板代码编辑器`
+      : activeLanguage === "css"
+        ? `${cssLanguageLabels[cssLanguage]} 代码编辑器`
+        : "JavaScript 代码编辑器";
+    editor.setAttribute("aria-label", activeEditorLabel);
     editor.setAttribute("aria-labelledby", `tab-${activeLanguage}`);
+    document.querySelector("#editor-mode").textContent = activeLanguage === "html"
+      ? templateLanguageLabels[templateLanguage]
+      : activeLanguage === "css"
+        ? cssLanguageLabels[cssLanguage]
+        : "JavaScript";
     document.querySelectorAll(".editor-tab").forEach((tab) => {
       const selected = tab.dataset.language === activeLanguage;
       tab.classList.toggle("active", selected);
@@ -171,6 +367,7 @@ button span { margin-left: 16px; }`,
   function createPreviewDocument(data, safariScrollbars = false) {
     const css = data.css.replace(/<\/style/gi, "<\\/style");
     const js = data.js.replace(/<\/script/gi, "<\\/script");
+    const runtimeScripts = (data.runtimeScripts || []).map((source) => `<script>${source.replace(/<\/script/gi, "<\\/script")}<\/script>`).join("\n");
     const scrollbarStyles = safariScrollbars
       ? `
 *{scrollbar-width:thin;scrollbar-color:rgba(100,116,139,.4) transparent}
@@ -190,26 +387,27 @@ button span { margin-left: 16px; }`,
 </head>
 <body>
 ${data.html}
+${runtimeScripts}
 <script>${js}<\/script>
 </body>
 </html>`;
   }
 
-  function createShowcaseDocument(data) {
+  function createShowcaseDocument(data, compiledData) {
     const sections = [
-      ["HTML", "html", data.html],
-      ["CSS", "css", data.css],
+      [templateLanguageLabels[data.templateLanguage], "html", data.html],
+      [cssLanguageLabels[data.cssLanguage], "css", data.css],
       ["JavaScript", "js", data.js],
     ];
-    const sourceTabs = sections.map(([label, language], index) => `
-      <button class="source-tab${index === 0 ? " active" : ""}" id="source-tab-${language}" role="tab" aria-selected="${index === 0}" aria-controls="source-${language}" data-source-tab="${language}" type="button">
-        <span class="language-mark ${language}">${label === "HTML" ? "&lt;/&gt;" : label === "CSS" ? "#" : "JS"}</span>${label}
+    const sourceTabs = sections.map(([label, category], index) => `
+      <button class="source-tab${index === 0 ? " active" : ""}" id="source-tab-${category}" role="tab" aria-selected="${index === 0}" aria-controls="source-${category}" data-source-tab="${category}" type="button">
+        <span class="language-mark ${category}">${category === "html" ? "&lt;/&gt;" : category === "css" ? "#" : "JS"}</span>${label}
       </button>`).join("");
-    const sourcePanels = sections.map(([label, language, code], index) => `
-      <section class="source-panel" id="source-${language}" role="tabpanel" aria-labelledby="source-tab-${language}"${index === 0 ? "" : " hidden"}>
-        <pre><code class="hljs language-${highlightLanguages[language]}">${highlightCode(code || "", language)}</code></pre>
+    const sourcePanels = sections.map(([label, category, code], index) => `
+      <section class="source-panel" id="source-${category}" role="tabpanel" aria-labelledby="source-tab-${category}"${index === 0 ? "" : " hidden"}>
+        <pre><code class="hljs language-${getHighlightLanguage(category, data)}">${highlightCode(code || "", category, data)}</code></pre>
       </section>`).join("");
-    const previewDocument = JSON.stringify(createPreviewDocument(data, true)).replace(/[<>&\u2028\u2029]/g, (character) => ({
+    const previewDocument = JSON.stringify(createPreviewDocument(compiledData, true)).replace(/[<>&\u2028\u2029]/g, (character) => ({
       "<": "\\u003c",
       ">": "\\u003e",
       "&": "\\u0026",
@@ -272,10 +470,23 @@ document.querySelectorAll("[data-source-tab]").forEach((tab) => tab.addEventList
     })[character]);
   }
 
-  function runPreview() {
-    previewFrame.srcdoc = createPreviewDocument(getDocument());
-    document.querySelector("#preview-url").textContent = `${safeFilename(getDocument().title, ".html")} / preview`;
-    previewFrame.dataset.updatedAt = String(Date.now());
+  async function runPreview() {
+    const request = ++previewRequest;
+    const data = getDocument();
+    try {
+      const compiled = await compileDocument(data);
+      if (request !== previewRequest) return;
+      previewFrame.srcdoc = createPreviewDocument(compiled);
+      previewError.hidden = true;
+      document.querySelector("#preview-url").textContent = `${safeFilename(data.title, ".html")} / preview`;
+      previewFrame.dataset.updatedAt = String(Date.now());
+    } catch (error) {
+      if (request !== previewRequest) return;
+      previewFrame.srcdoc = "";
+      previewError.textContent = `编译失败：${error.message}`;
+      previewError.hidden = false;
+      showToast(`编译失败：${error.message}`, true);
+    }
   }
 
   function schedulePreview() {
@@ -301,8 +512,18 @@ document.querySelectorAll("[data-source-tab]").forEach((tab) => tab.addEventList
   }
 
   function applyDocument(data) {
+    const nextTemplateLanguage = data.templateLanguage || "html";
+    const nextCssLanguage = data.cssLanguage || "css";
+    if (!Object.prototype.hasOwnProperty.call(templateLanguageLabels, nextTemplateLanguage)
+      || !Object.prototype.hasOwnProperty.call(cssLanguageLabels, nextCssLanguage)) {
+      throw new Error("实验中包含不支持的模板语言或 CSS 预处理器。");
+    }
     titleInput.value = data.title || "未命名实验";
     languages.forEach((language) => { fields[language] = data[language] || ""; });
+    templateLanguage = nextTemplateLanguage;
+    cssLanguage = nextCssLanguage;
+    document.querySelector("#template-language").value = templateLanguage;
+    document.querySelector("#css-language").value = cssLanguage;
     renderEditor();
     schedulePreview();
     scheduleSave();
@@ -411,6 +632,19 @@ document.querySelectorAll("[data-source-tab]").forEach((tab) => tab.addEventList
     scheduleSave();
     schedulePreview();
   });
+
+  document.querySelector("#template-language").addEventListener("change", (event) => {
+    templateLanguage = event.currentTarget.value;
+    renderEditor();
+    scheduleSave();
+    schedulePreview();
+  });
+  document.querySelector("#css-language").addEventListener("change", (event) => {
+    cssLanguage = event.currentTarget.value;
+    renderEditor();
+    scheduleSave();
+    schedulePreview();
+  });
   editor.addEventListener("scroll", () => {
     lineNumbers.scrollTop = editor.scrollTop;
     codeHighlight.scrollTop = editor.scrollTop;
@@ -443,15 +677,25 @@ document.querySelectorAll("[data-source-tab]").forEach((tab) => tab.addEventList
   document.querySelector("#open-button").addEventListener("click", () => fileInput.click());
   fileInput.addEventListener("change", () => openMarkdownFile(fileInput.files[0]));
   document.querySelector("#share-button").addEventListener("click", shareExperiment);
-  document.querySelector("#download-button").addEventListener("click", () => {
+  document.querySelector("#download-button").addEventListener("click", async () => {
     const data = getDocument();
-    downloadFile(safeFilename(data.title, ".html"), createPreviewDocument(data), "text/html;charset=utf-8");
-    showToast("独立预览页面已下载");
+    try {
+      const compiled = await compileDocument(data);
+      downloadFile(safeFilename(data.title, ".html"), createPreviewDocument(compiled), "text/html;charset=utf-8");
+      showToast("独立预览页面已下载");
+    } catch (error) {
+      showToast(`导出失败：${error.message}`, true);
+    }
   });
-  document.querySelector("#showcase-download-button").addEventListener("click", () => {
+  document.querySelector("#showcase-download-button").addEventListener("click", async () => {
     const data = getDocument();
-    downloadFile(safeFilename(data.title, "-展示页.html"), createShowcaseDocument(data), "text/html;charset=utf-8");
-    showToast("源码与预览展示页已下载");
+    try {
+      const compiled = await compileDocument(data);
+      downloadFile(safeFilename(data.title, "-展示页.html"), createShowcaseDocument(data, compiled), "text/html;charset=utf-8");
+      showToast("源码与预览展示页已下载");
+    } catch (error) {
+      showToast(`导出失败：${error.message}`, true);
+    }
   });
   document.querySelector("#new-button").addEventListener("click", () => {
     if (!window.confirm("新建实验？未保存的代码会被替换。")) return;
@@ -469,16 +713,22 @@ document.querySelectorAll("[data-source-tab]").forEach((tab) => tab.addEventList
       showToast(`无法切换全屏：${error.message}`, true);
     }
   });
-  document.querySelector("#popout-button").addEventListener("click", () => {
+  document.querySelector("#popout-button").addEventListener("click", async () => {
     const preview = window.open("", "_blank");
     if (!preview) {
       showToast("新窗口被浏览器拦截，请允许弹出窗口。", true);
       return;
     }
     preview.opener = null;
-    preview.document.open();
-    preview.document.write(createPreviewDocument(getDocument()));
-    preview.document.close();
+    try {
+      const compiled = await compileDocument(getDocument());
+      preview.document.open();
+      preview.document.write(createPreviewDocument(compiled));
+      preview.document.close();
+    } catch (error) {
+      preview.close();
+      showToast(`无法打开预览：${error.message}`, true);
+    }
   });
 
   let restored = false;

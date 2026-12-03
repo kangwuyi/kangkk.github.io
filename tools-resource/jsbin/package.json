@@ -1,0 +1,22 @@
+{
+  "name": "jsbin-static-playground",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:vendors": "node scripts/build-vendors.mjs"
+  },
+  "dependencies": {
+    "@babel/standalone": "7.28.5",
+    "@vue/compiler-sfc": "3.5.22",
+    "less": "4.4.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "sass.js": "0.11.1",
+    "svelte": "5.60.0",
+    "vue": "3.5.46"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.11"
+  }
+}
