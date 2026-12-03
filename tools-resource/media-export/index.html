@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="浏览和整理 share 文件夹中的图片与视频资源。"
+    />
+    <meta name="theme-color" content="#f6f5f2" />
+    <title>媒体资源 · 个人图库</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="媒体资源首页">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+              <circle cx="9" cy="9" r="1.5" />
+              <path d="m5 17 4.5-4.5 3 3L15 13l4 4" />
+            </svg>
+          </span>
+          <span>MEDIA<span class="brand-light">/SPACE</span></span>
+        </a>
+        <div class="topbar-note">
+          <span class="status-dot"></span>
+          <span>本地资源库</span>
+        </div>
+      </header>
+
+      <main>
+        <section class="intro" aria-labelledby="page-title">
+          <p class="eyebrow"><span>COLLECTION</span><span class="eyebrow-line"></span>01</p>
+          <h1 id="page-title">每一帧，都值得<span>留存。</span></h1>
+          <p class="intro-copy">
+            收藏于 <code>share/</code> 的影像，在这里重新相遇。点击资源卡片复制地址。
+          </p>
+        </section>
+
+        <section class="library" aria-label="媒体资源">
+          <div class="library-heading">
+            <div class="collection-title">
+              <span class="collection-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M3.5 7.5h6l2 2h9v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-11Z" />
+                  <path d="M3.5 7.5v-2a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v2" />
+                </svg>
+              </span>
+              <div>
+                <h2>全部收藏</h2>
+                <p id="result-count" aria-live="polite">正在载入资源…</p>
+              </div>
+            </div>
+            <div class="toolbar">
+              <label class="search-box">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle cx="10.8" cy="10.8" r="6.8" />
+                  <path d="m16 16 4.5 4.5" />
+                </svg>
+                <span class="visually-hidden">搜索媒体资源</span>
+                <input id="search-input" type="search" placeholder="搜索文件或文件夹" />
+                <kbd>/</kbd>
+              </label>
+              <label class="filter-box">
+                <span class="visually-hidden">按年份筛选</span>
+                <select id="year-filter" aria-label="按年份筛选">
+                  <option value="all">所有年份</option>
+                </select>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="m7 10 5 5 5-5" />
+                </svg>
+              </label>
+            </div>
+          </div>
+
+          <div id="media-grid" class="media-grid" aria-live="polite"></div>
+          <div id="empty-state" class="empty-state" hidden>
+            <span class="empty-icon" aria-hidden="true">⌕</span>
+            <h3>没有找到匹配的资源</h3>
+            <p>试试其他关键词，或切换年份筛选。</p>
+          </div>
+
+          <noscript>
+            <p class="noscript-message">请启用 JavaScript 以浏览媒体资源。</p>
+          </noscript>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>MADE FOR YOUR MEMORIES</span>
+        <span>资源目录 <code>./share/</code></span>
+      </footer>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <dialog id="media-dialog" class="media-dialog" aria-label="媒体预览">
+      <button class="dialog-close" type="button" aria-label="关闭预览">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="m6 6 12 12M18 6 6 18" />
+        </svg>
+      </button>
+      <button class="dialog-nav dialog-prev" type="button" aria-label="上一个资源">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="m15 18-6-6 6-6" />
+        </svg>
+      </button>
+      <div id="dialog-content" class="dialog-content"></div>
+      <button class="dialog-nav dialog-next" type="button" aria-label="下一个资源">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="m9 18 6-6-6-6" />
+        </svg>
+      </button>
+      <div id="dialog-caption" class="dialog-caption"></div>
+    </dialog>
+  </body>
+</html>
