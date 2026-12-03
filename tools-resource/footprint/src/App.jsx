@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { geoEquirectangular, geoPath } from "d3-geo";
 import { feature, neighbors } from "topojson-client";
 import worldAtlas from "world-atlas/countries-110m.json";
@@ -63,15 +63,15 @@ function mapPoint(lat, lng) {
   return { x, y };
 }
 
-function FootprintMap({ locations, zoom }) {
+function FootprintMap({ locations, zoom, center, isDragging }) {
   const viewWidth = 1000 / zoom;
   const viewHeight = 500 / zoom;
-  const viewX = (1000 - viewWidth) / 2;
-  const viewY = (500 - viewHeight) / 2;
+  const viewX = center.x - viewWidth / 2;
+  const viewY = center.y - viewHeight / 2;
 
   return (
     <svg
-      className="world-map"
+      className={`world-map ${isDragging ? "is-dragging" : ""}`}
       viewBox={`${viewX} ${viewY} ${viewWidth} ${viewHeight}`}
       preserveAspectRatio="xMidYMid meet"
       role="img"
@@ -144,6 +144,47 @@ function FootprintMap({ locations, zoom }) {
 
 function App() {
   const [zoom, setZoom] = useState(1);
+  const [center, setCenter] = useState({ x: 500, y: 250 });
+  const [isDragging, setIsDragging] = useState(false);
+  const dragRef = useRef(null);
+
+  function handlePointerDown(event) {
+    if (event.button !== 0 || event.target.closest(".map-zoom")) return;
+    event.preventDefault();
+    event.currentTarget.setPointerCapture(event.pointerId);
+    dragRef.current = {
+      pointerId: event.pointerId,
+      x: event.clientX,
+      y: event.clientY,
+    };
+    setIsDragging(true);
+  }
+
+  function handlePointerMove(event) {
+    const drag = dragRef.current;
+    if (!drag || drag.pointerId !== event.pointerId) return;
+
+    const svg = event.currentTarget.querySelector(".world-map");
+    const { width, height } = svg.getBoundingClientRect();
+    const viewWidth = 1000 / zoom;
+    const viewHeight = 500 / zoom;
+    const scale = Math.min(width / viewWidth, height / viewHeight);
+    const deltaX = (event.clientX - drag.x) / scale;
+    const deltaY = (event.clientY - drag.y) / scale;
+
+    setCenter((current) => ({
+      x: current.x - deltaX,
+      y: current.y - deltaY,
+    }));
+    drag.x = event.clientX;
+    drag.y = event.clientY;
+  }
+
+  function handlePointerEnd(event) {
+    if (dragRef.current?.pointerId !== event.pointerId) return;
+    dragRef.current = null;
+    setIsDragging(false);
+  }
 
   function handleWheel(event) {
     event.preventDefault();
@@ -155,10 +196,19 @@ function App() {
     <main className="app-shell">
       <section className="workspace">
         <section className="map-panel" aria-label="世界足迹地图">
-          <div className="map-canvas" onWheel={handleWheel}>
+          <div
+            className={`map-canvas ${isDragging ? "is-dragging" : ""}`}
+            onWheel={handleWheel}
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={handlePointerEnd}
+            onPointerCancel={handlePointerEnd}
+          >
             <FootprintMap
               locations={locations}
               zoom={zoom}
+              center={center}
+              isDragging={isDragging}
             />
             <div className="map-zoom">
               <button aria-label="放大地图" onClick={() => setZoom((current) => Math.min(2.2, current + 0.2))}>+</button>
