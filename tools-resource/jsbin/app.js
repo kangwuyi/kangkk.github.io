@@ -168,16 +168,25 @@ button span { margin-left: 16px; }`,
     renderHighlightedCode(editor.value, activeLanguage);
   }
 
-  function createPreviewDocument(data) {
+  function createPreviewDocument(data, safariScrollbars = false) {
     const css = data.css.replace(/<\/style/gi, "<\\/style");
     const js = data.js.replace(/<\/script/gi, "<\\/script");
+    const scrollbarStyles = safariScrollbars
+      ? `
+*{scrollbar-width:thin;scrollbar-color:rgba(100,116,139,.4) transparent}
+*::-webkit-scrollbar{width:8px;height:8px}
+*::-webkit-scrollbar-track{background:transparent}
+*::-webkit-scrollbar-thumb{border:2px solid transparent;border-radius:999px;background:rgba(100,116,139,.38);background-clip:padding-box}
+*::-webkit-scrollbar-thumb:hover{background:rgba(71,85,105,.62);background-clip:padding-box}
+*::-webkit-scrollbar-corner{background:transparent}`
+      : "";
     return `<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escapeHtml(data.title)}</title>
-<style>${css}</style>
+<style>${css}${scrollbarStyles}</style>
 </head>
 <body>
 ${data.html}
@@ -200,7 +209,7 @@ ${data.html}
       <section class="source-panel" id="source-${language}" role="tabpanel" aria-labelledby="source-tab-${language}"${index === 0 ? "" : " hidden"}>
         <pre><code class="hljs language-${highlightLanguages[language]}">${highlightCode(code || "", language)}</code></pre>
       </section>`).join("");
-    const previewDocument = JSON.stringify(createPreviewDocument(data)).replace(/[<>&\u2028\u2029]/g, (character) => ({
+    const previewDocument = JSON.stringify(createPreviewDocument(data, true)).replace(/[<>&\u2028\u2029]/g, (character) => ({
       "<": "\\u003c",
       ">": "\\u003e",
       "&": "\\u0026",
