@@ -863,16 +863,13 @@
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; min-width: 320px; height: 100vh; overflow: hidden; background: #10141d; color: #e4e9f2; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-    header { display: flex; height: 52px; align-items: center; justify-content: space-between; padding: 0 22px; border-bottom: 1px solid #29303d; background: #191f2a; }
+    header { display: flex; height: 30px; align-items: center; justify-content: space-between; padding: 0 22px; border-bottom: 1px solid #29303d; background: #191f2a; }
     .brand { display: flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 750; letter-spacing: -.03em; }
     .brand-mark { color: #8ce5b5; font: 13px monospace; }
     .page-label { color: #8995a8; font-size: 11px; }
-    main { display: flex; height: calc(100vh - 52px); min-height: 0; padding: 16px 22px 18px; }
-    .source { display: flex; width: 100%; min-width: 0; min-height: 0; flex-direction: column; overflow: hidden; border: 1px solid #2b3240; border-radius: 10px; background: #151a24; }
-    .source-heading { display: flex; flex: 0 0 48px; align-items: center; justify-content: space-between; padding: 0 16px; border-bottom: 1px solid #2a3140; }
-    .source-heading h1 { margin: 0; color: #dce2eb; font-size: 12px; font-weight: 650; }
-    .file-count { color: #788397; font: 10px monospace; }
-    .source-tabs { display: flex; flex: 0 0 43px; align-items: stretch; gap: 3px; overflow-x: auto; padding: 0 10px; border-bottom: 1px solid #2a3140; background: #191f2a; }
+    main { display: flex; height: calc(100vh - 30px); min-height: 0; padding: 10px 0 0 0; }
+    .source { display: flex; width: 100%; min-width: 0; min-height: 0; flex-direction: column; overflow: hidden; border: 1px solid #2b3240; border-radius: 0; background: #151a24; }
+    .source-tabs { display: flex; flex: 0 0 30px; align-items: stretch; gap: 3px; overflow-x: auto; padding: 0 10px; border-bottom: 1px solid #2a3140; background: #191f2a; }
     .source-tab { position: relative; flex: 0 0 auto; max-width: 280px; overflow: hidden; padding: 0 11px; border: 0; background: transparent; color: #8995a8; cursor: pointer; font: 11px monospace; text-overflow: ellipsis; white-space: nowrap; }
     .source-tab:hover { color: #d7dce5; }
     .source-tab.active { color: #e5eaf2; }
@@ -881,24 +878,20 @@
     .source-panel[hidden] { display: none; }
     pre { min-height: 100%; margin: 0; padding: 18px 20px; color: #d4dce8; font: 12px/1.7 "SFMono-Regular", Consolas, "Liberation Mono", monospace; tab-size: 2; white-space: pre; }
     pre code.hljs { display: block; overflow: visible; padding: 0; background: transparent; }
-    .source-footer { display: flex; flex: 0 0 30px; align-items: center; justify-content: space-between; padding: 0 14px; border-top: 1px solid #272e3b; background: #181e29; color: #788397; font-size: 10px; }
     @media (max-width: 600px) {
       header { padding: 0 13px; }
-      main { padding: 10px; }
-      .source-heading { flex-basis: 42px; }
-      .source-tabs { flex-basis: 40px; }
+      main { padding: 10px 0 0 0; }
+      .source-tabs { flex-basis: 30px; }
       pre { padding: 14px; font-size: 11px; }
     }
   </style>
 </head>
 <body>
-  <header><div class="brand"><span class="brand-mark">&lt;/&gt;</span><span>filebin</span></div><div class="page-label">${workspaceName} · 只读代码展示</div></header>
+  <header><div class="brand"><span class="brand-mark">&lt;/&gt;</span><span>filebin</span></div><div class="page-label">${workspaceName}</div></header>
   <main>
     <section class="source" aria-label="工作区文件代码">
-      <div class="source-heading"><h1>${workspaceName}</h1><span class="file-count">${state.files.length} 个文件</span></div>
       <div class="source-tabs" role="tablist" aria-label="工作区文件">${tabs}</div>
       ${panels}
-      <footer class="source-footer"><span>UTF-8</span><span>只读展示 · Highlight.js</span></footer>
     </section>
   </main>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"><\/script>
