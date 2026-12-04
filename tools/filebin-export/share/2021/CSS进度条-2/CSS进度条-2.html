@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>CSS进度条-2 · 代码展示</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark.min.css">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; height: 100vh; overflow: hidden; background: #10141d; color: #e4e9f2; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    header { display: flex; height: 30px; align-items: center; justify-content: space-between; padding: 0 22px; border-bottom: 1px solid #29303d; background: #191f2a; }
+    .brand { display: flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 750; letter-spacing: -.03em; }
+    .brand-mark { color: #8ce5b5; font: 13px monospace; }
+    .page-label { color: #8995a8; font-size: 11px; }
+    main { display: flex; height: calc(100vh - 30px); min-height: 0; padding: 10px 0 0 0; }
+    .source { display: flex; width: 100%; min-width: 0; min-height: 0; flex-direction: column; overflow: hidden; border: 1px solid #2b3240; border-radius: 0; background: #151a24; }
+    .source-tabs { display: flex; flex: 0 0 30px; align-items: stretch; gap: 3px; overflow-x: auto; padding: 0 10px; border-bottom: 1px solid #2a3140; background: #191f2a; }
+    .source-tab { position: relative; flex: 0 0 auto; max-width: 280px; overflow: hidden; padding: 0 11px; border: 0; background: transparent; color: #8995a8; cursor: pointer; font: 11px monospace; text-overflow: ellipsis; white-space: nowrap; }
+    .source-tab:hover { color: #d7dce5; }
+    .source-tab.active { color: #e5eaf2; }
+    .source-tab.active::after { position: absolute; right: 9px; bottom: -1px; left: 9px; height: 2px; border-radius: 2px 2px 0 0; background: #77dda9; content: ""; }
+    .source-panel { flex: 1; min-width: 0; min-height: 0; overflow: auto; }
+    .source-panel[hidden] { display: none; }
+    pre { min-height: 100%; margin: 0; padding: 18px 20px; color: #d4dce8; font: 12px/1.7 "SFMono-Regular", Consolas, "Liberation Mono", monospace; tab-size: 2; white-space: pre; }
+    pre code.hljs { display: block; overflow: visible; padding: 0; background: transparent; }
+    @media (max-width: 600px) {
+      header { padding: 0 13px; }
+      main { padding: 10px 0 0 0; }
+      .source-tabs { flex-basis: 30px; }
+      pre { padding: 14px; font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
+  <header><div class="brand"><span class="brand-mark">&lt;/&gt;</span><span>filebin</span></div><div class="page-label">CSS进度条-2</div></header>
+  <main>
+    <section class="source" aria-label="工作区文件代码">
+      <div class="source-tabs" role="tablist" aria-label="工作区文件"><button class="source-tab active" id="source-tab-0" role="tab" aria-selected="true" aria-controls="source-panel-0" data-source-tab type="button" title="index.html">index.html</button>
+<button class="source-tab" id="source-tab-1" role="tab" aria-selected="false" aria-controls="source-panel-1" data-source-tab type="button" title="index.css">index.css</button></div>
+      <section class="source-panel" id="source-panel-0" role="tabpanel" aria-labelledby="source-tab-0"><pre><code class="language-html">&lt;div className={styles.bar}&gt;
+    &lt;div className={cls(styles.left, styles.wrapper)}&gt;
+        &lt;div className={cls(styles.circle, styles.leftcircle)}&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div className={cls(styles.right, styles.wrapper)}&gt;
+        &lt;div className={cls(styles.circle, styles.rightcircle)}&gt;&lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre></section>
+<section class="source-panel" id="source-panel-1" role="tabpanel" aria-labelledby="source-tab-1" hidden><pre><code class="language-css">.progress_container{
+    position: fixed;
+    width: 100%;
+    z-index: 10000;
+}
+.bar{
+    position: relative;
+	width: 199px;
+	height : 200px;
+    .wrapper{
+        width: 100px;
+        height: 200px;
+        position: absolute;
+        top:0;
+        overflow: hidden;
+    }
+    .right{
+        right:0;
+    }
+    .left{
+        left:0;
+    }
+    .circle{
+        width: 160px;
+        height: 160px;
+        border:20px solid transparent;
+        border-radius: 50%;
+        position: absolute;
+        top:0;
+        transform : rotate(-135deg);
+        box-sizing: content-box;
+    }
+    .rightcircle{
+        border-top:20px solid green;
+        border-right:20px solid green;
+        right:0;
+        animation: circle_right 5s linear infinite;
+    }
+    .leftcircle{
+        border-bottom:20px solid green;
+        border-left:20px solid green;
+        left:0;
+        animation: circle_left 5s linear infinite;
+    }
+}
+
+@keyframes circle_right{
+	0%{
+		transform: rotate(-135deg);
+	}
+	50%,100%{
+		transform: rotate(45deg);
+	}
+}
+@keyframes circle_left{
+	0%,50%{
+		transform: rotate(-135deg);
+	}
+	100%{
+		transform: rotate(45deg);
+	}
+}</code></pre></section>
+    </section>
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+  <script>
+    const tabs = Array.from(document.querySelectorAll("[data-source-tab]"));
+    const panels = Array.from(document.querySelectorAll(".source-panel"));
+    function selectTab(tab) {
+      tabs.forEach((item) => {
+        const selected = item === tab;
+        item.classList.toggle("active", selected);
+        item.setAttribute("aria-selected", String(selected));
+      });
+      panels.forEach((panel) => {
+        panel.hidden = panel.id !== tab.getAttribute("aria-controls");
+      });
+    }
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => selectTab(tab));
+      tab.addEventListener("keydown", (event) => {
+        let nextIndex = index;
+        if (event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
+        else if (event.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
+        else if (event.key === "Home") nextIndex = 0;
+        else if (event.key === "End") nextIndex = tabs.length - 1;
+        else return;
+        event.preventDefault();
+        tabs[nextIndex].focus();
+        selectTab(tabs[nextIndex]);
+      });
+    });
+    if (window.hljs) window.hljs.highlightAll();
+  </script>
+</body>
+</html>
