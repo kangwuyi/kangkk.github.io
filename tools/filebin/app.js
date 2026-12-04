@@ -5,6 +5,14 @@
   const WORKSPACE_MARKER = "<!-- filebin-workspace:v1 -->";
   const WORKSPACE_NAME_MARKER = "<!-- filebin:name:";
   const DEFAULT_WORKSPACE_NAME = "我的工作区";
+  const CRC32_TABLE = new Uint32Array(256);
+  for (let index = 0; index < CRC32_TABLE.length; index += 1) {
+    let value = index;
+    for (let bit = 0; bit < 8; bit += 1) {
+      value = value & 1 ? (value >>> 1) ^ 0xedb88320 : value >>> 1;
+    }
+    CRC32_TABLE[index] = value >>> 0;
+  }
   const DEFAULT_FILES = [
     {
       name: "index.html",
@@ -791,6 +799,20 @@
     showToast(`已删除 ${file.name}`);
   }
 
+  function clearWorkspace() {
+    if (state.files.length === 0 && state.folders.length === 0) return;
+    if (!window.confirm("确定清空工作区中的所有文件和目录吗？此操作无法撤销。")) return;
+
+    state.files = [];
+    state.folders = [];
+    activeId = null;
+    selectedFolderPath = "";
+    collapsedFolders.clear();
+    renderEditor();
+    schedulePersist();
+    showToast("工作区已清空");
+  }
+
   function downloadWorkspace() {
     const blob = new Blob([serializeWorkspace()], { type: "text/markdown;charset=utf-8" });
     const url = URL.createObjectURL(blob);
@@ -823,12 +845,118 @@
     showToast(`已下载 ${file.name}`);
   }
 
-  function getShowcaseFilename() {
+  function getSafeWorkspaceFilenameBase() {
     const name = normalizeWorkspaceName(state.name)
       .replace(/[<>:"/\\|?*\u0000-\u001f]/g, "-")
       .replace(/[. ]+$/g, "");
-    const safeName = name || DEFAULT_WORKSPACE_NAME;
+    return name || DEFAULT_WORKSPACE_NAME;
+  }
+
+  function getShowcaseFilename() {
+    const safeName = getSafeWorkspaceFilenameBase();
     return /\.html$/i.test(safeName) ? safeName : `${safeName}.html`;
+  }
+
+  function getWorkspaceBundleFilename() {
+    const safeName = getSafeWorkspaceFilenameBase();
+    return /\.zip$/i.test(safeName) ? safeName : `${safeName}.zip`;
+  }
+
+  function calculateCrc32(bytes) {
+    let crc = 0xffffffff;
+    for (const byte of bytes) {
+      crc = CRC32_TABLE[(crc ^ byte) & 0xff] ^ (crc >>> 8);
+    }
+    return (crc ^ 0xffffffff) >>> 0;
+  }
+
+  function createZipBlob(entries) {
+    if (entries.length > 0xffff) {
+      throw new RangeError("ZIP 文件中的条目数量超出限制。");
+    }
+
+    const encoder = new TextEncoder();
+    const currentTime = new Date();
+    const year = Math.min(2107, Math.max(1980, currentTime.getFullYear()));
+    const dosTime =
+      (currentTime.getHours() << 11) |
+      (currentTime.getMinutes() << 5) |
+      Math.floor(currentTime.getSeconds() / 2);
+    const dosDate = ((year - 1980) << 9) | ((currentTime.getMonth() + 1) << 5) | currentTime.getDate();
+    const localRecords = [];
+    const directoryRecords = [];
+    let localOffset = 0;
+
+    for (const entry of entries) {
+      const filename = encoder.encode(entry.name);
+      const contents = encoder.encode(entry.content);
+      if (filename.length > 0xffff || contents.length > 0xffffffff) {
+        throw new RangeError("ZIP 文件条目大小超出限制。");
+      }
+
+      const crc = calculateCrc32(contents);
+      const localHeader = new Uint8Array(30 + filename.length);
+      const localView = new DataView(localHeader.buffer);
+      localView.setUint32(0, 0x04034b50, true);
+      localView.setUint16(4, 20, true);
+      localView.setUint16(6, 0x0800, true);
+      localView.setUint16(8, 0, true);
+      localView.setUint16(10, dosTime, true);
+      localView.setUint16(12, dosDate, true);
+      localView.setUint32(14, crc, true);
+      localView.setUint32(18, contents.length, true);
+      localView.setUint32(22, contents.length, true);
+      localView.setUint16(26, filename.length, true);
+      localView.setUint16(28, 0, true);
+      localHeader.set(filename, 30);
+      localRecords.push(localHeader, contents);
+
+      const directoryHeader = new Uint8Array(46 + filename.length);
+      const directoryView = new DataView(directoryHeader.buffer);
+      directoryView.setUint32(0, 0x02014b50, true);
+      directoryView.setUint16(4, 20, true);
+      directoryView.setUint16(6, 20, true);
+      directoryView.setUint16(8, 0x0800, true);
+      directoryView.setUint16(10, 0, true);
+      directoryView.setUint16(12, dosTime, true);
+      directoryView.setUint16(14, dosDate, true);
+      directoryView.setUint32(16, crc, true);
+      directoryView.setUint32(20, contents.length, true);
+      directoryView.setUint32(24, contents.length, true);
+      directoryView.setUint16(28, filename.length, true);
+      directoryView.setUint16(30, 0, true);
+      directoryView.setUint16(32, 0, true);
+      directoryView.setUint16(34, 0, true);
+      directoryView.setUint16(36, 0, true);
+      directoryView.setUint32(38, 0, true);
+      directoryView.setUint32(42, localOffset, true);
+      directoryHeader.set(filename, 46);
+      directoryRecords.push(directoryHeader);
+
+      localOffset += localHeader.length + contents.length;
+      if (localOffset > 0xffffffff) {
+        throw new RangeError("ZIP 文件总大小超出 ZIP32 格式限制。");
+      }
+    }
+
+    const directoryOffset = localOffset;
+    const directorySize = directoryRecords.reduce((size, record) => size + record.length, 0);
+    if (directoryOffset + directorySize > 0xffffffff) {
+      throw new RangeError("ZIP 文件总大小超出 ZIP32 格式限制。");
+    }
+
+    const endRecord = new Uint8Array(22);
+    const endView = new DataView(endRecord.buffer);
+    endView.setUint32(0, 0x06054b50, true);
+    endView.setUint16(4, 0, true);
+    endView.setUint16(6, 0, true);
+    endView.setUint16(8, entries.length, true);
+    endView.setUint16(10, entries.length, true);
+    endView.setUint32(12, directorySize, true);
+    endView.setUint32(16, directoryOffset, true);
+    endView.setUint16(20, 0, true);
+
+    return new Blob([...localRecords, ...directoryRecords, endRecord], { type: "application/zip" });
   }
 
   function createShowcaseHtml() {
@@ -944,6 +1072,30 @@
     showToast(`已导出包含 ${state.files.length} 个文件的展示页`);
   }
 
+  function downloadWorkspaceBundle() {
+    const showcase = createShowcaseHtml();
+    if (!showcase) return;
+
+    try {
+      const archive = createZipBlob([
+        { name: "filebin-workspace.md", content: serializeWorkspace() },
+        { name: getShowcaseFilename(), content: showcase },
+      ]);
+      const url = URL.createObjectURL(archive);
+      const anchor = document.createElement("a");
+      anchor.href = url;
+      anchor.download = getWorkspaceBundleFilename();
+      document.body.append(anchor);
+      anchor.click();
+      anchor.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast("已下载包含 Markdown 和展示页的 ZIP 压缩包");
+    } catch (error) {
+      console.error("无法打包工作区：", error);
+      showToast(error instanceof Error ? `无法生成 ZIP 压缩包：${error.message}` : "无法生成 ZIP 压缩包。", true);
+    }
+  }
+
   async function importWorkspace(source) {
     if (!source) return;
     try {
@@ -1014,7 +1166,9 @@
     }
   }
 
+  document.getElementById("clear-workspace-button").addEventListener("click", clearWorkspace);
   document.getElementById("showcase-button").addEventListener("click", downloadShowcase);
+  document.getElementById("save-all-button").addEventListener("click", downloadWorkspaceBundle);
   document.getElementById("sidebar-new-button").addEventListener("click", createFile);
   document.getElementById("sidebar-new-folder-button").addEventListener("click", createFolder);
   document.getElementById("rename-button").addEventListener("click", renameFile);

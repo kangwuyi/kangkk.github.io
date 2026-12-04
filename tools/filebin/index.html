@@ -21,6 +21,10 @@
       </a>
       <div class="topbar-center"><span class="live-dot"></span>浏览器本地工作区</div>
       <div class="topbar-actions">
+        <button class="button button-quiet" id="clear-workspace-button" type="button" title="清空工作区中的所有文件和目录">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.75 7h14.5M9 7V4.75h6V7m-8.25 0 .75 12h9l.75-12M10 10.5v5m4-5v5" /></svg>
+          <span>清空</span>
+        </button>
         <button class="button button-quiet" id="import-button" type="button" title="从 Markdown 还原工作区">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4M4.75 14.5v3A1.75 1.75 0 0 0 6.5 19.25h11a1.75 1.75 0 0 0 1.75-1.75v-3" /></svg>
           <span>导入 MD</span>
@@ -32,6 +36,10 @@
         <button class="button button-primary" id="showcase-button" type="button" title="导出只读代码展示页">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.75v11m0 0 4-4m-4 4-4-4M4.75 16v2A1.75 1.75 0 0 0 6.5 19.75h11A1.75 1.75 0 0 0 19.25 18v-2" /></svg>
           <span>导出展示页</span>
+        </button>
+        <button class="button button-quiet" id="save-all-button" type="button" title="将工作区 Markdown 和展示页打包下载">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.75 7.25h14.5v12h-14.5zM4.75 10h14.5M9 7.25v2.5m6-2.5v2.5m-4.5 4h3" /></svg>
+          <span>保存全部</span>
         </button>
       </div>
     </header>
