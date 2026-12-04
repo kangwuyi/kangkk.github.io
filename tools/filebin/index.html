@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#11141b" />
+    <meta name="description" content="在浏览器中管理和编辑代码文件，支持 Highlight.js 语法高亮。" />
+    <title>Filebin · 在线文件编辑器</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark.min.css"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Filebin 首页">
+        <span class="brand-mark">&lt;/&gt;</span>
+        <span>filebin</span>
+        <span class="brand-tag">CODE FILES</span>
+      </a>
+      <div class="topbar-center"><span class="live-dot"></span>浏览器本地工作区</div>
+      <div class="topbar-actions">
+        <button class="button button-quiet" id="import-button" type="button" title="导入文件">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4M4.75 14.5v3A1.75 1.75 0 0 0 6.5 19.25h11a1.75 1.75 0 0 0 1.75-1.75v-3" /></svg>
+          <span>导入</span>
+        </button>
+        <button class="button button-quiet" id="export-button" type="button" title="导出当前文件">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.75v11m0 0 4-4m-4 4-4-4M4.75 16v2A1.75 1.75 0 0 0 6.5 19.75h11A1.75 1.75 0 0 0 19.25 18v-2" /></svg>
+          <span>导出文件</span>
+        </button>
+        <button class="button button-primary" id="new-file-button" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+          <span>新建文件</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="sidebar" aria-label="文件列表">
+        <div class="sidebar-heading">
+          <div>
+            <span class="eyebrow">WORKSPACE</span>
+            <h1>我的文件</h1>
+          </div>
+          <button class="icon-button" id="sidebar-new-button" type="button" title="新建文件" aria-label="新建文件">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+          </button>
+        </div>
+        <div class="file-list" id="file-list"></div>
+        <div class="sidebar-bottom">
+          <span class="storage-icon" aria-hidden="true">⌂</span>
+          <span>数据仅保存在此浏览器</span>
+        </div>
+      </aside>
+
+      <section class="editor-panel" aria-label="文件编辑器">
+        <div class="filebar">
+          <div class="file-title">
+            <span class="file-icon" id="file-icon" aria-hidden="true">JS</span>
+            <span class="current-filename" id="current-filename"></span>
+            <span class="save-state" id="save-state"><span class="state-dot"></span><span id="save-label">已保存</span></span>
+          </div>
+          <div class="file-actions">
+            <button class="icon-button" id="rename-button" type="button" title="重命名文件" aria-label="重命名文件">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5 5 5M4.75 19.25l4.3-.9L19 8.4a2.1 2.1 0 0 0-3-3l-9.95 9.95z" /></svg>
+            </button>
+            <button class="icon-button danger-hover" id="delete-button" type="button" title="删除文件" aria-label="删除文件">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.75 7h14.5M9 7V4.75h6V7m-8.25 0 .75 12h9l.75-12M10 10.5v5m4-5v5" /></svg>
+            </button>
+            <span class="action-divider"></span>
+            <button class="button button-quiet" id="save-button" type="button" title="导出当前文件">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.75v11m0 0 4-4m-4 4-4-4M4.75 16v2A1.75 1.75 0 0 0 6.5 19.75h11A1.75 1.75 0 0 0 19.25 18v-2" /></svg>
+              <span>下载</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="editor-toolbar">
+          <div class="tab"><span class="tab-dot"></span><span id="tab-filename"></span></div>
+          <div class="toolbar-right">
+            <span class="language-badge" id="language-badge">JavaScript</span>
+            <span class="toolbar-divider"></span>
+            <span class="toolbar-hint"><kbd>⌘</kbd>/<kbd>Ctrl</kbd> <kbd>S</kbd> 下载</span>
+          </div>
+        </div>
+
+        <div class="editor-surface">
+          <div class="line-numbers" id="line-numbers" aria-hidden="true">1</div>
+          <pre class="code-highlight" aria-hidden="true"><code id="highlighted-code"></code></pre>
+          <label class="sr-only" for="code-editor">文件内容</label>
+          <textarea
+            id="code-editor"
+            class="code-editor"
+            spellcheck="false"
+            autocapitalize="off"
+            autocomplete="off"
+            autocorrect="off"
+            wrap="off"
+            aria-label="代码编辑器"
+          ></textarea>
+          <div class="editor-empty" id="editor-empty" hidden>
+            <span class="empty-icon">{ }</span>
+            <p>开始编写代码</p>
+            <span>更改会自动保存在浏览器中</span>
+          </div>
+        </div>
+        <footer class="editor-footer">
+          <span><span class="footer-dot"></span><span id="language-footer">JavaScript</span></span>
+          <span><span id="line-count">1 行</span><span class="footer-separator">·</span><span id="char-count">0 个字符</span></span>
+          <span>UTF-8</span>
+        </footer>
+      </section>
+    </main>
+
+    <footer class="statusbar">
+      <span class="status-left"><span class="status-branch">⌘</span>本地工作区 <span class="status-divider"></span>UTF-8</span>
+      <span class="status-right" id="toast" role="status" aria-live="polite"></span>
+      <span class="status-right">由 <strong>filebin</strong> 驱动</span>
+    </footer>
+
+    <input id="file-input" class="sr-only" type="file" multiple />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
