@@ -62,6 +62,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px
 .sidebar { flex: 0 0 240px; }
 .editor-panel { flex: 1; }
 .sidebar-heading { display: flex; flex: 0 0 78px; align-items: center; justify-content: space-between; padding: 0 16px 0 19px; border-bottom: 1px solid #282f3c; }
+.sidebar-actions { display: flex; align-items: center; gap: 3px; }
 .eyebrow { color: #657187; font-size: 9px; font-weight: 700; letter-spacing: 1.25px; }
 .sidebar-heading h1 { margin: 4px 0 0; color: #e1e6ef; font-size: 14px; font-weight: 650; }
 .icon-button { display: inline-flex; width: 32px; height: 32px; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 6px; background: transparent; color: #8490a3; cursor: pointer; transition: background .16s, color .16s; }
@@ -71,6 +72,12 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px
 .file-row { display: flex; width: 100%; min-height: 37px; align-items: center; gap: 9px; padding: 0 9px; border: 0; border-radius: 6px; background: transparent; color: #929db0; cursor: pointer; text-align: left; }
 .file-row:hover { background: #202735; color: #dce3ed; }
 .file-row.active { background: #26332f; color: #b6edce; }
+.folder-row.selected-folder { background: #202735; color: #dce3ed; }
+.folder-row.root-folder { color: #b5c0d0; font-weight: 600; }
+.folder-chevron { width: 10px; flex: 0 0 10px; color: #778499; text-align: center; font: 12px var(--mono); }
+.folder-symbol { position: relative; width: 15px; height: 11px; flex: 0 0 15px; border: 1px solid #8794a9; border-radius: 2px; }
+.folder-symbol::before { position: absolute; top: -4px; left: 1px; width: 6px; height: 3px; border: 1px solid #8794a9; border-bottom: 0; border-radius: 2px 2px 0 0; content: ""; }
+.folder-row.selected-folder .folder-symbol, .folder-row.selected-folder .folder-symbol::before { border-color: var(--green); }
 .file-type { display: grid; width: 20px; height: 20px; flex: 0 0 20px; place-items: center; border-radius: 5px; background: #242d3b; color: #9cabc0; font: 8px var(--mono); text-transform: uppercase; }
 .file-type[data-kind="html"] { background: #472b28; color: #f09171; }
 .file-type[data-kind="css"] { background: #283b5a; color: #8bb8ff; }

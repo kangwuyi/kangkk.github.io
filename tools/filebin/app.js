@@ -187,6 +187,8 @@
 
   let state = loadWorkspace();
   let activeId = state.activeId;
+  let selectedFolderPath = "";
+  const collapsedFolders = new Set();
   let saveTimer;
   let toastTimer;
   let renderFrame = 0;
@@ -214,11 +216,15 @@
           )
         ) {
           const files = parsed.files;
+          const folders =
+            Array.isArray(parsed.folders) && parsed.folders.every((folder) => typeof folder === "string")
+              ? parsed.folders
+              : [];
           if (files.length > 0) {
             const active = files.find((file) => file.id === parsed.activeId);
-            return { files, activeId: active ? active.id : files[0].id };
+            return { files, folders, activeId: active ? active.id : files[0].id };
           }
-          return { files: [], activeId: null };
+          return { files: [], folders, activeId: null };
         }
       }
     } catch (error) {
@@ -226,12 +232,12 @@
     }
 
     const files = DEFAULT_FILES.map((file) => ({ ...file, id: createId() }));
-    return { files, activeId: files[0].id };
+    return { files, folders: [], activeId: files[0].id };
   }
 
   function persistWorkspace() {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ files: state.files, activeId }));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ files: state.files, folders: state.folders, activeId }));
       elements.saveState.classList.remove("is-saving");
       elements.saveLabel.textContent = "已保存";
     } catch (error) {
@@ -251,6 +257,52 @@
 
   function getActiveFile() {
     return state.files.find((file) => file.id === activeId) || null;
+  }
+
+  function getParentPath(path) {
+    const separator = path.lastIndexOf("/");
+    return separator === -1 ? "" : path.slice(0, separator);
+  }
+
+  function getBasename(path) {
+    return path.slice(path.lastIndexOf("/") + 1);
+  }
+
+  function getParentFolders(path) {
+    const segments = path.split("/");
+    const parents = [];
+    for (let index = 1; index < segments.length; index += 1) {
+      parents.push(segments.slice(0, index).join("/"));
+    }
+    return parents;
+  }
+
+  function getWorkspaceFolders() {
+    const folders = new Set(state.folders);
+    for (const folder of state.folders) {
+      for (const parent of getParentFolders(folder)) folders.add(parent);
+    }
+    for (const file of state.files) {
+      for (const parent of getParentFolders(file.name)) folders.add(parent);
+    }
+    return Array.from(folders).sort((left, right) => left.localeCompare(right));
+  }
+
+  function normalizeEntryName(inputName) {
+    const name = inputName.trim().replace(/[\\/\r\n\u0000-\u001f]/g, "-");
+    if (!name || name === "." || name === "..") return null;
+    return name;
+  }
+
+  function normalizeWorkspacePath(inputPath) {
+    const path = inputPath.trim().replace(/\\/g, "/");
+    if (!path || path.startsWith("/") || /^[a-zA-Z]:/.test(path)) return null;
+    const segments = path.split("/");
+    if (segments.some((segment) => !segment || segment === "." || segment === "..")) return null;
+    const normalized = segments
+      .map((segment) => segment.replace(/[\r\n\u0000-\u001f]/g, "-"))
+      .join("/");
+    return normalized || null;
   }
 
   function getLanguage(filename) {
@@ -293,6 +345,9 @@
   }
 
   function serializeWorkspace() {
+    const directories = getWorkspaceFolders().map((folder) =>
+      [`## Directory: ${escapeMarkdownHeading(folder)}`, `<!-- filebin:dir:${encodeFilename(folder)} -->`].join("\n"),
+    );
     const files = state.files.map((file) => {
       const fence = getCodeFence(file.content);
       const language = getLanguage(file.name);
@@ -306,7 +361,8 @@
     });
 
     const header = `# Filebin Workspace\n\n${WORKSPACE_MARKER}`;
-    return files.length ? `${header}\n\n${files.join("\n\n")}` : `${header}\n`;
+    const entries = [...directories, ...files];
+    return entries.length ? `${header}\n\n${entries.join("\n\n")}` : `${header}\n`;
   }
 
   function parseWorkspace(markdown) {
@@ -318,8 +374,10 @@
 
     const blockPattern = /^<!-- filebin:file:([A-Za-z0-9_-]+) -->\r?\n(`{3,}|~{3,})[^\r\n]*\r?\n([\s\S]*?)\r?\n\2(?=[ \t]*(?:\r?\n|$))/gm;
     const files = [];
+    const folders = [];
     const matchedBlocks = [];
     const names = new Set();
+    const folderNames = new Set();
     let match;
 
     while ((match = blockPattern.exec(markdown)) !== null) {
@@ -331,7 +389,7 @@
         throw new Error("工作区文件名编码无效。", { cause: error });
       }
 
-      const normalizedName = normalizeFilename(filename);
+      const normalizedName = normalizeWorkspacePath(filename);
       if (!normalizedName) {
         throw new Error("工作区中包含无效的文件名。");
       }
@@ -343,6 +401,24 @@
       files.push({ name: normalizedName, content: match[3] });
     }
 
+    const folderPattern = /^<!-- filebin:dir:([A-Za-z0-9_-]+) -->[ \t]*$/gm;
+    const parsedFolderMarkers = [];
+    while ((match = folderPattern.exec(markdown)) !== null) {
+      if (matchedBlocks.some((block) => match.index >= block.start && match.index < block.end)) continue;
+      parsedFolderMarkers.push({ start: match.index, end: folderPattern.lastIndex });
+      let folderPath;
+      try {
+        folderPath = normalizeWorkspacePath(decodeFilename(match[1]));
+      } catch (error) {
+        throw new Error("工作区目录名编码无效。", { cause: error });
+      }
+      if (!folderPath) throw new Error("工作区中包含无效的目录名。");
+      const folderKey = folderPath.toLowerCase();
+      if (folderNames.has(folderKey)) throw new Error(`工作区中包含重复目录：${folderPath}`);
+      folderNames.add(folderKey);
+      folders.push(folderPath);
+    }
+
     const unmatchedMarkers = Array.from(markdown.matchAll(/^<!-- filebin:file:/gm)).filter(
       (marker) =>
         !matchedBlocks.some((block) => marker.index >= block.start && marker.index < block.end),
@@ -350,10 +426,33 @@
     if (unmatchedMarkers.length > 0) {
       throw new Error("Markdown 中存在无法识别或不完整的文件块。");
     }
-    if (files.length === 0 && markdown.slice(headerMatch[0].length).trim()) {
+    const unmatchedFolderMarkers = Array.from(markdown.matchAll(/^<!-- filebin:dir:/gm)).filter(
+      (marker) =>
+        !matchedBlocks.some((block) => marker.index >= block.start && marker.index < block.end) &&
+        !parsedFolderMarkers.some((folder) => marker.index >= folder.start && marker.index < folder.end),
+    );
+    if (unmatchedFolderMarkers.length > 0) {
+      throw new Error("Markdown 中存在无法识别或不完整的目录标记。");
+    }
+
+    for (const path of [...folders, ...files.map((file) => file.name)]) {
+      for (const parent of getParentFolders(path)) {
+        if (!folderNames.has(parent.toLowerCase())) {
+          folderNames.add(parent.toLowerCase());
+          folders.push(parent);
+        }
+      }
+    }
+    for (const folder of folders) {
+      if (names.has(folder.toLowerCase())) {
+        throw new Error(`文件和目录不能同名：${folder}`);
+      }
+    }
+
+    if (files.length === 0 && folders.length === 0 && markdown.slice(headerMatch[0].length).trim()) {
       throw new Error("工作区 Markdown 文件中没有可识别的文件内容。");
     }
-    return files;
+    return { files, folders };
   }
 
   function getFileKind(language) {
@@ -365,12 +464,75 @@
 
   function renderFileList() {
     elements.fileList.replaceChildren();
+    const foldersByParent = new Map();
+    const filesByParent = new Map();
+    const addToMap = (map, parent, entry) => {
+      if (!map.has(parent)) map.set(parent, []);
+      map.get(parent).push(entry);
+    };
+
+    for (const folder of getWorkspaceFolders()) {
+      addToMap(foldersByParent, getParentPath(folder), folder);
+    }
     for (const file of state.files) {
+      addToMap(filesByParent, getParentPath(file.name), file);
+    }
+
+    const rootRow = document.createElement("button");
+    rootRow.type = "button";
+    rootRow.className = `file-row folder-row root-folder${selectedFolderPath === "" ? " selected-folder" : ""}`;
+    rootRow.setAttribute("aria-current", selectedFolderPath === "" ? "true" : "false");
+    rootRow.style.paddingLeft = "9px";
+    const rootIcon = document.createElement("span");
+    rootIcon.className = "folder-symbol";
+    const rootName = document.createElement("span");
+    rootName.className = "file-row-name";
+    rootName.textContent = "工作区";
+    rootRow.append(rootIcon, rootName);
+    rootRow.addEventListener("click", () => {
+      selectedFolderPath = "";
+      renderFileList();
+    });
+    elements.fileList.append(rootRow);
+
+    function renderFolder(folder, depth) {
+      const collapsed = collapsedFolders.has(folder);
+      const row = document.createElement("button");
+      row.type = "button";
+      row.className = `file-row folder-row${selectedFolderPath === folder ? " selected-folder" : ""}`;
+      row.setAttribute("aria-expanded", collapsed ? "false" : "true");
+      row.setAttribute("aria-current", selectedFolderPath === folder ? "true" : "false");
+      row.style.paddingLeft = `${9 + depth * 14}px`;
+
+      const chevron = document.createElement("span");
+      chevron.className = "folder-chevron";
+      chevron.textContent = collapsed ? "›" : "⌄";
+      const icon = document.createElement("span");
+      icon.className = "folder-symbol";
+
+      const name = document.createElement("span");
+      name.className = "file-row-name";
+      name.textContent = getBasename(folder);
+      row.append(chevron, icon, name);
+      row.addEventListener("click", () => {
+        selectedFolderPath = folder;
+        if (collapsedFolders.has(folder)) collapsedFolders.delete(folder);
+        else collapsedFolders.add(folder);
+        renderFileList();
+      });
+      elements.fileList.append(row);
+
+      if (!collapsed) renderChildren(folder, depth + 1);
+    }
+
+    function renderFile(file, depth) {
       const language = getLanguage(file.name);
       const row = document.createElement("button");
       row.type = "button";
       row.className = `file-row${file.id === activeId ? " active" : ""}`;
       row.setAttribute("aria-current", file.id === activeId ? "true" : "false");
+      row.style.paddingLeft = `${9 + depth * 14}px`;
+      row.title = file.name;
 
       const icon = document.createElement("span");
       icon.className = "file-type";
@@ -379,16 +541,30 @@
 
       const name = document.createElement("span");
       name.className = "file-row-name";
-      name.textContent = file.name;
+      name.textContent = getBasename(file.name);
       row.append(icon, name);
       row.addEventListener("click", () => selectFile(file.id));
       elements.fileList.append(row);
     }
+
+    function renderChildren(parent, depth) {
+      const folders = (foldersByParent.get(parent) || []).sort((left, right) =>
+        getBasename(left).localeCompare(getBasename(right)),
+      );
+      const files = (filesByParent.get(parent) || []).sort((left, right) =>
+        getBasename(left.name).localeCompare(getBasename(right.name)),
+      );
+      for (const folder of folders) renderFolder(folder, depth);
+      for (const file of files) renderFile(file, depth);
+    }
+
+    renderChildren("", 0);
   }
 
   function renderEditor() {
     const file = getActiveFile();
     const hasFile = Boolean(file);
+    const hasWorkspaceItems = state.files.length > 0 || state.folders.length > 0;
     const language = file ? getLanguage(file.name) : "plaintext";
     const label = LANGUAGE_LABELS[language] || "Plain Text";
     const kind = getFileKind(language);
@@ -403,10 +579,16 @@
     elements.fileIcon.dataset.kind = kind;
     elements.languageBadge.textContent = label;
     elements.languageFooter.textContent = label;
-    elements.emptyState.querySelector("p").textContent = hasFile ? "开始编写代码" : "工作区为空";
+    elements.emptyState.querySelector("p").textContent = hasFile
+      ? "开始编写代码"
+      : hasWorkspaceItems
+        ? "尚未打开文件"
+        : "工作区为空";
     elements.emptyState.querySelector("span:last-child").textContent = hasFile
       ? "更改会自动保存在浏览器中"
-      : "点击「新建文件」或导入文件以开始";
+      : hasWorkspaceItems
+        ? "选择文件，或在所选目录中新建文件"
+        : "点击「新建文件」或导入工作区以开始";
     renderHighlight();
     renderFileList();
   }
@@ -449,10 +631,17 @@
   }
 
   function selectFile(id) {
-    if (id === activeId) return;
+    const changed = id !== activeId;
     activeId = id;
-    renderEditor();
-    schedulePersist();
+    const file = getActiveFile();
+    selectedFolderPath = getParentPath(file.name);
+    for (const parent of getParentFolders(file.name)) collapsedFolders.delete(parent);
+    if (changed) {
+      renderEditor();
+      schedulePersist();
+    } else {
+      renderFileList();
+    }
   }
 
   function showToast(message, isError) {
@@ -465,67 +654,88 @@
     }, 3500);
   }
 
-  function uniqueFilename(inputName) {
-    const name = normalizeFilename(inputName);
+  function uniqueWorkspacePath(inputName, parentPath) {
+    const name = normalizeEntryName(inputName);
     if (!name) return null;
-    if (!state.files.some((file) => file.name.toLowerCase() === name.toLowerCase())) return name;
+    const makePath = (basename) => (parentPath ? `${parentPath}/${basename}` : basename);
+    const isOccupied = (path) =>
+      state.files.some((file) => file.name.toLowerCase() === path.toLowerCase()) ||
+      getWorkspaceFolders().some((folder) => folder.toLowerCase() === path.toLowerCase());
+    const path = makePath(name);
+    if (!isOccupied(path)) return path;
 
     const dot = name.lastIndexOf(".");
     const stem = dot > 0 ? name.slice(0, dot) : name;
     const extension = dot > 0 ? name.slice(dot) : "";
     let suffix = 2;
-    let candidate = `${stem}-${suffix}${extension}`;
-    while (state.files.some((file) => file.name.toLowerCase() === candidate.toLowerCase())) {
+    let candidate = makePath(`${stem}-${suffix}${extension}`);
+    while (isOccupied(candidate)) {
       suffix += 1;
-      candidate = `${stem}-${suffix}${extension}`;
+      candidate = makePath(`${stem}-${suffix}${extension}`);
     }
     return candidate;
-  }
-
-  function normalizeFilename(inputName) {
-    const name = inputName.trim().replace(/[\\/\r\n\u0000-\u001f]/g, "-");
-    if (!name || name === "." || name === "..") return null;
-    return name;
   }
 
   function createFile() {
     const requestedName = window.prompt("输入文件名（例如 app.js、index.html、main.py）：", "untitled.js");
     if (requestedName === null) return;
-    const name = uniqueFilename(requestedName);
-    if (!name) {
+    const path = uniqueWorkspacePath(requestedName, selectedFolderPath);
+    if (!path) {
       showToast("请输入有效的文件名。", true);
       return;
     }
-    const file = { id: createId(), name, content: "" };
+    const file = { id: createId(), name: path, content: "" };
     state.files.push(file);
     activeId = file.id;
+    selectedFolderPath = getParentPath(path);
+    for (const parent of getParentFolders(path)) collapsedFolders.delete(parent);
     renderEditor();
     schedulePersist();
     elements.editor.focus();
   }
 
+  function createFolder() {
+    const requestedName = window.prompt("输入目录名称：", "新建文件夹");
+    if (requestedName === null) return;
+    const path = uniqueWorkspacePath(requestedName, selectedFolderPath);
+    if (!path) {
+      showToast("请输入有效的目录名称。", true);
+      return;
+    }
+    state.folders.push(path);
+    selectedFolderPath = path;
+    collapsedFolders.delete(path);
+    for (const parent of getParentFolders(path)) collapsedFolders.delete(parent);
+    renderFileList();
+    schedulePersist();
+    showToast(`已创建目录 ${path}`);
+  }
+
   function renameFile() {
     const file = getActiveFile();
     if (!file) return;
-    const requestedName = window.prompt("输入新的文件名：", file.name);
+    const requestedName = window.prompt("输入新的文件名：", getBasename(file.name));
     if (requestedName === null) return;
-    const trimmed = normalizeFilename(requestedName);
-    if (!trimmed) {
+    const basename = normalizeEntryName(requestedName);
+    if (!basename) {
       showToast("请输入有效的文件名。", true);
       return;
     }
+    const parentPath = getParentPath(file.name);
+    const newPath = parentPath ? `${parentPath}/${basename}` : basename;
     if (
       state.files.some(
-        (other) => other.id !== file.id && other.name.toLowerCase() === trimmed.toLowerCase(),
-      )
+        (other) => other.id !== file.id && other.name.toLowerCase() === newPath.toLowerCase(),
+      ) ||
+      getWorkspaceFolders().some((folder) => folder.toLowerCase() === newPath.toLowerCase())
     ) {
       showToast("已有同名文件，请选择其他名称。", true);
       return;
     }
-    file.name = trimmed;
+    file.name = newPath;
     renderEditor();
     schedulePersist();
-    showToast(`已重命名为 ${trimmed}`);
+    showToast(`已重命名为 ${basename}`);
   }
 
   function deleteFile() {
@@ -553,20 +763,161 @@
     showToast(`已将 ${state.files.length} 个文件导出为 Markdown`);
   }
 
+  function downloadCurrentFile() {
+    const file = getActiveFile();
+    if (!file) {
+      showToast("请先选择一个文件。", true);
+      return;
+    }
+
+    const blob = new Blob([file.content], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = getBasename(file.name);
+    document.body.append(anchor);
+    anchor.click();
+    anchor.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast(`已下载 ${file.name}`);
+  }
+
+  function createShowcaseHtml() {
+    if (state.files.length === 0) {
+      showToast("工作区没有文件，无法导出展示页。", true);
+      return null;
+    }
+
+    const tabs = state.files
+      .map((file, index) => {
+        const selected = index === 0;
+        return `<button class="source-tab${selected ? " active" : ""}" id="source-tab-${index}" role="tab" aria-selected="${selected}" aria-controls="source-panel-${index}" data-source-tab type="button" title="${escapeHtml(file.name)}">${escapeHtml(file.name)}</button>`;
+      })
+      .join("\n");
+    const panels = state.files
+      .map((file, index) => {
+        const language = getLanguage(file.name);
+        const hidden = index === 0 ? "" : " hidden";
+        return `<section class="source-panel" id="source-panel-${index}" role="tabpanel" aria-labelledby="source-tab-${index}"${hidden}><pre><code class="language-${language}">${escapeHtml(file.content)}</code></pre></section>`;
+      })
+      .join("\n");
+
+    return `<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Filebin · 代码展示</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark.min.css">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; height: 100vh; overflow: hidden; background: #10141d; color: #e4e9f2; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    header { display: flex; height: 52px; align-items: center; justify-content: space-between; padding: 0 22px; border-bottom: 1px solid #29303d; background: #191f2a; }
+    .brand { display: flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 750; letter-spacing: -.03em; }
+    .brand-mark { color: #8ce5b5; font: 13px monospace; }
+    .page-label { color: #8995a8; font-size: 11px; }
+    main { display: flex; height: calc(100vh - 52px); min-height: 0; padding: 16px 22px 18px; }
+    .source { display: flex; width: 100%; min-width: 0; min-height: 0; flex-direction: column; overflow: hidden; border: 1px solid #2b3240; border-radius: 10px; background: #151a24; }
+    .source-heading { display: flex; flex: 0 0 48px; align-items: center; justify-content: space-between; padding: 0 16px; border-bottom: 1px solid #2a3140; }
+    .source-heading h1 { margin: 0; color: #dce2eb; font-size: 12px; font-weight: 650; }
+    .file-count { color: #788397; font: 10px monospace; }
+    .source-tabs { display: flex; flex: 0 0 43px; align-items: stretch; gap: 3px; overflow-x: auto; padding: 0 10px; border-bottom: 1px solid #2a3140; background: #191f2a; }
+    .source-tab { position: relative; flex: 0 0 auto; max-width: 280px; overflow: hidden; padding: 0 11px; border: 0; background: transparent; color: #8995a8; cursor: pointer; font: 11px monospace; text-overflow: ellipsis; white-space: nowrap; }
+    .source-tab:hover { color: #d7dce5; }
+    .source-tab.active { color: #e5eaf2; }
+    .source-tab.active::after { position: absolute; right: 9px; bottom: -1px; left: 9px; height: 2px; border-radius: 2px 2px 0 0; background: #77dda9; content: ""; }
+    .source-panel { flex: 1; min-width: 0; min-height: 0; overflow: auto; }
+    .source-panel[hidden] { display: none; }
+    pre { min-height: 100%; margin: 0; padding: 18px 20px; color: #d4dce8; font: 12px/1.7 "SFMono-Regular", Consolas, "Liberation Mono", monospace; tab-size: 2; white-space: pre; }
+    pre code.hljs { display: block; overflow: visible; padding: 0; background: transparent; }
+    .source-footer { display: flex; flex: 0 0 30px; align-items: center; justify-content: space-between; padding: 0 14px; border-top: 1px solid #272e3b; background: #181e29; color: #788397; font-size: 10px; }
+    @media (max-width: 600px) {
+      header { padding: 0 13px; }
+      main { padding: 10px; }
+      .source-heading { flex-basis: 42px; }
+      .source-tabs { flex-basis: 40px; }
+      pre { padding: 14px; font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
+  <header><div class="brand"><span class="brand-mark">&lt;/&gt;</span><span>filebin</span></div><div class="page-label">只读代码展示</div></header>
+  <main>
+    <section class="source" aria-label="工作区文件代码">
+      <div class="source-heading"><h1>工作区文件</h1><span class="file-count">${state.files.length} 个文件</span></div>
+      <div class="source-tabs" role="tablist" aria-label="工作区文件">${tabs}</div>
+      ${panels}
+      <footer class="source-footer"><span>UTF-8</span><span>只读展示 · Highlight.js</span></footer>
+    </section>
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"><\/script>
+  <script>
+    const tabs = Array.from(document.querySelectorAll("[data-source-tab]"));
+    const panels = Array.from(document.querySelectorAll(".source-panel"));
+    function selectTab(tab) {
+      tabs.forEach((item) => {
+        const selected = item === tab;
+        item.classList.toggle("active", selected);
+        item.setAttribute("aria-selected", String(selected));
+      });
+      panels.forEach((panel) => {
+        panel.hidden = panel.id !== tab.getAttribute("aria-controls");
+      });
+    }
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => selectTab(tab));
+      tab.addEventListener("keydown", (event) => {
+        let nextIndex = index;
+        if (event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
+        else if (event.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
+        else if (event.key === "Home") nextIndex = 0;
+        else if (event.key === "End") nextIndex = tabs.length - 1;
+        else return;
+        event.preventDefault();
+        tabs[nextIndex].focus();
+        selectTab(tabs[nextIndex]);
+      });
+    });
+    if (window.hljs) window.hljs.highlightAll();
+  <\/script>
+</body>
+</html>`;
+  }
+
+  function downloadShowcase() {
+    const html = createShowcaseHtml();
+    if (!html) return;
+
+    const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = "filebin-showcase.html";
+    document.body.append(anchor);
+    anchor.click();
+    anchor.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast(`已导出包含 ${state.files.length} 个文件的展示页`);
+  }
+
   async function importWorkspace(source) {
     if (!source) return;
     try {
       const markdown = await source.text();
       const imported = parseWorkspace(markdown);
-      if (state.files.length > 0 && !window.confirm("导入工作区会替换当前所有文件，是否继续？")) {
+      if ((state.files.length > 0 || state.folders.length > 0) && !window.confirm("导入工作区会替换当前所有文件和目录，是否继续？")) {
         return;
       }
 
-      state.files = imported.map((file) => ({ ...file, id: createId() }));
+      state.files = imported.files.map((file) => ({ ...file, id: createId() }));
+      state.folders = imported.folders;
       activeId = state.files[0]?.id || null;
+      selectedFolderPath = activeId ? getParentPath(state.files[0].name) : "";
+      collapsedFolders.clear();
       renderEditor();
       schedulePersist();
-      showToast(`已从 Markdown 还原 ${imported.length} 个文件`);
+      showToast(`已从 Markdown 还原 ${imported.files.length} 个文件和 ${imported.folders.length} 个目录`);
     } catch (error) {
       console.error(`无法导入工作区 ${source.name}：`, error);
       showToast(error.message || "读取工作区 Markdown 文件失败。", true);
@@ -608,12 +959,13 @@
     }
   }
 
-  document.getElementById("new-file-button").addEventListener("click", createFile);
+  document.getElementById("showcase-button").addEventListener("click", downloadShowcase);
   document.getElementById("sidebar-new-button").addEventListener("click", createFile);
+  document.getElementById("sidebar-new-folder-button").addEventListener("click", createFolder);
   document.getElementById("rename-button").addEventListener("click", renameFile);
   document.getElementById("delete-button").addEventListener("click", deleteFile);
   document.getElementById("export-button").addEventListener("click", downloadWorkspace);
-  document.getElementById("save-button").addEventListener("click", downloadWorkspace);
+  document.getElementById("save-button").addEventListener("click", downloadCurrentFile);
   document.getElementById("import-button").addEventListener("click", () => elements.fileInput.click());
   elements.fileInput.addEventListener("change", (event) => importWorkspace(event.target.files[0]));
   elements.editor.addEventListener("input", handleEditorInput);

@@ -29,9 +29,9 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.75v11m0 0 4-4m-4 4-4-4M4.75 16v2A1.75 1.75 0 0 0 6.5 19.75h11A1.75 1.75 0 0 0 19.25 18v-2" /></svg>
           <span>导出 MD</span>
         </button>
-        <button class="button button-primary" id="new-file-button" type="button">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
-          <span>新建文件</span>
+        <button class="button button-primary" id="showcase-button" type="button" title="导出只读代码展示页">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.75v11m0 0 4-4m-4 4-4-4M4.75 16v2A1.75 1.75 0 0 0 6.5 19.75h11A1.75 1.75 0 0 0 19.25 18v-2" /></svg>
+          <span>导出展示页</span>
         </button>
       </div>
     </header>
@@ -43,9 +43,14 @@
             <span class="eyebrow">WORKSPACE</span>
             <h1>我的文件</h1>
           </div>
-          <button class="icon-button" id="sidebar-new-button" type="button" title="新建文件" aria-label="新建文件">
+          <div class="sidebar-actions">
+            <button class="icon-button" id="sidebar-new-folder-button" type="button" title="新建目录" aria-label="新建目录">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.75 6.5A1.75 1.75 0 0 1 5.5 4.75h4l2 2h7A1.75 1.75 0 0 1 20.25 8.5v9A1.75 1.75 0 0 1 18.5 19.25h-13a1.75 1.75 0 0 1-1.75-1.75z" /><path d="M12 10.5v5m-2.5-2.5h5" /></svg>
+            </button>
+            <button class="icon-button" id="sidebar-new-button" type="button" title="新建文件" aria-label="新建文件">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
-          </button>
+            </button>
+          </div>
         </div>
         <div class="file-list" id="file-list"></div>
         <div class="sidebar-bottom">
@@ -69,9 +74,9 @@
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.75 7h14.5M9 7V4.75h6V7m-8.25 0 .75 12h9l.75-12M10 10.5v5m4-5v5" /></svg>
             </button>
             <span class="action-divider"></span>
-            <button class="button button-quiet" id="save-button" type="button" title="将整个工作区导出为 Markdown">
+            <button class="button button-quiet" id="save-button" type="button" title="下载当前文件">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.75v11m0 0 4-4m-4 4-4-4M4.75 16v2A1.75 1.75 0 0 0 6.5 19.75h11A1.75 1.75 0 0 0 19.25 18v-2" /></svg>
-              <span>导出 MD</span>
+              <span>下载文件</span>
             </button>
           </div>
         </div>
