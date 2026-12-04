@@ -65,6 +65,8 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px
 .sidebar-actions { display: flex; align-items: center; gap: 3px; }
 .eyebrow { color: #657187; font-size: 9px; font-weight: 700; letter-spacing: 1.25px; }
 .sidebar-heading h1 { margin: 4px 0 0; color: #e1e6ef; font-size: 14px; font-weight: 650; }
+#workspace-name { width: 155px; max-width: 100%; padding: 1px 0; border: 0; border-radius: 0; outline: 0; background: transparent; color: inherit; font-size: inherit; font-weight: inherit; }
+#workspace-name:focus { box-shadow: 0 1px var(--green); }
 .icon-button { display: inline-flex; width: 32px; height: 32px; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 6px; background: transparent; color: #8490a3; cursor: pointer; transition: background .16s, color .16s; }
 .icon-button:hover { background: #293141; color: #dce5f0; }
 .danger-hover:hover { background: #452b35; color: #ff9a9a; }

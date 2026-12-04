@@ -3,6 +3,8 @@
 
   const STORAGE_KEY = "filebin.workspace.v1";
   const WORKSPACE_MARKER = "<!-- filebin-workspace:v1 -->";
+  const WORKSPACE_NAME_MARKER = "<!-- filebin:name:";
+  const DEFAULT_WORKSPACE_NAME = "我的工作区";
   const DEFAULT_FILES = [
     {
       name: "index.html",
@@ -168,6 +170,7 @@
 
   const elements = {
     fileList: document.getElementById("file-list"),
+    workspaceName: document.getElementById("workspace-name"),
     fileIcon: document.getElementById("file-icon"),
     currentFilename: document.getElementById("current-filename"),
     tabFilename: document.getElementById("tab-filename"),
@@ -187,6 +190,7 @@
 
   let state = loadWorkspace();
   let activeId = state.activeId;
+  elements.workspaceName.value = state.name;
   let selectedFolderPath = "";
   const collapsedFolders = new Set();
   let saveTimer;
@@ -220,11 +224,13 @@
             Array.isArray(parsed.folders) && parsed.folders.every((folder) => typeof folder === "string")
               ? parsed.folders
               : [];
+          const name =
+            typeof parsed.name === "string" ? normalizeWorkspaceName(parsed.name) : DEFAULT_WORKSPACE_NAME;
           if (files.length > 0) {
             const active = files.find((file) => file.id === parsed.activeId);
-            return { files, folders, activeId: active ? active.id : files[0].id };
+            return { files, folders, name, activeId: active ? active.id : files[0].id };
           }
-          return { files: [], folders, activeId: null };
+          return { files: [], folders, name, activeId: null };
         }
       }
     } catch (error) {
@@ -232,12 +238,15 @@
     }
 
     const files = DEFAULT_FILES.map((file) => ({ ...file, id: createId() }));
-    return { files, folders: [], activeId: files[0].id };
+    return { files, folders: [], name: DEFAULT_WORKSPACE_NAME, activeId: files[0].id };
   }
 
   function persistWorkspace() {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ files: state.files, folders: state.folders, activeId }));
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({ files: state.files, folders: state.folders, name: state.name, activeId }),
+      );
       elements.saveState.classList.remove("is-saving");
       elements.saveLabel.textContent = "已保存";
     } catch (error) {
@@ -294,6 +303,11 @@
     return name;
   }
 
+  function normalizeWorkspaceName(inputName) {
+    const name = inputName.replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, 60).trim();
+    return name || DEFAULT_WORKSPACE_NAME;
+  }
+
   function normalizeWorkspacePath(inputPath) {
     const path = inputPath.trim().replace(/\\/g, "/");
     if (!path || path.startsWith("/") || /^[a-zA-Z]:/.test(path)) return null;
@@ -345,6 +359,7 @@
   }
 
   function serializeWorkspace() {
+    const workspaceName = `${WORKSPACE_NAME_MARKER}${encodeFilename(state.name)} -->`;
     const directories = getWorkspaceFolders().map((folder) =>
       [`## Directory: ${escapeMarkdownHeading(folder)}`, `<!-- filebin:dir:${encodeFilename(folder)} -->`].join("\n"),
     );
@@ -361,7 +376,7 @@
     });
 
     const header = `# Filebin Workspace\n\n${WORKSPACE_MARKER}`;
-    const entries = [...directories, ...files];
+    const entries = [workspaceName, ...directories, ...files];
     return entries.length ? `${header}\n\n${entries.join("\n\n")}` : `${header}\n`;
   }
 
@@ -378,6 +393,7 @@
     const matchedBlocks = [];
     const names = new Set();
     const folderNames = new Set();
+    const workspaceNames = [];
     let match;
 
     while ((match = blockPattern.exec(markdown)) !== null) {
@@ -435,6 +451,26 @@
       throw new Error("Markdown 中存在无法识别或不完整的目录标记。");
     }
 
+    const workspaceNamePattern = /^<!-- filebin:name:([A-Za-z0-9_-]+) -->[ \t]*$/gm;
+    const parsedWorkspaceNameMarkers = [];
+    while ((match = workspaceNamePattern.exec(markdown)) !== null) {
+      if (matchedBlocks.some((block) => match.index >= block.start && match.index < block.end)) continue;
+      parsedWorkspaceNameMarkers.push({ start: match.index, end: workspaceNamePattern.lastIndex });
+      try {
+        workspaceNames.push(normalizeWorkspaceName(decodeFilename(match[1])));
+      } catch (error) {
+        throw new Error("工作区名称编码无效。", { cause: error });
+      }
+    }
+    const unmatchedWorkspaceNameMarkers = Array.from(markdown.matchAll(/^<!-- filebin:name:/gm)).filter(
+      (marker) =>
+        !matchedBlocks.some((block) => marker.index >= block.start && marker.index < block.end) &&
+        !parsedWorkspaceNameMarkers.some((name) => marker.index >= name.start && marker.index < name.end),
+    );
+    if (unmatchedWorkspaceNameMarkers.length > 0 || workspaceNames.length > 1) {
+      throw new Error("Markdown 中的工作区名称标记无效。");
+    }
+
     for (const path of [...folders, ...files.map((file) => file.name)]) {
       for (const parent of getParentFolders(path)) {
         if (!folderNames.has(parent.toLowerCase())) {
@@ -449,10 +485,15 @@
       }
     }
 
-    if (files.length === 0 && folders.length === 0 && markdown.slice(headerMatch[0].length).trim()) {
+    if (
+      files.length === 0 &&
+      folders.length === 0 &&
+      workspaceNames.length === 0 &&
+      markdown.slice(headerMatch[0].length).trim()
+    ) {
       throw new Error("工作区 Markdown 文件中没有可识别的文件内容。");
     }
-    return { files, folders };
+    return { name: workspaceNames[0] || DEFAULT_WORKSPACE_NAME, files, folders };
   }
 
   function getFileKind(language) {
@@ -782,12 +823,21 @@
     showToast(`已下载 ${file.name}`);
   }
 
+  function getShowcaseFilename() {
+    const name = normalizeWorkspaceName(state.name)
+      .replace(/[<>:"/\\|?*\u0000-\u001f]/g, "-")
+      .replace(/[. ]+$/g, "");
+    const safeName = name || DEFAULT_WORKSPACE_NAME;
+    return /\.html$/i.test(safeName) ? safeName : `${safeName}.html`;
+  }
+
   function createShowcaseHtml() {
     if (state.files.length === 0) {
       showToast("工作区没有文件，无法导出展示页。", true);
       return null;
     }
 
+    const workspaceName = escapeHtml(normalizeWorkspaceName(state.name));
     const tabs = state.files
       .map((file, index) => {
         const selected = index === 0;
@@ -808,7 +858,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <title>Filebin · 代码展示</title>
+  <title>${workspaceName} · 代码展示</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark.min.css">
   <style>
     * { box-sizing: border-box; }
@@ -842,10 +892,10 @@
   </style>
 </head>
 <body>
-  <header><div class="brand"><span class="brand-mark">&lt;/&gt;</span><span>filebin</span></div><div class="page-label">只读代码展示</div></header>
+  <header><div class="brand"><span class="brand-mark">&lt;/&gt;</span><span>filebin</span></div><div class="page-label">${workspaceName} · 只读代码展示</div></header>
   <main>
     <section class="source" aria-label="工作区文件代码">
-      <div class="source-heading"><h1>工作区文件</h1><span class="file-count">${state.files.length} 个文件</span></div>
+      <div class="source-heading"><h1>${workspaceName}</h1><span class="file-count">${state.files.length} 个文件</span></div>
       <div class="source-tabs" role="tablist" aria-label="工作区文件">${tabs}</div>
       ${panels}
       <footer class="source-footer"><span>UTF-8</span><span>只读展示 · Highlight.js</span></footer>
@@ -893,7 +943,7 @@
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement("a");
     anchor.href = url;
-    anchor.download = "filebin-showcase.html";
+    anchor.download = getShowcaseFilename();
     document.body.append(anchor);
     anchor.click();
     anchor.remove();
@@ -912,6 +962,8 @@
 
       state.files = imported.files.map((file) => ({ ...file, id: createId() }));
       state.folders = imported.folders;
+      state.name = imported.name;
+      elements.workspaceName.value = state.name;
       activeId = state.files[0]?.id || null;
       selectedFolderPath = activeId ? getParentPath(state.files[0].name) : "";
       collapsedFolders.clear();
@@ -924,6 +976,16 @@
     } finally {
       elements.fileInput.value = "";
     }
+  }
+
+  function handleWorkspaceNameInput() {
+    state.name = normalizeWorkspaceName(elements.workspaceName.value);
+    schedulePersist();
+  }
+
+  function handleWorkspaceNameChange() {
+    elements.workspaceName.value = state.name;
+    schedulePersist();
   }
 
   function handleEditorInput() {
@@ -968,6 +1030,8 @@
   document.getElementById("save-button").addEventListener("click", downloadCurrentFile);
   document.getElementById("import-button").addEventListener("click", () => elements.fileInput.click());
   elements.fileInput.addEventListener("change", (event) => importWorkspace(event.target.files[0]));
+  elements.workspaceName.addEventListener("input", handleWorkspaceNameInput);
+  elements.workspaceName.addEventListener("change", handleWorkspaceNameChange);
   elements.editor.addEventListener("input", handleEditorInput);
   elements.editor.addEventListener("scroll", syncScroll, { passive: true });
   elements.editor.addEventListener("keydown", handleEditorKeydown);
