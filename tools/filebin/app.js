@@ -818,7 +818,7 @@
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement("a");
     anchor.href = url;
-    anchor.download = "filebin-workspace.md";
+    anchor.download = getWorkspaceMarkdownFilename();
     document.body.append(anchor);
     anchor.click();
     anchor.remove();
@@ -850,6 +850,11 @@
       .replace(/[<>:"/\\|?*\u0000-\u001f]/g, "-")
       .replace(/[. ]+$/g, "");
     return name || DEFAULT_WORKSPACE_NAME;
+  }
+
+  function getWorkspaceMarkdownFilename() {
+    const safeName = getSafeWorkspaceFilenameBase();
+    return /\.md$/i.test(safeName) ? safeName : `${safeName}.md`;
   }
 
   function getShowcaseFilename() {
@@ -1078,7 +1083,7 @@
 
     try {
       const archive = createZipBlob([
-        { name: "filebin-workspace.md", content: serializeWorkspace() },
+        { name: getWorkspaceMarkdownFilename(), content: serializeWorkspace() },
         { name: getShowcaseFilename(), content: showcase },
       ]);
       const url = URL.createObjectURL(archive);
