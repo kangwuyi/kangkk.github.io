@@ -21,13 +21,13 @@
       </a>
       <div class="topbar-center"><span class="live-dot"></span>浏览器本地工作区</div>
       <div class="topbar-actions">
-        <button class="button button-quiet" id="import-button" type="button" title="导入文件">
+        <button class="button button-quiet" id="import-button" type="button" title="从 Markdown 还原工作区">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4M4.75 14.5v3A1.75 1.75 0 0 0 6.5 19.25h11a1.75 1.75 0 0 0 1.75-1.75v-3" /></svg>
-          <span>导入</span>
+          <span>导入 MD</span>
         </button>
-        <button class="button button-quiet" id="export-button" type="button" title="导出当前文件">
+        <button class="button button-quiet" id="export-button" type="button" title="将整个工作区导出为 Markdown">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.75v11m0 0 4-4m-4 4-4-4M4.75 16v2A1.75 1.75 0 0 0 6.5 19.75h11A1.75 1.75 0 0 0 19.25 18v-2" /></svg>
-          <span>导出文件</span>
+          <span>导出 MD</span>
         </button>
         <button class="button button-primary" id="new-file-button" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
@@ -69,9 +69,9 @@
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.75 7h14.5M9 7V4.75h6V7m-8.25 0 .75 12h9l.75-12M10 10.5v5m4-5v5" /></svg>
             </button>
             <span class="action-divider"></span>
-            <button class="button button-quiet" id="save-button" type="button" title="导出当前文件">
+            <button class="button button-quiet" id="save-button" type="button" title="将整个工作区导出为 Markdown">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.75v11m0 0 4-4m-4 4-4-4M4.75 16v2A1.75 1.75 0 0 0 6.5 19.75h11A1.75 1.75 0 0 0 19.25 18v-2" /></svg>
-              <span>下载</span>
+              <span>导出 MD</span>
             </button>
           </div>
         </div>
@@ -81,7 +81,7 @@
           <div class="toolbar-right">
             <span class="language-badge" id="language-badge">JavaScript</span>
             <span class="toolbar-divider"></span>
-            <span class="toolbar-hint"><kbd>⌘</kbd>/<kbd>Ctrl</kbd> <kbd>S</kbd> 下载</span>
+            <span class="toolbar-hint"><kbd>⌘</kbd>/<kbd>Ctrl</kbd> <kbd>S</kbd> 导出 MD</span>
           </div>
         </div>
 
@@ -119,7 +119,7 @@
       <span class="status-right">由 <strong>filebin</strong> 驱动</span>
     </footer>
 
-    <input id="file-input" class="sr-only" type="file" multiple />
+    <input id="file-input" class="sr-only" type="file" accept=".md,.markdown,text/markdown" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
     <script src="./app.js"></script>
   </body>

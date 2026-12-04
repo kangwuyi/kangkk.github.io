@@ -2,6 +2,7 @@
   "use strict";
 
   const STORAGE_KEY = "filebin.workspace.v1";
+  const WORKSPACE_MARKER = "<!-- filebin-workspace:v1 -->";
   const DEFAULT_FILES = [
     {
       name: "index.html",
@@ -25,33 +26,68 @@
     js: "javascript",
     mjs: "javascript",
     cjs: "javascript",
-    jsx: "javascript",
+    jsx: "jsx",
     ts: "typescript",
-    tsx: "typescript",
+    mts: "typescript",
+    cts: "typescript",
+    tsx: "tsx",
     json: "json",
     md: "markdown",
     markdown: "markdown",
+    mdx: "markdown",
     py: "python",
+    pyw: "python",
+    pyi: "python",
     java: "java",
     c: "c",
     h: "c",
     cpp: "cpp",
+    cc: "cpp",
+    cxx: "cpp",
     hpp: "cpp",
+    hh: "cpp",
+    hxx: "cpp",
     cs: "csharp",
+    m: "objectivec",
+    mm: "objectivec",
     go: "go",
     rs: "rust",
     sh: "bash",
     bash: "bash",
+    zsh: "bash",
+    fish: "shell",
     xml: "xml",
+    xhtml: "xml",
+    xsd: "xml",
+    xsl: "xml",
     svg: "xml",
     yml: "yaml",
     yaml: "yaml",
     sql: "sql",
+    psql: "sql",
     php: "php",
+    phtml: "php",
     rb: "ruby",
+    rake: "ruby",
+    gemspec: "ruby",
+    pl: "perl",
+    pm: "perl",
+    lua: "lua",
+    r: "r",
     kt: "kotlin",
+    kts: "kotlin",
     swift: "swift",
+    gql: "graphql",
+    graphql: "graphql",
+    ini: "ini",
+    cfg: "ini",
+    conf: "ini",
+    properties: "ini",
+    toml: "toml",
+    diff: "diff",
+    patch: "diff",
     txt: "plaintext",
+    text: "plaintext",
   };
   const LANGUAGE_LABELS = {
     html: "HTML",
@@ -59,7 +95,9 @@
     scss: "SCSS",
     less: "Less",
     javascript: "JavaScript",
+    jsx: "JSX",
     typescript: "TypeScript",
+    tsx: "TSX",
     json: "JSON",
     markdown: "Markdown",
     python: "Python",
@@ -67,16 +105,26 @@
     c: "C",
     cpp: "C++",
     csharp: "C#",
+    objectivec: "Objective-C",
     go: "Go",
     rust: "Rust",
     bash: "Shell",
+    shell: "Shell",
     xml: "XML",
     yaml: "YAML",
     sql: "SQL",
     php: "PHP",
     ruby: "Ruby",
+    perl: "Perl",
+    lua: "Lua",
+    r: "R",
     kotlin: "Kotlin",
     swift: "Swift",
+    graphql: "GraphQL",
+    ini: "INI",
+    toml: "TOML",
+    diff: "Diff",
+    makefile: "Makefile",
     plaintext: "Plain Text",
   };
   const LANGUAGE_SHORT_NAMES = {
@@ -85,7 +133,9 @@
     scss: "SCSS",
     less: "LESS",
     javascript: "JS",
+    jsx: "JSX",
     typescript: "TS",
+    tsx: "TSX",
     json: "JSON",
     markdown: "MD",
     python: "PY",
@@ -93,16 +143,26 @@
     c: "C",
     cpp: "C++",
     csharp: "C#",
+    objectivec: "OBJC",
     go: "GO",
     rust: "RS",
     bash: "SH",
+    shell: "SH",
     xml: "XML",
     yaml: "YML",
     sql: "SQL",
     php: "PHP",
     ruby: "RB",
+    perl: "PL",
+    lua: "LUA",
+    r: "R",
     kotlin: "KT",
     swift: "SW",
+    graphql: "GQL",
+    ini: "INI",
+    toml: "TOML",
+    diff: "DIFF",
+    makefile: "MAKE",
     plaintext: "TXT",
   };
 
@@ -194,14 +254,112 @@
   }
 
   function getLanguage(filename) {
+    const basename = filename.split(/[\\/]/).pop().toLowerCase();
+    if (basename === "makefile" || basename === "gnumakefile") return "makefile";
+    if (basename === ".env" || basename.startsWith(".env.")) return "ini";
     const extension = filename.includes(".") ? filename.split(".").pop().toLowerCase() : "";
     return LANGUAGE_BY_EXTENSION[extension] || "plaintext";
+  }
+
+  function encodeFilename(filename) {
+    const bytes = new TextEncoder().encode(filename);
+    let binary = "";
+    for (let offset = 0; offset < bytes.length; offset += 0x8000) {
+      binary += String.fromCharCode(...bytes.subarray(offset, offset + 0x8000));
+    }
+    return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+  }
+
+  function decodeFilename(encoded) {
+    const base64 = encoded.replace(/-/g, "+").replace(/_/g, "/");
+    const padded = base64.padEnd(Math.ceil(base64.length / 4) * 4, "=");
+    const binary = atob(padded);
+    const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
+    return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+  }
+
+  function getCodeFence(content) {
+    const backtickRuns = content.match(/`+/g) || [];
+    const tildeRuns = content.match(/~+/g) || [];
+    const longestBackticks = backtickRuns.reduce((longest, run) => Math.max(longest, run.length), 0);
+    const longestTildes = tildeRuns.reduce((longest, run) => Math.max(longest, run.length), 0);
+    const character = longestBackticks <= longestTildes ? "`" : "~";
+    const longestRun = character === "`" ? longestBackticks : longestTildes;
+    return character.repeat(Math.max(3, longestRun + 1));
+  }
+
+  function escapeMarkdownHeading(filename) {
+    return filename.replace(/([\\`*_{}\[\]()#+.!|>])/g, "\\$1");
+  }
+
+  function serializeWorkspace() {
+    const files = state.files.map((file) => {
+      const fence = getCodeFence(file.content);
+      const language = getLanguage(file.name);
+      const content = `${file.content}\n`;
+      return [
+        `## ${escapeMarkdownHeading(file.name)}`,
+        `<!-- filebin:file:${encodeFilename(file.name)} -->`,
+        `${fence}${language === "plaintext" ? "text" : language}`,
+        content + fence,
+      ].join("\n");
+    });
+
+    const header = `# Filebin Workspace\n\n${WORKSPACE_MARKER}`;
+    return files.length ? `${header}\n\n${files.join("\n\n")}` : `${header}\n`;
+  }
+
+  function parseWorkspace(markdown) {
+    const header = /^# Filebin Workspace\r?\n\r?\n<!-- filebin-workspace:v1 -->(?:\r?\n|$)/;
+    const headerMatch = markdown.match(header);
+    if (!headerMatch) {
+      throw new Error("这不是有效的 Filebin 工作区 Markdown 文件。");
+    }
+
+    const blockPattern = /^<!-- filebin:file:([A-Za-z0-9_-]+) -->\r?\n(`{3,}|~{3,})[^\r\n]*\r?\n([\s\S]*?)\r?\n\2(?=[ \t]*(?:\r?\n|$))/gm;
+    const files = [];
+    const matchedBlocks = [];
+    const names = new Set();
+    let match;
+
+    while ((match = blockPattern.exec(markdown)) !== null) {
+      matchedBlocks.push({ start: match.index, end: blockPattern.lastIndex });
+      let filename;
+      try {
+        filename = decodeFilename(match[1]);
+      } catch (error) {
+        throw new Error("工作区文件名编码无效。", { cause: error });
+      }
+
+      const normalizedName = normalizeFilename(filename);
+      if (!normalizedName) {
+        throw new Error("工作区中包含无效的文件名。");
+      }
+      const nameKey = normalizedName.toLowerCase();
+      if (names.has(nameKey)) {
+        throw new Error(`工作区中包含重复文件名：${normalizedName}`);
+      }
+      names.add(nameKey);
+      files.push({ name: normalizedName, content: match[3] });
+    }
+
+    const unmatchedMarkers = Array.from(markdown.matchAll(/^<!-- filebin:file:/gm)).filter(
+      (marker) =>
+        !matchedBlocks.some((block) => marker.index >= block.start && marker.index < block.end),
+    );
+    if (unmatchedMarkers.length > 0) {
+      throw new Error("Markdown 中存在无法识别或不完整的文件块。");
+    }
+    if (files.length === 0 && markdown.slice(headerMatch[0].length).trim()) {
+      throw new Error("工作区 Markdown 文件中没有可识别的文件内容。");
+    }
+    return files;
   }
 
   function getFileKind(language) {
     if (language === "html" || language === "xml") return "html";
     if (["css", "scss", "less"].includes(language)) return "css";
-    if (["javascript", "typescript"].includes(language)) return "js";
+    if (["javascript", "jsx", "typescript", "tsx"].includes(language)) return "js";
     return language;
   }
 
@@ -308,8 +466,8 @@
   }
 
   function uniqueFilename(inputName) {
-    const name = inputName.trim().replace(/[\\/]/g, "-");
-    if (!name || name === "." || name === "..") return null;
+    const name = normalizeFilename(inputName);
+    if (!name) return null;
     if (!state.files.some((file) => file.name.toLowerCase() === name.toLowerCase())) return name;
 
     const dot = name.lastIndexOf(".");
@@ -324,8 +482,14 @@
     return candidate;
   }
 
+  function normalizeFilename(inputName) {
+    const name = inputName.trim().replace(/[\\/\r\n\u0000-\u001f]/g, "-");
+    if (!name || name === "." || name === "..") return null;
+    return name;
+  }
+
   function createFile() {
-    const requestedName = window.prompt("输入文件名（例如 app.js、index.html）：", "untitled.js");
+    const requestedName = window.prompt("输入文件名（例如 app.js、index.html、main.py）：", "untitled.js");
     if (requestedName === null) return;
     const name = uniqueFilename(requestedName);
     if (!name) {
@@ -345,8 +509,8 @@
     if (!file) return;
     const requestedName = window.prompt("输入新的文件名：", file.name);
     if (requestedName === null) return;
-    const trimmed = requestedName.trim().replace(/[\\/]/g, "-");
-    if (!trimmed || trimmed === "." || trimmed === "..") {
+    const trimmed = normalizeFilename(requestedName);
+    if (!trimmed) {
       showToast("请输入有效的文件名。", true);
       return;
     }
@@ -376,48 +540,39 @@
     showToast(`已删除 ${file.name}`);
   }
 
-  function downloadFile(file) {
-    if (!file) {
-      showToast("请先新建或导入一个文件。", true);
-      return;
-    }
-    const blob = new Blob([file.content], { type: "text/plain;charset=utf-8" });
+  function downloadWorkspace() {
+    const blob = new Blob([serializeWorkspace()], { type: "text/markdown;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement("a");
     anchor.href = url;
-    anchor.download = file.name;
+    anchor.download = "filebin-workspace.md";
     document.body.append(anchor);
     anchor.click();
     anchor.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    showToast(`已导出 ${file.name}`);
+    showToast(`已将 ${state.files.length} 个文件导出为 Markdown`);
   }
 
-  async function importFiles(fileList) {
-    const imported = [];
-    for (const source of fileList) {
-      try {
-        const content = await source.text();
-        const name = uniqueFilename(source.name);
-        if (!name) {
-          showToast(`无法导入文件：${source.name}`, true);
-          continue;
-        }
-        const file = { id: createId(), name, content };
-        imported.push(file);
-        state.files.push(file);
-      } catch (error) {
-        console.error(`无法读取文件 ${source.name}：`, error);
-        showToast(`读取 ${source.name} 失败。`, true);
+  async function importWorkspace(source) {
+    if (!source) return;
+    try {
+      const markdown = await source.text();
+      const imported = parseWorkspace(markdown);
+      if (state.files.length > 0 && !window.confirm("导入工作区会替换当前所有文件，是否继续？")) {
+        return;
       }
-    }
-    if (imported.length > 0) {
-      activeId = imported[imported.length - 1].id;
+
+      state.files = imported.map((file) => ({ ...file, id: createId() }));
+      activeId = state.files[0]?.id || null;
       renderEditor();
       schedulePersist();
-      showToast(`已导入 ${imported.length} 个文件`);
+      showToast(`已从 Markdown 还原 ${imported.length} 个文件`);
+    } catch (error) {
+      console.error(`无法导入工作区 ${source.name}：`, error);
+      showToast(error.message || "读取工作区 Markdown 文件失败。", true);
+    } finally {
+      elements.fileInput.value = "";
     }
-    elements.fileInput.value = "";
   }
 
   function handleEditorInput() {
@@ -449,7 +604,7 @@
     }
     if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "s") {
       event.preventDefault();
-      downloadFile(getActiveFile());
+      downloadWorkspace();
     }
   }
 
@@ -457,10 +612,10 @@
   document.getElementById("sidebar-new-button").addEventListener("click", createFile);
   document.getElementById("rename-button").addEventListener("click", renameFile);
   document.getElementById("delete-button").addEventListener("click", deleteFile);
-  document.getElementById("export-button").addEventListener("click", () => downloadFile(getActiveFile()));
-  document.getElementById("save-button").addEventListener("click", () => downloadFile(getActiveFile()));
+  document.getElementById("export-button").addEventListener("click", downloadWorkspace);
+  document.getElementById("save-button").addEventListener("click", downloadWorkspace);
   document.getElementById("import-button").addEventListener("click", () => elements.fileInput.click());
-  elements.fileInput.addEventListener("change", (event) => importFiles(event.target.files));
+  elements.fileInput.addEventListener("change", (event) => importWorkspace(event.target.files[0]));
   elements.editor.addEventListener("input", handleEditorInput);
   elements.editor.addEventListener("scroll", syncScroll, { passive: true });
   elements.editor.addEventListener("keydown", handleEditorKeydown);
