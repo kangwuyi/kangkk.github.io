@@ -27,10 +27,10 @@
       "checkInAdvice": "请提前 2 小时抵达机场办理手续",
       "status": "行程已确认",
       "class": "ECONOMY",
-      "gate": "T3 · 16",
-      "seat": "32A",
-      "boardingTime": "07:40",
-      "barcodeNumber": "7810 4261 0832"
+      "gate": "-- · --",
+      "seat": "---",
+      "boardingTime": "--:--",
+      "barcodeNumber": "---- ---- ----"
     },
     {
       "airlineCode": "FM",
@@ -57,10 +57,10 @@
       "checkInAdvice": "请提前 2 小时抵达机场办理手续",
       "status": "行程已确认",
       "class": "ECONOMY",
-      "gate": "T3 · 16",
-      "seat": "32A",
-      "boardingTime": "07:40",
-      "barcodeNumber": "7810 4261 0832"
+      "gate": "-- · --",
+      "seat": "---",
+      "boardingTime": "--:--",
+      "barcodeNumber": "---- ---- ----"
     },
     {
       "airlineCode": "HU",
@@ -87,10 +87,10 @@
       "checkInAdvice": "请提前 2 小时抵达机场办理手续",
       "status": "行程已确认",
       "class": "ECONOMY",
-      "gate": "T3 · 16",
-      "seat": "32A",
-      "boardingTime": "07:40",
-      "barcodeNumber": "7810 4261 0832"
+      "gate": "-- · --",
+      "seat": "---",
+      "boardingTime": "--:--",
+      "barcodeNumber": "---- ---- ----"
     }
   ]
 }
