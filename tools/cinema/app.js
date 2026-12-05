@@ -120,7 +120,7 @@ function ticketMarkup(movie) {
           <div class="ticket-left">
             <div class="ticket-top">
               <p class="ticket-watch">观影时间： <time datetime="${escapeHtml(movie.date)}">${escapeHtml(movie.date)}</time></p>
-              <p class="ticket-seat-line">座位号： ${escapeHtml(movie.seats || "暂未记录")}</p>
+              <p class="ticket-seat-line">座位号码： ${escapeHtml(movie.seats || "暂未记录")}</p>
             </div>
             <div class="ticket-bottom">
               <div class="ticket-meta">
