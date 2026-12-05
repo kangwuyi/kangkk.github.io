@@ -4,15 +4,18 @@
 
 ## 使用
 
-部署到任意静态网站托管服务（例如 GitHub Pages）即可。无需 Node.js 或后端服务；天气信息需要联网访问 Open-Meteo 公共 API。由于浏览器的文件访问限制，请通过静态网站服务器访问页面，不要直接以 `file://` 打开 `index.html`。
+部署到任意静态网站托管服务（例如 GitHub Pages）即可。无需 Node.js、后端服务或天气 API；天气数据直接从 JSON 读取。由于浏览器的文件访问限制，请通过静态网站服务器访问页面，不要直接以 `file://` 打开 `index.html`。
 
 ## 记录字段
 
-`data/movies.json` 是 JSON 数组，每条记录包括电影名称、英文片名、IMDb 编号 `imdbId`、豆瓣链接 `doubanUrl`、海报路径 `cover`、影院、观影日期、上映日期、影厅、座位、类型、喜欢程度和观影笔记。点击票根右上角的 IMDb 编号会在新标签页打开对应的豆瓣页面。海报路径相对于网站目录；当前记录暂时使用 `./cover/poster-placeholder.svg` 占位。天气查询使用 Open-Meteo 公共地理编码和历史天气 API，不需要 API 密钥。页面按 `date` 查询观影当天的天气；由于现有观影日期已过去，显示的是历史天气实况，不是预报。请在每条记录的 `weather.city` 中设置正确城市：
+`data/movies.json` 是 JSON 数组，每条记录包括电影名称、英文片名、IMDb 编号 `imdbId`、豆瓣链接 `doubanUrl`、海报路径 `cover`、影院、观影日期、上映日期、影厅、座位、类型、喜欢程度和观影笔记。点击票根右上角的 IMDb 编号会在新标签页打开对应的豆瓣页面。海报路径相对于网站目录；当前记录暂时使用 `./cover/poster-placeholder.svg` 占位。天气数据也存储在 `weather` 对象中，包括 `city`、`condition`、`highC` 和 `lowC`，页面不再运行时请求天气 API：
 
 ```json
 "weather": {
-  "city": "杭州"
+  "city": "杭州",
+  "condition": "毛毛雨",
+  "highC": 22.6,
+  "lowC": 17.2
 }
 ```
 
