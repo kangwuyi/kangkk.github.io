@@ -19,7 +19,9 @@ function weatherText(weather) {
     .filter((temperature) => Number.isFinite(temperature))
     .map((temperature) => `${Math.round(temperature)}°C`)
     .join(" / ");
-  const wind = Number.isInteger(weather.windLevel) ? `风级${weather.windLevel}级` : "风级待补充";
+  const wind = typeof weather.windLevel === "string" && weather.windLevel.trim()
+    ? `${weather.windLevel.trim()}`
+    : Number.isInteger(weather.windLevel) ? `${weather.windLevel}` : "";
   const details = [weather.condition, temperatures, wind].filter(Boolean).join(" · ");
   return [weather.city, details].filter(Boolean).join(" · ") || "天气未记录";
 }
@@ -61,7 +63,7 @@ function ticketMarkup(movie) {
       </div>
       <div class="ticket-tail">
         <span>${escapeHtml(movie.venue)}</span>
-        <span class="ticket-branch">${escapeHtml(movie.branch || "分店名称待补充")}</span>
+        <span class="ticket-branch">${escapeHtml(movie.branch || "")}</span>
       </div>
     </article>`;
 }
