@@ -29,6 +29,8 @@ function weatherText(weather) {
 
 function ticketMarkup(movie) {
   const weather = weatherText(movie.weather);
+  const watchTime = movie.watchTime || "时间待补充";
+  const watchDateTime = movie.watchTime ? `${movie.date}T${movie.watchTime}` : movie.date;
   return `
     <article class="ticket">
       <div class="ticket-face">
@@ -45,7 +47,7 @@ function ticketMarkup(movie) {
         <div class="ticket-content">
           <div class="ticket-left">
             <div class="ticket-top">
-              <p class="ticket-watch">观影时间： <time datetime="${escapeHtml(movie.date)}">${escapeHtml(movie.date)}</time></p>
+              <p class="ticket-watch">观影时间： <time datetime="${escapeHtml(watchDateTime)}">${escapeHtml(movie.date)} · ${escapeHtml(watchTime)}</time></p>
               <p class="ticket-seat-line">座位号码： ${escapeHtml(movie.seats || "暂未记录")}</p>
             </div>
             <div class="ticket-bottom">

@@ -7,6 +7,7 @@
     "cover": "./cover/poster-placeholder.svg",
     "venue": "涛汇影城",
     "date": "2024-06-06",
+    "watchTime": "",
     "weather": {
       "city": "杭州",
       "condition": "毛毛雨",
@@ -26,6 +27,7 @@
     "cover": "./cover/poster-placeholder.svg",
     "venue": "中影南方国际影城",
     "date": "2024-04-25",
+    "watchTime": "",
     "weather": {
       "city": "上海",
       "condition": "毛毛雨",
@@ -45,6 +47,7 @@
     "cover": "./cover/poster-placeholder.svg",
     "venue": "卢米埃影城（印象城店）",
     "date": "2024-03-30",
+    "watchTime": "",
     "weather": {
       "city": "成都",
       "condition": "雨",
@@ -64,6 +67,7 @@
     "cover": "./cover/poster-placeholder.svg",
     "venue": "中影国际影城",
     "date": "2024-02-17",
+    "watchTime": "",
     "weather": {
       "city": "广州",
       "condition": "毛毛雨",
@@ -83,6 +87,7 @@
     "cover": "./cover/poster-placeholder.svg",
     "venue": "中影国际影城",
     "date": "2023-12-24",
+    "watchTime": "",
     "weather": {
       "city": "北京",
       "condition": "阴",

@@ -8,7 +8,7 @@
 
 ## 记录字段
 
-`data/movies.json` 是 JSON 数组，每条记录包括电影名称、英文片名、IMDb 编号 `imdbId`、豆瓣链接 `doubanUrl`、海报路径 `cover`、影院、观影日期、上映日期、片长 `duration`（分钟）、影厅和座位。点击票根右上角的 IMDb 编号会在新标签页打开对应的豆瓣页面。海报路径相对于网站目录；当前记录暂时使用 `./cover/poster-placeholder.svg` 占位。天气数据也存储在 `weather` 对象中，包括 `city`、`condition`、`highC` 和 `lowC`，页面不再运行时请求天气 API：
+`data/movies.json` 是 JSON 数组，每条记录包括电影名称、英文片名、IMDb 编号 `imdbId`、豆瓣链接 `doubanUrl`、海报路径 `cover`、影院、观影日期、观影时间 `watchTime`（24 小时制 `HH:mm`）、上映日期、片长 `duration`（分钟）、影厅和座位。`watchTime` 未填写时页面显示“时间待补充”。点击票根右上角的 IMDb 编号会在新标签页打开对应的豆瓣页面。海报路径相对于网站目录；当前记录暂时使用 `./cover/poster-placeholder.svg` 占位。天气数据也存储在 `weather` 对象中，包括 `city`、`condition`、`highC` 和 `lowC`，页面不再运行时请求天气 API：
 
 ```json
 "weather": {
