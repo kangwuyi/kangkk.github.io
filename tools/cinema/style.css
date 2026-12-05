@@ -308,9 +308,11 @@ a:focus-visible {
 
 }
 .ticket-right {
-  width: 80px;
+  width: 70px;
   height: 87.83px;
-  background-color: #e6ded1;
+  align-self: flex-end;
+  background-color: #dad6d1;
+  overflow: hidden;
   padding: 5px;
 }
 
