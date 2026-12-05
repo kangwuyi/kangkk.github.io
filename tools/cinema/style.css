@@ -350,7 +350,8 @@ a:focus-visible {
   display: flex;
   min-height: 24px;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: space-between;
+  gap: 5px;
   margin-top: 5px;
   padding: 5px;
   background: #e1d7c6;
@@ -359,6 +360,17 @@ a:focus-visible {
   line-height: 1.4;
   text-align: left;
   overflow-wrap: anywhere;
+}
+
+.ticket-branch {
+  margin-left: auto;
+  color: #77746f;
+  font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+  text-align: right;
+}
+
+.ticket-tail > span {
+  align-self: center;
 }
 
 .empty-state {

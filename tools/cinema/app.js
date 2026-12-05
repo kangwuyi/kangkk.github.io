@@ -62,7 +62,10 @@ function ticketMarkup(movie) {
           </div>
         </div>
       </div>
-      <div class="ticket-tail">${escapeHtml(movie.venue)}</div>
+      <div class="ticket-tail">
+        <span>${escapeHtml(movie.venue)}</span>
+        <span class="ticket-branch">${escapeHtml(movie.branch || "分店名称待补充")}</span>
+      </div>
     </article>`;
 }
 

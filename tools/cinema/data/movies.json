@@ -6,6 +6,7 @@
     "doubanUrl": "https://movie.douban.com/subject/36401888/",
     "cover": "./cover/poster-placeholder.svg",
     "venue": "涛汇影城",
+    "branch": "分店名称待补充",
     "date": "2024-06-06",
     "watchTime": "",
     "weather": {
@@ -26,6 +27,7 @@
     "doubanUrl": "https://movie.douban.com/subject/24284175/",
     "cover": "./cover/poster-placeholder.svg",
     "venue": "中影南方国际影城",
+    "branch": "分店名称待补充",
     "date": "2024-04-25",
     "watchTime": "",
     "weather": {
@@ -46,6 +48,7 @@
     "doubanUrl": "https://movie.douban.com/subject/35453251/",
     "cover": "./cover/poster-placeholder.svg",
     "venue": "卢米埃影城（印象城店）",
+    "branch": "分店名称待补充",
     "date": "2024-03-30",
     "watchTime": "",
     "weather": {
@@ -66,6 +69,7 @@
     "doubanUrl": "https://movie.douban.com/subject/36369452/",
     "cover": "./cover/poster-placeholder.svg",
     "venue": "中影国际影城",
+    "branch": "分店名称待补充",
     "date": "2024-02-17",
     "watchTime": "",
     "weather": {
@@ -86,6 +90,7 @@
     "doubanUrl": "https://movie.douban.com/subject/30444942/",
     "cover": "./cover/poster-placeholder.svg",
     "venue": "中影国际影城",
+    "branch": "分店名称待补充",
     "date": "2023-12-24",
     "watchTime": "",
     "weather": {
