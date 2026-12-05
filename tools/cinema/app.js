@@ -50,7 +50,7 @@ function ticketMarkup(movie) {
             </div>
             <div class="ticket-bottom">
               <div class="ticket-meta">
-                <div class="ticket-release">上映时间： ${escapeHtml(movie.releaseDate || "暂未记录")}</div>
+                <div class="ticket-release">上映时间： ${escapeHtml(movie.releaseDate || "暂未记录")}${Number.isFinite(movie.duration) ? ` · ${movie.duration}分钟` : ""}</div>
                 <div class="ticket-weather" title="${escapeHtml(weather)}"><span>${escapeHtml(weather)}</span></div>
               </div>
             </div>
