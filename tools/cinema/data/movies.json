@@ -13,7 +13,8 @@
       "city": "北京",
       "condition": "毛毛雨",
       "highC": 22.6,
-      "lowC": 17.2
+      "lowC": 17.2,
+      "windLevel": null
     },
     "releaseDate": "2023-12-15",
     "duration": 114,
@@ -34,7 +35,8 @@
       "city": "上海",
       "condition": "毛毛雨",
       "highC": 22.6,
-      "lowC": 13.9
+      "lowC": 13.9,
+      "windLevel": null
     },
     "releaseDate": "2023-12-15",
     "duration": 132,
@@ -55,7 +57,8 @@
       "city": "成都",
       "condition": "雨",
       "highC": 25.5,
-      "lowC": 16.3
+      "lowC": 16.3,
+      "windLevel": null
     },
     "releaseDate": "2023-08-30",
     "duration": 180,
@@ -76,7 +79,8 @@
       "city": "广州",
       "condition": "毛毛雨",
       "highC": 23.2,
-      "lowC": 15.4
+      "lowC": 15.4,
+      "windLevel": null
     },
     "releaseDate": "2023-06-09",
     "duration": 128,
@@ -97,7 +101,8 @@
       "city": "北京",
       "condition": "阴",
       "highC": -1.6,
-      "lowC": -10.8
+      "lowC": -10.8,
+      "windLevel": null
     },
     "releaseDate": "2023-06-09",
     "duration": 116,
@@ -118,7 +123,8 @@
       "city": "北京",
       "condition": "阴",
       "highC": -1.6,
-      "lowC": -10.8
+      "lowC": -10.8,
+      "windLevel": null
     },
     "releaseDate": "2023-05-20",
     "duration": 124,
@@ -139,7 +145,8 @@
       "city": "北京",
       "condition": "阴",
       "highC": -1.6,
-      "lowC": -10.8
+      "lowC": -10.8,
+      "windLevel": null
     },
     "releaseDate": "2023-04-20",
     "duration": 124,
@@ -160,7 +167,8 @@
       "city": "北京",
       "condition": "阴",
       "highC": -1.6,
-      "lowC": -10.8
+      "lowC": -10.8,
+      "windLevel": null
     },
     "releaseDate": "1992-05-01",
     "duration": 125,
@@ -181,7 +189,8 @@
       "city": "北京",
       "condition": "阴",
       "highC": -1.6,
-      "lowC": -10.8
+      "lowC": -10.8,
+      "windLevel": null
     },
     "releaseDate": "2023-03-24",
     "duration": 122,
@@ -202,7 +211,8 @@
       "city": "北京",
       "condition": "阴",
       "highC": -1.6,
-      "lowC": -10.8
+      "lowC": -10.8,
+      "windLevel": null
     },
     "releaseDate": "2020-08-25",
     "duration": 135,
@@ -223,7 +233,8 @@
       "city": "北京",
       "condition": "阴",
       "highC": -1.6,
-      "lowC": -10.8
+      "lowC": -10.8,
+      "windLevel": null
     },
     "releaseDate": "2019-01-18",
     "duration": 99,
@@ -244,7 +255,8 @@
       "city": "北京",
       "condition": "阴",
       "highC": -1.6,
-      "lowC": -10.8
+      "lowC": -10.8,
+      "windLevel": null
     },
     "releaseDate": "2015-12-18",
     "duration": 125,
@@ -265,7 +277,8 @@
       "city": "北京",
       "condition": "阴",
       "highC": -1.6,
-      "lowC": -10.8
+      "lowC": -10.8,
+      "windLevel": null
     },
     "releaseDate": "2015-07-10",
     "duration": 89,
@@ -286,7 +299,8 @@
       "city": "杭州",
       "condition": "多云~晴",
       "highC": 10,
-      "lowC": 1
+      "lowC": 1,
+      "windLevel": null
     },
     "releaseDate": "2015-01-08",
     "duration": 131,

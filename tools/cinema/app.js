@@ -23,7 +23,8 @@ function weatherText(weather) {
     .filter((temperature) => Number.isFinite(temperature))
     .map((temperature) => `${Math.round(temperature)}°C`)
     .join(" / ");
-  const details = [weather.condition, temperatures].filter(Boolean).join(" · ");
+  const wind = Number.isInteger(weather.windLevel) ? `风级${weather.windLevel}级` : "风级待补充";
+  const details = [weather.condition, temperatures, wind].filter(Boolean).join(" · ");
   return [weather.city, details].filter(Boolean).join(" · ") || "天气未记录";
 }
 
