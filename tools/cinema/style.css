@@ -197,8 +197,8 @@ a:focus-visible {
 
 .ticket-imdb {
   position: absolute;
-  top: 15px;
-  right: -20px;
+  top: 20px;
+  right: -37px;
   z-index: 1;
   width: 130px;
   padding: 3px 0;
