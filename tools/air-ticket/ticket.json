@@ -3,26 +3,27 @@
   "tripSubtitle": "收藏每一次出发，让每段旅程都清晰可见。",
   "tickets": [
     {
-      "airlineCode": "CA",
-      "airlineName": "中国国际航空",
-      "airlineSubtitle": "AIR CHINA · 国际航班",
-      "bookingReference": "K8M2QF",
+      "airlineCode": "CZ",
+      "airlineName": "中国南方航空",
+      "airlineSubtitle": "AIR CHINA · 国内航班",
+      "bookingReference": "201772050598",
       "origin": {
         "airportCode": "PEK",
-        "city": "北京首都"
+        "city": "北京首都国际机场"
       },
       "destination": {
-        "airportCode": "HND",
-        "city": "东京羽田"
+        "airportCode": "HRB",
+        "city": "哈尔滨太平国际机场"
       },
-      "flightDuration": "约 3 小时",
+      "flightDuration": "2时5分钟",
       "flightType": "直飞",
-      "flightNumber": "CA181",
-      "aircraft": "空客 A330",
-      "date": "2026年12月18日 · 周五",
-      "departureTime": "08:25",
-      "arrivalTime": "12:40",
-      "passenger": "LIN / MING",
+      "flightNumber": "CZ6202",
+      "aircraft": "空客 A320",
+      "date": "2019年01月12日",
+      "departureTime": "22:20:00",
+      "arrivalDate": "2019年01月13日",
+      "arrivalTime": "00:25:00",
+      "passenger": "KANG / JIAN",
       "checkInAdvice": "请提前 2 小时抵达机场办理手续",
       "status": "行程已确认",
       "class": "ECONOMY",
@@ -32,26 +33,57 @@
       "barcodeNumber": "7810 4261 0832"
     },
     {
-      "airlineCode": "CA",
-      "airlineName": "中国国际航空",
-      "airlineSubtitle": "AIR CHINA · 国际航班",
-      "bookingReference": "K8M2QF",
+      "airlineCode": "FM",
+      "airlineName": "中国上海航空公司",
+      "airlineSubtitle": "AIR CHINA · 国内航班",
+      "bookingReference": "tyx141223192823216",
       "origin": {
-        "airportCode": "PEK",
-        "city": "北京首都"
+        "airportCode": "HGH",
+        "city": "杭州萧山机场"
       },
       "destination": {
-        "airportCode": "HND",
-        "city": "东京羽田"
+        "airportCode": "PEK",
+        "city": "北京首都国际机场"
       },
-      "flightDuration": "约 3 小时",
+      "flightDuration": "2小时15分钟",
       "flightType": "直飞",
-      "flightNumber": "CA181",
-      "aircraft": "空客 A330",
-      "date": "2026年12月18日 · 周五",
-      "departureTime": "08:25",
-      "arrivalTime": "12:40",
-      "passenger": "LIN / MING",
+      "flightNumber": "FM9151",
+      "aircraft": "波音 737-800",
+      "date": "2015年02月14日",
+      "departureTime": "17:10:00",
+      "arrivalDate": "2015年02月14日",
+      "arrivalTime": "19:25:00",
+      "passenger": "KANG / JIAN",
+      "checkInAdvice": "请提前 2 小时抵达机场办理手续",
+      "status": "行程已确认",
+      "class": "ECONOMY",
+      "gate": "T3 · 16",
+      "seat": "32A",
+      "boardingTime": "07:40",
+      "barcodeNumber": "7810 4261 0832"
+    },
+    {
+      "airlineCode": "FM",
+      "airlineName": "中国上海航空公司",
+      "airlineSubtitle": "AIR CHINA · 国内航班",
+      "bookingReference": "xkj141216123142690",
+      "origin": {
+        "airportCode": "PEK",
+        "city": "北京首都国际机场"
+      },
+      "destination": {
+        "airportCode": "HGH",
+        "city": "杭州萧山机场"
+      },
+      "flightDuration": "2小时20分钟",
+      "flightType": "直飞",
+      "flightNumber": "FM9151",
+      "aircraft": "波音 737-800",
+      "date": "2014年12月17日",
+      "departureTime": "18:50:00",
+      "arrivalDate": "2014年12月17日",
+      "arrivalTime": "21:10:00",
+      "passenger": "KANG / JIAN",
       "checkInAdvice": "请提前 2 小时抵达机场办理手续",
       "status": "行程已确认",
       "class": "ECONOMY",

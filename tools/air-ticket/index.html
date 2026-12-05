@@ -297,7 +297,7 @@
 
       .details {
         display: grid;
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 12px 7px;
         padding: 15px 0 13px;
       }
@@ -590,12 +590,16 @@
               <div class="detail-value" data-field="departureTime"></div>
             </div>
             <div>
-              <div class="detail-label">抵达时间</div>
-              <div class="detail-value" data-field="arrivalTime"></div>
-            </div>
-            <div>
               <div class="detail-label">乘机人</div>
               <div class="detail-value" data-field="passenger"></div>
+            </div>
+            <div>
+              <div class="detail-label">抵达日期</div>
+              <div class="detail-value date" data-field="arrivalDate"></div>
+            </div>
+            <div>
+              <div class="detail-label">抵达时间</div>
+              <div class="detail-value" data-field="arrivalTime"></div>
             </div>
           </section>
 
@@ -662,6 +666,7 @@
           aircraft: ticketData.aircraft,
           date: ticketData.date,
           departureTime: ticketData.departureTime,
+          arrivalDate: ticketData.arrivalDate,
           arrivalTime: ticketData.arrivalTime,
           passenger: ticketData.passenger,
           checkInAdvice: ticketData.checkInAdvice,
