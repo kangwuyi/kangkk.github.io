@@ -202,8 +202,8 @@ a:focus-visible {
   z-index: 1;
   width: 130px;
   padding: 3px 0;
-  background: rgba(238, 143, 143, .58);
-  color: #642f2f;
+  background: rgb(242, 208, 208, .58);
+  color: #ffffff;
   font-family: var(--mono);
   font-size: 10px;
   -webkit-text-size-adjust: 100%;
