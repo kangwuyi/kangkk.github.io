@@ -3,6 +3,7 @@
     "id": "ticket-20240606-negotiator",
     "title": "谈判专家",
     "originalTitle": "Crisis Negotiators",
+    "cover": "./cover/poster-placeholder.svg",
     "venue": "涛汇影城",
     "date": "2024-06-06",
     "weather": {
@@ -22,6 +23,7 @@
     "id": "ticket-20240425-twilight",
     "title": "九龙城寨之围城",
     "originalTitle": "Twilight of the Warriors: Walled In",
+    "cover": "./cover/poster-placeholder.svg",
     "venue": "中影南方国际影城",
     "date": "2024-04-25",
     "weather": {
@@ -41,6 +43,7 @@
     "id": "ticket-20240330-godzilla",
     "title": "哥斯拉大战金刚2：帝国崛起",
     "originalTitle": "Godzilla x Kong: The New Empire",
+    "cover": "./cover/poster-placeholder.svg",
     "venue": "卢米埃影城（印象城店）",
     "date": "2024-03-30",
     "weather": {
@@ -61,6 +64,7 @@
     "id": "ticket-20240217-pegasus",
     "title": "飞驰人生2",
     "originalTitle": "Pegasus 2",
+    "cover": "./cover/poster-placeholder.svg",
     "venue": "中影国际影城",
     "date": "2024-02-17",
     "weather": {
@@ -81,6 +85,7 @@
     "id": "ticket-20231224-aquaman",
     "title": "海王2：失落的王国",
     "originalTitle": "Aquaman and the Lost Kingdom",
+    "cover": "./cover/poster-placeholder.svg",
     "venue": "中影国际影城",
     "date": "2023-12-24",
     "weather": {

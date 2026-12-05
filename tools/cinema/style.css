@@ -289,21 +289,14 @@ a:focus-visible {
 }
 
 .ticket-poster {
-  display: flex;
+  display: block;
   width: 49px;
   height: 49px;
   min-width: 49px;
   flex: 0 0 49px;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
   align-self: center;
-  gap: 5px;
-  padding: 5px;
   overflow: hidden;
-  background: radial-gradient(ellipse at 50% 42%, #8c7560 0, #695746 35%, #383d35 100%);
-  color: #f4e8d2;
-  text-align: center;
+  object-fit: cover;
 }
 .ticket-content {
   display: flex;
@@ -320,23 +313,6 @@ a:focus-visible {
   width: 80px;
   height: auto;
   background-color: #e6ded1;
-}
-
-.poster-ornament {
-  color: #e4ba78;
-  font-size: 12px;
-  line-height: 1;
-}
-
-.ticket-poster strong {
-  display: -webkit-box;
-  overflow: hidden;
-  font-family: var(--serif);
-  font-size: 12px;
-  line-height: 1.2;
-  overflow-wrap: anywhere;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
 }
 
 .ticket-tail {

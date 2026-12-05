@@ -14,12 +14,9 @@ function sortedMovies(items = movies) {
   return [...items].sort((a, b) => b.date.localeCompare(a.date));
 }
 
-function posterPlaceholderMarkup(movie) {
-  return `
-    <div class="ticket-poster" role="img" aria-label="${escapeHtml(movie.title)}海报占位图">
-      <span class="poster-ornament" aria-hidden="true">✳</span>
-      <strong>${escapeHtml(movie.title)}</strong>
-    </div>`;
+function posterMarkup(movie) {
+  const cover = movie.cover || "./cover/poster-placeholder.svg";
+  return `<img class="ticket-poster" src="${escapeHtml(cover)}" alt="${escapeHtml(movie.title)}海报占位图" loading="lazy">`;
 }
 
 function weatherDescription(code) {
@@ -133,7 +130,7 @@ function ticketMarkup(movie) {
             </div>
           </div>
           <div class="ticket-right">
-            ${posterPlaceholderMarkup(movie)}
+            ${posterMarkup(movie)}
           </div>
         </div>
       </div>
