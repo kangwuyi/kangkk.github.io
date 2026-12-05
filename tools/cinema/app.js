@@ -8,10 +8,6 @@ function escapeHtml(value = "") {
   })[character]);
 }
 
-function sortedMovies(items = movies) {
-  return [...items].sort((a, b) => b.date.localeCompare(a.date));
-}
-
 function posterMarkup(movie) {
   const cover = movie.cover || "./cover/poster-placeholder.svg";
   return `<img class="ticket-poster" src="${escapeHtml(cover)}" alt="${escapeHtml(movie.title)}海报占位图" loading="lazy">`;
@@ -71,9 +67,8 @@ function ticketMarkup(movie) {
 }
 
 function render() {
-  const visible = sortedMovies();
-  movieList.innerHTML = visible.map(ticketMarkup).join("");
-  document.querySelector("#empty-state").hidden = visible.length > 0;
+  movieList.innerHTML = movies.map(ticketMarkup).join("");
+  document.querySelector("#empty-state").hidden = movies.length > 0;
 }
 
 async function start() {
