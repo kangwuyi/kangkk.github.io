@@ -248,7 +248,6 @@ a:focus-visible {
   flex: none;
   gap: 5px;
   min-width: 0;
-  margin-top: 5px;
 }
 
 .ticket-meta {
@@ -305,6 +304,22 @@ a:focus-visible {
   background: radial-gradient(ellipse at 50% 42%, #8c7560 0, #695746 35%, #383d35 100%);
   color: #f4e8d2;
   text-align: center;
+}
+.ticket-content {
+  display: flex;
+  gap: 5px;
+}
+.ticket-left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+}
+.ticket-right {
+  width: 80px;
+  height: auto;
+  background-color: #e6ded1;
 }
 
 .poster-ornament {

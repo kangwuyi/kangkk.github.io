@@ -119,14 +119,22 @@ function ticketMarkup(movie) {
         <div class="ticket-theater">
           <span class="ticket-hall">观影厅： ${escapeHtml(movie.hall || "暂未记录")}</span>
         </div>
-        <p class="ticket-watch">观影时间： <time datetime="${escapeHtml(movie.date)}">${escapeHtml(movie.date)}</time></p>
-        <p class="ticket-seat-line">座位号： ${escapeHtml(movie.seats || "暂未记录")}</p>
-        <div class="ticket-bottom">
-          <div class="ticket-meta">
-            <div class="ticket-release">上映时间： ${escapeHtml(movie.releaseDate || "暂未记录")}</div>
-            <div class="ticket-weather" data-weather-for="${escapeHtml(movie.id)}" title="${escapeHtml(weather.title || weather.text)}"><span>${escapeHtml(weather.text)}</span></div>
+        <div class="ticket-content">
+          <div class="ticket-left">
+            <div class="ticket-top">
+              <p class="ticket-watch">观影时间： <time datetime="${escapeHtml(movie.date)}">${escapeHtml(movie.date)}</time></p>
+              <p class="ticket-seat-line">座位号： ${escapeHtml(movie.seats || "暂未记录")}</p>
+            </div>
+            <div class="ticket-bottom">
+              <div class="ticket-meta">
+                <div class="ticket-release">上映时间： ${escapeHtml(movie.releaseDate || "暂未记录")}</div>
+                <div class="ticket-weather" data-weather-for="${escapeHtml(movie.id)}" title="${escapeHtml(weather.title || weather.text)}"><span>${escapeHtml(weather.text)}</span></div>
+              </div>
+            </div>
           </div>
-          ${posterPlaceholderMarkup(movie)}
+          <div class="ticket-right">
+            ${posterPlaceholderMarkup(movie)}
+          </div>
         </div>
       </div>
       <div class="ticket-tail">${escapeHtml(movie.venue)}</div>
