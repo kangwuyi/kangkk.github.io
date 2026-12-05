@@ -13,6 +13,15 @@ function posterMarkup(movie) {
   return `<img class="ticket-poster" src="${escapeHtml(cover)}" alt="${escapeHtml(movie.title)}海报占位图" loading="lazy">`;
 }
 
+function imdbBackgroundColor(imdbId) {
+  let hash = 2166136261;
+  for (const character of String(imdbId)) {
+    hash = Math.imul(hash ^ character.charCodeAt(0), 16777619);
+  }
+  const hue = (hash >>> 0) % 360;
+  return `hsla(${hue}, 65%, 42%, 0.1)`;
+}
+
 function weatherText(weather) {
   if (!weather || typeof weather !== "object") return "天气未记录";
   const temperatures = [weather.highC, weather.lowC]
@@ -30,6 +39,7 @@ function ticketMarkup(movie) {
   const weather = weatherText(movie.weather);
   const watchTime = movie.watchTime || "时间待补充";
   const watchDateTime = movie.watchTime ? `${movie.date}T${movie.watchTime}` : movie.date;
+  const imdbBackground = movie.imdbId ? ` style="background-color: ${imdbBackgroundColor(movie.imdbId)}"` : "";
   return `
     <article class="ticket">
       <div class="ticket-face">
@@ -38,7 +48,7 @@ function ticketMarkup(movie) {
             <h3 class="ticket-title" title="${escapeHtml(movie.title)}">${escapeHtml(movie.title)}</h3>
             <div class="ticket-original" title="${escapeHtml(movie.originalTitle || "")}">${escapeHtml(movie.originalTitle || "—")}</div>
           </div>
-          <a class="ticket-imdb" href="${escapeHtml(movie.doubanUrl)}" target="_blank" rel="noopener noreferrer" title="在豆瓣查看电影信息">${escapeHtml(String(movie.imdbId || "未收录").toUpperCase())}</a>
+          <a class="ticket-imdb"${imdbBackground} href="${escapeHtml(movie.doubanUrl)}" target="_blank" rel="noopener noreferrer" title="在豆瓣查看电影信息">${escapeHtml(String(movie.imdbId || "未收录").toUpperCase())}</a>
         </div>
         <div class="ticket-theater">
           <span class="ticket-hall">观影厅： ${escapeHtml(movie.hall || "暂未记录")}</span>
