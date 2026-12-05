@@ -10,12 +10,6 @@ function escapeHtml(value = "") {
   })[character]);
 }
 
-function formatDate(value) {
-  if (!value) return "—";
-  const date = new Date(`${value}T00:00:00`);
-  return new Intl.DateTimeFormat("zh-CN", { year: "numeric", month: "2-digit", day: "2-digit" }).format(date);
-}
-
 function sortedMovies(items = movies) {
   return [...items].sort((a, b) => b.date.localeCompare(a.date));
 }
@@ -108,17 +102,6 @@ function updateWeatherDisplay(movieId) {
   }
 }
 
-function updateSummary() {
-  document.querySelector("#total-count").textContent = movies.length;
-  const venueCounts = new Map();
-  for (const movie of movies) venueCounts.set(movie.venue, (venueCounts.get(movie.venue) || 0) + 1);
-  const favorite = [...venueCounts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0];
-  document.querySelector("#favorite-venue").textContent = favorite?.[0] || "还没有记录";
-  const latest = sortedMovies()[0];
-  document.querySelector("#last-watched").textContent = latest ? formatDate(latest.date) : "—";
-  document.querySelector("#last-movie").textContent = latest?.title || "等下一场好电影";
-}
-
 function ticketMarkup(movie) {
   const weather = weatherResults.get(movie.id) || {
     text: movie.weather?.city ? `${movie.weather.city} · 正在查询…` : "缺少城市信息",
@@ -151,7 +134,6 @@ function ticketMarkup(movie) {
 }
 
 function render() {
-  updateSummary();
   const visible = sortedMovies();
   movieList.innerHTML = visible.map(ticketMarkup).join("");
   document.querySelector("#empty-state").hidden = visible.length > 0;
