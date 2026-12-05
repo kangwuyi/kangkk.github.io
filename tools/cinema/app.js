@@ -112,7 +112,7 @@ function ticketMarkup(movie) {
             <h3 class="ticket-title" title="${escapeHtml(movie.title)}">${escapeHtml(movie.title)}</h3>
             <div class="ticket-original" title="${escapeHtml(movie.originalTitle || "")}">${escapeHtml(movie.originalTitle || "—")}</div>
           </div>
-          <span class="ticket-imdb" title="IMDB 编号">${escapeHtml(String(movie.imdbId || "未收录").toUpperCase())}</span>
+          <a class="ticket-imdb" href="${escapeHtml(movie.doubanUrl)}" target="_blank" rel="noopener noreferrer" title="在豆瓣查看电影信息">${escapeHtml(String(movie.imdbId || "未收录").toUpperCase())}</a>
         </div>
         <div class="ticket-theater">
           <span class="ticket-hall">观影厅： ${escapeHtml(movie.hall || "暂未记录")}</span>

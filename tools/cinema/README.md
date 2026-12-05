@@ -8,7 +8,7 @@
 
 ## 记录字段
 
-`data/movies.json` 是 JSON 数组，每条记录包括电影名称、英文片名、IMDb 编号 `imdbId`、海报路径 `cover`、影院、观影日期、上映日期、影厅、座位、类型、喜欢程度和观影笔记。海报路径相对于网站目录；当前记录暂时使用 `./cover/poster-placeholder.svg` 占位。天气查询使用 Open-Meteo 公共地理编码和历史天气 API，不需要 API 密钥。页面按 `date` 查询观影当天的天气；由于现有观影日期已过去，显示的是历史天气实况，不是预报。请在每条记录的 `weather.city` 中设置正确城市：
+`data/movies.json` 是 JSON 数组，每条记录包括电影名称、英文片名、IMDb 编号 `imdbId`、豆瓣链接 `doubanUrl`、海报路径 `cover`、影院、观影日期、上映日期、影厅、座位、类型、喜欢程度和观影笔记。点击票根右上角的 IMDb 编号会在新标签页打开对应的豆瓣页面。海报路径相对于网站目录；当前记录暂时使用 `./cover/poster-placeholder.svg` 占位。天气查询使用 Open-Meteo 公共地理编码和历史天气 API，不需要 API 密钥。页面按 `date` 查询观影当天的天气；由于现有观影日期已过去，显示的是历史天气实况，不是预报。请在每条记录的 `weather.city` 中设置正确城市：
 
 ```json
 "weather": {
