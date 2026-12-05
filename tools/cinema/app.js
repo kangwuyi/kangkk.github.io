@@ -25,10 +25,8 @@ function sortedMovies(items = movies) {
 function posterPlaceholderMarkup(movie) {
   return `
     <div class="ticket-poster" role="img" aria-label="${escapeHtml(movie.title)}海报占位图">
-      <span class="poster-label">CINEMA · MEMORY</span>
       <span class="poster-ornament" aria-hidden="true">✳</span>
       <strong>${escapeHtml(movie.title)}</strong>
-      <span class="poster-caption">A FILM TO REMEMBER</span>
     </div>`;
 }
 
@@ -106,7 +104,7 @@ function updateWeatherDisplay(movieId) {
   if (!result) return;
   for (const element of movieList.querySelectorAll("[data-weather-for]")) {
     if (element.dataset.weatherFor === movieId) {
-      element.textContent = result.text;
+      element.querySelector("span").textContent = result.text;
       element.title = result.title || result.text;
     }
   }
@@ -155,7 +153,7 @@ function ticketMarkup(movie) {
         <div class="ticket-bottom">
           <div class="ticket-meta">
             <div class="ticket-release">上映时间： ${escapeHtml(movie.releaseDate || "暂未记录")}</div>
-            <div class="ticket-weather" data-weather-for="${escapeHtml(movie.id)}" title="${escapeHtml(weather.title || weather.text)}">${escapeHtml(weather.text)}</div>
+            <div class="ticket-weather" data-weather-for="${escapeHtml(movie.id)}" title="${escapeHtml(weather.title || weather.text)}"><span>${escapeHtml(weather.text)}</span></div>
           </div>
           ${posterPlaceholderMarkup(movie)}
         </div>
