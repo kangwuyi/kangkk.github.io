@@ -1,8 +1,6 @@
 const movieList = document.querySelector("#ticket-list");
-const yearFilters = document.querySelector("#year-filters");
 
 let movies = [];
-let selectedYear = "全部";
 const weatherResults = new Map();
 const coordinatesByCity = new Map();
 
@@ -121,16 +119,6 @@ function updateSummary() {
   document.querySelector("#last-movie").textContent = latest?.title || "等下一场好电影";
 }
 
-function updateYearFilters() {
-  const years = [...new Set(movies.map((movie) => movie.date.slice(0, 4)))].sort((a, b) => b.localeCompare(a));
-  if (selectedYear !== "全部" && !years.includes(selectedYear)) selectedYear = "全部";
-  const options = ["全部", ...years];
-  yearFilters.innerHTML = options.map((year) => `
-    <button type="button" class="year-filter${selectedYear === year ? " active" : ""}" data-year="${escapeHtml(year)}" aria-pressed="${selectedYear === year}">
-      ${escapeHtml(year)}
-    </button>`).join("");
-}
-
 function ticketMarkup(movie) {
   const weather = weatherResults.get(movie.id) || {
     text: movie.weather?.city ? `${movie.weather.city} · 正在查询…` : "缺少城市信息",
@@ -163,22 +151,11 @@ function ticketMarkup(movie) {
 }
 
 function render() {
-  updateYearFilters();
   updateSummary();
-  const visible = sortedMovies().filter((movie) => {
-    return selectedYear === "全部" || movie.date.startsWith(selectedYear);
-  });
+  const visible = sortedMovies();
   movieList.innerHTML = visible.map(ticketMarkup).join("");
-  document.querySelector("#visible-count").textContent = `(${visible.length})`;
   document.querySelector("#empty-state").hidden = visible.length > 0;
 }
-
-yearFilters.addEventListener("click", (event) => {
-  const button = event.target.closest("[data-year]");
-  if (!button) return;
-  selectedYear = button.dataset.year;
-  render();
-});
 
 async function start() {
   try {
