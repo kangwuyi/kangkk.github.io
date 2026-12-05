@@ -171,6 +171,7 @@ a:focus-visible {
 }
 
 .ticket-face {
+  position: relative;
   display: flex;
   min-width: 0;
   flex: 1;
