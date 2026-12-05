@@ -1,0 +1,35 @@
+{
+  "tripTitle": "我的机票票根",
+  "tripSubtitle": "收藏每一次出发，让每段旅程都清晰可见。",
+  "tickets": [
+    {
+      "airlineCode": "CA",
+      "airlineName": "中国国际航空",
+      "airlineSubtitle": "AIR CHINA · 国际航班",
+      "bookingReference": "K8M2QF",
+      "origin": {
+        "airportCode": "PEK",
+        "city": "北京首都"
+      },
+      "destination": {
+        "airportCode": "HND",
+        "city": "东京羽田"
+      },
+      "flightDuration": "约 3 小时",
+      "flightType": "直飞",
+      "flightNumber": "CA181",
+      "aircraft": "空客 A330",
+      "date": "2026年12月18日 · 周五",
+      "departureTime": "08:25",
+      "arrivalTime": "12:40",
+      "passenger": "LIN / MING",
+      "checkInAdvice": "请提前 2 小时抵达机场办理手续",
+      "status": "行程已确认",
+      "class": "ECONOMY",
+      "gate": "T3 · 16",
+      "seat": "32A",
+      "boardingTime": "07:40",
+      "barcodeNumber": "7810 4261 0832"
+    }
+  ]
+}
