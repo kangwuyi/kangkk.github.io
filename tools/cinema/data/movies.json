@@ -11,10 +11,10 @@
     "watchTime": "15:30",
     "weather": {
       "city": "北京",
-      "condition": "毛毛雨",
-      "highC": 22.6,
-      "lowC": 17.2,
-      "windLevel": null
+      "condition": "多云|阴",
+      "highC": 3,
+      "lowC": -6,
+      "windLevel": "西北微风"
     },
     "releaseDate": "2023-12-15",
     "duration": 114,
@@ -32,11 +32,11 @@
     "date": "2023-12-26",
     "watchTime": "15:25",
     "weather": {
-      "city": "上海",
-      "condition": "毛毛雨",
-      "highC": 22.6,
-      "lowC": 13.9,
-      "windLevel": null
+      "city": "北京",
+      "condition": "多云|晴",
+      "highC": 3,
+      "lowC": -7,
+      "windLevel": "东北风"
     },
     "releaseDate": "2023-12-15",
     "duration": 132,
@@ -54,38 +54,16 @@
     "date": "2023-09-05",
     "watchTime": "19:20",
     "weather": {
-      "city": "成都",
-      "condition": "雨",
-      "highC": 25.5,
-      "lowC": 16.3,
-      "windLevel": null
+      "city": "北京",
+      "condition": "阴|多云",
+      "highC": 32,
+      "lowC": 22,
+      "windLevel": "东南风"
     },
     "releaseDate": "2023-08-30",
     "duration": 180,
     "hall": "7号彩虹激光大厅",
     "seats": "10排6座"
-  },
-  {
-    "title": "变形金刚：超能勇士崛起",
-    "originalTitle": "Transformers: Rise of the Beasts",
-    "imdbId": "tt5090568",
-    "doubanUrl": "https://movie.douban.com/subject/26634250/",
-    "cover": "./cover/tt5090568.webp",
-    "venue": "米瑞酷影城",
-    "branch": "酒仙桥店",
-    "date": "2023-06-16",
-    "watchTime": "21:20",
-    "weather": {
-      "city": "广州",
-      "condition": "毛毛雨",
-      "highC": 23.2,
-      "lowC": 15.4,
-      "windLevel": null
-    },
-    "releaseDate": "2023-06-09",
-    "duration": 128,
-    "hall": "4号天空之城激光厅",
-    "seats": "5排6座"
   },
   {
     "title": "我爱你",
@@ -99,15 +77,37 @@
     "watchTime": "19:40",
     "weather": {
       "city": "北京",
-      "condition": "阴",
-      "highC": -1.6,
-      "lowC": -10.8,
-      "windLevel": null
+      "condition": "多云|晴",
+      "highC": 37,
+      "lowC": 22,
+      "windLevel": "东南风"
     },
     "releaseDate": "2023-06-09",
     "duration": 116,
     "hall": "5号沙发躺椅厅",
     "seats": "3排4座"
+  },
+  {
+    "title": "变形金刚：超能勇士崛起",
+    "originalTitle": "Transformers: Rise of the Beasts",
+    "imdbId": "tt5090568",
+    "doubanUrl": "https://movie.douban.com/subject/26634250/",
+    "cover": "./cover/tt5090568.webp",
+    "venue": "米瑞酷影城",
+    "branch": "酒仙桥店",
+    "date": "2023-06-16",
+    "watchTime": "21:20",
+    "weather": {
+      "city": "北京",
+      "condition": "晴",
+      "highC": 39,
+      "lowC": 24,
+      "windLevel": "西南风"
+    },
+    "releaseDate": "2023-06-09",
+    "duration": 128,
+    "hall": "4号天空之城激光厅",
+    "seats": "5排6座"
   },
   {
     "title": "余生那些年",
@@ -121,10 +121,10 @@
     "watchTime": "10:05",
     "weather": {
       "city": "北京",
-      "condition": "阴",
-      "highC": -1.6,
-      "lowC": -10.8,
-      "windLevel": null
+      "condition": "多云|晴",
+      "highC": 30,
+      "lowC": 17,
+      "windLevel": "北风"
     },
     "releaseDate": "2023-05-20",
     "duration": 124,
@@ -143,10 +143,10 @@
     "watchTime": "13:05",
     "weather": {
       "city": "北京",
-      "condition": "阴",
-      "highC": -1.6,
-      "lowC": -10.8,
-      "windLevel": null
+      "condition": "多云|晴",
+      "highC": 33,
+      "lowC": 20,
+      "windLevel": "北风"
     },
     "releaseDate": "2023-04-20",
     "duration": 124,
@@ -165,10 +165,10 @@
     "watchTime": "21:50",
     "weather": {
       "city": "北京",
-      "condition": "阴",
-      "highC": -1.6,
-      "lowC": -10.8,
-      "windLevel": null
+      "condition": "多云",
+      "highC": 33,
+      "lowC": 19,
+      "windLevel": "南风"
     },
     "releaseDate": "1992-05-01",
     "duration": 125,
@@ -187,10 +187,10 @@
     "watchTime": "22:20",
     "weather": {
       "city": "北京",
-      "condition": "阴",
-      "highC": -1.6,
-      "lowC": -10.8,
-      "windLevel": null
+      "condition": "多云|阴",
+      "highC": 13,
+      "lowC": 3,
+      "windLevel": "东南风"
     },
     "releaseDate": "2023-03-24",
     "duration": 122,
@@ -209,37 +209,15 @@
     "watchTime": "17:10",
     "weather": {
       "city": "北京",
-      "condition": "阴",
-      "highC": -1.6,
-      "lowC": -10.8,
-      "windLevel": null
+      "condition": "阴|雷阵雨",
+      "highC": 30,
+      "lowC": 22,
+      "windLevel": "东南风"
     },
     "releaseDate": "2020-08-25",
     "duration": 135,
     "hall": "3号炫亮激光厅",
     "seats": "5排10座"
-  },
-  {
-    "title": "密室逃生",
-    "originalTitle": "Escape Room",
-    "imdbId": "tt5886046",
-    "doubanUrl": "https://movie.douban.com/subject/27109679/",
-    "cover": "./cover/tt5886046.webp",
-    "venue": "龙升国际影城",
-    "branch": "",
-    "date": "2019-01-26",
-    "watchTime": "11:30",
-    "weather": {
-      "city": "北京",
-      "condition": "阴",
-      "highC": -1.6,
-      "lowC": -10.8,
-      "windLevel": null
-    },
-    "releaseDate": "2019-01-18",
-    "duration": 99,
-    "hall": "1号听",
-    "seats": "3排5座、3排6座"
   },
   {
     "title": "寻龙诀",
@@ -253,10 +231,10 @@
     "watchTime": "19:10",
     "weather": {
       "city": "北京",
-      "condition": "阴",
-      "highC": -1.6,
-      "lowC": -10.8,
-      "windLevel": null
+      "condition": "霾|雾",
+      "highC": 4,
+      "lowC": -5,
+      "windLevel": "无风向微风"
     },
     "releaseDate": "2015-12-18",
     "duration": 125,
@@ -274,11 +252,11 @@
     "date": "2015-08-01",
     "watchTime": "12:20",
     "weather": {
-      "city": "北京",
-      "condition": "阴",
-      "highC": -1.6,
-      "lowC": -10.8,
-      "windLevel": null
+      "city": "哈尔滨",
+      "condition": "晴",
+      "highC": 31,
+      "lowC": 21,
+      "windLevel": "西南微风"
     },
     "releaseDate": "2015-07-10",
     "duration": 89,
