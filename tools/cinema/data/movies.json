@@ -1,6 +1,5 @@
 [
   {
-    "id": "ticket-20240606-negotiator",
     "title": "谈判专家",
     "originalTitle": "Crisis Negotiators",
     "imdbId": "tt32338725",
@@ -16,16 +15,9 @@
     },
     "releaseDate": "2024-06-08",
     "hall": "5号 T-MAX 巨幕厅",
-    "seats": "9排16座、9排17座",
-    "genres": [
-      "剧情",
-      "犯罪"
-    ],
-    "rating": 4,
-    "note": ""
+    "seats": "9排16座、9排17座"
   },
   {
-    "id": "ticket-20240425-twilight",
     "title": "九龙城寨之围城",
     "originalTitle": "Twilight of the Warriors: Walled In",
     "imdbId": "tt20316748",
@@ -41,16 +33,9 @@
     },
     "releaseDate": "2024-05-01",
     "hall": "2号激光大厅",
-    "seats": "8排8座、8排9座",
-    "genres": [
-      "动作",
-      "犯罪"
-    ],
-    "rating": 5,
-    "note": "在城寨里迷路，也在光影里记住了这座城。"
+    "seats": "8排8座、8排9座"
   },
   {
-    "id": "ticket-20240330-godzilla",
     "title": "哥斯拉大战金刚2：帝国崛起",
     "originalTitle": "Godzilla x Kong: The New Empire",
     "imdbId": "tt14539740",
@@ -66,17 +51,9 @@
     },
     "releaseDate": "2024-03-29",
     "hall": "LD 激光杜比全景声厅",
-    "seats": "11排17座、11排16座",
-    "genres": [
-      "动作",
-      "科幻",
-      "冒险"
-    ],
-    "rating": 4,
-    "note": ""
+    "seats": "11排17座、11排16座"
   },
   {
-    "id": "ticket-20240217-pegasus",
     "title": "飞驰人生2",
     "originalTitle": "Pegasus 2",
     "imdbId": "tt30829309",
@@ -92,17 +69,9 @@
     },
     "releaseDate": "2024-02-10",
     "hall": "2号厅",
-    "seats": "7排5座、7排6座",
-    "genres": [
-      "剧情",
-      "喜剧",
-      "运动"
-    ],
-    "rating": 5,
-    "note": "新年第一场电影，和熟悉的人一起笑得很大声。"
+    "seats": "7排5座、7排6座"
   },
   {
-    "id": "ticket-20231224-aquaman",
     "title": "海王2：失落的王国",
     "originalTitle": "Aquaman and the Lost Kingdom",
     "imdbId": "tt9663764",
@@ -118,14 +87,6 @@
     },
     "releaseDate": "2023-12-20",
     "hall": "8号激光厅",
-    "seats": "7排9座、7排10座",
-    "genres": [
-      "动作",
-      "科幻",
-      "奇幻",
-      "冒险"
-    ],
-    "rating": 3,
-    "note": ""
+    "seats": "7排9座、7排10座"
   }
 ]
