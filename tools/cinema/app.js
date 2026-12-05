@@ -1,14 +1,9 @@
 const movieList = document.querySelector("#ticket-list");
 const yearFilters = document.querySelector("#year-filters");
 const searchInput = document.querySelector("#search-input");
-const movieDialog = document.querySelector("#movie-dialog");
-const movieForm = document.querySelector("#movie-form");
-const formError = document.querySelector("#form-error");
-const toast = document.querySelector("#toast");
 
 let movies = [];
 let selectedYear = "全部";
-let toastTimer;
 
 function escapeHtml(value = "") {
   return String(value).replace(/[&<>"']/g, (character) => ({
@@ -104,9 +99,6 @@ function ticketMarkup(movie) {
         </div>
       </div>
       <div class="ticket-tail">本电影票仅供个人电子收藏，无实际有效凭证</div>
-      <div class="ticket-actions">
-        <button class="icon-button edit-movie" type="button" data-id="${escapeHtml(movie.id)}" aria-label="编辑${escapeHtml(movie.title)}">✎</button>
-      </div>
     </article>`;
 }
 
@@ -124,51 +116,6 @@ function render() {
   document.querySelector("#empty-state").hidden = visible.length > 0;
 }
 
-async function api(path, options = {}) {
-  const response = await fetch(path, {
-    ...options,
-    headers: { "Content-Type": "application/json", ...options.headers },
-  });
-  const result = await response.json();
-  if (!response.ok) throw new Error(result.error || "保存失败，请稍后重试");
-  return result;
-}
-
-function showToast(message) {
-  toast.textContent = message;
-  toast.classList.add("visible");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove("visible"), 2600);
-}
-
-function setRating(value) {
-  document.querySelector("#rating-value").value = value;
-  document.querySelectorAll(".rating-picker button").forEach((button) => {
-    button.classList.toggle("selected", Number(button.dataset.rating) <= value);
-  });
-}
-
-function openForm(movie) {
-  movieForm.reset();
-  formError.textContent = "";
-  document.querySelector("#movie-id").value = movie?.id || "";
-  document.querySelector("#dialog-title").textContent = movie ? "编辑这张票根" : "记一场电影";
-  document.querySelector("#delete-movie").hidden = !movie;
-  for (const field of ["title", "originalTitle", "venue", "date", "releaseDate", "hall", "seats", "note"]) {
-    movieForm.elements[field].value = movie?.[field] || "";
-  }
-  movieForm.elements.genres.value = (movie?.genres || []).join("、");
-  setRating(Number(movie?.rating) || 0);
-  movieDialog.showModal();
-  movieForm.elements.title.focus();
-}
-
-document.querySelector("#add-movie").addEventListener("click", () => openForm());
-document.querySelector("#empty-add").addEventListener("click", () => openForm());
-document.querySelector(".close-dialog").addEventListener("click", () => movieDialog.close());
-movieDialog.addEventListener("click", (event) => {
-  if (event.target === movieDialog) movieDialog.close();
-});
 searchInput.addEventListener("input", render);
 
 yearFilters.addEventListener("click", (event) => {
@@ -178,62 +125,17 @@ yearFilters.addEventListener("click", (event) => {
   render();
 });
 
-document.querySelector("#rating-picker").addEventListener("click", (event) => {
-  const button = event.target.closest("[data-rating]");
-  if (button) setRating(Number(button.dataset.rating));
-});
-
-movieList.addEventListener("click", (event) => {
-  const button = event.target.closest(".edit-movie");
-  if (!button) return;
-  const movie = movies.find((item) => item.id === button.dataset.id);
-  if (movie) openForm(movie);
-});
-
-movieForm.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  formError.textContent = "";
-  const formData = new FormData(movieForm);
-  const payload = Object.fromEntries(formData.entries());
-  payload.genres = payload.genres.split(/[、,，/]/).map((genre) => genre.trim()).filter(Boolean);
-  payload.rating = Number(payload.rating);
-  const id = document.querySelector("#movie-id").value;
-  try {
-    await api(id ? `/api/movies/${encodeURIComponent(id)}` : "/api/movies", {
-      method: id ? "PUT" : "POST",
-      body: JSON.stringify(payload),
-    });
-    movies = await api("/api/movies");
-    render();
-    movieDialog.close();
-    showToast(id ? "票根已更新，记忆好好收下了。" : "票根已收藏，记忆好好收下了。");
-  } catch (error) {
-    formError.textContent = error.message;
-  }
-});
-
-document.querySelector("#delete-movie").addEventListener("click", async () => {
-  const id = document.querySelector("#movie-id").value;
-  const movie = movies.find((item) => item.id === id);
-  if (!movie || !window.confirm(`确定删除《${movie.title}》这张票根吗？`)) return;
-  formError.textContent = "";
-  try {
-    await api(`/api/movies/${encodeURIComponent(id)}`, { method: "DELETE" });
-    movies = await api("/api/movies");
-    render();
-    movieDialog.close();
-    showToast("票根已删除。");
-  } catch (error) {
-    formError.textContent = error.message;
-  }
-});
-
 async function start() {
   try {
-    movies = await api("/api/movies");
+    const response = await fetch("./data/movies.json", { cache: "no-store" });
+    if (!response.ok) throw new Error(`读取观影数据失败（HTTP ${response.status}）`);
+    const data = await response.json();
+    if (!Array.isArray(data)) throw new Error("观影数据格式无效：预期为 JSON 数组");
+    movies = data;
     render();
   } catch (error) {
-    movieList.innerHTML = `<p class="load-error">${escapeHtml(error.message)}。请使用 npm start 启动本地服务。</p>`;
+    movieList.innerHTML = `<p class="load-error">${escapeHtml(error.message)}。请检查 data/movies.json 并通过静态网站服务器访问页面。</p>`;
+    document.querySelector("#empty-state").hidden = true;
   }
 }
 
