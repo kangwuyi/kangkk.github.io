@@ -222,6 +222,16 @@ a:focus-visible {
   outline-offset: 2px;
 }
 
+.ticket-order-qr {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 0;
+  display: block;
+  width: 60px;
+  height: 60px;
+}
+
 .ticket-title {
   overflow: hidden;
   margin: 0;

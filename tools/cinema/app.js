@@ -13,6 +13,14 @@ function posterMarkup(movie) {
   return `<img class="ticket-poster" src="${escapeHtml(cover)}" alt="${escapeHtml(movie.title)}海报占位图" loading="lazy">`;
 }
 
+function orderQrMarkup(movie) {
+  if (!movie.orderQrCode) return "";
+  const alt = movie.orderNumber
+    ? `订单号码 ${movie.orderNumber} 的二维码`
+    : "订单二维码";
+  return `<img class="ticket-order-qr" src="${escapeHtml(movie.orderQrCode)}" alt="${escapeHtml(alt)}" loading="lazy">`;
+}
+
 function imdbBackgroundColor(imdbId) {
   let hash = 2166136261;
   for (const character of String(imdbId)) {
@@ -49,6 +57,7 @@ function ticketMarkup(movie) {
             <div class="ticket-original" title="${escapeHtml(movie.originalTitle || "")}">${escapeHtml(movie.originalTitle || "—")}</div>
           </div>
           <a class="ticket-imdb"${imdbBackground} href="${escapeHtml(movie.doubanUrl)}" target="_blank" rel="noopener noreferrer" title="在豆瓣查看电影信息">${escapeHtml(String(movie.imdbId || "未收录").toUpperCase())}</a>
+          ${orderQrMarkup(movie)}
         </div>
         <div class="ticket-theater">
           <span class="ticket-hall">观影厅： ${escapeHtml(movie.hall || "暂未记录")}</span>
