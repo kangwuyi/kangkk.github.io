@@ -1,0 +1,905 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  color: #39372f;
+  background: #f5f1e8;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --muted: #89877d;
+  --green: #52644d;
+  --orange: #d87950;
+  --line: #e8e2d6;
+  --ticket-paper: #fffdf7;
+  --ticket-ink: #48473f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 86% 9%, #eee5d3 0, transparent 27rem),
+    #f5f1e8;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.page {
+  width: min(100% - 64px, 1080px);
+  margin: 0 auto;
+  padding: 27px 0 22px;
+}
+
+.topbar,
+.brand,
+.ticket-header,
+.operator,
+.route-line,
+.ticket-bottom,
+.footer,
+.section-heading {
+  display: flex;
+  align-items: center;
+}
+
+.topbar,
+.section-heading,
+.footer {
+  justify-content: space-between;
+}
+
+.brand {
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 750;
+  letter-spacing: 0.02em;
+}
+
+.brand-mark,
+.operator-mark {
+  display: grid;
+  place-items: center;
+}
+
+.brand-mark {
+  width: 35px;
+  height: 35px;
+  border: 1px solid #dfe1d5;
+  border-radius: 12px;
+  background: #fffefa;
+  color: var(--green);
+}
+
+.brand-mark svg,
+.operator-mark svg {
+  width: 20px;
+  height: 20px;
+}
+
+.brand-divider {
+  margin: 0 6px;
+  color: #c7c3b9;
+  font-weight: 400;
+}
+
+.brand-en,
+.footer,
+.section-kicker,
+.eyebrow,
+.ticket-number,
+.operator-name,
+.stub-label {
+  font-family: "SFMono-Regular", Consolas, monospace;
+}
+
+.brand-en {
+  color: #777a70;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.edit-link {
+  color: #797b71;
+  font-size: 12px;
+}
+
+.edit-link:hover {
+  color: var(--green);
+}
+
+.edit-link span {
+  margin-left: 4px;
+}
+
+.hero {
+  position: relative;
+  display: flex;
+  min-height: 318px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 36px 0 49px;
+  overflow: hidden;
+  border: 1px solid #e8e1d3;
+  border-radius: 20px;
+  background: #efede2;
+}
+
+.hero-copy {
+  z-index: 1;
+  padding: 38px 0 38px 54px;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 16px;
+  color: #858779;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.eyebrow-line {
+  width: 21px;
+  height: 1px;
+  background: var(--orange);
+}
+
+h1 {
+  margin: 0;
+  color: #333a31;
+  font-size: clamp(32px, 4vw, 45px);
+  font-weight: 650;
+  letter-spacing: -0.06em;
+  line-height: 1.35;
+}
+
+h1 span {
+  color: var(--green);
+}
+
+.hero-description {
+  margin: 12px 0 0;
+  color: #7d7e74;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+
+.journey-count {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 25px;
+}
+
+.count-number {
+  color: var(--green);
+  font-family: Georgia, serif;
+  font-size: 27px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.count-label,
+.count-years {
+  color: #85867c;
+  font-size: 11px;
+}
+
+.count-divider {
+  width: 1px;
+  height: 16px;
+  margin: 0 5px;
+  background: #d7d4ca;
+}
+
+.hero-art {
+  position: absolute;
+  inset: 0 0 0 43%;
+  overflow: hidden;
+}
+
+.hero-sun {
+  position: absolute;
+  top: 38px;
+  right: 113px;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: #e9c68e;
+  box-shadow: 0 0 0 16px #e9c68e28, 0 0 0 33px #e9c68e14;
+}
+
+.hero-cloud {
+  position: absolute;
+  z-index: 1;
+  width: 50px;
+  height: 12px;
+  border-radius: 20px;
+  background: #f8f4e9;
+  opacity: 0.8;
+}
+
+.hero-cloud::before,
+.hero-cloud::after {
+  position: absolute;
+  bottom: 2px;
+  border-radius: 50%;
+  background: inherit;
+  content: "";
+}
+
+.hero-cloud::before {
+  left: 9px;
+  width: 17px;
+  height: 17px;
+}
+
+.hero-cloud::after {
+  right: 8px;
+  width: 13px;
+  height: 13px;
+}
+
+.cloud-one {
+  top: 76px;
+  right: 255px;
+}
+
+.cloud-two {
+  top: 127px;
+  right: 78px;
+  transform: scale(0.7);
+}
+
+.mountain {
+  position: absolute;
+  right: -40px;
+  bottom: 36px;
+  width: 480px;
+  height: 178px;
+  border-radius: 50% 50% 0 0;
+}
+
+.mountain-back {
+  right: 90px;
+  bottom: 63px;
+  width: 330px;
+  height: 144px;
+  background: #d7d5bc;
+  clip-path: polygon(0 100%, 20% 39%, 34% 72%, 56% 0, 100% 100%);
+  border-radius: 0;
+}
+
+.mountain-front {
+  background: #abb393;
+  clip-path: polygon(0 100%, 0 58%, 24% 18%, 47% 60%, 68% 28%, 100% 66%, 100% 100%);
+  border-radius: 0;
+}
+
+.road {
+  position: absolute;
+  z-index: 1;
+  right: -30px;
+  bottom: -96px;
+  width: 260px;
+  height: 192px;
+  border: 48px solid #f5f1e8;
+  border-radius: 50%;
+  transform: rotate(-31deg);
+}
+
+.road::after {
+  position: absolute;
+  inset: -35px;
+  border: 1px solid #d8d1c0;
+  border-radius: 50%;
+  content: "";
+}
+
+.road-dash {
+  position: absolute;
+  top: 38px;
+  left: -1px;
+  width: 19px;
+  height: 2px;
+  background: #d6a77a;
+  transform: rotate(30deg);
+}
+
+.hero-bus {
+  position: absolute;
+  z-index: 2;
+  right: 180px;
+  bottom: 87px;
+  width: 58px;
+  color: #596850;
+  transform: rotate(-9deg);
+}
+
+.hero-bus svg {
+  display: block;
+  width: 100%;
+}
+
+.art-caption {
+  position: absolute;
+  right: 27px;
+  bottom: 19px;
+  color: #777b69;
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 8px;
+  letter-spacing: 0.12em;
+}
+
+.hero-index {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  color: #929186;
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+}
+
+.section-heading {
+  margin-bottom: 20px;
+}
+
+.section-kicker {
+  margin: 0 0 6px;
+  color: #929186;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+h2 {
+  margin: 0;
+  color: #34372f;
+  font-size: 24px;
+  font-weight: 650;
+  letter-spacing: -0.04em;
+}
+
+.heading-dot {
+  color: var(--orange);
+}
+
+.list-caption {
+  color: #929186;
+  font-size: 11px;
+}
+
+.list-caption span {
+  margin-left: 4px;
+  color: var(--orange);
+}
+
+.ticket-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 15px;
+}
+
+.ticket {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 156px;
+  overflow: hidden;
+  border: 1px solid #e6e1d7;
+  border-radius: 14px;
+  background: var(--ticket-paper);
+  box-shadow: 0 9px 24px #5149360a;
+}
+
+.ticket-main {
+  min-width: 0;
+  padding: 16px 21px 14px;
+}
+
+.ticket-header {
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 11px;
+  border-bottom: 1px solid #eee9df;
+}
+
+.operator {
+  gap: 8px;
+  min-width: 0;
+}
+
+.operator-mark {
+  width: 29px;
+  height: 29px;
+  flex: 0 0 auto;
+  border: 1px solid #e6e5d8;
+  border-radius: 9px;
+  background: #f6f5eb;
+  color: var(--green);
+}
+
+.operator-name {
+  overflow: hidden;
+  color: #696a5f;
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ticket-number {
+  color: #aaa69b;
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.route {
+  display: grid;
+  grid-template-columns: minmax(100px, 1fr) minmax(110px, 1.3fr) minmax(100px, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 20px 0 18px;
+}
+
+.station {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.station-arrival {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.station-time {
+  color: #353a32;
+  font-family: Georgia, serif;
+  font-size: 29px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.station-city {
+  margin-top: 6px;
+  color: #555b4e;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.station-name {
+  overflow: hidden;
+  max-width: 100%;
+  margin-top: 4px;
+  color: #929186;
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.route-middle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  color: #99968b;
+}
+
+.duration,
+.bus-number {
+  font-size: 9px;
+}
+
+.route-line {
+  width: 100%;
+  gap: 6px;
+}
+
+.route-line::before,
+.route-line::after {
+  height: 1px;
+  flex: 1;
+  background: #d8d7c9;
+  content: "";
+}
+
+.route-node {
+  width: 6px;
+  height: 6px;
+  flex: 0 0 auto;
+  border: 1px solid #8a957a;
+  border-radius: 50%;
+  background: var(--ticket-paper);
+}
+
+.route-node:last-child {
+  background: #8a957a;
+}
+
+.route-bus {
+  color: var(--orange);
+  font-size: 14px;
+  line-height: 1;
+  transform: rotate(90deg);
+}
+
+.bus-number {
+  color: #76766a;
+  font-family: "SFMono-Regular", Consolas, monospace;
+  letter-spacing: 0.04em;
+}
+
+.ticket-bottom {
+  gap: 20px;
+  padding-top: 12px;
+  border-top: 1px solid #eee9df;
+}
+
+.date-block {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 98px;
+}
+
+.date-day {
+  color: #4a4b41;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.date-weekday {
+  color: #99968b;
+  font-size: 9px;
+}
+
+.bottom-separator {
+  width: 1px;
+  height: 29px;
+  background: #e8e3d8;
+}
+
+.detail-block {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.detail-label {
+  color: #aaa69b;
+  font-size: 9px;
+}
+
+.detail-value {
+  overflow: hidden;
+  color: #595a50;
+  font-size: 10px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ticket-stub {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 13px;
+  border-left: 1px dashed #ded9ce;
+  background: #f8f6ef;
+}
+
+.ticket-stub::before,
+.ticket-stub::after {
+  position: absolute;
+  left: -9px;
+  width: 17px;
+  height: 17px;
+  border: 1px solid #e6e1d7;
+  border-radius: 50%;
+  background: #f5f1e8;
+  content: "";
+}
+
+.ticket-stub::before {
+  top: -9px;
+}
+
+.ticket-stub::after {
+  bottom: -9px;
+}
+
+.stub-label {
+  color: #aaa69b;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.stub-date {
+  color: #4a4d42;
+  font-family: Georgia, serif;
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.stub-rule {
+  width: 65%;
+  height: 1px;
+  margin: 1px 0;
+  background: #e5dfd3;
+}
+
+.stub-bus {
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 750;
+  letter-spacing: 0.05em;
+}
+
+.stub-barcode {
+  width: 100%;
+  height: 29px;
+  margin-top: 3px;
+  background: repeating-linear-gradient(
+    90deg,
+    #4b5143 0 2px,
+    transparent 2px 4px,
+    #4b5143 4px 5px,
+    transparent 5px 8px,
+    #4b5143 8px 11px,
+    transparent 11px 13px,
+    #4b5143 13px 14px,
+    transparent 14px 17px
+  );
+  opacity: 0.72;
+}
+
+.stub-caption {
+  color: #98958a;
+  font-size: 8px;
+  white-space: nowrap;
+}
+
+.load-error,
+.empty-state {
+  margin: 20px 0;
+  color: #8a5141;
+  font-size: 13px;
+  text-align: center;
+}
+
+.empty-state {
+  color: #89877d;
+}
+
+.page-note {
+  margin: 24px 0 28px;
+  color: #89877d;
+  font-size: 11px;
+  text-align: center;
+}
+
+.note-mark {
+  margin-right: 5px;
+  color: var(--orange);
+}
+
+.footer {
+  padding-top: 15px;
+  border-top: 1px solid #e6e1d7;
+  color: #9b988d;
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 8px;
+  letter-spacing: 0.08em;
+}
+
+@media (max-width: 700px) {
+  .page {
+    width: min(100% - 32px, 540px);
+    padding-top: 21px;
+  }
+
+  .hero {
+    min-height: 350px;
+    align-items: flex-start;
+    margin: 26px 0 38px;
+  }
+
+  .hero-copy {
+    padding: 32px 25px;
+  }
+
+  .hero-art {
+    inset: 35% 0 0 13%;
+    opacity: 0.9;
+  }
+
+  .hero-index {
+    top: 14px;
+    right: 15px;
+  }
+
+  .section-heading {
+    margin-bottom: 16px;
+  }
+
+  .ticket {
+    grid-template-columns: minmax(0, 1fr) 105px;
+  }
+
+  .ticket-main {
+    padding: 13px 13px 12px;
+  }
+
+  .route {
+    grid-template-columns: minmax(68px, 1fr) minmax(65px, 1fr) minmax(68px, 1fr);
+    gap: 6px;
+    padding: 17px 0 14px;
+  }
+
+  .station-time {
+    font-size: 24px;
+  }
+
+  .station-city {
+    font-size: 13px;
+  }
+
+  .station-name {
+    font-size: 9px;
+  }
+
+  .ticket-bottom {
+    gap: 10px;
+  }
+
+  .date-block {
+    min-width: 82px;
+  }
+
+  .ticket-stub {
+    padding: 10px;
+  }
+
+  .stub-caption {
+    font-size: 7px;
+  }
+}
+
+@media (max-width: 390px) {
+  .page {
+    width: min(100% - 24px, 540px);
+  }
+
+  .brand {
+    font-size: 13px;
+  }
+
+  .brand-en {
+    font-size: 8px;
+  }
+
+  .edit-link {
+    font-size: 11px;
+  }
+
+  .hero-copy {
+    padding-right: 14px;
+    padding-left: 21px;
+  }
+
+  .hero-description {
+    max-width: 250px;
+    font-size: 12px;
+  }
+
+  .ticket {
+    grid-template-columns: minmax(0, 1fr) 88px;
+  }
+
+  .ticket-main {
+    padding-right: 9px;
+    padding-left: 9px;
+  }
+
+  .route {
+    grid-template-columns: minmax(58px, 1fr) minmax(50px, 0.9fr) minmax(58px, 1fr);
+    gap: 4px;
+  }
+
+  .station-time {
+    font-size: 21px;
+  }
+
+  .station-city {
+    font-size: 12px;
+  }
+
+  .operator-name {
+    font-size: 9px;
+  }
+
+  .ticket-number {
+    font-size: 8px;
+  }
+
+  .ticket-bottom {
+    gap: 7px;
+  }
+
+  .date-block {
+    min-width: 70px;
+  }
+
+  .date-day,
+  .detail-value {
+    font-size: 9px;
+  }
+
+  .ticket-stub {
+    padding-right: 6px;
+    padding-left: 6px;
+  }
+
+  .stub-date {
+    font-size: 18px;
+  }
+
+  .footer {
+    gap: 12px;
+    font-size: 7px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ticket {
+    animation: arrive 420ms ease both;
+  }
+
+  .ticket:nth-child(2) {
+    animation-delay: 50ms;
+  }
+
+  .ticket:nth-child(3) {
+    animation-delay: 100ms;
+  }
+
+  .ticket:nth-child(4) {
+    animation-delay: 150ms;
+  }
+
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}

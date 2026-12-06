@@ -1,0 +1,62 @@
+[
+  {
+    "ticketNumber": "BUS-2025-1024",
+    "date": "2025-10-24",
+    "busNumber": "沪杭快线",
+    "operator": "长途客运 · ROAD TRAVEL",
+    "departureCity": "上海",
+    "departureStation": "上海长途客运南站",
+    "departureTime": "08:10",
+    "arrivalCity": "杭州",
+    "arrivalStation": "杭州客运中心",
+    "arrivalTime": "10:35",
+    "duration": "约 2 小时 25 分",
+    "passenger": "旅程记录",
+    "seat": "08 排 12 号"
+  },
+  {
+    "ticketNumber": "BUS-2025-0618",
+    "date": "2025-06-18",
+    "busNumber": "GJ-3201",
+    "operator": "浙江省际客运 · ROAD TRAVEL",
+    "departureCity": "杭州",
+    "departureStation": "杭州汽车北站",
+    "departureTime": "09:20",
+    "arrivalCity": "黄山",
+    "arrivalStation": "黄山汽车客运总站",
+    "arrivalTime": "13:40",
+    "duration": "约 4 小时 20 分",
+    "passenger": "旅程记录",
+    "seat": "05 排 06 号"
+  },
+  {
+    "ticketNumber": "BUS-2024-1206",
+    "date": "2024-12-06",
+    "busNumber": "渝蓉高速",
+    "operator": "西南客运 · ROAD TRAVEL",
+    "departureCity": "重庆",
+    "departureStation": "重庆汽车站",
+    "departureTime": "07:30",
+    "arrivalCity": "成都",
+    "arrivalStation": "成都东站汽车客运站",
+    "arrivalTime": "11:15",
+    "duration": "约 3 小时 45 分",
+    "passenger": "旅程记录",
+    "seat": "12 排 03 号"
+  },
+  {
+    "ticketNumber": "BUS-2024-0501",
+    "date": "2024-05-01",
+    "busNumber": "宁沪快客",
+    "operator": "江苏公路客运 · ROAD TRAVEL",
+    "departureCity": "南京",
+    "departureStation": "南京汽车客运站",
+    "departureTime": "10:00",
+    "arrivalCity": "上海",
+    "arrivalStation": "上海长途客运总站",
+    "arrivalTime": "13:30",
+    "duration": "约 3 小时 30 分",
+    "passenger": "旅程记录",
+    "seat": "06 排 09 号"
+  }
+]
