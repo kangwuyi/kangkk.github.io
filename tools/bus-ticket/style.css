@@ -1,19 +1,19 @@
 :root {
-  color-scheme: dark;
+  color-scheme: light;
   font-family: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI",
     "PingFang SC", "Microsoft YaHei", sans-serif;
-  color: #e8e9df;
-  background: #111916;
+  color: #39443b;
+  background: #edf0ea;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  --surface: #19221e;
-  --surface-raised: #1d2923;
-  --ink: #e8e9df;
-  --muted: #8d9990;
-  --green: #c7f36a;
-  --orange: #e2a36f;
-  --rule: #303a34;
+  --surface: #f7f8f3;
+  --surface-raised: #e7ece4;
+  --ink: #39443b;
+  --muted: #758174;
+  --green: #526a43;
+  --orange: #b66f4c;
+  --rule: #d7dfd6;
   --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   --display: "SF Pro Display", "Arial", sans-serif;
 }
@@ -31,19 +31,19 @@ body {
   min-height: 100vh;
   margin: 0;
   background:
-    radial-gradient(ellipse at 79% 15%, #243129 0, transparent 31rem),
-    radial-gradient(ellipse at 4% 90%, #19241f 0, transparent 28rem),
-    #111916;
+    radial-gradient(ellipse at 79% 15%, #e1e9dd 0, transparent 31rem),
+    radial-gradient(ellipse at 4% 90%, #e8ede7 0, transparent 28rem),
+    #edf0ea;
 }
 
 body::before {
   position: fixed;
   z-index: -1;
   inset: 0;
-  background-image: radial-gradient(#a8ba9a 0.6px, transparent 0.6px);
+  background-image: radial-gradient(#74856e 0.6px, transparent 0.6px);
   background-size: 7px 7px;
   content: "";
-  opacity: 0.035;
+  opacity: 0.045;
   pointer-events: none;
 }
 
@@ -85,9 +85,9 @@ a {
   width: 39px;
   height: 39px;
   place-items: center;
-  border: 1px solid #495a4a;
+  border: 1px solid #d5ddd2;
   border-radius: 12px;
-  background: #1b2821;
+  background: #f7f9f4;
   color: var(--green);
 }
 
@@ -96,7 +96,7 @@ a {
 }
 
 .brand-name {
-  color: #e8e9df;
+  color: #354137;
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.05em;
@@ -104,7 +104,7 @@ a {
 
 .brand-en {
   margin-left: 9px;
-  color: #879188;
+  color: #758174;
   font-family: var(--mono);
   font-size: 9px;
   font-weight: 400;
@@ -115,7 +115,7 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: #b6bcb2;
+  color: #59665a;
   font-size: 11px;
   transition: color 160ms ease;
 }
@@ -129,7 +129,7 @@ a {
   height: 6px;
   border-radius: 50%;
   background: var(--green);
-  box-shadow: 0 0 12px #c7f36a70;
+  box-shadow: 0 0 0 3px #526a4315;
 }
 
 .hero {
@@ -139,8 +139,8 @@ a {
   grid-template-columns: 1fr 1fr;
   align-items: center;
   margin: 34px 0 82px;
-  border-top: 1px solid #334039;
-  border-bottom: 1px solid #334039;
+  border-top: 1px solid #d4ddd3;
+  border-bottom: 1px solid #d4ddd3;
   overflow: hidden;
 }
 
@@ -152,7 +152,7 @@ a {
 
 .eyebrow,
 .section-kicker {
-  color: #929e92;
+  color: #7d897d;
   font-family: var(--mono);
   font-size: 9px;
   font-weight: 400;
@@ -173,12 +173,12 @@ a {
 .eyebrow-rule {
   width: 25px;
   height: 1px;
-  background: #6a796a;
+  background: #a9b5a7;
 }
 
 h1 {
   margin: 0;
-  color: #f0f0e5;
+  color: #303b32;
   font-family: var(--display);
   font-size: clamp(51px, 6.2vw, 78px);
   font-weight: 600;
@@ -192,7 +192,7 @@ h1 span {
 
 .hero-description {
   margin: 18px 0 0;
-  color: #a4ada2;
+  color: #69776a;
   font-size: 13px;
   letter-spacing: 0.03em;
 }
@@ -221,14 +221,14 @@ h1 span {
 }
 
 .stat-label {
-  color: #8d9990;
+  color: #788477;
   font-size: 10px;
 }
 
 .stat-rule {
   width: 1px;
   height: 20px;
-  background: #465148;
+  background: #cbd4ca;
 }
 
 .road-map {
@@ -238,8 +238,8 @@ h1 span {
   justify-self: end;
   margin-right: -6px;
   background-image:
-    linear-gradient(#9aaa8d0a 1px, transparent 1px),
-    linear-gradient(90deg, #9aaa8d0a 1px, transparent 1px);
+    linear-gradient(#697b6410 1px, transparent 1px),
+    linear-gradient(90deg, #697b6410 1px, transparent 1px);
   background-position: center;
   background-size: 28px 28px;
   mask-image: radial-gradient(ellipse at center, #000 40%, transparent 76%);
@@ -260,7 +260,7 @@ h1 span {
 }
 
 .route-shadow {
-  stroke: #c7f36a12;
+  stroke: #526a4318;
   stroke-width: 16;
 }
 
@@ -271,14 +271,14 @@ h1 span {
 }
 
 .map-stop {
-  fill: #111916;
+  fill: #edf0ea;
   stroke: var(--green);
   stroke-width: 2;
 }
 
 .map-pin {
   fill: var(--orange);
-  stroke: #111916;
+  stroke: #edf0ea;
   stroke-width: 4;
 }
 
@@ -287,14 +287,14 @@ h1 span {
   display: flex;
   flex-direction: column;
   gap: 5px;
-  color: #e0e6d9;
+  color: #49574a;
   font-size: 11px;
   line-height: 1.45;
 }
 
 .map-label span,
 .map-coordinate {
-  color: #829084;
+  color: #798779;
   font-family: var(--mono);
   font-size: 8px;
   letter-spacing: 0.08em;
@@ -325,7 +325,7 @@ h1 span {
   left: 66%;
   width: 57px;
   color: var(--green);
-  filter: drop-shadow(0 0 15px #c7f36a30);
+  filter: drop-shadow(0 2px 6px #526a4325);
   transform: rotate(-12deg);
 }
 
@@ -347,17 +347,17 @@ h1 span {
 
 .section-kicker {
   margin: 0 0 9px;
-  color: #89968b;
+  color: #7d897d;
 }
 
 .section-kicker span {
   margin-left: 8px;
-  color: #57665a;
+  color: #98a495;
 }
 
 h2 {
   margin: 0;
-  color: #eceee4;
+  color: #364137;
   font-family: var(--display);
   font-size: 28px;
   font-weight: 500;
@@ -373,7 +373,7 @@ h2 {
 
 .sort-note {
   margin: 0 0 4px;
-  color: #879289;
+  color: #788477;
   font-family: var(--mono);
   font-size: 9px;
   letter-spacing: 0.05em;
@@ -653,7 +653,7 @@ h2 {
   height: 17px;
   border: 1px solid #c9b894;
   border-radius: 50%;
-  background: #111916;
+  background: #edf0ea;
   content: "";
 }
 
@@ -752,20 +752,22 @@ h2 {
 .load-error,
 .empty-state {
   padding: 18px;
-  border: 1px solid #5b4535;
-  color: #e5b287;
+  border: 1px solid #e5cdbf;
+  background: #faf3ed;
+  color: #94583f;
   font-size: 12px;
   text-align: center;
 }
 
 .empty-state {
   border-color: var(--rule);
-  color: #9da69b;
+  background: #f5f7f2;
+  color: #6f7c70;
 }
 
 .page-note {
   margin: 25px 0 30px;
-  color: #8a968a;
+  color: #718071;
   font-size: 11px;
   text-align: center;
 }
@@ -779,7 +781,7 @@ h2 {
   gap: 15px;
   padding-top: 15px;
   border-top: 1px solid var(--rule);
-  color: #78847a;
+  color: #718071;
   font-family: var(--mono);
   font-size: 8px;
   letter-spacing: 0.06em;
