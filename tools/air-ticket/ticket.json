@@ -32,7 +32,7 @@
       "boardingTime": "--:--",
       "barcodeNumber": "---- ---- ----",
       "style": {
-        "headBackground": ""
+        "headBackground": "#26204a"
       }
     },
     {
@@ -65,7 +65,7 @@
       "boardingTime": "--:--",
       "barcodeNumber": "---- ---- ----",
       "style": {
-        "headBackground": ""
+        "headBackground": "#a6a7a2"
       }
     },
     {
@@ -98,7 +98,7 @@
       "boardingTime": "--:--",
       "barcodeNumber": "---- ---- ----",
       "style": {
-        "headBackground": "red"
+        "headBackground": "#ce0000"
       }
     }
   ]

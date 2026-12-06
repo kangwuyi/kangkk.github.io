@@ -655,8 +655,8 @@
       const renderTicket = (ticketData) => {
         const ticket = document.getElementById("ticket-template").content
           .firstElementChild.cloneNode(true);
-        ticket.querySelector(".card-heading").style.background =
-          ticketData.style?.headBackground ?? "";
+        const heading = ticket.querySelector(".card-heading");
+        heading.style.background = ticketData.style?.headBackground ?? "";
         const setText = (field, value) => {
           ticket.querySelector(`[data-field="${field}"]`).textContent = value;
         };
@@ -710,6 +710,25 @@
         return ticket;
       };
 
+      const invertHeadingTextColors = (ticket) => {
+        const heading = ticket.querySelector(".card-heading");
+        if (!heading.style.background) {
+          return;
+        }
+
+        heading.querySelectorAll(
+          ".airline-mark, .airline-name, .airline-subtitle, .booking-label, .booking-code",
+        ).forEach((element) => {
+          const channels = getComputedStyle(element).color.match(/[\d.]+/g);
+          if (!channels || channels.length < 3) {
+            throw new TypeError("Unable to invert card heading text color");
+          }
+          const [red, green, blue, alpha = "1"] = channels.map(Number);
+          element.style.color =
+            `rgba(${255 - red}, ${255 - green}, ${255 - blue}, ${alpha})`;
+        });
+      };
+
       fetch("./ticket.json")
         .then((response) => {
           if (!response.ok) {
@@ -727,8 +746,10 @@
           document.getElementById("trip-subtitle").textContent = ticketData.tripSubtitle;
 
           const tickets = ticketData.tickets.map(renderTicket);
-          document.getElementById("ticket-list").replaceChildren(...tickets);
-          document.getElementById("ticket-list").setAttribute("aria-busy", "false");
+          const ticketList = document.getElementById("ticket-list");
+          ticketList.replaceChildren(...tickets);
+          tickets.forEach(invertHeadingTextColors);
+          ticketList.setAttribute("aria-busy", "false");
         })
         .catch((error) => {
           console.error(error);
