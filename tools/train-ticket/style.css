@@ -11,6 +11,11 @@
   --green: #49624f;
   --orange: #dc855f;
   --line: #e9e5db;
+  --ticket-paper: #e9f2f6;
+  --ticket-edge: #c5d9e2;
+  --ticket-ink: #304d5b;
+  --ticket-muted: #748a94;
+  --ticket-rule: #cfdee4;
 }
 
 * {
@@ -342,9 +347,9 @@ h2 {
   min-height: 192px;
   grid-template-columns: minmax(0, 1fr) 84px;
   overflow: hidden;
-  border: 1px solid #e9e5db;
+  border: 1px solid var(--ticket-edge);
   border-radius: 13px;
-  background: #fffefa;
+  background: linear-gradient(135deg, #eff6f8, var(--ticket-paper));
   box-shadow: 0 5px 16px #45433808;
   transition: transform 180ms ease, box-shadow 180ms ease;
 }
@@ -363,7 +368,7 @@ h2 {
   justify-content: space-between;
   gap: 8px;
   padding-bottom: 9px;
-  border-bottom: 1px solid #efede6;
+  border-bottom: 1px solid var(--ticket-rule);
 }
 
 .ticket-brand {
@@ -374,8 +379,8 @@ h2 {
   width: 25px;
   height: 25px;
   border-radius: 7px;
-  background: #edf0e9;
-  color: var(--green);
+  background: #d7e7ed;
+  color: #42687a;
 }
 
 .rail-icon svg {
@@ -384,21 +389,21 @@ h2 {
 }
 
 .rail-label {
-  color: #64695d;
+  color: #3e5a67;
   font-size: 10px;
   font-weight: 700;
 }
 
 .rail-label span {
   margin-left: 3px;
-  color: #a0a094;
+  color: #78909a;
   font-size: 7px;
   font-weight: 500;
   letter-spacing: 0.04em;
 }
 
 .ticket-number {
-  color: #a1a094;
+  color: #78909a;
   font-size: 8px;
   letter-spacing: 0.04em;
 }
@@ -423,7 +428,7 @@ h2 {
 }
 
 .station-time {
-  color: #333a31;
+  color: var(--ticket-ink);
   font-family: Georgia, "Times New Roman", serif;
   font-size: 24px;
   font-weight: 600;
@@ -435,7 +440,7 @@ h2 {
   max-width: 100%;
   overflow: hidden;
   margin-top: 5px;
-  color: #54594f;
+  color: #405d6a;
   font-size: 11px;
   font-weight: 650;
   text-overflow: ellipsis;
@@ -444,7 +449,7 @@ h2 {
 
 .station-city {
   margin-top: 2px;
-  color: #a0a094;
+  color: var(--ticket-muted);
   font-size: 9px;
 }
 
@@ -454,7 +459,7 @@ h2 {
   flex-direction: column;
   align-items: center;
   gap: 5px;
-  color: #a0a094;
+  color: var(--ticket-muted);
 }
 
 .duration {
@@ -472,7 +477,7 @@ h2 {
   width: 5px;
   height: 5px;
   flex: 0 0 auto;
-  border: 1px solid #b5bbab;
+  border: 1px solid #91aab4;
   border-radius: 50%;
 }
 
@@ -480,7 +485,7 @@ h2 {
 .route-line::after {
   height: 1px;
   flex: 1;
-  background: #d9ddd3;
+  background: #bfd1d8;
   content: "";
 }
 
@@ -490,7 +495,7 @@ h2 {
 }
 
 .train-number {
-  color: var(--green);
+  color: #426a7b;
   font-family: "SFMono-Regular", Consolas, monospace;
   font-size: 10px;
   font-weight: 700;
@@ -500,7 +505,7 @@ h2 {
 .ticket-bottom {
   gap: 13px;
   padding-top: 9px;
-  border-top: 1px solid #efede6;
+  border-top: 1px solid var(--ticket-rule);
 }
 
 .date-block {
@@ -511,20 +516,20 @@ h2 {
 }
 
 .date-day {
-  color: #484c41;
+  color: #405d6a;
   font-size: 10px;
   font-weight: 700;
 }
 
 .date-weekday {
-  color: #a0a094;
+  color: var(--ticket-muted);
   font-size: 8px;
 }
 
 .bottom-separator {
   width: 1px;
   height: 22px;
-  background: #e9e6dd;
+  background: var(--ticket-rule);
 }
 
 .seat-info {
@@ -535,14 +540,14 @@ h2 {
 }
 
 .detail-label {
-  color: #a0a094;
+  color: var(--ticket-muted);
   font-size: 8px;
 }
 
 .detail-value {
   max-width: 90px;
   overflow: hidden;
-  color: #54594f;
+  color: #405d6a;
   font-size: 9px;
   font-weight: 650;
   text-overflow: ellipsis;
@@ -556,8 +561,8 @@ h2 {
   align-items: center;
   justify-content: center;
   padding: 12px 8px;
-  border-left: 1px dashed #dedbcf;
-  background: #f8f6f0;
+  border-left: 1px dashed #b6ccd5;
+  background: linear-gradient(160deg, #e1edf1, #d7e7ed);
 }
 
 .ticket-stub::before,
@@ -566,7 +571,7 @@ h2 {
   left: -8px;
   width: 15px;
   height: 15px;
-  border: 1px solid #e9e5db;
+  border: 1px solid var(--ticket-edge);
   border-radius: 50%;
   background: #f6f3ed;
   content: "";
@@ -581,7 +586,7 @@ h2 {
 }
 
 .stub-label {
-  color: #a1a094;
+  color: var(--ticket-muted);
   font-family: "SFMono-Regular", Consolas, monospace;
   font-size: 7px;
   font-weight: 600;
@@ -590,7 +595,7 @@ h2 {
 
 .stub-date {
   margin-top: 5px;
-  color: #475344;
+  color: var(--ticket-ink);
   font-family: Georgia, "Times New Roman", serif;
   font-size: 14px;
   font-weight: 700;
@@ -600,12 +605,12 @@ h2 {
   width: 20px;
   height: 1px;
   margin: 9px 0;
-  background: #d9d5c9;
+  background: #bfd1d8;
 }
 
 .stub-train {
   margin-top: 4px;
-  color: #485745;
+  color: #42687a;
   font-family: "SFMono-Regular", Consolas, monospace;
   font-size: 12px;
   font-weight: 700;
@@ -617,11 +622,11 @@ h2 {
   margin-top: 13px;
   background: repeating-linear-gradient(
     90deg,
-    #59604f 0 1px,
+    #42687a 0 1px,
     transparent 1px 3px,
-    #59604f 3px 5px,
+    #42687a 3px 5px,
     transparent 5px 7px,
-    #59604f 7px 8px,
+    #42687a 7px 8px,
     transparent 8px 10px
   );
   opacity: 0.6;
@@ -629,7 +634,7 @@ h2 {
 
 .stub-caption {
   margin-top: 5px;
-  color: #aaa99d;
+  color: #748b95;
   font-size: 7px;
   letter-spacing: 0.08em;
 }
