@@ -181,14 +181,14 @@
       }
 
       .airline-name {
-        color: #203553;
+        color: #ffffff;
         font-size: 11px;
         font-weight: 700;
       }
 
       .airline-subtitle {
         margin-top: 3px;
-        color: var(--muted);
+        color: #ffffff;
         font-size: 8px;
       }
 
@@ -196,7 +196,13 @@
         text-align: right;
       }
 
-      .booking-label,
+      .booking-label {
+        color: #ffffff;
+        font-size: 8px;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+      }
+
       .detail-label,
       .stub-label {
         color: var(--muted);
@@ -207,7 +213,7 @@
 
       .booking-code {
         margin-top: 5px;
-        color: #203553;
+        color: #ffffff;
         font-size: 11px;
         font-weight: 750;
         letter-spacing: 0.08em;
@@ -710,25 +716,6 @@
         return ticket;
       };
 
-      const invertHeadingTextColors = (ticket) => {
-        const heading = ticket.querySelector(".card-heading");
-        if (!heading.style.background) {
-          return;
-        }
-
-        heading.querySelectorAll(
-          ".airline-mark, .airline-name, .airline-subtitle, .booking-label, .booking-code",
-        ).forEach((element) => {
-          const channels = getComputedStyle(element).color.match(/[\d.]+/g);
-          if (!channels || channels.length < 3) {
-            throw new TypeError("Unable to invert card heading text color");
-          }
-          const [red, green, blue, alpha = "1"] = channels.map(Number);
-          element.style.color =
-            `rgba(${255 - red}, ${255 - green}, ${255 - blue}, ${alpha})`;
-        });
-      };
-
       fetch("./ticket.json")
         .then((response) => {
           if (!response.ok) {
@@ -748,7 +735,6 @@
           const tickets = ticketData.tickets.map(renderTicket);
           const ticketList = document.getElementById("ticket-list");
           ticketList.replaceChildren(...tickets);
-          tickets.forEach(invertHeadingTextColors);
           ticketList.setAttribute("aria-busy", "false");
         })
         .catch((error) => {
