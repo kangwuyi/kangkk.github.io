@@ -669,7 +669,7 @@
 
         const values = {
           airlineCode: ticketData.airlineCode,
-          airlineName: ticketData.airlineName,
+          airlineName: `${ticketData.airlineCode} · ${ticketData.airlineName}`,
           airlineSubtitle: ticketData.airlineSubtitle,
           bookingReference: ticketData.bookingReference,
           originCode: ticketData.origin.airportCode,
