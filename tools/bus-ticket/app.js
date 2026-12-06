@@ -66,16 +66,16 @@ const renderTicket = (ticketData) => {
     arrivalStation: ticketData.arrivalStation,
     duration: ticketData.duration,
     busNumber: ticketData.busNumber,
-    dateDay: formatDate(date, { year: "numeric", month: "long", day: "numeric" }),
-    weekday: formatDate(date, { weekday: "long" }),
+    ticketDate: formatDate(date, { year: "numeric", month: "long", day: "numeric" }),
+    couponTime: ticketData.departureTime,
     passenger: ticketData.passenger,
     seat: ticketData.seat,
-    stubDate: formatDate(date, { month: "2-digit", day: "2-digit" }),
-    stubBus: ticketData.busNumber,
   };
 
   Object.entries(values).forEach(([field, value]) => {
-    ticket.querySelector(`[data-field="${field}"]`).textContent = value;
+    ticket.querySelectorAll(`[data-field="${field}"]`).forEach((element) => {
+      element.textContent = value;
+    });
   });
 
   ticket.setAttribute(
