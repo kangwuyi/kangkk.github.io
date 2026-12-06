@@ -155,7 +155,8 @@
       .card-heading {
         justify-content: space-between;
         gap: 8px;
-        padding-bottom: 8px;
+        margin: -12px -14px 0;
+        padding: 12px 14px 8px;
         border-bottom: 1px solid var(--line);
       }
 
@@ -497,6 +498,13 @@
           padding-left: 10px;
         }
 
+        .card-heading {
+          margin-right: -10px;
+          margin-left: -10px;
+          padding-right: 10px;
+          padding-left: 10px;
+        }
+
         .stub {
           padding-right: 8px;
           padding-left: 8px;
@@ -647,6 +655,8 @@
       const renderTicket = (ticketData) => {
         const ticket = document.getElementById("ticket-template").content
           .firstElementChild.cloneNode(true);
+        ticket.querySelector(".card-heading").style.background =
+          ticketData.style?.headBackground ?? "";
         const setText = (field, value) => {
           ticket.querySelector(`[data-field="${field}"]`).textContent = value;
         };

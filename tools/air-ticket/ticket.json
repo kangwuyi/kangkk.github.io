@@ -4,7 +4,7 @@
   "tickets": [
     {
       "airlineCode": "CZ",
-      "airlineName": "中国南方航空",
+      "airlineName": "中国南方航空公司",
       "airlineSubtitle": "AIR CHINA · 国内航班",
       "bookingReference": "784-2389818737",
       "origin": {
@@ -30,7 +30,10 @@
       "gate": "-- · --",
       "seat": "---",
       "boardingTime": "--:--",
-      "barcodeNumber": "---- ---- ----"
+      "barcodeNumber": "---- ---- ----",
+      "style": {
+        "headBackground": ""
+      }
     },
     {
       "airlineCode": "FM",
@@ -60,11 +63,14 @@
       "gate": "-- · --",
       "seat": "---",
       "boardingTime": "--:--",
-      "barcodeNumber": "---- ---- ----"
+      "barcodeNumber": "---- ---- ----",
+      "style": {
+        "headBackground": ""
+      }
     },
     {
       "airlineCode": "HU",
-      "airlineName": "海南航空",
+      "airlineName": "中国海南航空公司",
       "airlineSubtitle": "AIR CHINA · 国内航班",
       "bookingReference": "880-5486029620",
       "origin": {
@@ -90,7 +96,10 @@
       "gate": "-- · --",
       "seat": "---",
       "boardingTime": "--:--",
-      "barcodeNumber": "---- ---- ----"
+      "barcodeNumber": "---- ---- ----",
+      "style": {
+        "headBackground": "red"
+      }
     }
   ]
 }
