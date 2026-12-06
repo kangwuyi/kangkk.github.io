@@ -1,7 +1,4 @@
-{
-  "tripTitle": "机票票根",
-  "tripSubtitle": "因五一本人极度畏惧死亡和意外，经过一次空中颠簸之后，尽可能不再乘坐飞机出行。",
-  "tickets": [
+[
     {
       "airlineCode": "CZ",
       "airlineName": "中国南方航空公司",
@@ -104,5 +101,4 @@
         "headBackground": "#ce0000"
       }
     }
-  ]
-}
+]
