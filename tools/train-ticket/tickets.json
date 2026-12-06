@@ -1,0 +1,58 @@
+[
+  {
+    "ticketNumber": "TT-2025-1024",
+    "date": "2025-10-24",
+    "trainNumber": "G165",
+    "departureStation": "上海虹桥",
+    "departureCity": "上海",
+    "departureTime": "08:16",
+    "arrivalStation": "杭州东",
+    "arrivalCity": "杭州",
+    "arrivalTime": "09:05",
+    "duration": "49 分钟",
+    "passenger": "旅程记录",
+    "seat": "二等座 · 05车 12A"
+  },
+  {
+    "ticketNumber": "TT-2025-0618",
+    "date": "2025-06-18",
+    "trainNumber": "G32",
+    "departureStation": "杭州东",
+    "departureCity": "杭州",
+    "departureTime": "09:00",
+    "arrivalStation": "北京南",
+    "arrivalCity": "北京",
+    "arrivalTime": "13:32",
+    "duration": "4 小时 32 分",
+    "passenger": "旅程记录",
+    "seat": "二等座 · 07车 06F"
+  },
+  {
+    "ticketNumber": "TT-2024-1206",
+    "date": "2024-12-06",
+    "trainNumber": "D2212",
+    "departureStation": "重庆北",
+    "departureCity": "重庆",
+    "departureTime": "07:05",
+    "arrivalStation": "成都东",
+    "arrivalCity": "成都",
+    "arrivalTime": "09:18",
+    "duration": "2 小时 13 分",
+    "passenger": "旅程记录",
+    "seat": "二等座 · 03车 08D"
+  },
+  {
+    "ticketNumber": "TT-2024-0501",
+    "date": "2024-05-01",
+    "trainNumber": "G7519",
+    "departureStation": "南京南",
+    "departureCity": "南京",
+    "departureTime": "10:12",
+    "arrivalStation": "上海虹桥",
+    "arrivalCity": "上海",
+    "arrivalTime": "11:54",
+    "duration": "1 小时 42 分",
+    "passenger": "旅程记录",
+    "seat": "二等座 · 06车 03A"
+  }
+]
