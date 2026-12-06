@@ -1,10 +1,11 @@
 {
-  "tripTitle": "我的机票票根",
-  "tripSubtitle": "收藏每一次出发，让每段旅程都清晰可见。",
+  "tripTitle": "机票票根",
+  "tripSubtitle": "因五一本人极度畏惧死亡和意外，经过一次空中颠簸之后，尽可能不再乘坐飞机出行。",
   "tickets": [
     {
       "airlineCode": "CZ",
       "airlineName": "中国南方航空公司",
+      "airlineLogo": "./static/中国南方航空公司.png",
       "airlineSubtitle": "AIR CHINA · 国内航班",
       "bookingReference": "784-2389818737",
       "origin": {
@@ -38,6 +39,7 @@
     {
       "airlineCode": "FM",
       "airlineName": "中国上海航空公司",
+      "airlineLogo": "./static/中国东方航空公司.png",
       "airlineSubtitle": "AIR CHINA · 国内航班",
       "bookingReference": "781-6714147756",
       "origin": {
@@ -71,6 +73,7 @@
     {
       "airlineCode": "HU",
       "airlineName": "中国海南航空公司",
+      "airlineLogo": "./static/中国海南航空公司.png",
       "airlineSubtitle": "AIR CHINA · 国内航班",
       "bookingReference": "880-5486029620",
       "origin": {

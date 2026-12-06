@@ -174,10 +174,12 @@
         border: 1px solid #f1d8d5;
         border-radius: 50%;
         background: #fff9f8;
-        color: #bd3b38;
-        font-family: Georgia, serif;
-        font-size: 14px;
-        font-weight: 700;
+      }
+
+      .airline-mark img {
+        width: 24px;
+        height: 24px;
+        object-fit: contain;
       }
 
       .airline-name {
@@ -557,7 +559,9 @@
         <section class="main-ticket">
           <header class="card-heading">
             <div class="airline">
-              <span class="airline-mark" data-field="airlineCode" aria-hidden="true"></span>
+              <span class="airline-mark" aria-hidden="true">
+                <img data-field="airlineLogo" alt="">
+              </span>
               <div>
                 <div class="airline-name" data-field="airlineName"></div>
                 <div class="airline-subtitle" data-field="airlineSubtitle"></div>
@@ -666,9 +670,9 @@
         const setText = (field, value) => {
           ticket.querySelector(`[data-field="${field}"]`).textContent = value;
         };
+        ticket.querySelector('[data-field="airlineLogo"]').src = ticketData.airlineLogo;
 
         const values = {
-          airlineCode: ticketData.airlineCode,
           airlineName: `${ticketData.airlineCode} · ${ticketData.airlineName}`,
           airlineSubtitle: ticketData.airlineSubtitle,
           bookingReference: ticketData.bookingReference,
