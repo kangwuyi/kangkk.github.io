@@ -1,0 +1,68 @@
+  .page-header {
+    position: relative;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    height: 60px;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -webkit-box-pack: justify;
+    -ms-flex-pack: justify;
+    justify-content: space-between;
+    padding: 0 10px;
+    border-bottom: 1px solid #eceff0;
+    background-color: #fff9ed;
+  }
+
+  .page-header>*+* {
+    margin-left: 10px;
+  }
+
+  .page-header-block {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    min-width: 0;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    font-size: 12px;
+    color: #555f63;
+  }
+
+  .page-header-block span {
+    margin-top: 2px;
+    font-size: 12px;
+    color: #9da5a8;
+  }
+
+  .page-header-left {
+    width: 36px;
+    height: 36px;
+    -webkit-box-flex: 0;
+    -ms-flex: 0 0 36px;
+    flex: 0 0 36px;
+  }
+
+  .page-header-content {
+    -webkit-box-flex: 1;
+    -ms-flex: 1 1 auto;
+    flex: 1;
+  }
+
+  .page-header-content strong {
+    color: #B81A35;
+  }
+
+  .page-header-content span {
+    color: #666666;
+  }
+
+  .page-header-right {
+    -webkit-box-align: end;
+    -ms-flex-align: end;
+    align-items: flex-end;
+    text-transform: uppercase;
+  }
