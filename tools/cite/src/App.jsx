@@ -1662,31 +1662,7 @@ function App() {
   return (
     <div className="app-shell">
       <main className="main-content">
-        <header className="topbar">
-          <div className="topbar-title">
-            <strong>AI 助手 · Copilot SDK in VS Code</strong>
-            <span>模型版本：当前会话未提供</span>
-          </div>
-          <div className="topbar-right">
-            <span className="local-badge"><span className="status-dot" />本地工作区</span>
-            <span className="avatar">引</span>
-          </div>
-        </header>
-
         <div className="page-content">
-          <section className="page-heading">
-            <div>
-              <div className="eyebrow"><span className="eyebrow-line" />写作工具 · 01</div>
-              <h1>让每一份参考，都恰到好处。</h1>
-              <p className="page-subtitle">整理来源信息，一键生成规范引用。你的研究资料，只属于你。</p>
-            </div>
-            <div className="heading-decoration" aria-hidden="true">
-              <span className="decoration-ring ring-one" />
-              <span className="decoration-ring ring-two" />
-              <span className="decoration-spark">✳</span>
-            </div>
-          </section>
-
           <section className="style-section" aria-label="引用格式">
             <div className="section-topline">
               <div>
