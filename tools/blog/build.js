@@ -9,6 +9,7 @@ const outputDirectory = path.join(__dirname, 'dist');
 const templatesDirectory = path.join(__dirname, 'templates');
 const archiveTemplatePath = path.join(templatesDirectory, 'archive.ejs');
 const journalTemplatePath = path.join(templatesDirectory, 'journal.ejs');
+const codepageTemplatePath = path.join(templatesDirectory, 'codepage.ejs');
 
 function isWithinDirectory(directory, file) {
   const relative = path.relative(directory, file);
@@ -90,6 +91,7 @@ function clearOutputDirectory() {
 function buildSite() {
   const archiveTemplate = fs.readFileSync(archiveTemplatePath, 'utf8');
   const journalTemplate = fs.readFileSync(journalTemplatePath, 'utf8');
+  const codepageTemplate = fs.readFileSync(codepageTemplatePath, 'utf8');
   const categoryDirectories = fs
     .readdirSync(markdownDirectory, { withFileTypes: true })
     .filter((entry) => entry.isDirectory() && !entry.name.startsWith('.'))
@@ -135,10 +137,12 @@ function buildSite() {
         post.outputPath,
         markdownOutputPaths
       );
+      const journalTemplateForPost =
+        category.name === 'longan' ? codepageTemplate : journalTemplate;
 
       pages.push({
         outputPath: post.outputPath,
-        content: ejs.render(journalTemplate, {
+        content: ejs.render(journalTemplateForPost, {
           journal: {
             assetPrefix: '../',
             archiveUrl: 'index.html',

@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title><%= journal.title %></title>
   </head>
   <body>
     <style type="text/css">
@@ -387,7 +387,7 @@ github.com style (c) Vasily Polovnyov <vast@whiteants.net>
       }
     </style>
     <div id="container-hiddle" style="display: none">
-      <%- content %>
+      <%- journal.content %>
     </div>
 
     <div id="container-show" class="page__longan-container container-show">
