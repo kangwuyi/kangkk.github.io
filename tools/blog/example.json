@@ -1,0 +1,27 @@
+{
+  "categories": [
+    { "name": "Tech", "slug": "tech" },
+    { "name": "Life", "slug": "life" },
+    { "name": "Notes", "slug": "notes" }
+  ],
+  "posts": [
+    {
+      "slug": "sample-tech-diary",
+      "title": "Sample Tech Diary",
+      "category": "tech",
+      "content": "<h1>Sample Tech Diary</h1><p>This example entry is rendered by <code>journal.ejs</code> for template debugging.</p>"
+    },
+    {
+      "slug": "sample-life-diary",
+      "title": "Sample Life Diary",
+      "category": "life",
+      "content": "<h1>Sample Life Diary</h1><p>Example content lets you inspect the journal template without building the Markdown archive.</p>"
+    },
+    {
+      "slug": "sample-note",
+      "title": "Sample Note",
+      "category": "notes",
+      "content": "<h1>Sample Note</h1><p>Change <code>example.json</code> to test template data.</p>"
+    }
+  ]
+}
