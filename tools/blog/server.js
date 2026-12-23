@@ -8,6 +8,7 @@ const templatesDirectory = path.join(__dirname, 'templates');
 const archiveTemplatePath = path.join(templatesDirectory, 'archive.ejs');
 const journalTemplatePath = path.join(templatesDirectory, 'journal.ejs');
 const codepageTemplatePath = path.join(templatesDirectory, 'codepage.ejs');
+const poemTemplatePath = path.join(templatesDirectory, 'poem.ejs');
 const staticDirectories = ['assets', 'static', 'lib', 'markdown'].map((directory) =>
   path.resolve(__dirname, directory)
 );
@@ -96,7 +97,12 @@ function renderJournal(url) {
 
   const post = example.posts.find((item) => item.slug === url.searchParams.get('id'));
   if (!post) return null;
-  const templatePath = post.category === 'longan' ? codepageTemplatePath : journalTemplatePath;
+  const templatePath =
+    post.category === 'waterChestnut'
+      ? poemTemplatePath
+      : post.category === 'longan'
+        ? codepageTemplatePath
+        : journalTemplatePath;
   return ejs.render(fs.readFileSync(templatePath, 'utf8'), {
     journal: {
       assetPrefix: '',

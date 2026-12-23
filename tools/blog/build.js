@@ -10,6 +10,7 @@ const templatesDirectory = path.join(__dirname, 'templates');
 const archiveTemplatePath = path.join(templatesDirectory, 'archive.ejs');
 const journalTemplatePath = path.join(templatesDirectory, 'journal.ejs');
 const codepageTemplatePath = path.join(templatesDirectory, 'codepage.ejs');
+const poemTemplatePath = path.join(templatesDirectory, 'poem.ejs');
 
 function isWithinDirectory(directory, file) {
   const relative = path.relative(directory, file);
@@ -92,6 +93,7 @@ function buildSite() {
   const archiveTemplate = fs.readFileSync(archiveTemplatePath, 'utf8');
   const journalTemplate = fs.readFileSync(journalTemplatePath, 'utf8');
   const codepageTemplate = fs.readFileSync(codepageTemplatePath, 'utf8');
+  const poemTemplate = fs.readFileSync(poemTemplatePath, 'utf8');
   const categoryDirectories = fs
     .readdirSync(markdownDirectory, { withFileTypes: true })
     .filter((entry) => entry.isDirectory() && !entry.name.startsWith('.'))
@@ -138,7 +140,11 @@ function buildSite() {
         markdownOutputPaths
       );
       const journalTemplateForPost =
-        category.name === 'longan' ? codepageTemplate : journalTemplate;
+        category.name === 'waterChestnut'
+          ? poemTemplate
+          : category.name === 'longan'
+            ? codepageTemplate
+            : journalTemplate;
 
       pages.push({
         outputPath: post.outputPath,
