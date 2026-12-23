@@ -1,0 +1,784 @@
+{
+  "categories": [
+    {
+      "name": "Tech",
+      "slug": "tech"
+    },
+    {
+      "name": "Life",
+      "slug": "life"
+    },
+    {
+      "name": "Notes",
+      "slug": "notes"
+    },
+    {
+      "name": "waterChestnut",
+      "slug": "waterChestnut"
+    },
+    {
+      "name": "longan",
+      "slug": "longan"
+    }
+  ],
+  "posts": [
+    {
+      "slug": "sample-tech-diary",
+      "title": "Sample Tech Diary",
+      "category": "tech",
+      "content": "<h1>Sample Tech Diary</h1><p>This example entry is rendered by <code>journal.ejs</code> for template debugging.</p>"
+    },
+    {
+      "slug": "sample-life-diary",
+      "title": "Sample Life Diary",
+      "category": "life",
+      "content": "<h1>Sample Life Diary</h1><p>Example content lets you inspect the journal template without building the Markdown archive.</p>"
+    },
+    {
+      "slug": "sample-note",
+      "title": "Sample Note",
+      "category": "notes",
+      "content": "<h1>Sample Note</h1><p>Change <code>example.json</code> to test template data.</p>"
+    },
+    {
+      "slug": "sample-pebble-001",
+      "title": "鹅卵石圆角 001",
+      "category": "tech",
+      "content": "<h1>鹅卵石圆角 001</h1><p>Example entry 001 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-002",
+      "title": "响应式字体 002",
+      "category": "life",
+      "content": "<h1>响应式字体 002</h1><p>Example entry 002 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-003",
+      "title": "移动端换行 003",
+      "category": "notes",
+      "content": "<h1>移动端换行 003</h1><p>Example entry 003 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-004",
+      "title": "三栏布局 004",
+      "category": "tech",
+      "content": "<h1>三栏布局 004</h1><p>Example entry 004 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-005",
+      "title": "视口缩放 005 · 标签云适配测试",
+      "category": "life",
+      "content": "<h1>视口缩放 005 · 标签云适配测试</h1><p>Example entry 005 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-006",
+      "title": "标签云排布 006",
+      "category": "notes",
+      "content": "<h1>标签云排布 006</h1><p>Example entry 006 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-007",
+      "title": "不规则边缘 007",
+      "category": "tech",
+      "content": "<h1>不规则边缘 007</h1><p>Example entry 007 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-008",
+      "title": "长标题测试 008",
+      "category": "life",
+      "content": "<h1>长标题测试 008</h1><p>Example entry 008 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-009",
+      "title": "窄屏导航 009",
+      "category": "notes",
+      "content": "<h1>窄屏导航 009</h1><p>Example entry 009 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-010",
+      "title": "字体留白 010 · 标签云适配测试",
+      "category": "tech",
+      "content": "<h1>字体留白 010 · 标签云适配测试</h1><p>Example entry 010 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-011",
+      "title": "布局平衡 011",
+      "category": "life",
+      "content": "<h1>布局平衡 011</h1><p>Example entry 011 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-012",
+      "title": "柔和轮廓 012",
+      "category": "notes",
+      "content": "<h1>柔和轮廓 012</h1><p>Example entry 012 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-013",
+      "title": "鹅卵石圆角 013",
+      "category": "tech",
+      "content": "<h1>鹅卵石圆角 013</h1><p>Example entry 013 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-014",
+      "title": "响应式字体 014",
+      "category": "life",
+      "content": "<h1>响应式字体 014</h1><p>Example entry 014 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-015",
+      "title": "移动端换行 015 · 标签云适配测试",
+      "category": "notes",
+      "content": "<h1>移动端换行 015 · 标签云适配测试</h1><p>Example entry 015 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-016",
+      "title": "三栏布局 016",
+      "category": "tech",
+      "content": "<h1>三栏布局 016</h1><p>Example entry 016 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-017",
+      "title": "视口缩放 017",
+      "category": "life",
+      "content": "<h1>视口缩放 017</h1><p>Example entry 017 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-018",
+      "title": "标签云排布 018",
+      "category": "notes",
+      "content": "<h1>标签云排布 018</h1><p>Example entry 018 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-019",
+      "title": "不规则边缘 019",
+      "category": "tech",
+      "content": "<h1>不规则边缘 019</h1><p>Example entry 019 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-020",
+      "title": "长标题测试 020 · 标签云适配测试",
+      "category": "life",
+      "content": "<h1>长标题测试 020 · 标签云适配测试</h1><p>Example entry 020 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-021",
+      "title": "窄屏导航 021",
+      "category": "notes",
+      "content": "<h1>窄屏导航 021</h1><p>Example entry 021 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-022",
+      "title": "字体留白 022",
+      "category": "tech",
+      "content": "<h1>字体留白 022</h1><p>Example entry 022 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-023",
+      "title": "布局平衡 023",
+      "category": "life",
+      "content": "<h1>布局平衡 023</h1><p>Example entry 023 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-024",
+      "title": "柔和轮廓 024",
+      "category": "notes",
+      "content": "<h1>柔和轮廓 024</h1><p>Example entry 024 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-025",
+      "title": "鹅卵石圆角 025 · 标签云适配测试",
+      "category": "tech",
+      "content": "<h1>鹅卵石圆角 025 · 标签云适配测试</h1><p>Example entry 025 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-026",
+      "title": "响应式字体 026",
+      "category": "life",
+      "content": "<h1>响应式字体 026</h1><p>Example entry 026 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-027",
+      "title": "移动端换行 027",
+      "category": "notes",
+      "content": "<h1>移动端换行 027</h1><p>Example entry 027 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-028",
+      "title": "三栏布局 028",
+      "category": "tech",
+      "content": "<h1>三栏布局 028</h1><p>Example entry 028 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-029",
+      "title": "视口缩放 029",
+      "category": "life",
+      "content": "<h1>视口缩放 029</h1><p>Example entry 029 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-030",
+      "title": "标签云排布 030 · 标签云适配测试",
+      "category": "notes",
+      "content": "<h1>标签云排布 030 · 标签云适配测试</h1><p>Example entry 030 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-031",
+      "title": "不规则边缘 031",
+      "category": "tech",
+      "content": "<h1>不规则边缘 031</h1><p>Example entry 031 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-032",
+      "title": "长标题测试 032",
+      "category": "life",
+      "content": "<h1>长标题测试 032</h1><p>Example entry 032 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-033",
+      "title": "窄屏导航 033",
+      "category": "notes",
+      "content": "<h1>窄屏导航 033</h1><p>Example entry 033 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-034",
+      "title": "字体留白 034",
+      "category": "tech",
+      "content": "<h1>字体留白 034</h1><p>Example entry 034 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-035",
+      "title": "布局平衡 035 · 标签云适配测试",
+      "category": "life",
+      "content": "<h1>布局平衡 035 · 标签云适配测试</h1><p>Example entry 035 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-036",
+      "title": "柔和轮廓 036",
+      "category": "notes",
+      "content": "<h1>柔和轮廓 036</h1><p>Example entry 036 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-037",
+      "title": "鹅卵石圆角 037",
+      "category": "tech",
+      "content": "<h1>鹅卵石圆角 037</h1><p>Example entry 037 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-038",
+      "title": "响应式字体 038",
+      "category": "life",
+      "content": "<h1>响应式字体 038</h1><p>Example entry 038 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-039",
+      "title": "移动端换行 039",
+      "category": "notes",
+      "content": "<h1>移动端换行 039</h1><p>Example entry 039 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-040",
+      "title": "三栏布局 040 · 标签云适配测试",
+      "category": "tech",
+      "content": "<h1>三栏布局 040 · 标签云适配测试</h1><p>Example entry 040 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-041",
+      "title": "视口缩放 041",
+      "category": "life",
+      "content": "<h1>视口缩放 041</h1><p>Example entry 041 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-042",
+      "title": "标签云排布 042",
+      "category": "notes",
+      "content": "<h1>标签云排布 042</h1><p>Example entry 042 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-043",
+      "title": "不规则边缘 043",
+      "category": "tech",
+      "content": "<h1>不规则边缘 043</h1><p>Example entry 043 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-044",
+      "title": "长标题测试 044",
+      "category": "life",
+      "content": "<h1>长标题测试 044</h1><p>Example entry 044 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-045",
+      "title": "窄屏导航 045 · 标签云适配测试",
+      "category": "notes",
+      "content": "<h1>窄屏导航 045 · 标签云适配测试</h1><p>Example entry 045 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-046",
+      "title": "字体留白 046",
+      "category": "tech",
+      "content": "<h1>字体留白 046</h1><p>Example entry 046 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-047",
+      "title": "布局平衡 047",
+      "category": "life",
+      "content": "<h1>布局平衡 047</h1><p>Example entry 047 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-048",
+      "title": "柔和轮廓 048",
+      "category": "notes",
+      "content": "<h1>柔和轮廓 048</h1><p>Example entry 048 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-049",
+      "title": "鹅卵石圆角 049",
+      "category": "tech",
+      "content": "<h1>鹅卵石圆角 049</h1><p>Example entry 049 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-050",
+      "title": "响应式字体 050 · 标签云适配测试",
+      "category": "life",
+      "content": "<h1>响应式字体 050 · 标签云适配测试</h1><p>Example entry 050 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-051",
+      "title": "移动端换行 051",
+      "category": "notes",
+      "content": "<h1>移动端换行 051</h1><p>Example entry 051 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-052",
+      "title": "三栏布局 052",
+      "category": "tech",
+      "content": "<h1>三栏布局 052</h1><p>Example entry 052 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-053",
+      "title": "视口缩放 053",
+      "category": "life",
+      "content": "<h1>视口缩放 053</h1><p>Example entry 053 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-054",
+      "title": "标签云排布 054",
+      "category": "notes",
+      "content": "<h1>标签云排布 054</h1><p>Example entry 054 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-055",
+      "title": "不规则边缘 055 · 标签云适配测试",
+      "category": "tech",
+      "content": "<h1>不规则边缘 055 · 标签云适配测试</h1><p>Example entry 055 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-056",
+      "title": "长标题测试 056",
+      "category": "life",
+      "content": "<h1>长标题测试 056</h1><p>Example entry 056 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-057",
+      "title": "窄屏导航 057",
+      "category": "notes",
+      "content": "<h1>窄屏导航 057</h1><p>Example entry 057 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-058",
+      "title": "字体留白 058",
+      "category": "tech",
+      "content": "<h1>字体留白 058</h1><p>Example entry 058 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-059",
+      "title": "布局平衡 059",
+      "category": "life",
+      "content": "<h1>布局平衡 059</h1><p>Example entry 059 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-060",
+      "title": "柔和轮廓 060 · 标签云适配测试",
+      "category": "notes",
+      "content": "<h1>柔和轮廓 060 · 标签云适配测试</h1><p>Example entry 060 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-061",
+      "title": "鹅卵石圆角 061",
+      "category": "tech",
+      "content": "<h1>鹅卵石圆角 061</h1><p>Example entry 061 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-062",
+      "title": "响应式字体 062",
+      "category": "life",
+      "content": "<h1>响应式字体 062</h1><p>Example entry 062 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-063",
+      "title": "移动端换行 063",
+      "category": "notes",
+      "content": "<h1>移动端换行 063</h1><p>Example entry 063 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-064",
+      "title": "三栏布局 064",
+      "category": "tech",
+      "content": "<h1>三栏布局 064</h1><p>Example entry 064 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-065",
+      "title": "视口缩放 065 · 标签云适配测试",
+      "category": "life",
+      "content": "<h1>视口缩放 065 · 标签云适配测试</h1><p>Example entry 065 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-066",
+      "title": "标签云排布 066",
+      "category": "notes",
+      "content": "<h1>标签云排布 066</h1><p>Example entry 066 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-067",
+      "title": "不规则边缘 067",
+      "category": "tech",
+      "content": "<h1>不规则边缘 067</h1><p>Example entry 067 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-068",
+      "title": "长标题测试 068",
+      "category": "life",
+      "content": "<h1>长标题测试 068</h1><p>Example entry 068 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-069",
+      "title": "窄屏导航 069",
+      "category": "notes",
+      "content": "<h1>窄屏导航 069</h1><p>Example entry 069 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-070",
+      "title": "字体留白 070 · 标签云适配测试",
+      "category": "tech",
+      "content": "<h1>字体留白 070 · 标签云适配测试</h1><p>Example entry 070 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-071",
+      "title": "布局平衡 071",
+      "category": "life",
+      "content": "<h1>布局平衡 071</h1><p>Example entry 071 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-072",
+      "title": "柔和轮廓 072",
+      "category": "notes",
+      "content": "<h1>柔和轮廓 072</h1><p>Example entry 072 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-073",
+      "title": "鹅卵石圆角 073",
+      "category": "tech",
+      "content": "<h1>鹅卵石圆角 073</h1><p>Example entry 073 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-074",
+      "title": "响应式字体 074",
+      "category": "life",
+      "content": "<h1>响应式字体 074</h1><p>Example entry 074 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-075",
+      "title": "移动端换行 075 · 标签云适配测试",
+      "category": "notes",
+      "content": "<h1>移动端换行 075 · 标签云适配测试</h1><p>Example entry 075 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-076",
+      "title": "三栏布局 076",
+      "category": "tech",
+      "content": "<h1>三栏布局 076</h1><p>Example entry 076 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-077",
+      "title": "视口缩放 077",
+      "category": "life",
+      "content": "<h1>视口缩放 077</h1><p>Example entry 077 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-078",
+      "title": "标签云排布 078",
+      "category": "notes",
+      "content": "<h1>标签云排布 078</h1><p>Example entry 078 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-079",
+      "title": "不规则边缘 079",
+      "category": "tech",
+      "content": "<h1>不规则边缘 079</h1><p>Example entry 079 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-080",
+      "title": "长标题测试 080 · 标签云适配测试",
+      "category": "life",
+      "content": "<h1>长标题测试 080 · 标签云适配测试</h1><p>Example entry 080 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-081",
+      "title": "窄屏导航 081",
+      "category": "notes",
+      "content": "<h1>窄屏导航 081</h1><p>Example entry 081 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-082",
+      "title": "字体留白 082",
+      "category": "tech",
+      "content": "<h1>字体留白 082</h1><p>Example entry 082 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-083",
+      "title": "布局平衡 083",
+      "category": "life",
+      "content": "<h1>布局平衡 083</h1><p>Example entry 083 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-084",
+      "title": "柔和轮廓 084",
+      "category": "notes",
+      "content": "<h1>柔和轮廓 084</h1><p>Example entry 084 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-085",
+      "title": "鹅卵石圆角 085 · 标签云适配测试",
+      "category": "tech",
+      "content": "<h1>鹅卵石圆角 085 · 标签云适配测试</h1><p>Example entry 085 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-086",
+      "title": "响应式字体 086",
+      "category": "life",
+      "content": "<h1>响应式字体 086</h1><p>Example entry 086 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-087",
+      "title": "移动端换行 087",
+      "category": "notes",
+      "content": "<h1>移动端换行 087</h1><p>Example entry 087 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-088",
+      "title": "三栏布局 088",
+      "category": "tech",
+      "content": "<h1>三栏布局 088</h1><p>Example entry 088 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-089",
+      "title": "视口缩放 089",
+      "category": "life",
+      "content": "<h1>视口缩放 089</h1><p>Example entry 089 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-090",
+      "title": "标签云排布 090 · 标签云适配测试",
+      "category": "notes",
+      "content": "<h1>标签云排布 090 · 标签云适配测试</h1><p>Example entry 090 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-091",
+      "title": "不规则边缘 091",
+      "category": "tech",
+      "content": "<h1>不规则边缘 091</h1><p>Example entry 091 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-092",
+      "title": "长标题测试 092",
+      "category": "life",
+      "content": "<h1>长标题测试 092</h1><p>Example entry 092 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-093",
+      "title": "窄屏导航 093",
+      "category": "notes",
+      "content": "<h1>窄屏导航 093</h1><p>Example entry 093 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-094",
+      "title": "字体留白 094",
+      "category": "tech",
+      "content": "<h1>字体留白 094</h1><p>Example entry 094 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-095",
+      "title": "布局平衡 095 · 标签云适配测试",
+      "category": "life",
+      "content": "<h1>布局平衡 095 · 标签云适配测试</h1><p>Example entry 095 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-096",
+      "title": "柔和轮廓 096",
+      "category": "notes",
+      "content": "<h1>柔和轮廓 096</h1><p>Example entry 096 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-097",
+      "title": "鹅卵石圆角 097",
+      "category": "tech",
+      "content": "<h1>鹅卵石圆角 097</h1><p>Example entry 097 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-098",
+      "title": "响应式字体 098",
+      "category": "life",
+      "content": "<h1>响应式字体 098</h1><p>Example entry 098 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-099",
+      "title": "移动端换行 099",
+      "category": "notes",
+      "content": "<h1>移动端换行 099</h1><p>Example entry 099 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-pebble-100",
+      "title": "三栏布局 100 · 标签云适配测试",
+      "category": "tech",
+      "content": "<h1>三栏布局 100 · 标签云适配测试</h1><p>Example entry 100 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+    },
+    {
+      "slug": "sample-waterchestnut-01",
+      "title": "旧街的风 · 随笔 01",
+      "category": "waterChestnut",
+      "contentFormat": "markdown",
+      "content": "# 旧街的风 · 随笔 01\n\n风从街角慢慢吹来，带着熟悉的气息。把今天遇见的小事写下来，留给以后某个重新翻阅的清晨。\n\n> 日子不必匆忙，记得抬头看看路边的树。"
+    },
+    {
+      "slug": "sample-waterchestnut-02",
+      "title": "雨后的车站 · 随笔 02",
+      "category": "waterChestnut",
+      "contentFormat": "markdown",
+      "content": "# 雨后的车站 · 随笔 02\n\n风从街角慢慢吹来，带着熟悉的气息。把今天遇见的小事写下来，留给以后某个重新翻阅的清晨。\n\n> 日子不必匆忙，记得抬头看看路边的树。"
+    },
+    {
+      "slug": "sample-waterchestnut-03",
+      "title": "秋日窗边 · 随笔 03",
+      "category": "waterChestnut",
+      "contentFormat": "markdown",
+      "content": "# 秋日窗边 · 随笔 03\n\n风从街角慢慢吹来，带着熟悉的气息。把今天遇见的小事写下来，留给以后某个重新翻阅的清晨。\n\n> 日子不必匆忙，记得抬头看看路边的树。"
+    },
+    {
+      "slug": "sample-waterchestnut-04",
+      "title": "远行途中 · 随笔 04",
+      "category": "waterChestnut",
+      "contentFormat": "markdown",
+      "content": "# 远行途中 · 随笔 04\n\n风从街角慢慢吹来，带着熟悉的气息。把今天遇见的小事写下来，留给以后某个重新翻阅的清晨。\n\n> 日子不必匆忙，记得抬头看看路边的树。"
+    },
+    {
+      "slug": "sample-waterchestnut-05",
+      "title": "晚归的人 · 随笔 05",
+      "category": "waterChestnut",
+      "contentFormat": "markdown",
+      "content": "# 晚归的人 · 随笔 05\n\n风从街角慢慢吹来，带着熟悉的气息。把今天遇见的小事写下来，留给以后某个重新翻阅的清晨。\n\n> 日子不必匆忙，记得抬头看看路边的树。"
+    },
+    {
+      "slug": "sample-waterchestnut-06",
+      "title": "夏夜微光 · 随笔 06",
+      "category": "waterChestnut",
+      "contentFormat": "markdown",
+      "content": "# 夏夜微光 · 随笔 06\n\n风从街角慢慢吹来，带着熟悉的气息。把今天遇见的小事写下来，留给以后某个重新翻阅的清晨。\n\n> 日子不必匆忙，记得抬头看看路边的树。"
+    },
+    {
+      "slug": "sample-waterchestnut-07",
+      "title": "河岸散步 · 随笔 07",
+      "category": "waterChestnut",
+      "contentFormat": "markdown",
+      "content": "# 河岸散步 · 随笔 07\n\n风从街角慢慢吹来，带着熟悉的气息。把今天遇见的小事写下来，留给以后某个重新翻阅的清晨。\n\n> 日子不必匆忙，记得抬头看看路边的树。"
+    },
+    {
+      "slug": "sample-waterchestnut-08",
+      "title": "清晨来信 · 随笔 08",
+      "category": "waterChestnut",
+      "contentFormat": "markdown",
+      "content": "# 清晨来信 · 随笔 08\n\n风从街角慢慢吹来，带着熟悉的气息。把今天遇见的小事写下来，留给以后某个重新翻阅的清晨。\n\n> 日子不必匆忙，记得抬头看看路边的树。"
+    },
+    {
+      "slug": "sample-waterchestnut-09",
+      "title": "故乡小路 · 随笔 09",
+      "category": "waterChestnut",
+      "contentFormat": "markdown",
+      "content": "# 故乡小路 · 随笔 09\n\n风从街角慢慢吹来，带着熟悉的气息。把今天遇见的小事写下来，留给以后某个重新翻阅的清晨。\n\n> 日子不必匆忙，记得抬头看看路边的树。"
+    },
+    {
+      "slug": "sample-waterchestnut-10",
+      "title": "月下听雨 · 随笔 10",
+      "category": "waterChestnut",
+      "contentFormat": "markdown",
+      "content": "# 月下听雨 · 随笔 10\n\n风从街角慢慢吹来，带着熟悉的气息。把今天遇见的小事写下来，留给以后某个重新翻阅的清晨。\n\n> 日子不必匆忙，记得抬头看看路边的树。"
+    },
+    {
+      "slug": "sample-longan-01",
+      "title": "数据结构漫游 01",
+      "category": "longan",
+      "contentFormat": "markdown",
+      "content": "# 数据结构漫游 01\n\n## 目标与背景\n\n这份记录从一个真实但经过简化的工程场景出发，说明问题出现时应先收集可重复的输入、明确系统边界，并记录每个步骤的预期结果。排查过程不依赖偶然的运行顺序，而是通过稳定的状态转换和可以观察的输出逐渐缩小范围。对于维护者来说，清楚写下为什么选择某种结构，通常比只留下最终代码更有帮助。本节围绕“数据结构漫游”展开，第 1 阶段的观察结果会作为下一阶段的输入。\n\n实现过程中需要区分数据校验、核心处理和结果呈现三个责任。输入进入模块时先验证必需字段与范围，处理阶段不隐式修改调用者的数据，输出则保持确定的格式，便于后续模块使用。遇到失败时保留必要上下文并返回明确错误，不以空结果伪装成功，这样测试就能准确指出哪条规则没有满足。本节围绕“数据结构漫游”展开，第 2 阶段的观察结果会作为下一阶段的输入。\n\n测试设计同时覆盖正常路径、边界条件和依赖故障。正常路径确认主要功能确实产生预期结果，边界条件检查空值、重复值和规模变化，故障测试则模拟超时或不可用资源，确保恢复行为不会造成状态损坏。每个案例都应能独立运行，并且通过标题和断言说明它保护的行为。本节围绕“数据结构漫游”展开，第 3 阶段的观察结果会作为下一阶段的输入。\n\n当系统规模扩大后，性能优化应建立在测量结果之上。先记录处理数量、耗时和资源使用，再找出占比最高的环节；只优化明确的瓶颈，并重新执行相同的测量流程。这样可以避免为了理论上的速度牺牲代码清晰度，也能让后续维护者判断优化是否仍然有效。本节围绕“数据结构漫游”展开，第 4 阶段的观察结果会作为下一阶段的输入。\n\n## 代码结构\n\n```javascript\nfunction run01(input, dependencies) {\n  const validated = validateInput(input);\n  const result = dependencies.processor.execute(validated);\n  return { ok: true, value: result, traceId: dependencies.traceId };\n}\n\nfunction validateInput(input) {\n  if (!input || typeof input !== 'object') {\n    throw new TypeError('input must be an object');\n  }\n  return Object.freeze({ ...input });\n}\n```\n\n## 验证清单\n\n- 使用固定输入重复运行，确认输出保持一致。\n- 检查失败分支会提供清晰的错误上下文。\n- 观察模块之间的依赖是否可以替换并独立测试。\n"
+    },
+    {
+      "slug": "sample-longan-02",
+      "title": "异步任务队列 02",
+      "category": "longan",
+      "contentFormat": "markdown",
+      "content": "# 异步任务队列 02\n\n## 目标与背景\n\n这份记录从一个真实但经过简化的工程场景出发，说明问题出现时应先收集可重复的输入、明确系统边界，并记录每个步骤的预期结果。排查过程不依赖偶然的运行顺序，而是通过稳定的状态转换和可以观察的输出逐渐缩小范围。对于维护者来说，清楚写下为什么选择某种结构，通常比只留下最终代码更有帮助。本节围绕“异步任务队列”展开，第 1 阶段的观察结果会作为下一阶段的输入。\n\n实现过程中需要区分数据校验、核心处理和结果呈现三个责任。输入进入模块时先验证必需字段与范围，处理阶段不隐式修改调用者的数据，输出则保持确定的格式，便于后续模块使用。遇到失败时保留必要上下文并返回明确错误，不以空结果伪装成功，这样测试就能准确指出哪条规则没有满足。本节围绕“异步任务队列”展开，第 2 阶段的观察结果会作为下一阶段的输入。\n\n测试设计同时覆盖正常路径、边界条件和依赖故障。正常路径确认主要功能确实产生预期结果，边界条件检查空值、重复值和规模变化，故障测试则模拟超时或不可用资源，确保恢复行为不会造成状态损坏。每个案例都应能独立运行，并且通过标题和断言说明它保护的行为。本节围绕“异步任务队列”展开，第 3 阶段的观察结果会作为下一阶段的输入。\n\n当系统规模扩大后，性能优化应建立在测量结果之上。先记录处理数量、耗时和资源使用，再找出占比最高的环节；只优化明确的瓶颈，并重新执行相同的测量流程。这样可以避免为了理论上的速度牺牲代码清晰度，也能让后续维护者判断优化是否仍然有效。本节围绕“异步任务队列”展开，第 4 阶段的观察结果会作为下一阶段的输入。\n\n## 代码结构\n\n```javascript\nfunction run02(input, dependencies) {\n  const validated = validateInput(input);\n  const result = dependencies.processor.execute(validated);\n  return { ok: true, value: result, traceId: dependencies.traceId };\n}\n\nfunction validateInput(input) {\n  if (!input || typeof input !== 'object') {\n    throw new TypeError('input must be an object');\n  }\n  return Object.freeze({ ...input });\n}\n```\n\n## 验证清单\n\n- 使用固定输入重复运行，确认输出保持一致。\n- 检查失败分支会提供清晰的错误上下文。\n- 观察模块之间的依赖是否可以替换并独立测试。\n"
+    },
+    {
+      "slug": "sample-longan-03",
+      "title": "缓存一致性 03",
+      "category": "longan",
+      "contentFormat": "markdown",
+      "content": "# 缓存一致性 03\n\n## 目标与背景\n\n这份记录从一个真实但经过简化的工程场景出发，说明问题出现时应先收集可重复的输入、明确系统边界，并记录每个步骤的预期结果。排查过程不依赖偶然的运行顺序，而是通过稳定的状态转换和可以观察的输出逐渐缩小范围。对于维护者来说，清楚写下为什么选择某种结构，通常比只留下最终代码更有帮助。本节围绕“缓存一致性”展开，第 1 阶段的观察结果会作为下一阶段的输入。\n\n实现过程中需要区分数据校验、核心处理和结果呈现三个责任。输入进入模块时先验证必需字段与范围，处理阶段不隐式修改调用者的数据，输出则保持确定的格式，便于后续模块使用。遇到失败时保留必要上下文并返回明确错误，不以空结果伪装成功，这样测试就能准确指出哪条规则没有满足。本节围绕“缓存一致性”展开，第 2 阶段的观察结果会作为下一阶段的输入。\n\n测试设计同时覆盖正常路径、边界条件和依赖故障。正常路径确认主要功能确实产生预期结果，边界条件检查空值、重复值和规模变化，故障测试则模拟超时或不可用资源，确保恢复行为不会造成状态损坏。每个案例都应能独立运行，并且通过标题和断言说明它保护的行为。本节围绕“缓存一致性”展开，第 3 阶段的观察结果会作为下一阶段的输入。\n\n当系统规模扩大后，性能优化应建立在测量结果之上。先记录处理数量、耗时和资源使用，再找出占比最高的环节；只优化明确的瓶颈，并重新执行相同的测量流程。这样可以避免为了理论上的速度牺牲代码清晰度，也能让后续维护者判断优化是否仍然有效。本节围绕“缓存一致性”展开，第 4 阶段的观察结果会作为下一阶段的输入。\n\n## 代码结构\n\n```javascript\nfunction run03(input, dependencies) {\n  const validated = validateInput(input);\n  const result = dependencies.processor.execute(validated);\n  return { ok: true, value: result, traceId: dependencies.traceId };\n}\n\nfunction validateInput(input) {\n  if (!input || typeof input !== 'object') {\n    throw new TypeError('input must be an object');\n  }\n  return Object.freeze({ ...input });\n}\n```\n\n## 验证清单\n\n- 使用固定输入重复运行，确认输出保持一致。\n- 检查失败分支会提供清晰的错误上下文。\n- 观察模块之间的依赖是否可以替换并独立测试。\n"
+    },
+    {
+      "slug": "sample-longan-04",
+      "title": "日志管道设计 04",
+      "category": "longan",
+      "contentFormat": "markdown",
+      "content": "# 日志管道设计 04\n\n## 目标与背景\n\n这份记录从一个真实但经过简化的工程场景出发，说明问题出现时应先收集可重复的输入、明确系统边界，并记录每个步骤的预期结果。排查过程不依赖偶然的运行顺序，而是通过稳定的状态转换和可以观察的输出逐渐缩小范围。对于维护者来说，清楚写下为什么选择某种结构，通常比只留下最终代码更有帮助。本节围绕“日志管道设计”展开，第 1 阶段的观察结果会作为下一阶段的输入。\n\n实现过程中需要区分数据校验、核心处理和结果呈现三个责任。输入进入模块时先验证必需字段与范围，处理阶段不隐式修改调用者的数据，输出则保持确定的格式，便于后续模块使用。遇到失败时保留必要上下文并返回明确错误，不以空结果伪装成功，这样测试就能准确指出哪条规则没有满足。本节围绕“日志管道设计”展开，第 2 阶段的观察结果会作为下一阶段的输入。\n\n测试设计同时覆盖正常路径、边界条件和依赖故障。正常路径确认主要功能确实产生预期结果，边界条件检查空值、重复值和规模变化，故障测试则模拟超时或不可用资源，确保恢复行为不会造成状态损坏。每个案例都应能独立运行，并且通过标题和断言说明它保护的行为。本节围绕“日志管道设计”展开，第 3 阶段的观察结果会作为下一阶段的输入。\n\n当系统规模扩大后，性能优化应建立在测量结果之上。先记录处理数量、耗时和资源使用，再找出占比最高的环节；只优化明确的瓶颈，并重新执行相同的测量流程。这样可以避免为了理论上的速度牺牲代码清晰度，也能让后续维护者判断优化是否仍然有效。本节围绕“日志管道设计”展开，第 4 阶段的观察结果会作为下一阶段的输入。\n\n## 代码结构\n\n```javascript\nfunction run04(input, dependencies) {\n  const validated = validateInput(input);\n  const result = dependencies.processor.execute(validated);\n  return { ok: true, value: result, traceId: dependencies.traceId };\n}\n\nfunction validateInput(input) {\n  if (!input || typeof input !== 'object') {\n    throw new TypeError('input must be an object');\n  }\n  return Object.freeze({ ...input });\n}\n```\n\n## 验证清单\n\n- 使用固定输入重复运行，确认输出保持一致。\n- 检查失败分支会提供清晰的错误上下文。\n- 观察模块之间的依赖是否可以替换并独立测试。\n"
+    },
+    {
+      "slug": "sample-longan-05",
+      "title": "模块边界整理 05",
+      "category": "longan",
+      "contentFormat": "markdown",
+      "content": "# 模块边界整理 05\n\n## 目标与背景\n\n这份记录从一个真实但经过简化的工程场景出发，说明问题出现时应先收集可重复的输入、明确系统边界，并记录每个步骤的预期结果。排查过程不依赖偶然的运行顺序，而是通过稳定的状态转换和可以观察的输出逐渐缩小范围。对于维护者来说，清楚写下为什么选择某种结构，通常比只留下最终代码更有帮助。本节围绕“模块边界整理”展开，第 1 阶段的观察结果会作为下一阶段的输入。\n\n实现过程中需要区分数据校验、核心处理和结果呈现三个责任。输入进入模块时先验证必需字段与范围，处理阶段不隐式修改调用者的数据，输出则保持确定的格式，便于后续模块使用。遇到失败时保留必要上下文并返回明确错误，不以空结果伪装成功，这样测试就能准确指出哪条规则没有满足。本节围绕“模块边界整理”展开，第 2 阶段的观察结果会作为下一阶段的输入。\n\n测试设计同时覆盖正常路径、边界条件和依赖故障。正常路径确认主要功能确实产生预期结果，边界条件检查空值、重复值和规模变化，故障测试则模拟超时或不可用资源，确保恢复行为不会造成状态损坏。每个案例都应能独立运行，并且通过标题和断言说明它保护的行为。本节围绕“模块边界整理”展开，第 3 阶段的观察结果会作为下一阶段的输入。\n\n当系统规模扩大后，性能优化应建立在测量结果之上。先记录处理数量、耗时和资源使用，再找出占比最高的环节；只优化明确的瓶颈，并重新执行相同的测量流程。这样可以避免为了理论上的速度牺牲代码清晰度，也能让后续维护者判断优化是否仍然有效。本节围绕“模块边界整理”展开，第 4 阶段的观察结果会作为下一阶段的输入。\n\n## 代码结构\n\n```javascript\nfunction run05(input, dependencies) {\n  const validated = validateInput(input);\n  const result = dependencies.processor.execute(validated);\n  return { ok: true, value: result, traceId: dependencies.traceId };\n}\n\nfunction validateInput(input) {\n  if (!input || typeof input !== 'object') {\n    throw new TypeError('input must be an object');\n  }\n  return Object.freeze({ ...input });\n}\n```\n\n## 验证清单\n\n- 使用固定输入重复运行，确认输出保持一致。\n- 检查失败分支会提供清晰的错误上下文。\n- 观察模块之间的依赖是否可以替换并独立测试。\n"
+    },
+    {
+      "slug": "sample-longan-06",
+      "title": "接口重试策略 06",
+      "category": "longan",
+      "contentFormat": "markdown",
+      "content": "# 接口重试策略 06\n\n## 目标与背景\n\n这份记录从一个真实但经过简化的工程场景出发，说明问题出现时应先收集可重复的输入、明确系统边界，并记录每个步骤的预期结果。排查过程不依赖偶然的运行顺序，而是通过稳定的状态转换和可以观察的输出逐渐缩小范围。对于维护者来说，清楚写下为什么选择某种结构，通常比只留下最终代码更有帮助。本节围绕“接口重试策略”展开，第 1 阶段的观察结果会作为下一阶段的输入。\n\n实现过程中需要区分数据校验、核心处理和结果呈现三个责任。输入进入模块时先验证必需字段与范围，处理阶段不隐式修改调用者的数据，输出则保持确定的格式，便于后续模块使用。遇到失败时保留必要上下文并返回明确错误，不以空结果伪装成功，这样测试就能准确指出哪条规则没有满足。本节围绕“接口重试策略”展开，第 2 阶段的观察结果会作为下一阶段的输入。\n\n测试设计同时覆盖正常路径、边界条件和依赖故障。正常路径确认主要功能确实产生预期结果，边界条件检查空值、重复值和规模变化，故障测试则模拟超时或不可用资源，确保恢复行为不会造成状态损坏。每个案例都应能独立运行，并且通过标题和断言说明它保护的行为。本节围绕“接口重试策略”展开，第 3 阶段的观察结果会作为下一阶段的输入。\n\n当系统规模扩大后，性能优化应建立在测量结果之上。先记录处理数量、耗时和资源使用，再找出占比最高的环节；只优化明确的瓶颈，并重新执行相同的测量流程。这样可以避免为了理论上的速度牺牲代码清晰度，也能让后续维护者判断优化是否仍然有效。本节围绕“接口重试策略”展开，第 4 阶段的观察结果会作为下一阶段的输入。\n\n## 代码结构\n\n```javascript\nfunction run06(input, dependencies) {\n  const validated = validateInput(input);\n  const result = dependencies.processor.execute(validated);\n  return { ok: true, value: result, traceId: dependencies.traceId };\n}\n\nfunction validateInput(input) {\n  if (!input || typeof input !== 'object') {\n    throw new TypeError('input must be an object');\n  }\n  return Object.freeze({ ...input });\n}\n```\n\n## 验证清单\n\n- 使用固定输入重复运行，确认输出保持一致。\n- 检查失败分支会提供清晰的错误上下文。\n- 观察模块之间的依赖是否可以替换并独立测试。\n"
+    },
+    {
+      "slug": "sample-longan-07",
+      "title": "状态机实践 07",
+      "category": "longan",
+      "contentFormat": "markdown",
+      "content": "# 状态机实践 07\n\n## 目标与背景\n\n这份记录从一个真实但经过简化的工程场景出发，说明问题出现时应先收集可重复的输入、明确系统边界，并记录每个步骤的预期结果。排查过程不依赖偶然的运行顺序，而是通过稳定的状态转换和可以观察的输出逐渐缩小范围。对于维护者来说，清楚写下为什么选择某种结构，通常比只留下最终代码更有帮助。本节围绕“状态机实践”展开，第 1 阶段的观察结果会作为下一阶段的输入。\n\n实现过程中需要区分数据校验、核心处理和结果呈现三个责任。输入进入模块时先验证必需字段与范围，处理阶段不隐式修改调用者的数据，输出则保持确定的格式，便于后续模块使用。遇到失败时保留必要上下文并返回明确错误，不以空结果伪装成功，这样测试就能准确指出哪条规则没有满足。本节围绕“状态机实践”展开，第 2 阶段的观察结果会作为下一阶段的输入。\n\n测试设计同时覆盖正常路径、边界条件和依赖故障。正常路径确认主要功能确实产生预期结果，边界条件检查空值、重复值和规模变化，故障测试则模拟超时或不可用资源，确保恢复行为不会造成状态损坏。每个案例都应能独立运行，并且通过标题和断言说明它保护的行为。本节围绕“状态机实践”展开，第 3 阶段的观察结果会作为下一阶段的输入。\n\n当系统规模扩大后，性能优化应建立在测量结果之上。先记录处理数量、耗时和资源使用，再找出占比最高的环节；只优化明确的瓶颈，并重新执行相同的测量流程。这样可以避免为了理论上的速度牺牲代码清晰度，也能让后续维护者判断优化是否仍然有效。本节围绕“状态机实践”展开，第 4 阶段的观察结果会作为下一阶段的输入。\n\n## 代码结构\n\n```javascript\nfunction run07(input, dependencies) {\n  const validated = validateInput(input);\n  const result = dependencies.processor.execute(validated);\n  return { ok: true, value: result, traceId: dependencies.traceId };\n}\n\nfunction validateInput(input) {\n  if (!input || typeof input !== 'object') {\n    throw new TypeError('input must be an object');\n  }\n  return Object.freeze({ ...input });\n}\n```\n\n## 验证清单\n\n- 使用固定输入重复运行，确认输出保持一致。\n- 检查失败分支会提供清晰的错误上下文。\n- 观察模块之间的依赖是否可以替换并独立测试。\n"
+    },
+    {
+      "slug": "sample-longan-08",
+      "title": "查询计划观察 08",
+      "category": "longan",
+      "contentFormat": "markdown",
+      "content": "# 查询计划观察 08\n\n## 目标与背景\n\n这份记录从一个真实但经过简化的工程场景出发，说明问题出现时应先收集可重复的输入、明确系统边界，并记录每个步骤的预期结果。排查过程不依赖偶然的运行顺序，而是通过稳定的状态转换和可以观察的输出逐渐缩小范围。对于维护者来说，清楚写下为什么选择某种结构，通常比只留下最终代码更有帮助。本节围绕“查询计划观察”展开，第 1 阶段的观察结果会作为下一阶段的输入。\n\n实现过程中需要区分数据校验、核心处理和结果呈现三个责任。输入进入模块时先验证必需字段与范围，处理阶段不隐式修改调用者的数据，输出则保持确定的格式，便于后续模块使用。遇到失败时保留必要上下文并返回明确错误，不以空结果伪装成功，这样测试就能准确指出哪条规则没有满足。本节围绕“查询计划观察”展开，第 2 阶段的观察结果会作为下一阶段的输入。\n\n测试设计同时覆盖正常路径、边界条件和依赖故障。正常路径确认主要功能确实产生预期结果，边界条件检查空值、重复值和规模变化，故障测试则模拟超时或不可用资源，确保恢复行为不会造成状态损坏。每个案例都应能独立运行，并且通过标题和断言说明它保护的行为。本节围绕“查询计划观察”展开，第 3 阶段的观察结果会作为下一阶段的输入。\n\n当系统规模扩大后，性能优化应建立在测量结果之上。先记录处理数量、耗时和资源使用，再找出占比最高的环节；只优化明确的瓶颈，并重新执行相同的测量流程。这样可以避免为了理论上的速度牺牲代码清晰度，也能让后续维护者判断优化是否仍然有效。本节围绕“查询计划观察”展开，第 4 阶段的观察结果会作为下一阶段的输入。\n\n## 代码结构\n\n```javascript\nfunction run08(input, dependencies) {\n  const validated = validateInput(input);\n  const result = dependencies.processor.execute(validated);\n  return { ok: true, value: result, traceId: dependencies.traceId };\n}\n\nfunction validateInput(input) {\n  if (!input || typeof input !== 'object') {\n    throw new TypeError('input must be an object');\n  }\n  return Object.freeze({ ...input });\n}\n```\n\n## 验证清单\n\n- 使用固定输入重复运行，确认输出保持一致。\n- 检查失败分支会提供清晰的错误上下文。\n- 观察模块之间的依赖是否可以替换并独立测试。\n"
+    },
+    {
+      "slug": "sample-longan-09",
+      "title": "类型系统笔记 09",
+      "category": "longan",
+      "contentFormat": "markdown",
+      "content": "# 类型系统笔记 09\n\n## 目标与背景\n\n这份记录从一个真实但经过简化的工程场景出发，说明问题出现时应先收集可重复的输入、明确系统边界，并记录每个步骤的预期结果。排查过程不依赖偶然的运行顺序，而是通过稳定的状态转换和可以观察的输出逐渐缩小范围。对于维护者来说，清楚写下为什么选择某种结构，通常比只留下最终代码更有帮助。本节围绕“类型系统笔记”展开，第 1 阶段的观察结果会作为下一阶段的输入。\n\n实现过程中需要区分数据校验、核心处理和结果呈现三个责任。输入进入模块时先验证必需字段与范围，处理阶段不隐式修改调用者的数据，输出则保持确定的格式，便于后续模块使用。遇到失败时保留必要上下文并返回明确错误，不以空结果伪装成功，这样测试就能准确指出哪条规则没有满足。本节围绕“类型系统笔记”展开，第 2 阶段的观察结果会作为下一阶段的输入。\n\n测试设计同时覆盖正常路径、边界条件和依赖故障。正常路径确认主要功能确实产生预期结果，边界条件检查空值、重复值和规模变化，故障测试则模拟超时或不可用资源，确保恢复行为不会造成状态损坏。每个案例都应能独立运行，并且通过标题和断言说明它保护的行为。本节围绕“类型系统笔记”展开，第 3 阶段的观察结果会作为下一阶段的输入。\n\n当系统规模扩大后，性能优化应建立在测量结果之上。先记录处理数量、耗时和资源使用，再找出占比最高的环节；只优化明确的瓶颈，并重新执行相同的测量流程。这样可以避免为了理论上的速度牺牲代码清晰度，也能让后续维护者判断优化是否仍然有效。本节围绕“类型系统笔记”展开，第 4 阶段的观察结果会作为下一阶段的输入。\n\n## 代码结构\n\n```javascript\nfunction run09(input, dependencies) {\n  const validated = validateInput(input);\n  const result = dependencies.processor.execute(validated);\n  return { ok: true, value: result, traceId: dependencies.traceId };\n}\n\nfunction validateInput(input) {\n  if (!input || typeof input !== 'object') {\n    throw new TypeError('input must be an object');\n  }\n  return Object.freeze({ ...input });\n}\n```\n\n## 验证清单\n\n- 使用固定输入重复运行，确认输出保持一致。\n- 检查失败分支会提供清晰的错误上下文。\n- 观察模块之间的依赖是否可以替换并独立测试。\n"
+    },
+    {
+      "slug": "sample-longan-10",
+      "title": "并发控制实验 10",
+      "category": "longan",
+      "contentFormat": "markdown",
+      "content": "# 并发控制实验 10\n\n## 目标与背景\n\n这份记录从一个真实但经过简化的工程场景出发，说明问题出现时应先收集可重复的输入、明确系统边界，并记录每个步骤的预期结果。排查过程不依赖偶然的运行顺序，而是通过稳定的状态转换和可以观察的输出逐渐缩小范围。对于维护者来说，清楚写下为什么选择某种结构，通常比只留下最终代码更有帮助。本节围绕“并发控制实验”展开，第 1 阶段的观察结果会作为下一阶段的输入。\n\n实现过程中需要区分数据校验、核心处理和结果呈现三个责任。输入进入模块时先验证必需字段与范围，处理阶段不隐式修改调用者的数据，输出则保持确定的格式，便于后续模块使用。遇到失败时保留必要上下文并返回明确错误，不以空结果伪装成功，这样测试就能准确指出哪条规则没有满足。本节围绕“并发控制实验”展开，第 2 阶段的观察结果会作为下一阶段的输入。\n\n测试设计同时覆盖正常路径、边界条件和依赖故障。正常路径确认主要功能确实产生预期结果，边界条件检查空值、重复值和规模变化，故障测试则模拟超时或不可用资源，确保恢复行为不会造成状态损坏。每个案例都应能独立运行，并且通过标题和断言说明它保护的行为。本节围绕“并发控制实验”展开，第 3 阶段的观察结果会作为下一阶段的输入。\n\n当系统规模扩大后，性能优化应建立在测量结果之上。先记录处理数量、耗时和资源使用，再找出占比最高的环节；只优化明确的瓶颈，并重新执行相同的测量流程。这样可以避免为了理论上的速度牺牲代码清晰度，也能让后续维护者判断优化是否仍然有效。本节围绕“并发控制实验”展开，第 4 阶段的观察结果会作为下一阶段的输入。\n\n## 代码结构\n\n```javascript\nfunction run10(input, dependencies) {\n  const validated = validateInput(input);\n  const result = dependencies.processor.execute(validated);\n  return { ok: true, value: result, traceId: dependencies.traceId };\n}\n\nfunction validateInput(input) {\n  if (!input || typeof input !== 'object') {\n    throw new TypeError('input must be an object');\n  }\n  return Object.freeze({ ...input });\n}\n```\n\n## 验证清单\n\n- 使用固定输入重复运行，确认输出保持一致。\n- 检查失败分支会提供清晰的错误上下文。\n- 观察模块之间的依赖是否可以替换并独立测试。\n"
+    }
+  ]
+}

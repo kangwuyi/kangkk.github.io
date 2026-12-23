@@ -2,9 +2,10 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 const ejs = require('ejs');
+const { marked } = require('marked');
 
-const examplePath = path.join(__dirname, 'example.json');
 const templatesDirectory = path.join(__dirname, 'templates');
+const examplePath = path.join(templatesDirectory, 'example.json');
 const archiveTemplatePath = path.join(templatesDirectory, 'archive.ejs');
 const journalTemplatePath = path.join(templatesDirectory, 'journal.ejs');
 const codepageTemplatePath = path.join(templatesDirectory, 'codepage.ejs');
@@ -108,7 +109,10 @@ function renderJournal(url) {
       assetPrefix: '',
       archiveUrl: '/',
       title: post.title,
-      content: post.content
+      content:
+        post.contentFormat === 'markdown'
+          ? marked.parse(post.content)
+          : post.content
     }
   });
 }
