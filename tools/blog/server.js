@@ -59,21 +59,24 @@ function renderArchive(url) {
     (category) => category.slug === url.searchParams.get('category')
   );
   const categories = example.categories.map((category) => ({
-    ...category,
+    name: category.name,
+    slug: category.slug,
     href: `/?category=${encodeURIComponent(category.slug)}`
   }));
   const posts = example.posts
     .filter((post) => !selectedCategory || post.category === selectedCategory.slug)
     .map((post) => ({
-      ...post,
+      title: post.title,
       url: `/journal.html?id=${encodeURIComponent(post.slug)}`
     }));
 
   return ejs.render(fs.readFileSync(archiveTemplatePath, 'utf8'), {
-    assetPrefix: '',
-    categories,
-    currentCategory: selectedCategory?.name ?? null,
-    posts
+    archive: {
+      assetPrefix: '',
+      categories,
+      currentCategorySlug: selectedCategory?.slug ?? null,
+      posts
+    }
   });
 }
 
@@ -86,8 +89,10 @@ function renderJournal(url) {
   const post = example.posts.find((item) => item.slug === url.searchParams.get('id'));
   if (!post) return null;
   return ejs.render(fs.readFileSync(journalTemplatePath, 'utf8'), {
-    title: post.title,
-    content: post.content
+    journal: {
+      title: post.title,
+      content: post.content
+    }
   });
 }
 

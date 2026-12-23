@@ -121,7 +121,9 @@ function buildSite() {
 
       pages.push({
         outputPath: relativeHtmlPath,
-        content: ejs.render(journalTemplate, { title, content })
+        content: ejs.render(journalTemplate, {
+          journal: { title, content }
+        })
       });
       categoryPosts.push(post);
       allPosts.push(post);
@@ -130,16 +132,19 @@ function buildSite() {
     pages.push({
       outputPath: path.join('category', `${categoryDirectory.name}.html`),
       content: ejs.render(archiveTemplate, {
-        assetPrefix: '../../',
-        categories: categories.map((item) => ({
-          ...item,
-          href: `${encodeURIComponent(item.slug)}.html`
-        })),
-        currentCategory: category.name,
-        posts: categoryPosts.map((post) => ({
-          ...post,
-          url: `../${post.url}`
-        }))
+        archive: {
+          assetPrefix: '../../',
+          categories: categories.map((item) => ({
+            name: item.name,
+            slug: item.slug,
+            href: `${encodeURIComponent(item.slug)}.html`
+          })),
+          currentCategorySlug: category.slug,
+          posts: categoryPosts.map((post) => ({
+            title: post.title,
+            url: `../${post.url}`
+          }))
+        }
       })
     });
   }
@@ -147,13 +152,16 @@ function buildSite() {
   pages.push({
     outputPath: 'index.html',
     content: ejs.render(archiveTemplate, {
-      assetPrefix: '../',
-      categories: categories.map((item) => ({
-        ...item,
-        href: `category/${encodeURIComponent(item.slug)}.html`
-      })),
-      currentCategory: null,
-      posts: allPosts
+      archive: {
+        assetPrefix: '../',
+        categories: categories.map((item) => ({
+          name: item.name,
+          slug: item.slug,
+          href: `category/${encodeURIComponent(item.slug)}.html`
+        })),
+        currentCategorySlug: null,
+        posts: allPosts
+      }
     })
   });
 

@@ -4,40 +4,33 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>kangwuyi</title>
-    <link rel="stylesheet" href="<%= assetPrefix %>assets/css/archive.css" />
+    <link rel="stylesheet" href="<%= archive.assetPrefix %>assets/css/archive.css" />
   </head>
   <body>
     <main class="page">
       <nav class="navigation" aria-label="Main navigation">
         <svg class="menu-mark" viewBox="0 0 16 14" aria-hidden="true">
           <use
-            href="<%= assetPrefix %>assets/images/menu-mark.svg#menu-mark"
+            href="<%= archive.assetPrefix %>assets/images/menu-mark.svg#menu-mark"
             width="100%"
             height="100%" />
         </svg>
         <div>
           <p class="menu-title">Menu</p>
           <div class="menu-links">
-            <% categories.forEach(function(category) { %>
-            <% 
-      // 兼容 category 既可以是字符串（如 'Tech'），也可以是对象（如 { name: 'Tech', slug: 'tech' }）
-      const name = typeof category === 'string' ? category : category.name;
-      const slug = typeof category === 'string' ? category.toLowerCase() : category.slug;
-      const href = typeof category === 'string' ? `${encodeURIComponent(slug)}.html` : category.href;
-              %>
-
-            <% if (currentCategory === name || currentCategory === slug) { %>
-            <a class="call-link" href="<%= href %>">
-              <%= name %>
+            <% archive.categories.forEach(function(category) { %>
+            <% if (archive.currentCategorySlug === category.slug) { %>
+            <a class="call-link" href="<%= category.href %>">
+              <%= category.name %>
               <svg viewBox="0 0 12 12" aria-hidden="true">
                 <use
-                  href="<%= assetPrefix %>assets/images/external-link.svg#external-link"
+                  href="<%= archive.assetPrefix %>assets/images/external-link.svg#external-link"
                   width="100%"
                   height="100%" />
               </svg>
             </a>
             <% } else { %>
-            <a href="<%= href %>"><%= name %></a>
+            <a href="<%= category.href %>"><%= category.name %></a>
             <% } %>
             <% }); %>
           </div>
@@ -51,7 +44,7 @@
           role="img"
           aria-label="BRUNO — Adventure is now">
           <use
-            href="<%= assetPrefix %>assets/images/brand-logo.svg#brand-logo"
+            href="<%= archive.assetPrefix %>assets/images/brand-logo.svg#brand-logo"
             width="100%"
             height="100%" />
         </svg>
@@ -66,7 +59,7 @@
           role="img"
           aria-label="Illustration of a small vintage rally car">
           <use
-            href="<%= assetPrefix %>assets/images/car-art.svg#car-art"
+            href="<%= archive.assetPrefix %>assets/images/car-art.svg#car-art"
             width="100%"
             height="100%" />
         </svg>
@@ -81,7 +74,7 @@
           Back to Home... <span aria-hidden="true"></span>
         </a>
         <div class="title-lists">
-          <% posts.forEach(function(post) { %>
+          <% archive.posts.forEach(function(post) { %>
           <div class="title-item">
             <a href="<%= post.url %>"><%= post.title %></a>
           </div>
