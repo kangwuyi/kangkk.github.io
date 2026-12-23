@@ -4,17 +4,27 @@ const path = require('node:path'); // 1. 新增 path 模块
 const ejs = require('ejs');
 
 const categories = ['Tech', 'Life', 'Notes'];
+const staticAssets = new Map([
+  ['archive.css', { file: 'archive.css', contentType: 'text/css; charset=utf-8' }],
+  ['menu-mark.svg', { file: 'menu-mark.svg', contentType: 'image/svg+xml' }],
+  ['external-link.svg', { file: 'external-link.svg', contentType: 'image/svg+xml' }],
+  ['brand-logo.svg', { file: 'brand-logo.svg', contentType: 'image/svg+xml' }],
+  ['car-art.svg', { file: 'car-art.svg', contentType: 'image/svg+xml' }]
+]);
 
 http.createServer((req, res) => {
-  // 2. 使用 path.join(__dirname, ...) 锁定与 server.js 同级目录
-  if (req.url === '/external-link.svg') {
-    const svgPath = path.join(__dirname, 'external-link.svg');
-    if (fs.existsSync(svgPath)) {
-      res.writeHead(200, { 'Content-Type': 'image/svg+xml' });
-      return res.end(fs.readFileSync(svgPath));
-    }
-    res.writeHead(404);
-    return res.end('SVG not found');
+  const pathname = new URL(req.url, 'http://localhost').pathname;
+  const asset = staticAssets.get(pathname.slice(1));
+  if (asset) {
+    const assetPath = path.join(__dirname, '2333', asset.file);
+    return fs.readFile(assetPath, (error, content) => {
+      if (error) {
+        res.writeHead(error.code === 'ENOENT' ? 404 : 500);
+        return res.end(error.code === 'ENOENT' ? 'Static file not found' : 'Unable to read static file');
+      }
+      res.writeHead(200, { 'Content-Type': asset.contentType });
+      res.end(content);
+    });
   }
 
   const currentCategory = categories.find(
