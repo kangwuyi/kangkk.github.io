@@ -1,270 +1,299 @@
-      :root {
-        color-scheme: light;
-        font-family: Arial, Helvetica, sans-serif;
-        color: #171717;
-        background: #f7f7f7;
-        font-synthesis: none;
-        text-rendering: optimizeLegibility;
-        -webkit-font-smoothing: antialiased;
-        -moz-osx-font-smoothing: grayscale;
-      }
+@font-face {
+  font-family: "JPScript";
+  src: url("https://365.kangwuyi.com/assets/fonts/pirate/JPScript-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
 
-      * {
-        box-sizing: border-box;
-      }
+@font-face {
+  font-family: "Founders Grotesk Mono";
+  src: url("https://365.kangwuyi.com/assets/fonts/pirate/founders-grotesk-mono-regular.woff2")
+    format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
 
-      body {
-        min-width: 320px;
-        min-height: 100vh;
-        min-height: 100svh;
-        margin: 0;
-        padding: 14px 2.35vw 24px;
-      }
+:root {
+  color-scheme: light;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #171717;
+  background: #f7f7f7;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
 
-      .page {
-        position: relative;
-        display: flex;
-        min-height: calc(100vh - 38px);
-        min-height: calc(100svh - 38px);
-        align-items: center;
-        justify-content: center;
-        overflow: hidden;
-        border-radius: 12px;
-        background: #fff;
-      }
+* {
+  box-sizing: border-box;
+}
 
-      .navigation {
-        position: absolute;
-        z-index: 1;
-        top: 34px;
-        left: 40px;
-        display: grid;
-        grid-template-columns: 18px auto;
-        column-gap: 12px;
-        align-items: start;
-      }
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  padding: 14px 2.35vw 24px;
+}
 
-      .menu-mark {
-        width: 16px;
-        height: 14px;
-        margin-top: 5px;
-      }
+.page {
+  position: relative;
+  display: flex;
+  min-height: calc(100vh - 38px);
+  min-height: calc(100svh - 38px);
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #fff;
+}
 
-      .menu-title {
-        margin: 0 0 14px;
-        font:
-          20px/1.1 Georgia,
-          'Times New Roman',
-          serif;
-      }
+.navigation {
+  position: absolute;
+  z-index: 1;
+  top: 34px;
+  left: 40px;
+  display: grid;
+  grid-template-columns: 18px auto;
+  column-gap: 12px;
+  align-items: start;
+}
 
-      .menu-links {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 2px;
-        padding-left: 1px;
-      }
+.menu-mark {
+  width: 16px;
+  height: 14px;
+  margin-top: 5px;
+}
 
-      .menu-links a {
-        color: inherit;
-        font-size: 13px;
-        line-height: 1.25;
-        text-decoration: none;
-      }
+.menu-title {
+  margin: 0 0 14px;
+  font:
+    20px/1.1 Georgia,
+    "Times New Roman",
+    serif;
+}
 
-      .menu-links .call-link {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        color: #ff684d;
-        font-weight: 600;
-      }
+.menu-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding-left: 1px;
+}
 
-      .menu-links .call-link svg {
-        width: 12px;
-        height: 12px;
-      }
+.menu-links a {
+  color: inherit;
+  font-size: 13px;
+  line-height: 1.25;
+  text-decoration: none;
+}
 
-      .brand {
-        position: absolute;
-        top: 38px;
-        right: 40px;
-        width: 155px;
-        text-align: right;
-      }
+.menu-links .call-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #ff684d;
+  font-weight: 600;
+}
 
-      .brand-logo {
-        display: block;
-        width: 96px;
-        height: 88px;
-        margin: 0 0 1px auto;
-      }
+.menu-links .call-link svg {
+  width: 12px;
+  height: 12px;
+}
 
-      .brand p {
-        margin: 0;
-        color: #888;
-        font-size: 13px;
-        line-height: 1.48;
-      }
+.brand {
+  position: absolute;
+  top: 38px;
+  right: 40px;
+  width: 155px;
+  text-align: right;
+}
 
-      .brand .phone {
-        color: #363636;
-        font-weight: 600;
-        letter-spacing: 0.1px;
-      }
+.brand-logo {
+  display: block;
+  width: 96px;
+  height: 88px;
+  margin: 0 0 1px auto;
+}
 
-      .brand .phone span {
-        padding-right: 5px;
-        color: #ff684d;
-      }
+.brand p {
+  margin: 0;
+  color: #888;
+  font-size: 13px;
+  line-height: 1.48;
+}
 
-      .message {
-        display: flex;
-        width: min(100% - 32px, 720px);
-        flex-direction: column;
-        align-items: center;
-        padding-top: 2px;
-        text-align: center;
-        transform: translateY(10px);
-      }
+.brand .phone {
+  color: #363636;
+  font-weight: 600;
+  letter-spacing: 0.1px;
+}
 
-      .car-art {
-        display: block;
-        width: clamp(165px, 21vw, 220px);
-        height: auto;
-        margin: 0 0 24px;
-      }
+.brand .phone span {
+  padding-right: 5px;
+  color: #ff684d;
+}
 
-      h1 {
-        margin: 0;
-        font-family: Georgia, 'Times New Roman', serif;
-        font-size: clamp(36px, 5vw, 52px);
-        font-weight: 400;
-        letter-spacing: -1.5px;
-        line-height: 1.12;
-      }
+.brand-2th {
+  position: absolute;
+  top: 238px;
+  right: 20px;
+  width: 155px;
+  text-align: right;
+}
 
-      .description {
-        margin: 19px 0 0;
-        color: #898989;
-        font-size: 15px;
-        line-height: 1.45;
-      }
+.car-art {
+  display: block;
+  margin: 0 0 1px auto;
+  display: block;
+  width: clamp(125px, 21vw, 20px);
+  height: auto;
+}
 
-      .next {
-        display: inline-flex;
-        align-items: center;
-        gap: 13px;
-        margin-top: 20px;
-        color: #171717;
-        font:
-          18px/1.3 Georgia,
-          'Times New Roman',
-          serif;
-        text-decoration: none;
-      }
+.message {
+  display: flex;
+  width: min(100% - 32px, 720px);
+  flex-direction: column;
+  align-items: center;
+  padding-top: 2px;
+  text-align: center;
+  transform: translateY(10px);
+}
 
-      .next span {
-        width: 17px;
-        height: 2px;
-        background: #ff684d;
-        transition: width 180ms ease;
-      }
+h1 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(36px, 5vw, 52px);
+  font-weight: 400;
+  letter-spacing: -1.5px;
+  line-height: 1.12;
+}
 
-      .next:hover span,
-      .next:focus-visible span {
-        width: 25px;
-      }
+#page-title {
+  font-family: "JPScript", Georgia, "Times New Roman", serif;
+}
 
-      a:focus-visible {
-        outline: 2px solid #ff684d;
-        outline-offset: 4px;
-      }
+.description {
+  margin: 19px 0 0;
+  color: #898989;
+  font-size: 15px;
+  line-height: 1.45;
+}
 
-      @media (max-width: 640px) {
-        body {
-          padding: 10px;
-        }
+.next {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 20px;
+  color: #171717;
+  font-size: 18px;
+  line-height: 1.3;
+  text-decoration: none;
+  font-family: "Founders Grotesk Mono", monospace;
+}
 
-        .page {
-          min-height: calc(100vh - 20px);
-          min-height: calc(100svh - 20px);
-          border-radius: 10px;
-        }
+.next span {
+  width: 17px;
+  height: 2px;
+  background: #ff684d;
+  transition: width 180ms ease;
+}
 
-        .navigation {
-          top: 22px;
-          left: 20px;
-          grid-template-columns: 16px auto;
-          column-gap: 8px;
-        }
+.next:hover span,
+.next:focus-visible span {
+  width: 25px;
+}
 
-        .menu-title {
-          margin-bottom: 10px;
-          font-size: 18px;
-        }
+a:focus-visible {
+  outline: 2px solid #ff684d;
+  outline-offset: 4px;
+}
 
-        .menu-links a {
-          font-size: 12px;
-        }
+@media (max-width: 640px) {
+  body {
+    padding: 10px;
+  }
 
-        .brand {
-          top: 22px;
-          right: 18px;
-          width: 115px;
-        }
+  .page {
+    min-height: calc(100vh - 20px);
+    min-height: calc(100svh - 20px);
+    border-radius: 10px;
+  }
 
-        .brand-logo {
-          width: 72px;
-          height: 66px;
-        }
+  .navigation {
+    top: 22px;
+    left: 20px;
+    grid-template-columns: 16px auto;
+    column-gap: 8px;
+  }
 
-        .brand p {
-          font-size: 10px;
-        }
+  .menu-title {
+    margin-bottom: 10px;
+    font-size: 18px;
+  }
 
-        .message {
-          width: calc(100% - 24px);
-          padding-top: 60px;
-          transform: none;
-        }
+  .menu-links a {
+    font-size: 12px;
+  }
 
-        .car-art {
-          width: clamp(150px, 42vw, 190px);
-          margin-bottom: 20px;
-        }
+  .brand {
+    top: 22px;
+    right: 18px;
+    width: 115px;
+  }
 
-        h1 {
-          max-width: 450px;
-          font-size: clamp(34px, 8vw, 46px);
-          letter-spacing: -1.6px;
-        }
+  .brand-logo {
+    width: 72px;
+    height: 66px;
+  }
 
-        .description {
-          max-width: 360px;
-          margin-top: 14px;
-          font-size: 13px;
-        }
+  .brand p {
+    font-size: 10px;
+  }
 
-        .next {
-          margin-top: 16px;
-          font-size: 16px;
-        }
-      }
+  .message {
+    width: calc(100% - 24px);
+    padding-top: 60px;
+    transform: none;
+  }
 
-      @media (max-width: 380px) {
-        .brand {
-          right: 12px;
-          width: 95px;
-        }
+  .car-art {
+    width: clamp(150px, 42vw, 190px);
+    margin-bottom: 20px;
+  }
 
-        .brand-logo {
-          width: 62px;
-          height: 58px;
-        }
+  h1 {
+    max-width: 450px;
+    font-size: clamp(34px, 8vw, 46px);
+    letter-spacing: -1.6px;
+  }
 
-        .navigation {
-          left: 14px;
-        }
-      }
+  .description {
+    max-width: 360px;
+    margin-top: 14px;
+    font-size: 13px;
+  }
+
+  .next {
+    margin-top: 16px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 380px) {
+  .brand {
+    right: 12px;
+    width: 95px;
+  }
+
+  .brand-logo {
+    width: 62px;
+    height: 58px;
+  }
+
+  .navigation {
+    left: 14px;
+  }
+}
