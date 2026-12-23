@@ -15,5 +15,8 @@
   "devDependencies": {
     "prettier": "^3.10.3",
     "prettier-plugin-ejs": "^1.0.4"
+  },
+  "dependencies": {
+    "ejs": "^7.0.2"
   }
 }
