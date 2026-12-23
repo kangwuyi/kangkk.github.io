@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- 1. 字符编码：必须放在 <head> 最前面，防止中文乱码 -->
+    <meta charset="UTF-8" />
+    <!-- 2. 移动端视口适配：确保手机浏览器正常缩放，不会出现页面过小 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- 3. 页面描述（SEO 核心）：显示在 Google/百度搜索结果标题下方的摘要（建议 120～150 字符内） -->
+    <meta name="description" content="This is 365.kangwuyi.com." />
+    <!-- 4. 作者信息 -->
+    <meta name="author" content="Jian Kang (KK)" />
+    <!-- 5. 浏览器顶栏主题色（移动端 Safari / Chrome 顶部状态栏配色，可按你的页面背景色调整） -->
+    <meta name="theme-color" content="#FAF8F7" />
+    <!-- 禁止搜索引擎收录 -->
+    <meta name="robots" content="noindex, nofollow" />
+    <!-- 防止页面防盗链导致外链图片加载失败 -->
+    <meta name="referrer" content="no-referrer-when-downgrade" />
+    <title>DOM</title>
+    <!-- 1. 若资源在独立子域名（365.kangwuyi.com），提前建立 DNS + TLS 连接 -->
+    <link rel="preconnect" href="https://365.kangwuyi.com" crossorigin />
+    <!-- 2. 紧跟其后同步加载基准重置样式（置于 archive.css 等业务样式之前） -->
+    <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/modern-normalize.min.css" />
+    <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/github-markdown.min.css" />
+    <link rel="stylesheet" href="../assets/css/journal.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="wrap-dot" aria-hidden="true"></div>
+
+      <header class="journal-topbar">
+        <a class="journal-back" href="index.html">↩</a>
+        <p class="journal-wordmark"><span>日期</span> / 月份</p>
+        <img
+          class="hero-kangkang"
+          src="https://365.kangwuyi.com/kangkang-black.webp"
+          data-cubox-image-id="1222674c9e98f1e5c3e917e332f692cf"
+          data-cubox-image-index="1"
+          data-cubox-image-load="false" />
+      </header>
+
+      <main class="journal-layout">
+        <aside class="journal-aside" aria-label="Journal">
+          <img
+            class="hero-wuyizhiyin"
+            src="https://365.kangwuyi.com/seal-wuyizhiyin.png"
+            data-cubox-image-id="ef03b3aaad473c8a2e45ab74bbe3f8e4"
+            data-cubox-image-index="0"
+            data-cubox-image-load="false" />
+        </aside>
+
+        <article class="journal-entry">
+          <header class="journal-entry-header">
+            <h1 class="md-title">DOM</h1>
+          </header>
+          <div class="md-content markdown-body"><h1>DOM</h1>
+<h1>标签元素</h1>
+<h2>按字母划分</h2>
+<p>| | |
+|:--------|:--------|:--------|:--------|:--------|:--------|:--------|:--------|
+|A|<code>&lt;a&gt;</code>|<code>&lt;abbr&gt;</code>|<del><code>&lt;acronym&gt;</code></del>|<code>&lt;address&gt;</code>|<code>&lt;area&gt;</code>|<strong><code>&lt;article&gt;</code></strong>|<strong><code>&lt;aside&gt;</code></strong>|<strong><code>&lt;audio&gt;</code></strong>|
+|B|<code>&lt;b&gt;</code>|<code>&lt;base&gt;</code>|<del><code>&lt;basefont&gt;</code></del>|<strong><code>&lt;bdi&gt;</code></strong>|<code>&lt;bdo&gt;</code>|<del><code>&lt;bgsound&gt;</code></del>|<del><code>&lt;big&gt;</code></del>|<code>&lt;blockquote&gt;</code>|<code>&lt;body&gt;</code>|<code>&lt;br&gt;</code>|<code>&lt;button&gt;</code>|
+|C|<code>&lt;caption&gt;</code>|<code>&lt;cite&gt;</code>|<code>&lt;code&gt;</code>|<code>&lt;col&gt;</code>|<code>&lt;colgroup&gt;</code>|<strong><code>&lt;command&gt;</code></strong>|<del><code>&lt;comment&gt;</code></del>|
+|D|<code>&lt;datalist&gt;</code>|<code>&lt;dd&gt;</code>|<code>&lt;del&gt;</code>|<code>&lt;details&gt;</code>|<code>&lt;dfn&gt;</code>|<del><code>&lt;dir&gt;</code></del>|<code>&lt;div&gt;</code>|<code>&lt;dl&gt;</code>|<code>&lt;dt&gt;</code>|
+|E|<code>&lt;em&gt;</code>|
+|F|<del><code>&lt;font&gt;</code></del>|<code>&lt;footer&gt;</code>|<code>&lt;form&gt;</code>|
+|H|<code>&lt;h1&gt;-&lt;h6&gt;</code>|<code>&lt;head&gt;</code>|<code>&lt;header&gt;</code>|<code>&lt;hr&gt;</code>|<code>&lt;html&gt;</code>|
+|I|<code>&lt;i&gt;</code>|<code>&lt;img&gt;</code>|<code>&lt;input&gt;</code>|<code>&lt;ins&gt;</code>|
+|K|<code>&lt;kbd&gt;</code>|<code>&lt;keygen&gt;</code>|
+|L|<code>&lt;label&gt;</code>|<code>&lt;li&gt;</code>|<code>&lt;link&gt;</code>|<del><code>&lt;listing&gt;</code></del>|
+|M|<code>&lt;map&gt;</code>|<code>&lt;menu&gt;</code>|<code>&lt;meta&gt;</code>|<code>&lt;meter&gt;</code>|
+|N|<code>&lt;nav&gt;</code>|<del><code>&lt;nextid&gt;</code></del>|<del><code>&lt;nobr&gt;</code></del>|<code>&lt;noscript&gt;</code>|
+|O|<code>&lt;ol&gt;</code>|<code>&lt;option&gt;</code>|
+|P|<code>&lt;p&gt;</code>|<del><code>&lt;plaintext&gt;</code></del>|<code>&lt;pre&gt;</code>|<strong><code>&lt;progress&gt;</code></strong>|
+|Q|<code>&lt;q&gt;</code>|
+|S|<code>&lt;s&gt;</code>|<code>&lt;samp&gt;</code>|<code>&lt;script&gt;</code>|<code>&lt;select&gt;</code>|<code>&lt;small&gt;</code>|<code>&lt;source&gt;</code>|<code>&lt;span&gt;</code>|<del><code>&lt;strike&gt;</code></del>|<code>&lt;strong&gt;</code>|<code>&lt;style&gt;</code>|<code>&lt;sub&gt;</code>|<code>&lt;summary&gt;</code>|<code>&lt;sup&gt;</code>|
+|T|<code>&lt;table&gt;</code>|<code>&lt;td&gt;</code>|<code>&lt;textarea&gt;</code>|<code>&lt;th&gt;</code>|<code>&lt;title&gt;</code>|<code>&lt;tr&gt;</code>|<strong><code>&lt;track&gt;</code></strong>|<del><code>&lt;tt&gt;</code></del>|
+|U|<del><code>&lt;u&gt;</code></del>|<code>&lt;ul&gt;</code>|
+|V|<code>&lt;var&gt;</code>|<strong><code>&lt;video&gt;</code></strong>|
+|W|<del><code>&lt;wbr&gt;</code></del>|
+|X|<del><code>&lt;xmp&gt;</code></del>|</p>
+<h2>按功能划分</h2>
+<p>| | |
+|:--------|:--------|:--------|:--------|:--------|:--------|:--------|:--------|:--------|:--------|
+|基本|<code>&lt;html&gt;</code>|<code>&lt;head&gt;</code>|<code>&lt;title&gt;</code>|<code>&lt;body&gt;</code>|<code>&lt;!DOCTYPE&gt;</code>|<code>&lt;style&gt;</code>|<code>&lt;span&gt;</code>|<code>&lt;div&gt;</code>|
+|注释|<code>&lt;!-- --&gt;</code>|<del><code>&lt;comment&gt;</code></del>|
+|文档结构|<code>&lt;h1&gt;-&lt;h6&gt;</code>|<code>&lt;p&gt;</code>|<code>&lt;article&gt;</code>|<code>&lt;nav&gt;</code>|<code>&lt;header&gt;</code>|<code>&lt;footer&gt;</code>|<code>&lt;aside&gt;</code>|
+||<code>&lt;details&gt;</code>|<code>&lt;figure&gt;</code>|<code>&lt;figcaption&gt;</code>|<code>&lt;hgroup&gt;</code>|
+|换行|<code>&lt;br&gt;</code>|<del><code>&lt;nobr&gt;</code></del>|<del><code>&lt;wbr&gt;</code></del>|
+|水平线|<code>&lt;hr&gt;</code>|
+|链接|<code>&lt;a&gt;</code>|<code>&lt;map&gt;</code>|<code>&lt;area&gt;</code>|
+|列表|<code>&lt;li&gt;</code>|<code>&lt;ul&gt;</code>|<code>&lt;ol&gt;</code>|<code>&lt;dl&gt;</code>|<code>&lt;dt&gt;</code>|<code>&lt;dd&gt;</code>|<del><code>&lt;dir&gt;</code></del>|<code>&lt;menu&gt;</code>|<code>&lt;command&gt;</code>|
+|表单|<code>&lt;form&gt;</code>|<code>&lt;input&gt;</code>|<code>&lt;select&gt;</code>|<code>&lt;option&gt;</code>|<code>&lt;textarea&gt;</code>|<code>&lt;button&gt;</code>|<code>&lt;label&gt;</code>|<code>&lt;datalist&gt;</code>|<code>&lt;summary&gt;</code>|<code>&lt;output&gt;</code>|
+|表格|<code>&lt;table&gt;</code>|<code>&lt;tr&gt;</code>|<code>&lt;th&gt;</code>|<code>&lt;td&gt;</code>|<code>&lt;caption&gt;</code>|
+|字体|<del><code>&lt;font&gt;</code></del>|<code>&lt;b&gt;</code>|<code>&lt;i&gt;</code>|<del><code>&lt;tt&gt;</code></del>|<del><code>&lt;u&gt;</code></del>|<code>&lt;s&gt;</code>|<del><code>&lt;strike&gt;</code></del>|<del><code>&lt;big&gt;</code></del>|<code>&lt;small&gt;</code>|
+|词义|<code>&lt;address&gt;</code>|<code>&lt;blockquote&gt;</code>|<code>&lt;q&gt;</code>|<code>&lt;ins&gt;</code>|<code>&lt;del&gt;</code>|<code>&lt;sub&gt;</code>|<code>&lt;sup&gt;</code>|<code>&lt;em&gt;</code>|
+||<code>&lt;strong&gt;</code>|<del><code>&lt;acronym&gt;</code></del>|<code>&lt;abbr&gt;</code>|<code>&lt;cite&gt;</code>|<code>&lt;dfn&gt;</code>|<code>&lt;code&gt;</code>|<code>&lt;kbd&gt;</code>|<code>&lt;samp&gt;</code>|<code>&lt;var&gt;</code>|<code>&lt;mark&gt;</code>|
+|媒体|<code>&lt;img&gt;</code>|<del><code>&lt;bgsound&gt;</code></del>|<code>&lt;audio&gt;</code>|<code>&lt;video&gt;</code>|<code>&lt;source&gt;</code>|<code>&lt;track&gt;</code>|
+|嵌入|<code>&lt;script&gt;</code>|<code>&lt;noscript&gt;</code>|
+|文本|<code>&lt;pre&gt;</code>|<del><code>&lt;xmp&gt;</code></del>|<del><code>&lt;plaintext&gt;</code></del>|<del><code>&lt;listing&gt;</code></del>|
+|其他|<code>&lt;meta&gt;</code>|<code>&lt;link&gt;</code>|<code>&lt;keygen&gt;</code>|<code>&lt;meter&gt;</code>|<code>&lt;progress&gt;</code>|</p>
+<h2>块元素和内联元素（block element and inline element）</h2>
+<h3>块元素</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>P</td>
+<td>H1</td>
+</tr>
+<tr>
+<td>DIR</td>
+<td>MENU</td>
+</tr>
+<tr>
+<td>FORM</td>
+<td>ISINDEX</td>
+</tr>
+</tbody></table>
+<h3>内联元素</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>TT</td>
+<td>I</td>
+</tr>
+<tr>
+<td>STRONG</td>
+<td>DFN</td>
+</tr>
+<tr>
+<td>A</td>
+<td>IMG</td>
+</tr>
+<tr>
+<td>Q</td>
+<td>SUB</td>
+</tr>
+<tr>
+<td>LABEL</td>
+<td>BUTTON</td>
+</tr>
+<tr>
+<td>RUBY</td>
+<td>RB</td>
+</tr>
+</tbody></table>
+<h3>特殊</h3>
+<p>只包含内联元素的时候会被认为是内联元素，如果包含了块元素的话就会被认为是块元素。</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>INS</td>
+<td>DEL</td>
+</tr>
+</tbody></table>
+<h2>Shadow DOM</h2>
+<p><a href="https://glazkov.com/2011/01/14/what-the-heck-is-shadow-dom/">Web and About What the Heck is Shadow DOM?</a></p>
+</div>
+        </article>
+      </main>
+    </div>
+  </body>
+</html>

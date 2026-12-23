@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- 1. 字符编码：必须放在 <head> 最前面，防止中文乱码 -->
+    <meta charset="UTF-8" />
+    <!-- 2. 移动端视口适配：确保手机浏览器正常缩放，不会出现页面过小 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- 3. 页面描述（SEO 核心）：显示在 Google/百度搜索结果标题下方的摘要（建议 120～150 字符内） -->
+    <meta name="description" content="This is 365.kangwuyi.com." />
+    <!-- 4. 作者信息 -->
+    <meta name="author" content="Jian Kang (KK)" />
+    <!-- 5. 浏览器顶栏主题色（移动端 Safari / Chrome 顶部状态栏配色，可按你的页面背景色调整） -->
+    <meta name="theme-color" content="#FAF8F7" />
+    <!-- 禁止搜索引擎收录 -->
+    <meta name="robots" content="noindex, nofollow" />
+    <!-- 防止页面防盗链导致外链图片加载失败 -->
+    <meta name="referrer" content="no-referrer-when-downgrade" />
+    <title>ShimAndPolyfill</title>
+    <!-- 1. 若资源在独立子域名（365.kangwuyi.com），提前建立 DNS + TLS 连接 -->
+    <link rel="preconnect" href="https://365.kangwuyi.com" crossorigin />
+    <!-- 2. 紧跟其后同步加载基准重置样式（置于 archive.css 等业务样式之前） -->
+    <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/modern-normalize.min.css" />
+    <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/github-markdown.min.css" />
+    <link rel="stylesheet" href="../assets/css/journal.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="wrap-dot" aria-hidden="true"></div>
+
+      <header class="journal-topbar">
+        <a class="journal-back" href="index.html">↩</a>
+        <p class="journal-wordmark"><span>日期</span> / 月份</p>
+        <img
+          class="hero-kangkang"
+          src="https://365.kangwuyi.com/kangkang-black.webp"
+          data-cubox-image-id="1222674c9e98f1e5c3e917e332f692cf"
+          data-cubox-image-index="1"
+          data-cubox-image-load="false" />
+      </header>
+
+      <main class="journal-layout">
+        <aside class="journal-aside" aria-label="Journal">
+          <img
+            class="hero-wuyizhiyin"
+            src="https://365.kangwuyi.com/seal-wuyizhiyin.png"
+            data-cubox-image-id="ef03b3aaad473c8a2e45ab74bbe3f8e4"
+            data-cubox-image-index="0"
+            data-cubox-image-load="false" />
+        </aside>
+
+        <article class="journal-entry">
+          <header class="journal-entry-header">
+            <h1 class="md-title">ShimAndPolyfill</h1>
+          </header>
+          <div class="md-content markdown-body"><h1>ShimAndPolyfill</h1>
+<p>shim是一个库,它将一个新的API引入到一个旧的环境中,而且仅靠旧环境中已有的手段实现</p>
+<p>polyfill就是一个用在浏览器API上的shim.我们通常的做法是先检查当前浏览器是否支持某个API,如果不支持的话就加载对应的polyfill.然后新旧浏览器就都可以使用这个API了.术语polyfill来自于一个家装产品Polyfilla:</p>
+<p>Polyfilla是一个英国产品,在美国称之为Spackling Paste(译者注:刮墙的,在中国称为腻子).记住这一点就行:把旧的浏览器想象成为一面有了裂缝的墙.这些[polyfills]会帮助我们把这面墙的裂缝抹平,还我们一个更好的光滑的墙壁(浏览器)
+Paul Irish发布过一个Polyfills的总结页面“HTML5 Cross Browser Polyfills”.es5-shim是一个shim(而不是polyfill)的例子,它在ECMAScript 3的引擎上实现了ECMAScript 5的新特性,而且在Node.js上和在浏览器上有完全相同的表现(译者注:因为它能在Node.js上使用,不光浏览器上,所以它不是polyfill).</p>
+<p>polyfill 是 shim 的一种。</p>
+<p>shim 是将不同 api 封装成一种，比如 jQuery 的 $.ajax 封装了 XMLHttpRequest 和 IE 用 ActiveXObject 方式创建 xhr 对象；</p>
+<p>polyfill 特指 shim 成的 api 是遵循标准的，其典型做法是在IE浏览器中增加 window.XMLHttpRequest ，内部实现使用 ActiveXObject。</p>
+<p>在实际中为了方便做对比，会特指 shim 的 api 不是遵循标准的，而是自己设计的。</p>
+<p><a href="http://www.ituring.com.cn/article/details/766">http://www.ituring.com.cn/article/details/766</a></p>
+<p><a href="http://www.cnblogs.com/fsjohnhuang/p/3712965.html">http://www.cnblogs.com/fsjohnhuang/p/3712965.html</a></p>
+</div>
+        </article>
+      </main>
+    </div>
+  </body>
+</html>

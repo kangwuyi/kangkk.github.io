@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- 1. 字符编码：必须放在 <head> 最前面，防止中文乱码 -->
+    <meta charset="UTF-8" />
+    <!-- 2. 移动端视口适配：确保手机浏览器正常缩放，不会出现页面过小 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- 3. 页面描述（SEO 核心）：显示在 Google/百度搜索结果标题下方的摘要（建议 120～150 字符内） -->
+    <meta name="description" content="This is 365.kangwuyi.com." />
+    <!-- 4. 作者信息 -->
+    <meta name="author" content="Jian Kang (KK)" />
+    <!-- 5. 浏览器顶栏主题色（移动端 Safari / Chrome 顶部状态栏配色，可按你的页面背景色调整） -->
+    <meta name="theme-color" content="#FAF8F7" />
+    <!-- 禁止搜索引擎收录 -->
+    <meta name="robots" content="noindex, nofollow" />
+    <!-- 防止页面防盗链导致外链图片加载失败 -->
+    <meta name="referrer" content="no-referrer-when-downgrade" />
+    <title>meta标签</title>
+    <!-- 1. 若资源在独立子域名（365.kangwuyi.com），提前建立 DNS + TLS 连接 -->
+    <link rel="preconnect" href="https://365.kangwuyi.com" crossorigin />
+    <!-- 2. 紧跟其后同步加载基准重置样式（置于 archive.css 等业务样式之前） -->
+    <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/modern-normalize.min.css" />
+    <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/github-markdown.min.css" />
+    <link rel="stylesheet" href="../assets/css/journal.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="wrap-dot" aria-hidden="true"></div>
+
+      <header class="journal-topbar">
+        <a class="journal-back" href="index.html">↩</a>
+        <p class="journal-wordmark"><span>日期</span> / 月份</p>
+        <img
+          class="hero-kangkang"
+          src="https://365.kangwuyi.com/kangkang-black.webp"
+          data-cubox-image-id="1222674c9e98f1e5c3e917e332f692cf"
+          data-cubox-image-index="1"
+          data-cubox-image-load="false" />
+      </header>
+
+      <main class="journal-layout">
+        <aside class="journal-aside" aria-label="Journal">
+          <img
+            class="hero-wuyizhiyin"
+            src="https://365.kangwuyi.com/seal-wuyizhiyin.png"
+            data-cubox-image-id="ef03b3aaad473c8a2e45ab74bbe3f8e4"
+            data-cubox-image-index="0"
+            data-cubox-image-load="false" />
+        </aside>
+
+        <article class="journal-entry">
+          <header class="journal-entry-header">
+            <h1 class="md-title">meta标签</h1>
+          </header>
+          <div class="md-content markdown-body"><h1>meta标签</h1>
+<h1>meta（meta-information）</h1>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>形式</td>
+<td><code>&lt;meta http-equiv=&quot;...&quot; content=&quot;...&quot;&gt; or &lt;meta name=&quot;...&quot; content=&quot;...&quot;&gt;</code></td>
+</tr>
+<tr>
+<td>支持</td>
+<td>H3+ / e2+ / N2+ / Fx1+ / Op6+ / Ch1+ / Sa1+</td>
+</tr>
+<tr>
+<td>标签省略</td>
+<td>开始标签：必须，结束标签：无</td>
+</tr>
+</tbody></table>
+<h2>属性</h2>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>意义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>name=name</td>
+<td>H2+/e2+/N2+。指定名字。</td>
+</tr>
+<tr>
+<td>http-equiv=http-equiv</td>
+<td>H2+/e2+/N2+。指定HTTP头部信息名。</td>
+</tr>
+<tr>
+<td>content=content</td>
+<td>H2+/e2+/N2+。指定内容，HTML4.01 中为必须属性。</td>
+</tr>
+<tr>
+<td>scheme=scheme</td>
+<td>H4+。设定解释 content 时的提示信息。基本不使用。</td>
+</tr>
+<tr>
+<td>dir=dir</td>
+<td>H4+/e5+。指定文字显示的方向。</td>
+</tr>
+<tr>
+<td>lang=lang</td>
+<td>H4+/e4+。指定语言种类。</td>
+</tr>
+<tr>
+<td>title=title</td>
+<td>e4+。指定标题。</td>
+</tr>
+</tbody></table>
+<h3>文字编码</h3>
+<p>声明文档的文字编码，不设定的话有可能显示成乱码。</p>
+<pre><code class="language-html">&lt;meta http-equiv=&quot;Content-Type&quot; content=&quot;text/html; charset=UTF-8&quot;&gt;
+</code></pre>
+<h3>脚本语言</h3>
+<p>设定文档的脚本语言。HTML4.01 中强烈推荐设定，HTML5 中默认为 text/javascript ，如果使用 JavaScript 的话不需要设定。</p>
+<pre><code class="language-html">&lt;meta http-equiv=&quot;Content-Script-Type&quot; content=&quot;text/javascript&quot;&gt;
+</code></pre>
+<h3>样式表语言</h3>
+<p>设定文档的样式表语言。HTML4.01 中强烈推荐设定，HTML5 中默认为 text/css ，如果使用 css 的话不需要设定。</p>
+<pre><code class="language-html">&lt;meta http-equiv=&quot;Content-Style-Type&quot; content=&quot;text/css&quot;&gt;
+</code></pre>
+<h3>文档的作者</h3>
+<p>注明文档的作者。画面上没有变化。</p>
+<pre><code class="language-html">&lt;meta name=&quot;Author&quot; content=&quot;mmkguanli&quot;&gt;
+</code></pre>
+<h3>文档的关键词</h3>
+<p>指定关于此文档的关键词。有些搜索引擎以这些关键词来搜索和排序结果。</p>
+<pre><code class="language-html">&lt;meta name=&quot;Keywords&quot; content=&quot;HTML,CGI,JavaScript&quot;&gt;
+</code></pre>
+<h3>网页描述</h3>
+<p>设定关于此文档的网页描述。这些信息可能会出现在搜索引擎的搜索结果中。</p>
+<pre><code class="language-html">&lt;meta name=&quot;Description&quot; content=&quot;HTML标签&quot;&gt;
+</code></pre>
+<h3>页面刷新</h3>
+<p>比如可以让页面每隔10秒钟刷新一次。这种功能叫 Client Pull。</p>
+<pre><code class="language-html">&lt;meta http-equiv=&quot;Refresh&quot; content=&quot;10&quot;&gt;
+</code></pre>
+<h3>自动跳转到其他页面</h3>
+<p>比如可以设定10秒后跳转到指定的URL。</p>
+<pre><code class="language-html">&lt;meta http-equiv=&quot;Refresh&quot; content=&quot;10;URL=http://www.monmonkey.com/&quot;&gt;
+</code></pre>
+<h3>缓存的有效期</h3>
+<p>设定缓存的有效期，超过时间的话，缓存里的关于此网页的内容将过期而无法使用。如果指定过去的时间，则此网页无法使用缓存。</p>
+<h3>缓存控制</h3>
+<p>设定此网页无法被存入缓存，每次打开此页面都需要重新读取。</p>
+<pre><code class="language-html">&lt;meta http-equiv=&quot;Pragma&quot; content=&quot;no-cache&quot;&gt;
+&lt;meta http-equiv=&quot;Cache-Control&quot; content=&quot;no-cache&quot;&gt;
+&lt;meta http-equiv=&quot;Expires&quot; content=&quot;0&quot;&gt;
+</code></pre>
+<h3>搜索引擎机器人的控制</h3>
+<p>可以设定对 Google 等搜索机器人的信息。index 为允许搜索、noindex 为禁止搜索、follow 为允许搜索链接目标、nofollow 为禁止搜索链接目标。</p>
+<pre><code class="language-html">&lt;meta name=&quot;robots&quot; content=&quot;noindex,nofollow&quot;&gt;
+</code></pre>
+<h3>过度效果</h3>
+<p>设定网页跳转时的视觉效果。</p>
+<pre><code class="language-html">&lt;meta http-equiv=&quot;Page-Enter&quot; content=&quot;blendTrans(Duration=0.8)&quot;&gt;
+</code></pre>
+<h3>使图像工具条无效</h3>
+<p>使IE6.0 中支持的图像工具条无效。（就是鼠标移到图像上会显示打印、保存等按钮的工具条）</p>
+<pre><code class="language-html">&lt;meta http-equiv=&quot;imagetoolbar&quot; content=&quot;no&quot;&gt;
+</code></pre>
+<h3>编辑器</h3>
+<p>注明用来制作此网页的HTML编辑器。</p>
+<pre><code class="language-html">&lt;meta http-equiv=&quot;Generator&quot; content=&quot;Simple HTML Editor V2.5&quot;&gt;
+</code></pre>
+<h2>参考</h2>
+<ul>
+<li><a href="http://www.iana.org/assignments/character-sets">http://www.iana.org/assignments/character-sets</a></li>
+</ul>
+</div>
+        </article>
+      </main>
+    </div>
+  </body>
+</html>

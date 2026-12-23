@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- 1. 字符编码：必须放在 <head> 最前面，防止中文乱码 -->
+    <meta charset="UTF-8" />
+    <!-- 2. 移动端视口适配：确保手机浏览器正常缩放，不会出现页面过小 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- 3. 页面描述（SEO 核心）：显示在 Google/百度搜索结果标题下方的摘要（建议 120～150 字符内） -->
+    <meta name="description" content="This is 365.kangwuyi.com." />
+    <!-- 4. 作者信息 -->
+    <meta name="author" content="Jian Kang (KK)" />
+    <!-- 5. 浏览器顶栏主题色（移动端 Safari / Chrome 顶部状态栏配色，可按你的页面背景色调整） -->
+    <meta name="theme-color" content="#FAF8F7" />
+    <!-- 禁止搜索引擎收录 -->
+    <meta name="robots" content="noindex, nofollow" />
+    <!-- 防止页面防盗链导致外链图片加载失败 -->
+    <meta name="referrer" content="no-referrer-when-downgrade" />
+    <title>nodejs项目部署扩展</title>
+    <!-- 1. 若资源在独立子域名（365.kangwuyi.com），提前建立 DNS + TLS 连接 -->
+    <link rel="preconnect" href="https://365.kangwuyi.com" crossorigin />
+    <!-- 2. 紧跟其后同步加载基准重置样式（置于 archive.css 等业务样式之前） -->
+    <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/modern-normalize.min.css" />
+    <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/github-markdown.min.css" />
+    <link rel="stylesheet" href="../assets/css/journal.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="wrap-dot" aria-hidden="true"></div>
+
+      <header class="journal-topbar">
+        <a class="journal-back" href="index.html">↩</a>
+        <p class="journal-wordmark"><span>日期</span> / 月份</p>
+        <img
+          class="hero-kangkang"
+          src="https://365.kangwuyi.com/kangkang-black.webp"
+          data-cubox-image-id="1222674c9e98f1e5c3e917e332f692cf"
+          data-cubox-image-index="1"
+          data-cubox-image-load="false" />
+      </header>
+
+      <main class="journal-layout">
+        <aside class="journal-aside" aria-label="Journal">
+          <img
+            class="hero-wuyizhiyin"
+            src="https://365.kangwuyi.com/seal-wuyizhiyin.png"
+            data-cubox-image-id="ef03b3aaad473c8a2e45ab74bbe3f8e4"
+            data-cubox-image-index="0"
+            data-cubox-image-load="false" />
+        </aside>
+
+        <article class="journal-entry">
+          <header class="journal-entry-header">
+            <h1 class="md-title">nodejs项目部署扩展</h1>
+          </header>
+          <div class="md-content markdown-body"><h1>nodejs项目部署扩展</h1>
+<h2>单服务器多核扩展</h2>
+<pre><code class="language-js">var cluster = require(&#39;cluster&#39;);
+
+if (cluster.isMaster) {
+  // 控制进程，管理worker进程
+  // 管理整个cluster进程间通信
+  // 平衡任务分发到worker进程
+  for (var i = 0; i &lt; 10; i++) {
+    // 产生新worker进程
+    cluster.fork();
+  }
+} else {
+  // UDP端口上的worker
+  // 处理具体业务
+  // 各自独立
+  require(&#39;./app.js&#39;).listen(PORT);  
+}
+</code></pre>
+<p><a href="https://nodejs.org/api/cluster.html">https://nodejs.org/api/cluster.html</a>
+<a href="https://www.sitepoint.com/how-to-create-a-node-js-cluster-for-speeding-up-your-apps/">dd</a></p>
+<h2>多服务器扩展</h2>
+<p>相同的单台扩展原理 + nginx这样的load balancer</p>
+<pre><code class="language-nginx"># nginx
+upstream appfarm {
+  listen ...
+  server x.x.x.1
+  server x.x.x.2
+  server x.x.x.3
+}
+</code></pre>
+<p><a href="http://subprint.com/blog/nginx-load-balancer-and-reverse-proxy-for-node.js-applications-on-digital-ocean">Nginx Load Balancer and Reverse Proxy for Node.js Applications On Digital Ocean</a></p>
+<p>Session数据存储会用Redis这样兼具效率和持久化的方案。</p>
+<p>如果是大量繁重的后台任务，比如后台发送邮件或者日志处理等，前端实时性要求较低，通常引入队列，用类似<a href="https://www.npmjs.com/package/zmq">zmq</a>。原理是前端进程不立即处理这些任务，而是发一个消息到一个队列，让队列去分发管理这些任务的执行，模式可以很灵活，请看<a href="http%3A//www.slideshare.net/fedario/zero-mq-with-nodejs">zero-mq-with-nodejs</a>，书上都有：<a href="https://www.amazon.cn/gp/product/1783981407/ref=as_li_ss_tl?ie=UTF8&amp;camp=536&amp;creative=3132&amp;creativeASIN=1783981407&amp;linkCode=as2&amp;tag=flamingtop-23">Deploying Node.js</a>
+<a href="https://www.amazon.cn/gp/product/1937785734/ref=as_li_ss_tl?ie=UTF8&amp;camp=536&amp;creative=3132&amp;creativeASIN=1937785734&amp;linkCode=as2&amp;tag=flamingtop-23">Node.js the Right Way: Practical, Server-Side JavaScript That Scales</a></p>
+<p>除了标准的Cluster之外，如果想利用几十上百的内核，数以百G的内存，Transactional Memory 可以看看<a href="https://github.com/syntheticsemantics/ems">Extended Memory Semantics (EMS)</a></p>
+<h2>自动化测试</h2>
+<p>测试金字塔，Unit 代表单元测试，Service 代表服务集成测试，UI 代表页面级的功能测试。
+<img src="../static/img/nodejs%E9%A1%B9%E7%9B%AE%E9%83%A8%E7%BD%B2%E6%89%A9%E5%B1%95/1.png" alt="测试金字塔"></p>
+<h3>Unit 单元测试</h3>
+<p>单元测试覆盖率检测有现成的第三方工具，比如 code climate 、 Coveralls 等等，针对不同的语言也有还有一些定制化的检测工具， 比如前端常用的 Eslint , Python 常用的PEP8 等等。</p>
+<h3>Service 集成测试</h3>
+<h3>UI 系统测试</h3>
+<p>在做好上面两层的测试覆盖之后，最顶端的是 UI 层的自动化测试。目前，UI 层的自动化覆盖正在逐渐转变为页面展示逻辑及界面前端与服务展现层交互的集成验证。UI层自动化做的方式很多，根据不同的系统，不同的架构可能会用到不同的框架或者工具，比较主流的有QTP，Robot Framework、watir、selenium 等。</p>
+<p>怎么选择合适的工具？每个测试工具都有它的优缺点，每个被测试的项目也有自己本身的特点。比如，项目是用什么语言编写的，C, C++, Java, PHP , Python or C#? 项目是什么类型，Desktop , Web or Mobile Application? 很难说一种工具就可以搞定所有或者大部分的项目，也很难说一个项目就能单纯的靠一种工具来搞定。</p>
+<p>UI 层是直接面向用户的，需要测试人员放入更多的时间和精力。如今的互联网公司大多需求变化大而快，迭代频繁，所以很多团队做 UI 自动化测试投入较大精力，却迟迟见不到效果，自动化测试人员每天奔命于维护脚本，追赶进度。有 2 点 UI层自动化覆盖的原则非常有必要提下：</p>
+<p>能在底层做自动化覆盖，就尽量不在UI层做自动化覆盖；
+只做最核心功能的自动化覆盖，脚本可维护性尽可能提高。
+综上所述，分层自动化测试侧重不同，效果不尽然完美的，而最快速高效发现 bug 的方法是将自动化测试包含到构建过程中。谨慎周全的自动化测试可以进一步保证持续部署的稳定与安全，提高持续部署的成功率。</p>
+<h2>持续部署</h2>
+<p><img src="../static/img/nodejs%E9%A1%B9%E7%9B%AE%E9%83%A8%E7%BD%B2%E6%89%A9%E5%B1%95/2.jpg" alt="测试金字塔"></p>
+<p>持续部署（continuous deployment）是通过自动化的构建、测试和部署循环来快速交付高质量的产品。某种程度上代表了一个开发团队工程化的程度，毕竟快速运转的互联网公司人力成本会高于机器，投资机器优化开发流程化相对也提高了人的效率，让 engineering productivity 最大化。
+<img src="../static/img/nodejs%E9%A1%B9%E7%9B%AE%E9%83%A8%E7%BD%B2%E6%89%A9%E5%B1%95/3.png" alt="测试金字塔"></p>
+<h3>CI 工具的选择与使用</h3>
+<p>面对众多的 CI 工具，我们将其分为 Hosted CI 和 Self Hosted CI：</p>
+<p>Self HostedCI 指的是将软件部署在公司的机房或内网中，需要提供多台服务器来完成 CI 系统的运转，同时需要对不同机器之间进行环境配置。主流工具有Jenkins，其他受欢迎的工具比如 Baboom 及 TeamCity 等。
+Hosted CI 指的是由 SaaS 型的 CI 服务，全程在线进行构建配置，不需要考虑装机器，装软件，环境搭建等成本。常见的有 CircleCI，Codeship 和 TravisCI 等。
+我们对比一下这两种 CI 服务：</p>
+<p>Self Hosted CI 对构建环境有完全的控制权，能够实现完全定制。但需要搭建环境和配置、维护成本高，需要买专门的机器，花费人力物力且更新迁移风险高；
+Hosted CI 无需额外机器，几分钟就可以用起来。可以根据你的需要动态调度资源。省时，省心，省力。</p>
+</div>
+        </article>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- 1. 字符编码：必须放在 <head> 最前面，防止中文乱码 -->
+    <meta charset="UTF-8" />
+    <!-- 2. 移动端视口适配：确保手机浏览器正常缩放，不会出现页面过小 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- 3. 页面描述（SEO 核心）：显示在 Google/百度搜索结果标题下方的摘要（建议 120～150 字符内） -->
+    <meta name="description" content="This is 365.kangwuyi.com." />
+    <!-- 4. 作者信息 -->
+    <meta name="author" content="Jian Kang (KK)" />
+    <!-- 5. 浏览器顶栏主题色（移动端 Safari / Chrome 顶部状态栏配色，可按你的页面背景色调整） -->
+    <meta name="theme-color" content="#FAF8F7" />
+    <!-- 禁止搜索引擎收录 -->
+    <meta name="robots" content="noindex, nofollow" />
+    <!-- 防止页面防盗链导致外链图片加载失败 -->
+    <meta name="referrer" content="no-referrer-when-downgrade" />
+    <title>reduxjs</title>
+    <!-- 1. 若资源在独立子域名（365.kangwuyi.com），提前建立 DNS + TLS 连接 -->
+    <link rel="preconnect" href="https://365.kangwuyi.com" crossorigin />
+    <!-- 2. 紧跟其后同步加载基准重置样式（置于 archive.css 等业务样式之前） -->
+    <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/modern-normalize.min.css" />
+    <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/github-markdown.min.css" />
+    <link rel="stylesheet" href="../assets/css/journal.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="wrap-dot" aria-hidden="true"></div>
+
+      <header class="journal-topbar">
+        <a class="journal-back" href="index.html">↩</a>
+        <p class="journal-wordmark"><span>日期</span> / 月份</p>
+        <img
+          class="hero-kangkang"
+          src="https://365.kangwuyi.com/kangkang-black.webp"
+          data-cubox-image-id="1222674c9e98f1e5c3e917e332f692cf"
+          data-cubox-image-index="1"
+          data-cubox-image-load="false" />
+      </header>
+
+      <main class="journal-layout">
+        <aside class="journal-aside" aria-label="Journal">
+          <img
+            class="hero-wuyizhiyin"
+            src="https://365.kangwuyi.com/seal-wuyizhiyin.png"
+            data-cubox-image-id="ef03b3aaad473c8a2e45ab74bbe3f8e4"
+            data-cubox-image-index="0"
+            data-cubox-image-load="false" />
+        </aside>
+
+        <article class="journal-entry">
+          <header class="journal-entry-header">
+            <h1 class="md-title">reduxjs</h1>
+          </header>
+          <div class="md-content markdown-body"><h1>Reduxjs</h1>
+<pre><code class="language-js">(function webpackUniversalModuleDefinition(root, factory) {
+  if (typeof exports === &#39;object&#39; &amp;&amp; typeof module === &#39;object&#39;)
+    module.exports = factory();
+  else if (typeof define === &#39;function&#39; &amp;&amp; define.amd)
+    define([], factory);
+  else if (typeof exports === &#39;object&#39;)
+    exports[&quot;Redux&quot;] = factory();
+  else
+    root[&quot;Redux&quot;] = factory();
+})(this, function () {
+
+  return (function (modules) {
+    var installedModules = {};
+
+    function __webpack_require__(moduleId) {
+      if (installedModules[moduleId])
+        return installedModules[moduleId].exports;
+      var module = installedModules[moduleId] = {
+        exports: {},
+        id     : moduleId,
+        loaded : false
+      };
+      modules[moduleId].call(module.exports, module, module.exports, __webpack_require__);
+      module.loaded = true;
+      return module.exports;
+    }
+
+    __webpack_require__.m = modules;
+    __webpack_require__.c = installedModules;
+    __webpack_require__.p = &quot;&quot;;
+    return __webpack_require__(0);
+  })
+
+  ([
+    function (module, exports, __webpack_require__) {
+      &#39;use strict&#39;;
+      exports.__esModule = true;
+      exports.compose    = exports.applyMiddleware = exports.bindActionCreators = exports.combineReducers = exports.createStore = undefined;
+      var _createStore         = __webpack_require__(2);
+      var _createStore2        = _interopRequireDefault(_createStore);
+      var _combineReducers     = __webpack_require__(7);
+      var _combineReducers2    = _interopRequireDefault(_combineReducers);
+      var _bindActionCreators  = __webpack_require__(6);
+      var _bindActionCreators2 = _interopRequireDefault(_bindActionCreators);
+      var _applyMiddleware     = __webpack_require__(5);
+      var _applyMiddleware2    = _interopRequireDefault(_applyMiddleware);
+      var _compose             = __webpack_require__(1);
+      var _compose2            = _interopRequireDefault(_compose);
+      var _warning             = __webpack_require__(3);
+      var _warning2            = _interopRequireDefault(_warning);
+
+      function _interopRequireDefault(obj) {
+        return obj &amp;&amp; obj.__esModule ? obj : {&quot;default&quot;: obj};
+      }
+
+      function isCrushed() {
+      }
+
+      if ((&quot;development&quot;) !== &#39;production&#39; &amp;&amp; typeof isCrushed.name === &#39;string&#39; &amp;&amp; isCrushed.name !== &#39;isCrushed&#39;) {
+        (0, _warning2[&quot;default&quot;])(&#39;You are currently using minified code outside of NODE_ENV === \&#39;production\&#39;. &#39; + &#39;This means that you are running a slower development build of Redux. &#39; + &#39;You can use loose-envify (https://github.com/zertosh/loose-envify) for browserify &#39; + &#39;or DefinePlugin for webpack (http://stackoverflow.com/questions/30030031) &#39; + &#39;to ensure you have the correct code for your production build.&#39;);
+      }
+      exports.createStore        = _createStore2[&quot;default&quot;];
+      exports.combineReducers    = _combineReducers2[&quot;default&quot;];
+      exports.bindActionCreators = _bindActionCreators2[&quot;default&quot;];
+      exports.applyMiddleware    = _applyMiddleware2[&quot;default&quot;];
+      exports.compose            = _compose2[&quot;default&quot;];
+    },
+    function (module, exports) {
+      &quot;use strict&quot;;
+      exports.__esModule = true;
+      exports[&quot;default&quot;] = compose;
+      function compose() {
+        for (var _len = arguments.length, funcs = Array(_len), _key = 0; _key &lt; _len; _key++) {
+          funcs[_key] = arguments[_key];
+        }
+        if (funcs.length === 0) {
+          return function (arg) {
+            return arg;
+          };
+        } else {
+          var _ret = function () {
+            var last = funcs[funcs.length - 1];
+            var rest = funcs.slice(0, -1);
+            return {
+              v: function v() {
+                return rest.reduceRight(function (composed, f) {
+                  return f(composed);
+                }, last.apply(undefined, arguments));
+              }
+            };
+          }();
+          if (typeof _ret === &quot;object&quot;) return _ret.v;
+        }
+      }
+    },
+    function (module, exports, __webpack_require__) {
+      &#39;use strict&#39;;
+      exports.__esModule     = true;
+      exports.ActionTypes    = undefined;
+      exports[&quot;default&quot;]     = createStore;
+      var _isPlainObject     = __webpack_require__(4);
+      var _isPlainObject2    = _interopRequireDefault(_isPlainObject);
+      var _symbolObservable  = __webpack_require__(11);
+      var _symbolObservable2 = _interopRequireDefault(_symbolObservable);
+
+      function _interopRequireDefault(obj) {
+        return obj &amp;&amp; obj.__esModule ? obj : {&quot;default&quot;: obj};
+      }
+
+      var ActionTypes = exports.ActionTypes = {
+        INIT: &#39;@@redux/INIT&#39;
+      };
+
+      function createStore(reducer, initialState, enhancer) {
+        var _ref2;
+        if (typeof initialState === &#39;function&#39; &amp;&amp; typeof enhancer === &#39;undefined&#39;) {
+          enhancer     = initialState;
+          initialState = undefined;
+        }
+        if (typeof enhancer !== &#39;undefined&#39;) {
+          if (typeof enhancer !== &#39;function&#39;) {
+            throw new Error(&#39;Expected the enhancer to be a function.&#39;);
+          }
+          return enhancer(createStore)(reducer, initialState);
+        }
+        if (typeof reducer !== &#39;function&#39;) {
+          throw new Error(&#39;Expected the reducer to be a function.&#39;);
+        }
+</code></pre>
+<pre><code class="language-js">        var currentReducer   = reducer;
+        var currentState     = initialState;
+        var currentListeners = [];
+        var nextListeners    = currentListeners;
+        var isDispatching    = false;
+</code></pre>
+<p>这些都是闭包变量</p>
+<pre><code class="language-js">        function ensureCanMutateNextListeners() {
+          if (nextListeners === currentListeners) {
+            nextListeners = currentListeners.slice();
+          }
+        }
+
+        function getState() {
+          return currentState;
+        }
+</code></pre>
+<p>返回当前的state</p>
+<pre><code class="language-js">        function subscribe(listener) {
+          if (typeof listener !== &#39;function&#39;) {
+            throw new Error(&#39;Expected listener to be a function.&#39;);
+          }
+          var isSubscribed = true;
+          ensureCanMutateNextListeners();
+          nextListeners.push(listener);
+          return function unsubscribe() {
+            if (!isSubscribed) {
+              return;
+            }
+            isSubscribed = false;
+            ensureCanMutateNextListeners();
+            var index = nextListeners.indexOf(listener);
+            nextListeners.splice(index, 1);
+          };
+        }      
+</code></pre>
+<p>注册listener，同时返回一个取消事件注册的方法</p>
+<pre><code class="language-js">        function dispatch(action) {
+          if (!(0, _isPlainObject2[&quot;default&quot;])(action)) {
+            throw new Error(&#39;Actions must be plain objects. &#39; + &#39;Use custom middleware for async actions.&#39;);
+          }
+          if (typeof action.type === &#39;undefined&#39;) {
+            throw new Error(&#39;Actions may not have an undefined &quot;type&quot; property. &#39; + &#39;Have you misspelled a constant?&#39;);
+          }
+          if (isDispatching) {
+            throw new Error(&#39;Reducers may not dispatch actions.&#39;);
+          }
+          try {
+            isDispatching = true;
+            currentState  = currentReducer(currentState, action);
+          } finally {
+            isDispatching = false;
+          }
+          var listeners = currentListeners = nextListeners;
+          for (var i = 0; i &lt; listeners.length; i++) {
+            listeners[i]();
+          }
+          return action;
+        }
+</code></pre>
+<p>通过action该改变state，然后执行subscribe注册的方法</p>
+<pre><code class="language-js">        function replaceReducer(nextReducer) {
+          if (typeof nextReducer !== &#39;function&#39;) {
+            throw new Error(&#39;Expected the nextReducer to be a function.&#39;);
+          }
+          currentReducer = nextReducer;
+          dispatch({type: ActionTypes.INIT});
+        }
+</code></pre>
+<p>替换reducer，修改state变化的逻辑</p>
+<pre><code class="language-js">        function observable() {
+          var _ref;
+          var outerSubscribe = subscribe;
+          return _ref = {
+            subscribe: function subscribe(observer) {
+              if (typeof observer !== &#39;object&#39;) {
+                throw new TypeError(&#39;Expected the observer to be an object.&#39;);
+              }
+
+              function observeState() {
+                if (observer.next) {
+                  observer.next(getState());
+                }
+              }
+
+              observeState();
+              var unsubscribe = outerSubscribe(observeState);
+              return {unsubscribe: unsubscribe};
+            }
+          }, _ref[_symbolObservable2[&quot;default&quot;]] = function () {
+            return this;
+          }, _ref;
+        }
+
+        dispatch({type: ActionTypes.INIT});
+</code></pre>
+<p>初始化时，执行内部一个dispatch，得到初始state</p>
+<pre><code class="language-js">        return _ref2 = {
+          dispatch      : dispatch,
+          subscribe     : subscribe,
+          getState      : getState,
+          replaceReducer: replaceReducer
+        }, _ref2[_symbolObservable2[&quot;default&quot;]] = observable, _ref2;
+      }
+    },
+    function (module, exports) {
+      &#39;use strict&#39;;
+      exports.__esModule = true;
+      exports[&quot;default&quot;] = warning;
+      function warning(message) {
+        if (typeof console !== &#39;undefined&#39; &amp;&amp; typeof console.error === &#39;function&#39;) {
+          console.error(message);
+        }
+        try {
+          throw new Error(message);
+        } catch (e) {
+        }
+      }
+    },
+    function (module, exports, __webpack_require__) {
+      var getPrototype     = __webpack_require__(8),
+          isHostObject     = __webpack_require__(9),
+          isObjectLike     = __webpack_require__(10);
+      var objectTag        = &#39;[object Object]&#39;;
+      var objectProto      = Object.prototype;
+      var funcToString     = Function.prototype.toString;
+      var hasOwnProperty   = objectProto.hasOwnProperty;
+      var objectCtorString = funcToString.call(Object);
+      var objectToString   = objectProto.toString;
+
+      function isPlainObject(value) {
+        if (!isObjectLike(value) ||
+          objectToString.call(value) != objectTag || isHostObject(value)) {
+          return false;
+        }
+        var proto = getPrototype(value);
+        if (proto === null) {
+          return true;
+        }
+        var Ctor = hasOwnProperty.call(proto, &#39;constructor&#39;) &amp;&amp; proto.constructor;
+        return (typeof Ctor == &#39;function&#39; &amp;&amp;
+        Ctor instanceof Ctor &amp;&amp; funcToString.call(Ctor) == objectCtorString);
+      }
+
+      module.exports = isPlainObject;
+    },
+    function (module, exports, __webpack_require__) {
+      &#39;use strict&#39;;
+      exports.__esModule = true;
+      var _extends       = Object.assign || function (target) {
+          for (var i = 1; i &lt; arguments.length; i++) {
+            var source = arguments[i];
+            for (var key in source) {
+              if (Object.prototype.hasOwnProperty.call(source, key)) {
+                target[key] = source[key];
+              }
+            }
+          }
+          return target;
+        };
+      exports[&quot;default&quot;] = applyMiddleware;
+      var _compose       = __webpack_require__(1);
+      var _compose2      = _interopRequireDefault(_compose);
+
+      function _interopRequireDefault(obj) {
+        return obj &amp;&amp; obj.__esModule ? obj : {&quot;default&quot;: obj};
+      }
+
+      function applyMiddleware() {
+        for (var _len = arguments.length, middlewares = Array(_len), _key = 0; _key &lt; _len; _key++) {
+          middlewares[_key] = arguments[_key];
+        }
+        return function (createStore) {
+          return function (reducer, initialState, enhancer) {
+            var store         = createStore(reducer, initialState, enhancer);
+            var _dispatch     = store.dispatch;
+            var chain         = [];
+            var middlewareAPI = {
+              getState: store.getState,
+              dispatch: function dispatch(action) {
+                return _dispatch(action);
+              }
+            };
+            chain             = middlewares.map(function (middleware) {
+              return middleware(middlewareAPI);
+            });
+            _dispatch         = _compose2[&quot;default&quot;].apply(undefined, chain)(store.dispatch);
+
+            return _extends({}, store, {
+              dispatch: _dispatch
+            });
+          };
+        };
+      }
+    },
+    function (module, exports) {
+      &#39;use strict&#39;;
+      exports.__esModule = true;
+      exports[&quot;default&quot;] = bindActionCreators;
+      function bindActionCreator(actionCreator, dispatch) {
+        return function () {
+          return dispatch(actionCreator.apply(undefined, arguments));
+        };
+      }
+
+      function bindActionCreators(actionCreators, dispatch) {
+        if (typeof actionCreators === &#39;function&#39;) {
+          return bindActionCreator(actionCreators, dispatch);
+        }
+        if (typeof actionCreators !== &#39;object&#39; || actionCreators === null) {
+          throw new Error(&#39;bindActionCreators expected an object or a function, instead received &#39; + (actionCreators === null ? &#39;null&#39; : typeof actionCreators) + &#39;. &#39; + &#39;Did you write &quot;import ActionCreators from&quot; instead of &quot;import * as ActionCreators from&quot;?&#39;);
+        }
+        var keys                = Object.keys(actionCreators);
+        var boundActionCreators = {};
+        for (var i = 0; i &lt; keys.length; i++) {
+          var key           = keys[i];
+          var actionCreator = actionCreators[key];
+          if (typeof actionCreator === &#39;function&#39;) {
+            boundActionCreators[key] = bindActionCreator(actionCreator, dispatch);
+          }
+        }
+        return boundActionCreators;
+      }
+    },
+    function (module, exports, __webpack_require__) {
+      &#39;use strict&#39;;
+      exports.__esModule  = true;
+      exports[&quot;default&quot;]  = combineReducers;
+      var _createStore    = __webpack_require__(2);
+      var _isPlainObject  = __webpack_require__(4);
+      var _isPlainObject2 = _interopRequireDefault(_isPlainObject);
+      var _warning        = __webpack_require__(3);
+      var _warning2       = _interopRequireDefault(_warning);
+
+      function _interopRequireDefault(obj) {
+        return obj &amp;&amp; obj.__esModule ? obj : {&quot;default&quot;: obj};
+      }
+
+      function getUndefinedStateErrorMessage(key, action) {
+        var actionType = action &amp;&amp; action.type;
+        var actionName = actionType &amp;&amp; &#39;&quot;&#39; + actionType.toString() + &#39;&quot;&#39; || &#39;an action&#39;;
+        return &#39;Given action &#39; + actionName + &#39;, reducer &quot;&#39; + key + &#39;&quot; returned undefined. &#39; + &#39;To ignore an action, you must explicitly return the previous state.&#39;;
+      }
+
+      function getUnexpectedStateShapeWarningMessage(inputState, reducers, action) {
+        var reducerKeys  = Object.keys(reducers);
+        var argumentName = action &amp;&amp; action.type === _createStore.ActionTypes.INIT ? &#39;initialState argument passed to createStore&#39; : &#39;previous state received by the reducer&#39;;
+        if (reducerKeys.length === 0) {
+          return &#39;Store does not have a valid reducer. Make sure the argument passed &#39; + &#39;to combineReducers is an object whose values are reducers.&#39;;
+        }
+        if (!(0, _isPlainObject2[&quot;default&quot;])(inputState)) {
+          return &#39;The &#39; + argumentName + &#39; has unexpected type of &quot;&#39; + {}.toString.call(inputState).match(/\s([a-z|A-Z]+)/)[1] + &#39;&quot;. Expected argument to be an object with the following &#39; + (&#39;keys: &quot;&#39; + reducerKeys.join(&#39;&quot;, &quot;&#39;) + &#39;&quot;&#39;);
+        }
+        var unexpectedKeys = Object.keys(inputState).filter(function (key) {
+          return !reducers.hasOwnProperty(key);
+        });
+        if (unexpectedKeys.length &gt; 0) {
+          return &#39;Unexpected &#39; + (unexpectedKeys.length &gt; 1 ? &#39;keys&#39; : &#39;key&#39;) + &#39; &#39; + (&#39;&quot;&#39; + unexpectedKeys.join(&#39;&quot;, &quot;&#39;) + &#39;&quot; found in &#39; + argumentName + &#39;. &#39;) + &#39;Expected to find one of the known reducer keys instead: &#39; + (&#39;&quot;&#39; + reducerKeys.join(&#39;&quot;, &quot;&#39;) + &#39;&quot;. Unexpected keys will be ignored.&#39;);
+        }
+      }
+
+      function assertReducerSanity(reducers) {
+        Object.keys(reducers).forEach(function (key) {
+          var reducer      = reducers[key];
+          var initialState = reducer(undefined, {type: _createStore.ActionTypes.INIT});
+          if (typeof initialState === &#39;undefined&#39;) {
+            throw new Error(&#39;Reducer &quot;&#39; + key + &#39;&quot; returned undefined during initialization. &#39; + &#39;If the state passed to the reducer is undefined, you must &#39; + &#39;explicitly return the initial state. The initial state may &#39; + &#39;not be undefined.&#39;);
+          }
+          var type = &#39;@@redux/PROBE_UNKNOWN_ACTION_&#39; + Math.random().toString(36).substring(7).split(&#39;&#39;).join(&#39;.&#39;);
+          if (typeof reducer(undefined, {type: type}) === &#39;undefined&#39;) {
+            throw new Error(&#39;Reducer &quot;&#39; + key + &#39;&quot; returned undefined when probed with a random type. &#39; + (&#39;Don\&#39;t try to handle &#39; + _createStore.ActionTypes.INIT + &#39; or other actions in &quot;redux/*&quot; &#39;) + &#39;namespace. They are considered private. Instead, you must return the &#39; + &#39;current state for any unknown actions, unless it is undefined, &#39; + &#39;in which case you must return the initial state, regardless of the &#39; + &#39;action type. The initial state may not be undefined.&#39;);
+          }
+        });
+      }
+
+      function combineReducers(reducers) {
+        var reducerKeys   = Object.keys(reducers);
+        var finalReducers = {};
+</code></pre>
+<p>提出不合法的reducers, finalReducers就是一个闭包变量</p>
+<pre><code class="language-js">        for (var i = 0; i &lt; reducerKeys.length; i++) {
+          var key = reducerKeys[i];
+          if (typeof reducers[key] === &#39;function&#39;) {
+            finalReducers[key] = reducers[key];
+          }
+        }
+        var finalReducerKeys = Object.keys(finalReducers);
+        var sanityError;
+        try {
+          assertReducerSanity(finalReducers);
+        } catch (e) {
+          sanityError = e;
+        }
+        return function combination() {
+          var state  = arguments.length &lt;= 0 || arguments[0] === undefined ? {} : arguments[0];
+          var action = arguments[1];
+          if (sanityError) {
+            throw sanityError;
+          }
+          if (true) {
+            var warningMessage = getUnexpectedStateShapeWarningMessage(state, finalReducers, action);
+            if (warningMessage) {
+              (0, _warning2[&quot;default&quot;])(warningMessage);
+            }
+          }
+          var hasChanged = false;
+          var nextState  = {};
+          for (var i = 0; i &lt; finalReducerKeys.length; i++) {
+            var key                 = finalReducerKeys[i];
+            var reducer             = finalReducers[key];
+            var previousStateForKey = state[key];
+            var nextStateForKey     = reducer(previousStateForKey, action);
+            if (typeof nextStateForKey === &#39;undefined&#39;) {
+              var errorMessage = getUndefinedStateErrorMessage(key, action);
+              throw new Error(errorMessage);
+            }
+            nextState[key] = nextStateForKey;
+            hasChanged     = hasChanged || nextStateForKey !== previousStateForKey;
+          }
+          return hasChanged ? nextState : state;
+        };
+</code></pre>
+<p><code>combination</code>函数，一个总reducer，内部包含子reducer</p>
+<pre><code class="language-js">      }
+    },
+    function (module, exports) {
+      var nativeGetPrototype = Object.getPrototypeOf;
+
+      function getPrototype(value) {
+        return nativeGetPrototype(Object(value));
+      }
+
+      module.exports = getPrototype;
+    },
+    function (module, exports) {
+      function isHostObject(value) {
+        var result = false;
+        if (value != null &amp;&amp; typeof value.toString != &#39;function&#39;) {
+          try {
+            result = !!(value + &#39;&#39;);
+          } catch (e) {
+          }
+        }
+        return result;
+      }
+
+      module.exports = isHostObject;
+    },
+    function (module, exports) {
+      function isObjectLike(value) {
+        return !!value &amp;&amp; typeof value == &#39;object&#39;;
+      }
+
+      module.exports = isObjectLike;
+    },
+    function (module, exports, __webpack_require__) {
+      (function (global) {
+        &#39;use strict&#39;;
+        module.exports = __webpack_require__(12)(global || window || this);
+      }.call(exports, (function () {
+        return this;
+      }())))
+    },
+    function (module, exports) {
+      &#39;use strict&#39;;
+      module.exports = function symbolObservablePonyfill(root) {
+        var result;
+        var Symbol = root.Symbol;
+        if (typeof Symbol === &#39;function&#39;) {
+          if (Symbol.observable) {
+            result = Symbol.observable;
+          } else {
+            if (typeof Symbol[&#39;for&#39;] === &#39;function&#39;) {
+              result = Symbol[&#39;for&#39;](&#39;observable&#39;);
+            } else {
+              result = Symbol(&#39;observable&#39;);
+            }
+            Symbol.observable = result;
+          }
+        } else {
+          result = &#39;@@observable&#39;;
+        }
+        return result;
+      };
+    }
+  ])
+});
+;
+</code></pre>
+</div>
+        </article>
+      </main>
+    </div>
+  </body>
+</html>

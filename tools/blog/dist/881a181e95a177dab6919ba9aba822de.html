@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- 1. 字符编码：必须放在 <head> 最前面，防止中文乱码 -->
+    <meta charset="UTF-8" />
+    <!-- 2. 移动端视口适配：确保手机浏览器正常缩放，不会出现页面过小 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- 3. 页面描述（SEO 核心）：显示在 Google/百度搜索结果标题下方的摘要（建议 120～150 字符内） -->
+    <meta name="description" content="This is 365.kangwuyi.com." />
+    <!-- 4. 作者信息 -->
+    <meta name="author" content="Jian Kang (KK)" />
+    <!-- 5. 浏览器顶栏主题色（移动端 Safari / Chrome 顶部状态栏配色，可按你的页面背景色调整） -->
+    <meta name="theme-color" content="#FAF8F7" />
+    <!-- 禁止搜索引擎收录 -->
+    <meta name="robots" content="noindex, nofollow" />
+    <!-- 防止页面防盗链导致外链图片加载失败 -->
+    <meta name="referrer" content="no-referrer-when-downgrade" />
+    <title>Markdown</title>
+    <!-- 1. 若资源在独立子域名（365.kangwuyi.com），提前建立 DNS + TLS 连接 -->
+    <link rel="preconnect" href="https://365.kangwuyi.com" crossorigin />
+    <!-- 2. 紧跟其后同步加载基准重置样式（置于 archive.css 等业务样式之前） -->
+    <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/modern-normalize.min.css" />
+    <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/github-markdown.min.css" />
+    <link rel="stylesheet" href="../assets/css/journal.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="wrap-dot" aria-hidden="true"></div>
+
+      <header class="journal-topbar">
+        <a class="journal-back" href="index.html">↩</a>
+        <p class="journal-wordmark"><span>日期</span> / 月份</p>
+        <img
+          class="hero-kangkang"
+          src="https://365.kangwuyi.com/kangkang-black.webp"
+          data-cubox-image-id="1222674c9e98f1e5c3e917e332f692cf"
+          data-cubox-image-index="1"
+          data-cubox-image-load="false" />
+      </header>
+
+      <main class="journal-layout">
+        <aside class="journal-aside" aria-label="Journal">
+          <img
+            class="hero-wuyizhiyin"
+            src="https://365.kangwuyi.com/seal-wuyizhiyin.png"
+            data-cubox-image-id="ef03b3aaad473c8a2e45ab74bbe3f8e4"
+            data-cubox-image-index="0"
+            data-cubox-image-load="false" />
+        </aside>
+
+        <article class="journal-entry">
+          <header class="journal-entry-header">
+            <h1 class="md-title">Markdown</h1>
+          </header>
+          <div class="md-content markdown-body"><h1>Markdown</h1>
+<!-- toc --><p><img src="../static/img/markdown/4.png" alt=""></p>
+<blockquote>
+<p>Markdown is a lightweight markup language with plain text formatting syntax designed so that it can be converted to HTML and many other formats using a tool by the same name. Markdown is often used to format readme files, for writing messages in online discussion forums, and to create rich text using a plain text editor.<a href="%5BMarkdown%5D(https://en.wikipedia.org/wiki/Markdown):%E7%BB%B4%E5%9F%BA%E7%99%BE%E7%A7%91Markdown%E8%AF%B4%E6%98%8E%E3%80%82">^^markdown_wiki_lightweight_desc</a></p>
+</blockquote>
+<p>Markdown<a href="%5BMarkdown%5D(http://daringfireball.net/projects/markdown/)%EF%BC%8CMarkdown%E5%AE%98%E6%96%B9%E7%BD%91%E7%AB%99%EF%BC%8C%E5%8C%85%E6%8B%AC%E8%AF%AD%E6%B3%95%E3%80%81%E5%8D%9A%E5%AE%A2%E5%92%8C%5BMarkdown%E8%AF%AD%E6%B3%95%E6%B5%8B%E8%AF%95%5D(http://daringfireball.net/projects/markdown/dingus)%E7%AD%89%E4%BF%A1%E6%81%AF%E3%80%82">^^markdown_website_desc</a>诞生于互联网时代，更是由深谙互联网文本之道的<a href="http://daringfireball.net/">John Gruber</a>等人设计，其语法受到text-to-HTML格式的影响，以简洁、简单为目的，最大程度的简化排版增强文字创作，作为程序员免不了要经常和Markdown打交道，所以笔者整理以下资料，语法介绍虽然占了大幅篇章，但主菜是收集的那些其他作者写的关于Markdown开源作品，闲暇时看看可以对正则匹配又有新的认知，受益无穷。</p>
+<h2>标题</h2>
+<p>Markdown 支持两种形式的标题语法：<a href="http://docutils.sourceforge.net/mirror/setext.html">Setext</a>形式和<a href="http://www.aaronsw.com/2002/atx/">atx</a>形式。</p>
+<h3>Setext</h3>
+<p>Setext形式的标题只能表示标题1和标题2这两阶。</p>
+<table>
+<thead>
+<tr>
+<th>符号</th>
+<th>描述</th>
+<th>markdown</th>
+<th>html</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>=</td>
+<td>最高阶标题</td>
+<td>这是标题1<br>=============</td>
+<td><h1>这是标题1</h1></td>
+</tr>
+<tr>
+<td>-</td>
+<td>第二阶标题</td>
+<td>这是标题2<br>-------------</td>
+<td><h2>这是标题2</h2></td>
+</tr>
+</tbody></table>
+<h3>atx</h3>
+<p>atx形式的标题可以表示标题1~标题6共6阶。</p>
+<table>
+<thead>
+<tr>
+<th>符号</th>
+<th>描述</th>
+<th>markdown</th>
+<th>html</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>#</td>
+<td>最高阶标题</td>
+<td># 这是标题1</td>
+<td><h1>这是标题1</h1></td>
+</tr>
+<tr>
+<td>##</td>
+<td>第二阶标题</td>
+<td>## 这是标题2</td>
+<td><h2>这是标题2</h2></td>
+</tr>
+<tr>
+<td>###</td>
+<td>第三阶标题</td>
+<td>### 这是标题3</td>
+<td><h3>这是标题3</h3></td>
+</tr>
+<tr>
+<td>####</td>
+<td>第四阶标题</td>
+<td>#### 这是标题4</td>
+<td><h4>这是标题4</h4></td>
+</tr>
+<tr>
+<td>#####</td>
+<td>第五阶标题</td>
+<td>##### 这是标题5</td>
+<td><h5>这是标题5</h5></td>
+</tr>
+<tr>
+<td>######</td>
+<td>第六阶标题</td>
+<td>###### 这是标题6</td>
+<td><h6>这是标题6</h6></td>
+</tr>
+</tbody></table>
+<h2>区块引用</h2>
+<iframe name="archives" src="../static/iframe/markdown/blockquote.html" frameborder="0" height="250px"></iframe><p>区块引用可以嵌套使用。</p>
+<iframe name="archives" src="../static/iframe/markdown/blockquote2.html" frameborder="0" height="250px"></iframe><p>引用的区块内也可以使用其他的Markdown语法，包括标题、列表、代码块等。</p>
+<iframe name="archives" src="../static/iframe/markdown/blockquote3.html" frameborder="0" height="390px"></iframe><h2>分隔线</h2>
+<p>三个或以上的星号*、减号-、底线_来建立一个分隔线，标记之间允许存在空格，而且这三种标记可以混用。</p>
+<table>
+<thead>
+<tr>
+<th>符号</th>
+<th>markdown</th>
+<th>html</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>*</td>
+<td>* * *</td>
+<td>&lt;hr/&gt;</td>
+<td><hr style="display: block;"/></td>
+</tr>
+<tr>
+<td>*</td>
+<td>***</td>
+<td>&lt;hr/&gt;</td>
+<td><hr style="display: block;"/></td>
+</tr>
+<tr>
+<td>*</td>
+<td>*****</td>
+<td>&lt;hr/&gt;</td>
+<td><hr style="display: block;"/></td>
+</tr>
+<tr>
+<td>-</td>
+<td>- - -</td>
+<td>&lt;hr/&gt;</td>
+<td><hr style="display: block;"/></td>
+</tr>
+<tr>
+<td>-</td>
+<td>-----</td>
+<td>&lt;hr/&gt;</td>
+<td><hr style="display: block;"/></td>
+</tr>
+<tr>
+<td>_</td>
+<td>____</td>
+<td>&lt;hr/&gt;</td>
+<td><hr style="display: block;"/></td>
+</tr>
+<tr>
+<td>-*_</td>
+<td>-*_</td>
+<td>&lt;hr/&gt;</td>
+<td><hr style="display: block;"/></td>
+</tr>
+</tbody></table>
+<h2>强调</h2>
+<p>星号*和底线_，**和__两个相同的符号中间不能留有空白，且不允许混用。</p>
+<table>
+<thead>
+<tr>
+<th>符号</th>
+<th>markdown</th>
+<th>html</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>*</td>
+<td>*使用一个星号的强调*</td>
+<td>&lt;em&gt;使用一个星号的强调&lt;/em&gt;</td>
+<td><em>使用一个星号的强调</em></td>
+</tr>
+<tr>
+<td>*</td>
+<td>**使用两个星号的强调**</td>
+<td>&lt;strong&gt;使用两个星号的强调&lt;/strong&gt;</td>
+<td><strong>使用两个星号的强调</strong></td>
+</tr>
+<tr>
+<td>_</td>
+<td>_使用一个底线的强调_</td>
+<td>&lt;em&gt;使用一个底线的强调&lt;/em&gt;</td>
+<td><em>使用一个底线的强调</em></td>
+</tr>
+<tr>
+<td>_</td>
+<td>__使用两个底线的强调__</td>
+<td>&lt;strong&gt;使用两个底线的强调&lt;/strong&gt;</td>
+<td><strong>使用两个底线的强调</strong></td>
+</tr>
+</tbody></table>
+<h2>列表</h2>
+<p>Markdown 支持有序列表和无序列表两种，且列表可以嵌套使用。</p>
+<h3>无序列表</h3>
+<iframe name="archives" src="../static/iframe/markdown/list1.html" frameborder="0" height="160px"></iframe><h3>有序列表</h3>
+<iframe name="archives" src="../static/iframe/markdown/list2.html" frameborder="0" height="160px"></iframe><h3>技巧</h3>
+<iframe name="archives" src="../static/iframe/markdown/list3.html" frameborder="0" height="580px"></iframe><h2>链接</h2>
+<p>Markdown的链接可分为自动链接和普通文本链接两种类型。</p>
+<h3>自动链接</h3>
+<p>Markdown支持以比较简短的自动链接形式来处理网址和电子邮件信箱。</p>
+<table>
+<thead>
+<tr>
+<th>markdown代码</th>
+<th>html代码</th>
+<th>描述</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>&lt;http://kangcafe.com/&gt;</td>
+<td>&lt;a href=&quot;http://www.kangcafe.net/&quot;&gt;<br>http://www.kangcafe.net/&lt;/a&gt;</td>
+<td>可点击的URL</td>
+<td><a href="http://kangcafe.com/">http://kangcafe.com/</a></td>
+</tr>
+<tr>
+<td>&lt;<a href="mailto:kang@kangcafe.com">kang@kangcafe.com</a>&gt;</td>
+<td>&lt;a href=&quot;<a href="mailto:kang@kangcafe.com">mailto:kang@kangcafe.com</a>&quot;&gt;<br><a href="mailto:kang@kangcafe.com">kang@kangcafe.com</a>&lt;/a&gt;</td>
+<td>可点击的Email</td>
+<td><a href="mailto:kang@kangcafe.com">kang@kangcafe.com</a></td>
+</tr>
+</tbody></table>
+<h3>普通文本链接</h3>
+<p>Markdown支持两种形式的普通文本链接语法： 行内式和参考式两种形式。</p>
+<h4>行内式链接</h4>
+<p>|markdown代码|html代码|效果|
+| --- | --- | --- | --- |
+|[链接文字](链接URL &#39;可选的链接title&#39;)|&lt;a href=&quot;链接URL&quot; title=&quot;可选的链接title&quot;<br>&lt;链接文字&gt;/a&gt;|<a href="%E9%93%BE%E6%8E%A5URL" title="可选的链接title">链接文字</a>|</p>
+<h4>参考式链接</h4>
+<p>Markdown语法说明：</p>
+<p>|markdown代码|html代码|效果|
+| --- | --- | --- | --- |
+|[链接文字][链接id]<br>[链接id]: 真正的链接URL &quot;可选的title&quot;|&lt;a href=&quot;真正的链接URL&quot; title=&quot;可选的title&quot;<br>&lt;链接文字&gt;/a&gt;|<a href="链接URL" title="可选的链接title">链接文字</a><br>|</p>
+<h2>表格</h2>
+<iframe name="archives" src="../static/iframe/markdown/table1.html" frameborder="0" height="360px"></iframe><p><a href="http://www.tablesgenerator.com/markdown_tables">Tables Generator
+</a>表格生成器很好用，可以根据需求一键生成表格。</p>
+<p><img src="../static/img/markdown/3.png" alt="tablesgenerator"></p>
+<h2>代码</h2>
+<h3>LaTeX</h3>
+<p>Markdown与LaTeX<a href="%5BLaTeX%5D(https://en.wikipedia.org/wiki/LaTeX):%E7%BB%B4%E5%9F%BA%E7%99%BE%E7%A7%91LaTeX%E7%BD%91%E9%A1%B5%EF%BC%8C%5Bctex%5D(http://www.ctex.org/HomePage)%E3%80%82">^^latex_website_desc</a>结合起来写作还没有尝试过，后续回补上，前年写毕业论文的时候做过一个LaTeX论文模板（<a href="https://github.com/kangcafe/latex-paper-template">latex-paper-template</a>）。</p>
+<h3>R</h3>
+<ul>
+<li><a href="http://r.psyapp.com/apps/markdown/">psyapp markdown</a></li>
+<li><a href="https://github.com/inukshuk/citeproc-ruby">citeproc-ruby</a></li>
+<li><a href="https://github.com/inukshuk/jekyll-scholar">jekyll scholar</a></li>
+</ul>
+<h3>Rmd</h3>
+<p><a href="https://github.com/yihui/r-ninja/blob/master/11-auto-report.md">文档</a></p>
+<h4>RStudio</h4>
+<p><a href="http://rstudio.org/">RStudio</a></p>
+<h2>画图</h2>
+<p><a href="https://github.com/adrai/flowchart.js">flowchart.js</a></p>
+<h2>格式转换</h2>
+<ul>
+<li><a href="http://pandoc.org/">Pandoc</a></li>
+<li><a href="https://github.com/GitbookIO/gitbook">gitbook</a></li>
+<li><a href="http://johnmacfarlane.net/">johnmacfarlane</a></li>
+<li><a href="http://yihui.name/knitr/">knitr</a></li>
+</ul>
+<h3>Excel</h3>
+<ul>
+<li><a href="https://github.com/fanfeilong/exceltk">fanfeilong/exceltk</a></li>
+</ul>
+<h3>命令行转换工具</h3>
+<p><a href="https://github.com/fanfeilong/linq2md">linq2md</a></p>
+<h2>Emoji表情</h2>
+<p>官方网页<a href="http://www.webpagefx.com/tools/emoji-cheat-sheet/">EMOJI CHEAT SHEET</a></p>
+<p><a href="https://github.com/guodongxiaren/README/blob/master/emoji.md">文档</a></p>
+<h2>衍生规范</h2>
+<h3>GFM</h3>
+<p>GFM(GitHub Flavored Markdown)</p>
+<h2>转移</h2>
+<pre><code class="language-html">\   反斜线
+`   反引号
+*   星号
+_   底线
+{}  花括号
+[]  方括号
+()  括弧
+#   井号
++   加号
+-   减号
+.   英文句点
+!   惊叹号
+</code></pre>
+<h2>参考</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="http://dillinger.io/">dillinger</a></td>
+<td><a href="https://stackedit.io/">stackedit</a></td>
+<td><a href="http://pandoc.org/try/">pandoc try</a></td>
+<td><a href="http://codemirror.net/">codemirror</a></td>
+<td><a href="https://github.com/bianchimro/markgiu">markgiu</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/OscarGodson/EpicEditor">EpicEditor</a></td>
+<td><a href="https://github.com/ajaxorg/ace">ace</a></td>
+<td><a href="https://github.com/adam-p/markdown-here/">markdown here</a></td>
+<td><a href="https://github.com/yhatt/marp/">marp</a></td>
+<td><a href="http://markdown.xiaoshujiang.com/">小书匠</a></td>
+</tr>
+<tr>
+<td><a href="http://cloose.github.io/CuteMarkEd/">CuteMarkEd</a></td>
+<td><a href="https://github.com/zhangshine/MdCharm">MdCharm</a></td>
+<td><a href="https://github.com/jijinggang/MarkdownEditor">MarkdownEditor</a></td>
+<td><a href="https://xbeta.info/vimwiki.htm">vimwiki</a></td>
+<td><a href="https://github.com/marboo/marboo-doc">marboo</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/jserme/mahua">mahua</a></td>
+<td><a href="http://www.ctrlshift.net/project/markdowneditor/">markdowneditor:ctrlshift</a></td>
+<td><a href="http://chenguanzhou.github.io/MarkDownEditor/">MarkDownEditor:chenguanzhou</a></td>
+<td><a href="https://github.com/qinci/MarkdownEditors">Android Markdown编辑器</a></td>
+<td><a href="https://github.com/fletcher/MultiMarkdown-5">multimarkdown</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/gettalong/kramdown">kramdown</a></td>
+<td><a href="https://github.com/toopay/bootstrap-markdown">bootstrap-markdown</a></td>
+<td><a href="https://github.com/jbt/markdown-editor">markdown-editor</a></td>
+<td><a href="https://github.com/benweet/stackedit">stackedit</a></td>
+<td><a href="https://stackoverflow.com/cv/timodoerr">Timo Dörr</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/Dynalon/mdwiki">MDwiki</a></td>
+<td><a href="http://ettext.taint.org/doc/">EtText</a></td>
+<td><a href="http://triptico.com/software/grutatxt.html">Grutatext</a></td>
+<td><a href="http://docutils.sourceforge.net/rst.html">reStructuredText</a></td>
+<td><a href="http://www.booked.net/textism.html">Textile</a></td>
+</tr>
+<tr>
+<td><a href="https://michelf.ca/projects/php-markdown/extra/">php Markdown Extra</a></td>
+<td><a href="https://github.com/github/linguist">linguist</a></td>
+<td><a href="https://github.com/vmg/sundown">sundown</a></td>
+<td><a href="https://github.com/jgm/CommonMark">commonmark</a></td>
+<td><a href="https://dcurt.is/the-markdown-mark">The Markdown Mark</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/chjj/marked">marked</a></td>
+<td><a href="https://github.com/showdownjs/showdown">showdown</a></td>
+<td><a href="https://code.google.com/p/pagedown/">pagedown</a></td>
+<td><a href="https://github.com/cky/wmd">wmd</a></td>
+<td><a href="https://github.com/vmg/redcarpet">redcarpet</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/leeoniya/reMarked.js">reMarked</a></td>
+<td><a href="http://jblevins.org/log/jblevins">jblevins jblevins</a></td>
+<td><a href="https://github.com/ttscoff/MarkdownEditing">MarkdownEditing</a></td>
+<td><a href="https://github.com/mrcoles/markdown-css">Markdown.css</a></td>
+<td><a href="https://github.com/bhollis/maruku">maruku</a></td>
+</tr>
+</tbody></table>
+</div>
+        </article>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- 1. 字符编码：必须放在 <head> 最前面，防止中文乱码 -->
+    <meta charset="UTF-8" />
+    <!-- 2. 移动端视口适配：确保手机浏览器正常缩放，不会出现页面过小 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- 3. 页面描述（SEO 核心）：显示在 Google/百度搜索结果标题下方的摘要（建议 120～150 字符内） -->
+    <meta name="description" content="This is 365.kangwuyi.com." />
+    <!-- 4. 作者信息 -->
+    <meta name="author" content="Jian Kang (KK)" />
+    <!-- 5. 浏览器顶栏主题色（移动端 Safari / Chrome 顶部状态栏配色，可按你的页面背景色调整） -->
+    <meta name="theme-color" content="#FAF8F7" />
+    <!-- 禁止搜索引擎收录 -->
+    <meta name="robots" content="noindex, nofollow" />
+    <!-- 防止页面防盗链导致外链图片加载失败 -->
+    <meta name="referrer" content="no-referrer-when-downgrade" />
+    <title>hidtory</title>
+    <!-- 1. 若资源在独立子域名（365.kangwuyi.com），提前建立 DNS + TLS 连接 -->
+    <link rel="preconnect" href="https://365.kangwuyi.com" crossorigin />
+    <!-- 2. 紧跟其后同步加载基准重置样式（置于 archive.css 等业务样式之前） -->
+    <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/modern-normalize.min.css" />
+    <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/github-markdown.min.css" />
+    <link rel="stylesheet" href="../assets/css/journal.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="wrap-dot" aria-hidden="true"></div>
+
+      <header class="journal-topbar">
+        <a class="journal-back" href="index.html">↩</a>
+        <p class="journal-wordmark"><span>日期</span> / 月份</p>
+        <img
+          class="hero-kangkang"
+          src="https://365.kangwuyi.com/kangkang-black.webp"
+          data-cubox-image-id="1222674c9e98f1e5c3e917e332f692cf"
+          data-cubox-image-index="1"
+          data-cubox-image-load="false" />
+      </header>
+
+      <main class="journal-layout">
+        <aside class="journal-aside" aria-label="Journal">
+          <img
+            class="hero-wuyizhiyin"
+            src="https://365.kangwuyi.com/seal-wuyizhiyin.png"
+            data-cubox-image-id="ef03b3aaad473c8a2e45ab74bbe3f8e4"
+            data-cubox-image-index="0"
+            data-cubox-image-load="false" />
+        </aside>
+
+        <article class="journal-entry">
+          <header class="journal-entry-header">
+            <h1 class="md-title">hidtory</h1>
+          </header>
+          <div class="md-content markdown-body"><h1>History</h1>
+<!-- toc --><h2>History对象</h2>
+<p><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/history">History</a>对象是window对象的一部分，可通过window.history属性对其进行访问对浏览器历史记录的读取，内容为用户（在浏览器窗口中）访问过的URL。从HTML5开始，我们可以开始操作这个历史记录堆栈。</p>
+<h3>History对象属性</h3>
+<p>通过检查浏览器历史记录的length属性来找到历史记录堆栈中的页面总数。</p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>实例</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>length</td>
+<td><code>var numberOfEntries = window.history.length;</code></td>
+<td>返回浏览器历史列表中的URL数量</td>
+</tr>
+</tbody></table>
+<h3>History对象方法</h3>
+<p>使用back(),forward(),和go()方法可以在用户的历史记录中前进和后退。</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>实例</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>back<a href="%E8%BF%94%E5%9B%9E%E4%B8%8A%E4%B8%80%E9%A1%B5%E6%97%B6%EF%BC%8C%E9%A1%B5%E9%9D%A2%E9%80%9A%E5%B8%B8%E6%98%AF%E4%BB%8E%E6%B5%8F%E8%A7%88%E5%99%A8%E7%BC%93%E5%AD%98%E4%B9%8B%E4%B8%AD%E5%8A%A0%E8%BD%BD%EF%BC%8C%E8%80%8C%E4%B8%8D%E6%98%AF%E9%87%8D%E6%96%B0%E8%A6%81%E6%B1%82%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%8F%91%E9%80%81%E6%96%B0%E7%9A%84%E7%BD%91%E9%A1%B5%E3%80%82">^^windows_histroy_backup</a></td>
+<td><code>window.history.back();</code></td>
+<td>加载history列表中的前一个URL</td>
+</tr>
+<tr>
+<td>forward</td>
+<td><code>window.history.forward();</code></td>
+<td>加载history列表中的下一个URL</td>
+</tr>
+<tr>
+<td>go<a href="IE%E6%94%AF%E6%8C%81%E5%90%91go()%E6%96%B9%E6%B3%95%E4%BC%A0URL%E5%8F%82%E6%95%B0%E3%80%82%60history.go(0)%60%E7%9B%B8%E5%BD%93%E4%BA%8E%E5%88%B7%E6%96%B0%E5%BD%93%E5%89%8D%E9%A1%B5%E9%9D%A2%E3%80%82">^^windows_histroy_go_ie</a></td>
+<td><code>window.history.go(-1);</code></td>
+<td>加载history列表中的某个具体页面</td>
+</tr>
+</tbody></table>
+<p>如果移动的位置超出了访问历史的边界，以上三个方法并不报错，而是默默的失败。</p>
+<p><a href="https://developer.mozilla.org/en-US/docs/Web/API/History_API">Manipulating the browser history</a></p>
+<h2>HTML5扩展Histroy</h2>
+<p>html5通过<code>history.pushState</code>等接口扩展了<code>回退栈</code>等功能。即所有的变化只发生在前端，这种方式下url变化，但实际上该url所对应的页面很可能不存在，url部分只作为回退栈的tag而存在。</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>实例</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>pushState</td>
+<td><code>history.pushState(data, title [, url])</code></td>
+<td>往历史记录堆栈顶部添加一条记录</td>
+</tr>
+<tr>
+<td>replaceState</td>
+<td><code>history.replaceState(data, title [, url]) </code></td>
+<td>修改浏览历史中当前纪录</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>参数描述</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>data</td>
+<td>一个与指定网址相关的状态对象，onpopstate事件触发时，该对象会传入回调函数。如果不需要这个对象，此处可以填null</td>
+</tr>
+<tr>
+<td>title</td>
+<td>新页面的标题，但是所有浏览器目前都忽略这个值，因此这里可以填null</td>
+</tr>
+<tr>
+<td>url</td>
+<td>新的网址，必须与当前页面处在同一个域。浏览器的地址栏将显示这个网址</td>
+</tr>
+</tbody></table>
+<p>通过<code>pushState</code>函数改变地址栏。</p>
+<p><img src="../static/img/js_history/1.png" alt="pushState"></p>
+<pre><code class="language-js">var stateObj = { foo: &#39;bar&#39; };
+history.pushState(stateObj, &#39;page 2&#39;, &#39;2-page.html&#39;);
+</code></pre>
+<p><img src="../static/img/js_history/2.png" alt="pushState"></p>
+<p>pushState方法不会触发页面刷新，只是导致history对象发生变化，地址栏会有反应。如果第三个参数<code>url</code>是带有<code>http|https</code>等网络协议标识的锚点，就要注意跨域问题。</p>
+<pre><code class="language-js">history.pushState(null, null, &#39;https://img.baidu.com/hello&#39;);
+</code></pre>
+<p><img src="../static/img/js_history/6.png" alt="pushState"></p>
+<p>不同源则报错。</p>
+<pre><code class="language-js">history.pushState(null, null, &#39;https://www.baidu.com/hello&#39;);
+</code></pre>
+<p><img src="../static/img/js_history/5.png" alt="pushState"></p>
+<p>使用<a href="http://html5test.com/">how well does your browser support html5</a>检查当前浏览器是否支持History API，不支持的话使用<a href="https://balupton.com/">Benjamin Lupton</a>等人写的Polyfill库（<a href="https://github.com/browserstate/history.js/">history.js</a>）扩展history。</p>
+<pre><code class="language-js">if (!!(window.history &amp;&amp; history.pushState)){
+  // 支持History API
+} else {
+  // 不支持
+}
+</code></pre>
+<p>扩展使用window.history进行前端mvc跳转。</p>
+<pre><code class="language-js">if (!!(window.history &amp;&amp; history.pushState))
+ {   
+   // 支持History API
+    var stateObj = { foo: &quot;bar&quot; };
+    history.pushState(stateObj, &quot;page 2&quot;, &quot;user.html&quot;);
+    // 监听出栈事件
+    window.addEventListener(window,&#39;popstate&#39;,function onPopStack(evt){
+         var e = evt || window.event;
+         console.log(&quot;location: &quot; + document.location);   
+         console.log(&quot;state: &quot; + JSON.stringify(event.state));
+         console.dir(evt);  
+    },true);
+
+ }
+else {  
+ // 不支持
+}
+</code></pre>
+<h3>pjax</h3>
+<pre class="pre-no-border">
+        .--.
+       /    \
+      ## a  a
+      (   '._)
+       |'-- |
+     _.\___/_   ___pjax___
+   ."\&gt; \Y/|&lt;'.  '._.-'
+  /  \ \_\/ /  '-' /
+  | --'\_/|/ |   _/
+  |___.-' |  |`'`
+    |     |  |
+    |    / './
+   /__./` | |
+      \   | |
+       \  | |
+       ;  | |
+       /  | |
+ jgs  |___\_.\_
+      `-"--'---'
+</pre><p>在现在追求用户体验的大环境下，主流网站都支持这样的一种浏览方式，当点击一个站内的链接的时候不做页面跳转，而是只是页面刷新变更地址栏目不变。页面变化内容是通过<code>AJAX</code>技术与后端进行交互，但是这样做有一个弊端，就是会破坏浏览器本身的回退功能，随着<code>html5</code>技术规范的推广，<code>history.pushState</code>的实现可以曲线解决这一问题。有人把<code>pjax = pushState + ajax</code>这种技术称之为<a href="https://github.com/defunkt/jquery-pjax">pjax</a>。</p>
+<h3>其它</h3>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>参数描述</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>history.state</td>
+<td>返回当前页面的state对象</td>
+</tr>
+<tr>
+<td><a href="https://developer.mozilla.org/en-US/docs/Web/API/WindowEventHandlers/onpopstate">window.onpopstate</a>[^^window_onpopstate_desc]</td>
+<td>每当同一个文档的浏览历史（即history对象）出现变化时，就会触发popstate事件</td>
+</tr>
+<tr>
+<td>URLSearchParams API[^^URLSearchParams_eericbidelman_desc]</td>
+<td>URLSearchParams API用于处理URL之中的查询字符串，即问号之后的部分。没有部署这个API的浏览器，可以用<a href="https://github.com/WebReflection/url-search-params">url-search-params</a>这个垫片库</td>
+</tr>
+</tbody></table>
+<p>[^^window_onpopstate_desc]:需要注意的是，仅仅调用pushState方法或replaceState方法 ，并不会触发该事件，只有用户点击浏览器倒退按钮和前进按钮，或者使用JavaScript调用back、forward、go方法时才会触发。另外，该事件只针对同一个文档，如果浏览历史的切换，导致加载不同的文档，该事件也不会触发。页面第一次加载的时候，在load事件发生后，Chrome和Safari浏览器（Webkit核心）会触发popstate事件，而Firefox和IE浏览器不会。</p>
+<p>[^^URLSearchParams_eericbidelman_desc]:<a href="https://developers.google.com/web/updates/2016/01/urlsearchparams?hl=en">Eric Bidelman</a></p>
+<p><img src="../static/img/js_history/3.png" alt="state"></p>
+<p>URLSearchParams有以下方法，用来操作某个参数。</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>参数描述</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>has()</td>
+<td>返回一个布尔值，表示是否具有某个参数</td>
+</tr>
+<tr>
+<td>get()<a href="%E5%A6%82%E6%9E%9C%E7%9C%9F%E5%80%BC%E4%B8%BA%E5%81%87%E8%BF%94%E5%9B%9E%60null%60,%E4%BD%86%E6%98%AFFirefox%E8%BF%94%E5%9B%9E%E7%A9%BA%E5%AD%97%E7%AC%A6%E4%B8%B2%E3%80%82">^^URLSearchParams_get_desc</a></td>
+<td>返回指定参数的第一个值</td>
+</tr>
+<tr>
+<td>getAll()</td>
+<td>返回一个数组，成员是指定参数的所有值</td>
+</tr>
+<tr>
+<td>set()</td>
+<td>设置指定参数</td>
+</tr>
+<tr>
+<td>delete()</td>
+<td>删除指定参数</td>
+</tr>
+<tr>
+<td>append()</td>
+<td>在查询字符串之中，追加一个键值对</td>
+</tr>
+<tr>
+<td>toString()</td>
+<td>返回整个查询字符串</td>
+</tr>
+<tr>
+<td>keys()</td>
+<td>遍历所有参数名</td>
+</tr>
+<tr>
+<td>values()</td>
+<td>遍历所有参数值</td>
+</tr>
+<tr>
+<td>entries()</td>
+<td>遍历所有参数的键值对</td>
+</tr>
+</tbody></table>
+<pre><code class="language-js">var paramsString = &#39;q=URLUtils.searchParams&amp;topic=api&#39;;
+var searchParams = new URLSearchParams(paramsString);
+searchParams.has(&#39;topic&#39;);
+==&gt; true
+searchParams.get(&#39;topic&#39;);
+==&gt; &quot;api&quot;
+searchParams.getAll(&#39;topic&#39;);
+==&gt; [&quot;api&quot;]
+searchParams.get(&#39;foo&#39;);
+==&gt; null
+searchParams.set(&#39;foo&#39;, 2);
+searchParams.get(&#39;foo&#39;);
+==&gt; &quot;2&quot;
+</code></pre>
+<h2>兼容状况</h2>
+<h3>桌面浏览器</h3>
+<pre><code>Session history management ✔ 83.99% ◒ 7.31% [WHATWG Living Standard]
+  Method of manipulating the user&#39;s browser&#39;s session history in JavaScript using `history.pushState`,
+  `history.replaceState` and the `popstate` event. #HTML5
+
+  IE ✘ 5.5+ ✔ 10+
+  Edge ✔  
+  Firefox ✘ 2+ ✔ 4+
+  Chrome ✘ 4+ ✔ 5+
+  Safari ✘ 3.1+ ◒ 5+ ✔ 6+
+  Opera ✘ 9+ ✔ 11.5+
+
+   ⓘ  Older iOS versions and Android 4.0.4 claim support, but implementation is too buggy to be useful.
+</code></pre>
+<h3>移动浏览器</h3>
+<pre><code>Session history management ✔ 83.99% ◒ 7.31% [WHATWG Living Standard]
+  Method of manipulating the user&#39;s browser&#39;s session history in JavaScript using `history.pushState`,
+  `history.replaceState` and the `popstate` event. #HTML5
+
+  IE ✘ 5.5+ ✔ 10+
+  Edge ✔  
+  Firefox ✘ 2+ ✔ 4+
+  Chrome ✘ 4+ ✔ 5+
+  Safari ✘ 3.1+ ◒ 5+ ✔ 6+
+  Opera ✘ 9+ ✔ 11.5+
+  iOS Safari ✘ 3.2+ ◒ 4.2-4.3+ ✔ 5.0-5.1+
+  Opera Mini ✘  
+  Android Browser ✘ 2.1+ ✔ 2.2+ ✘ 3+ ✔ 4.2-4.3+
+  Blackberry Browser ✔  
+  Opera Mobile ✘ 10+ ✔ 11.1+
+  Chrome for Android ✔  
+  Firefox for Android ✔  
+  IE Mobile ✔  
+  UC Browser for Android ◒  
+  Samsung Internet ✔  
+
+   ⓘ  Older iOS versions and Android 4.0.4 claim support, but implementation is too buggy to be useful.
+
+</code></pre>
+</div>
+        </article>
+      </main>
+    </div>
+  </body>
+</html>

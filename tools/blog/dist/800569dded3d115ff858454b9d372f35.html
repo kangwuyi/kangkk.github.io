@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- 1. 字符编码：必须放在 <head> 最前面，防止中文乱码 -->
+    <meta charset="UTF-8" />
+    <!-- 2. 移动端视口适配：确保手机浏览器正常缩放，不会出现页面过小 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- 3. 页面描述（SEO 核心）：显示在 Google/百度搜索结果标题下方的摘要（建议 120～150 字符内） -->
+    <meta name="description" content="This is 365.kangwuyi.com." />
+    <!-- 4. 作者信息 -->
+    <meta name="author" content="Jian Kang (KK)" />
+    <!-- 5. 浏览器顶栏主题色（移动端 Safari / Chrome 顶部状态栏配色，可按你的页面背景色调整） -->
+    <meta name="theme-color" content="#FAF8F7" />
+    <!-- 禁止搜索引擎收录 -->
+    <meta name="robots" content="noindex, nofollow" />
+    <!-- 防止页面防盗链导致外链图片加载失败 -->
+    <meta name="referrer" content="no-referrer-when-downgrade" />
+    <title>数组</title>
+    <!-- 1. 若资源在独立子域名（365.kangwuyi.com），提前建立 DNS + TLS 连接 -->
+    <link rel="preconnect" href="https://365.kangwuyi.com" crossorigin />
+    <!-- 2. 紧跟其后同步加载基准重置样式（置于 archive.css 等业务样式之前） -->
+    <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/modern-normalize.min.css" />
+    <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/github-markdown.min.css" />
+    <link rel="stylesheet" href="../assets/css/journal.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="wrap-dot" aria-hidden="true"></div>
+
+      <header class="journal-topbar">
+        <a class="journal-back" href="index.html">↩</a>
+        <p class="journal-wordmark"><span>日期</span> / 月份</p>
+        <img
+          class="hero-kangkang"
+          src="https://365.kangwuyi.com/kangkang-black.webp"
+          data-cubox-image-id="1222674c9e98f1e5c3e917e332f692cf"
+          data-cubox-image-index="1"
+          data-cubox-image-load="false" />
+      </header>
+
+      <main class="journal-layout">
+        <aside class="journal-aside" aria-label="Journal">
+          <img
+            class="hero-wuyizhiyin"
+            src="https://365.kangwuyi.com/seal-wuyizhiyin.png"
+            data-cubox-image-id="ef03b3aaad473c8a2e45ab74bbe3f8e4"
+            data-cubox-image-index="0"
+            data-cubox-image-load="false" />
+        </aside>
+
+        <article class="journal-entry">
+          <header class="journal-entry-header">
+            <h1 class="md-title">数组</h1>
+          </header>
+          <div class="md-content markdown-body"><h1>数组</h1>
+<h2>数组合并</h2>
+<h3>第一阶段</h3>
+<blockquote>
+<p>concat(..)</p>
+</blockquote>
+<pre><code>var c = a.concat( b );
+a = b = null; // 回收a、b
+</code></pre>
+<p>缺陷：</p>
+<ol>
+<li>内存</li>
+</ol>
+<h3>第二阶段</h3>
+<blockquote>
+<p>push(..) || unshift(..)</p>
+</blockquote>
+<pre><code>for (var i=0; i &lt; b.length; i++) {
+    a.push( b[i] );
+}
+b = null;
+</code></pre>
+<p>缺陷：</p>
+<ol>
+<li>不好维护</li>
+</ol>
+<h3>第三阶段</h3>
+<blockquote>
+<p>reduce</p>
+</blockquote>
+<pre><code>a = b.reduce( function(coll,item){
+    coll.push( item );
+    return coll;
+}, a );
+</code></pre>
+<h3>第四阶段</h3>
+<blockquote>
+<p>apply</p>
+</blockquote>
+<pre><code>a.push.apply( a, b );
+</code></pre>
+<h3>第五阶段</h3>
+<blockquote>
+<p>...</p>
+</blockquote>
+<pre><code>a.push( ...b )
+</code></pre>
+<p>缺陷：</p>
+<ol>
+<li>可能超出了push(...)或unshift(...)允许调用堆栈的限制</li>
+</ol>
+<h2>数组类型</h2>
+<h3>稀疏数组</h3>
+<p>创建一个指定长度的稀疏数组:</p>
+<pre><code class="language-js">var arr = new Array(3);
+console.log(arr)
+console.log(arr.length)
+console.log(arr[0])
+==&gt; [ , ,  ]
+==&gt; 3
+==&gt; undefined
+</code></pre>
+<p>并且 JavaScript 在遍历稀疏数组时会跳过这些缝隙：</p>
+<pre><code class="language-js">var arr = new Array(3);
+arr.forEach(function (item, i) {
+	console.log(i+&quot;: &quot;+item);
+});
+==&gt; undefined
+arr.map(function (item, i) {
+	return i;
+})
+==&gt; [ , ,  ]
+</code></pre>
+<p>还有一些其他情况会生成稀疏数组,比如</p>
+<pre><code class="language-js">var arr = [];
+arr[0] = 0;
+arr[100] = 100;
+arr.forEach(function (item, i) {
+	console.log(i+&quot;: &quot;+item);
+});
+==&gt; 0: 0
+==&gt; 100: 100
+</code></pre>
+<blockquote>
+</blockquote>
+<h3>密集数组</h3>
+<p>创建一个密集数组:</p>
+<pre><code class="language-js">var arr = Array.apply(null, Array(3));
+console.log(arr);
+console.log(arr.length);
+console.log(arr[0]);
+==&gt; [ undefined, undefined, undefined ]
+==&gt; 3
+==&gt; undefined
+</code></pre>
+<p>从表面上看,貌似这个数组和之前的稀疏数组并没有太多的区别，但是密集数组可以遍历到这些数组元素,还可以为每个元素重新赋值:</p>
+<pre><code class="language-js">var arr = Array.apply(null, Array(3));
+arr.forEach(function (item, i) {
+	console.log(i+&quot;: &quot;+item);
+});
+==&gt; 0: undefined
+	1: undefined
+	2: undefined
+arr.map(function (item, i) {
+	return i;
+})
+==&gt; [ 0, 1, 2 ]
+</code></pre>
+<h4>另一种写法</h4>
+<pre><code class="language-js">Array.apply(null, Array(3)).map(Function.prototype.call.bind(Number));
+==&gt; [ 0, 1, 2 ]
+</code></pre>
+<p>等同于下面的写法</p>
+<pre><code class="language-js">Array.apply(null, Array(3)).map(Function.prototype.call,Number)
+</code></pre>
+<h4>效率</h4>
+<p>使用自定义的函数更清晰,但自定义的函数肯定没有原生方法快</p>
+<pre><code class="language-js">var arr = [&quot;aaa  &quot;, &quot;  bbb&quot;, &quot;  ccc  &quot;];
+arr.map(function(item) {
+	return item.trim();
+});
+==&gt; [&quot;aaa&quot;, &quot;bbb&quot;, &quot;ccc&quot;]
+arr.map(Function.prototype.call, String.prototype.trim);
+==&gt; [&quot;aaa&quot;, &quot;bbb&quot;, &quot;ccc&quot;]
+</code></pre>
+</div>
+        </article>
+      </main>
+    </div>
+  </body>
+</html>

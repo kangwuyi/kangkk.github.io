@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- 1. 字符编码：必须放在 <head> 最前面，防止中文乱码 -->
+    <meta charset="UTF-8" />
+    <!-- 2. 移动端视口适配：确保手机浏览器正常缩放，不会出现页面过小 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- 3. 页面描述（SEO 核心）：显示在 Google/百度搜索结果标题下方的摘要（建议 120～150 字符内） -->
+    <meta name="description" content="This is 365.kangwuyi.com." />
+    <!-- 4. 作者信息 -->
+    <meta name="author" content="Jian Kang (KK)" />
+    <!-- 5. 浏览器顶栏主题色（移动端 Safari / Chrome 顶部状态栏配色，可按你的页面背景色调整） -->
+    <meta name="theme-color" content="#FAF8F7" />
+    <!-- 禁止搜索引擎收录 -->
+    <meta name="robots" content="noindex, nofollow" />
+    <!-- 防止页面防盗链导致外链图片加载失败 -->
+    <meta name="referrer" content="no-referrer-when-downgrade" />
+    <title>运算符</title>
+    <!-- 1. 若资源在独立子域名（365.kangwuyi.com），提前建立 DNS + TLS 连接 -->
+    <link rel="preconnect" href="https://365.kangwuyi.com" crossorigin />
+    <!-- 2. 紧跟其后同步加载基准重置样式（置于 archive.css 等业务样式之前） -->
+    <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/modern-normalize.min.css" />
+    <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/github-markdown.min.css" />
+    <link rel="stylesheet" href="../assets/css/journal.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="wrap-dot" aria-hidden="true"></div>
+
+      <header class="journal-topbar">
+        <a class="journal-back" href="index.html">↩</a>
+        <p class="journal-wordmark"><span>日期</span> / 月份</p>
+        <img
+          class="hero-kangkang"
+          src="https://365.kangwuyi.com/kangkang-black.webp"
+          data-cubox-image-id="1222674c9e98f1e5c3e917e332f692cf"
+          data-cubox-image-index="1"
+          data-cubox-image-load="false" />
+      </header>
+
+      <main class="journal-layout">
+        <aside class="journal-aside" aria-label="Journal">
+          <img
+            class="hero-wuyizhiyin"
+            src="https://365.kangwuyi.com/seal-wuyizhiyin.png"
+            data-cubox-image-id="ef03b3aaad473c8a2e45ab74bbe3f8e4"
+            data-cubox-image-index="0"
+            data-cubox-image-load="false" />
+        </aside>
+
+        <article class="journal-entry">
+          <header class="journal-entry-header">
+            <h1 class="md-title">运算符</h1>
+          </header>
+          <div class="md-content markdown-body"><h1>运算符</h1>
+<!-- toc --><h2>赋值运算符</h2>
+<table>
+<thead>
+<tr>
+<th>符号</th>
+<th>实例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>=</td>
+<td>var = exp</td>
+</tr>
+</tbody></table>
+<h2>算术运算符</h2>
+<table>
+<thead>
+<tr>
+<th>符号</th>
+<th>实例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>+</td>
+<td>exp1 + exp2</td>
+</tr>
+<tr>
+<td>-</td>
+<td>exp1 - exp2</td>
+</tr>
+<tr>
+<td>*</td>
+<td>exp1 * exp2</td>
+</tr>
+<tr>
+<td>/</td>
+<td>exp1 / exp2</td>
+</tr>
+<tr>
+<td>%</td>
+<td>exp1 % exp2</td>
+</tr>
+<tr>
+<td>++</td>
+<td>var++</td>
+</tr>
+<tr>
+<td>++</td>
+<td>++var</td>
+</tr>
+<tr>
+<td>--</td>
+<td>var--</td>
+</tr>
+<tr>
+<td>--</td>
+<td>--var</td>
+</tr>
+</tbody></table>
+<p><code>var++</code>递增运算符是先执行赋值运算，然后再执行递加运算。</p>
+<pre><code class="language-js">var n = 4,
+	b = n++;
+console.log(n);
+console.log(b);
+==&gt; 5
+==&gt; 4
+</code></pre>
+<p><code>++var</code>递增运算符是先执行递加运算，再进行赋值运算。</p>
+<pre><code class="language-js">var n = 4,
+	b = ++n;
+console.log(n);
+console.log(b);
+==&gt; 5
+==&gt; 5
+</code></pre>
+<h2>关系运算符</h2>
+<table>
+<thead>
+<tr>
+<th>符号</th>
+<th>实例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>==</td>
+<td>exp1 == exp2</td>
+</tr>
+<tr>
+<td>!=</td>
+<td>exp1 != exp2</td>
+</tr>
+<tr>
+<td>&lt;</td>
+<td>exp1 &lt; exp2</td>
+</tr>
+<tr>
+<td>&lt;=</td>
+<td>exp1 &lt;= exp2</td>
+</tr>
+<tr>
+<td>&gt;</td>
+<td>exp1 &gt; exp2</td>
+</tr>
+<tr>
+<td>&gt;=</td>
+<td>exp1 &gt;= exp2</td>
+</tr>
+<tr>
+<td>===</td>
+<td>exp1 === exp2</td>
+</tr>
+<tr>
+<td>!==</td>
+<td>exp1 !== exp2</td>
+</tr>
+</tbody></table>
+<p>== 运算符与 != 运算符都会自动转换类型进行判断，而 === 运算符与 !== 运算符则不进行自动转换。</p>
+<p>== 强制转换运算数类型的转换规则：</p>
+<pre><code class="language-js">console.log(&#39;&#39; == &#39;0&#39;);
+console.log(0 == &#39;&#39;);
+console.log(0 == &#39;0&#39;);
+console.log(false == &#39;false&#39;);
+console.log(false == &#39;0&#39;);
+console.log(false == undefined);
+console.log(false == null);
+console.log(null == undefined);
+==&gt; false
+==&gt; true
+==&gt; true
+==&gt; false
+==&gt; true
+==&gt; false
+==&gt; false
+==&gt; true
+</code></pre>
+<p>关于<code>==</code>运算符的速查表：</p>
+<p><img src="../static/img/%E8%BF%90%E7%AE%97%E7%AC%A6/1.png" alt="=="></p>
+<p>关于<code>===</code>运算符的速查表：</p>
+<p><img src="../static/img/%E8%BF%90%E7%AE%97%E7%AC%A6/3.png" alt="=="></p>
+<p>综合速查表：</p>
+<ul>
+<li>红色：===</li>
+<li>橙色：==</li>
+<li>黄色：&lt;= 和 &gt;= 同时成立，== 不成立</li>
+<li>蓝色：只有 &gt;=</li>
+<li>绿色：只有 &lt;=</li>
+</ul>
+<p><img src="../static/img/%E8%BF%90%E7%AE%97%E7%AC%A6/2.png" alt="=="></p>
+<h2>逻辑运算符</h2>
+<table>
+<thead>
+<tr>
+<th>符号</th>
+<th>实例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>&amp;&amp;</td>
+<td>exp1 &amp;&amp; exp2</td>
+</tr>
+<tr>
+<td>||</td>
+<td>exp1 || exp2</td>
+</tr>
+<tr>
+<td>!</td>
+<td>!exp1</td>
+</tr>
+</tbody></table>
+<p>逻辑运算符<code>&amp;&amp;</code>、<code>||</code>和位运算符<code>&amp;</code>、<code>|</code>的区别：</p>
+<p>逻辑运算符<code>&amp;&amp;</code>、<code>||</code>中，如果<code>&amp;&amp;</code>的第一个运算数是false，就不再考虑第二个运算数，直接返回false，同理<code>||</code>的第一个运算数是true，也不再考虑第二个运算数，直接返回true。而<code>&amp;</code>、<code>|</code>运算符需要进行逐位运算，比较两个运算数才得出结果，因而性能上<code>&amp;&amp;</code>、<code>||</code>会比<code>&amp;</code>、<code>|</code>好。<code>&amp;</code>、<code>|</code>本是位运算符，之所以可以进行&quot;逻辑运算&quot;，是由于JS是无类型的语言、各数据类型可以自由转换这一特性决定的，当用<code>&amp;</code>、<code>|</code>进行&quot;逻辑运算&quot;时，实际上true被转换成1，false被转换成0，再进行逐位运算：</p>
+<pre><code class="language-js">console.log(true &amp; false);
+==&gt; 0
+console.log(1 &amp; 0);
+==&gt; 0
+</code></pre>
+<h3>逻辑与运算：</h3>
+<table>
+<thead>
+<tr>
+<th>第一个操作数</th>
+<th>第二个操作数</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>true</td>
+<td>true</td>
+<td>true</td>
+</tr>
+<tr>
+<td>true</td>
+<td>false</td>
+<td>false</td>
+</tr>
+<tr>
+<td>false</td>
+<td>true</td>
+<td>false</td>
+</tr>
+<tr>
+<td>false</td>
+<td>false</td>
+<td>false</td>
+</tr>
+</tbody></table>
+<p>如果两边的操作数有一个操作数不是布尔值的情况下，与运算符就不一定返回布尔值，此时，遵循以下规则：</p>
+<ol>
+<li>第一个操作数是对象，则返回第二个操作数</li>
+<li>第二个操作数是对象，则第一个操作数返回true，才返回第二个操作数，否则返回false；</li>
+<li>有一个操作数是null，则返回null；</li>
+<li>有一个操作数是undefined，则返回undefined。</li>
+</ol>
+<pre><code class="language-js">console.log(&#39;对象&#39; &amp;&amp; (5&gt;4));
+console.log((5&gt;4) &amp;&amp; &#39;对象&#39;);
+console.log((3&gt;4) &amp;&amp; &#39;对象&#39;);
+console.log((5&gt;4) &amp;&amp; null);
+==&gt; true
+==&gt; 对象
+==&gt; false
+==&gt; null
+</code></pre>
+<h3>逻辑或运算</h3>
+<table>
+<thead>
+<tr>
+<th>第一个操作数</th>
+<th>第二个操作数</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>true</td>
+<td>true</td>
+<td>true</td>
+</tr>
+<tr>
+<td>true</td>
+<td>false</td>
+<td>true</td>
+</tr>
+<tr>
+<td>false</td>
+<td>true</td>
+<td>true</td>
+</tr>
+<tr>
+<td>false</td>
+<td>false</td>
+<td>false</td>
+</tr>
+</tbody></table>
+<p>与逻辑与操作相似，如果有一个操作数不是布尔值，逻辑或也不一定返回布尔值；此时，它遵循下列规则：</p>
+<ol>
+<li>如果第一个操作数是对象，则返回第一个操作数。</li>
+<li>如果第一个操作数求值为false，则返回第二个操作数。</li>
+<li>如果两个操作数都是对象，则返回第一个操作数。</li>
+<li>如果两个操作数都是null，返回null</li>
+<li>如果两都为<code>undefined</code>，返<code>undefined</code>。</li>
+<li>如果两都为<code>NaN</code>，返<code>NaN</code></li>
+</ol>
+<pre><code class="language-js">console.log(&#39;对象&#39; || (5&gt;3));
+console.log((5&gt;3) || &#39;对象&#39;);
+console.log(&#39;对象1&#39; || &#39;对象2&#39;);
+console.log(null || null);
+console.log(NaN || NaN);
+console.log(undefined || undefined);
+console.log(null || NaN);
+console.log(undefined || NaN);
+console.log(null || undefined);
+console.log(undefined || null);
+console.log(NaN || null);
+==&gt; 对象
+==&gt; true
+==&gt; 对象1
+==&gt; null
+==&gt; NaN
+==&gt; undefined
+==&gt; NaN
+==&gt; NaN
+==&gt; undefined
+==&gt; null
+==&gt; null
+</code></pre>
+<p>参考：</p>
+<ul>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Logical_Operators">Logical Operators</a></li>
+</ul>
+<h2>条件运算符</h2>
+<table>
+<thead>
+<tr>
+<th>符号</th>
+<th>实例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>? :</td>
+<td>exp1 ? exp2 : exp3</td>
+</tr>
+</tbody></table>
+<h2>逗号运算符</h2>
+<table>
+<thead>
+<tr>
+<th>符号</th>
+<th>实例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>,</td>
+<td>exp1, exp2</td>
+</tr>
+</tbody></table>
+<p>逗号运算符示例：</p>
+<pre><code class="language-js">var param = 1, 2, 3, 4;
+console.log(param);
+==&gt; Uncaught SyntaxError: Unexpected number(…)
+console.log(param = 1, 2, 3, 4);
+console.log(param);
+==&gt; 4
+==&gt; 1
+</code></pre>
+<h2>位运算符</h2>
+<table>
+<thead>
+<tr>
+<th>符号</th>
+<th>实例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>&amp;</td>
+<td>exp1 &amp; exp2</td>
+</tr>
+<tr>
+<td>|</td>
+<td>exp1 | exp2</td>
+</tr>
+<tr>
+<td>^</td>
+<td>exp1 ^ exp2</td>
+</tr>
+<tr>
+<td>~</td>
+<td>~exp1</td>
+</tr>
+<tr>
+<td>&lt;&lt;</td>
+<td>exp1 &lt;&lt; exp2</td>
+</tr>
+<tr>
+<td>&gt;&gt;</td>
+<td>exp1 &gt;&gt; exp2</td>
+</tr>
+<tr>
+<td>&gt;&gt;&gt;</td>
+<td>exp1 &gt;&gt;&gt; exp2</td>
+</tr>
+</tbody></table>
+<pre><code class="language-js">console.log(~~true == 1);
+console.log(~~false == 0);
+console.log(~~&quot;&quot; == 0);
+console.log(~~[] == 0);
+console.log(~~undefined ==0);
+console.log(~~!undefined == 1);
+console.log(~~null == 0);
+console.log(~~!null == 1);
+console.log(~[]);
+console.log(~~[]);
+==&gt; true
+==&gt; true
+==&gt; true
+==&gt; true
+==&gt; true
+==&gt; true
+==&gt; true
+==&gt; true
+==&gt; -1
+==&gt; 0
+</code></pre>
+<pre><code class="language-js">console.log(0x87654321 &amp; 0xffff0000);
+console.log(0x87654321 | 0xffff0000);
+console.log(0xffff0000 ^ 0xff00ff00);
+console.log(~0xffff0000);
+==&gt; -2023424000
+==&gt; -48351
+==&gt; 16776960
+==&gt; 65535
+</code></pre>
+<p>巧用<code>&amp;</code>、<code>|</code>进行逻辑运算：</p>
+<pre><code class="language-js">/**执行次数的奇偶**/
+for(var i=0;i&lt;=4;i++){
+	i &amp; 1?console.log(&#39;i=&#39;+i+&#39;,奇数&#39;):console.log(&#39;i=&#39;+i+&#39;,偶数&#39;);
+}
+==&gt; i=0,偶数
+==&gt; i=1,奇数
+==&gt; i=2,偶数
+==&gt; i=3,奇数
+==&gt; i=4,偶数
+</code></pre>
+<h2>扩展赋值运算符</h2>
+<table>
+<thead>
+<tr>
+<th>符号</th>
+<th>实例</th>
+<th>等价</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>+=</td>
+<td>var += exp</td>
+<td>var = var + exp</td>
+</tr>
+<tr>
+<td>-=</td>
+<td>var -= exp</td>
+<td>var = var - exp</td>
+</tr>
+<tr>
+<td>*=</td>
+<td>var *= exp</td>
+<td>var = var * exp</td>
+</tr>
+<tr>
+<td>/=</td>
+<td>var /= exp</td>
+<td>var = var / exp</td>
+</tr>
+<tr>
+<td>%=</td>
+<td>var %= exp</td>
+<td>var = var % exp</td>
+</tr>
+<tr>
+<td>&amp;=</td>
+<td>var &amp;= exp</td>
+<td>var = var &amp; exp</td>
+</tr>
+<tr>
+<td>|=</td>
+<td>var |= exp</td>
+<td>var = var | exp</td>
+</tr>
+<tr>
+<td>^=</td>
+<td>var ^= exp</td>
+<td>var = var ^ exp</td>
+</tr>
+<tr>
+<td>&lt;&lt;=</td>
+<td>var &lt;&lt;= exp</td>
+<td>var = var &lt;&lt; exp</td>
+</tr>
+<tr>
+<td>&gt;&gt;=</td>
+<td>var &gt;&gt;= exp</td>
+<td>var = var &gt;&gt; exp</td>
+</tr>
+<tr>
+<td>&gt;&gt;&gt;=</td>
+<td>var &gt;&gt;&gt;= exp</td>
+<td>var = var &gt;&gt;&gt; exp</td>
+</tr>
+</tbody></table>
+<h2>valueOf运算符</h2>
+<p>语法为<code>object.valueOf()</code>，返回指定对象的原始值。</p>
+<p>JavaScript的许多内置对象都重写了该函数，以实现更适合自身的功能需要。因此，不同类型对象的valueOf()方法的返回值和返回值类型均可能不同。</p>
+<table>
+<thead>
+<tr>
+<th>对象</th>
+<th>返回值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Array</td>
+<td>数组实例对象</td>
+</tr>
+<tr>
+<td>Boolean</td>
+<td>布尔值</td>
+</tr>
+<tr>
+<td>Date</td>
+<td>以毫秒数存储的时间值，从 UTC 1970 年 1 月 1 日午夜开始计算</td>
+</tr>
+<tr>
+<td>Function</td>
+<td>函数本身</td>
+</tr>
+<tr>
+<td>Number</td>
+<td>数字值</td>
+</tr>
+<tr>
+<td>Object</td>
+<td>对象本身。这是默认设置</td>
+</tr>
+<tr>
+<td>String</td>
+<td>字符串值</td>
+</tr>
+</tbody></table>
+<pre><code class="language-js">var arr = [&quot;Code&quot;, true, 12, -5];
+console.log(arr.valueOf() === arr);
+console.log(true.valueOf() === true);
+var newBool = new Boolean(true);
+console.log(newBool.valueOf() == newBool);
+console.log(newBool.valueOf() === newBool);
+console.log(new Date(2013, 7, 18, 23, 11, 59, 230).valueOf());
+function foo(){}
+console.log(foo.valueOf() === foo);
+var foo2 =  new Function(&quot;x&quot;, &quot;y&quot;, &quot;return x + y;&quot;);
+console.log( foo2.valueOf() === foo2 );
+var num =  15.26540;
+console.log(num.valueOf());
+console.log();
+var obj = {name: &quot;张三&quot;, age: 18};
+console.log(obj.valueOf() === obj);
+var str = &quot;http://kangcafe.com&quot;;
+console.log(str.valueOf() === str);
+var str2 = new String(&quot;http://kangcafe.com&quot;);
+console.log(str2.valueOf() === str2);
+==&gt; true
+==&gt; true
+==&gt; true
+==&gt; false
+==&gt; 1376838719230
+==&gt; true
+==&gt; true
+==&gt; 15.2654
+==&gt; true
+==&gt; true
+==&gt; false
+</code></pre>
+<h2>运算符的优先级</h2>
+<table class=p border=1 cellspacing=0 cellpadding=3 width="85%">
+<tr class=h><th>优先级</th><th>运算符</th></tr>
+<tr><th rowspan=15 class=h><div>↑</div><div>高</div><br><br><br><div>低</div><div>↓</div></th>
+<td>数组（[]） 括号（( )）</td></tr>
+<tr><td>増減（++ --） 负号（-） 取反（~） NOT（!）</td></tr>
+<tr><td>乘除余（* / %）</td></tr>
+<tr><td>加减（+ -) 连接字符串（+）</td></tr>
+<tr><td>位移（&lt;&lt; &gt;&gt; &lt;&lt;&lt;）</td></tr>
+<tr><td>比较（&lt; &lt;= &gt;= &gt;）</td></tr>
+<tr><td>比较（== != === !==）</td></tr>
+<tr><td>AND（&amp;）</td></tr>
+<tr><td>XOR（^）</td></tr>
+<tr><td>OR（|）</td></tr>
+<tr><td>且（&amp;&amp;）</td></tr>
+<tr><td>或（||）</td></tr>
+<tr><td>条件（? :）</td></tr>
+<tr><td>赋值（=） 扩展赋值（+=等）</td></tr>
+<tr><td>逗号（,）</td></tr>
+</table><h2>运算符重载</h2>
+<p>运算符重载，就是对已有的运算符重新进行定义，赋予其另一种功能，以适应不同的数据类型。</p>
+</div>
+        </article>
+      </main>
+    </div>
+  </body>
+</html>

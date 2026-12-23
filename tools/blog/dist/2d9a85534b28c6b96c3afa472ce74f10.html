@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- 1. 字符编码：必须放在 <head> 最前面，防止中文乱码 -->
+    <meta charset="UTF-8" />
+    <!-- 2. 移动端视口适配：确保手机浏览器正常缩放，不会出现页面过小 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- 3. 页面描述（SEO 核心）：显示在 Google/百度搜索结果标题下方的摘要（建议 120～150 字符内） -->
+    <meta name="description" content="This is 365.kangwuyi.com." />
+    <!-- 4. 作者信息 -->
+    <meta name="author" content="Jian Kang (KK)" />
+    <!-- 5. 浏览器顶栏主题色（移动端 Safari / Chrome 顶部状态栏配色，可按你的页面背景色调整） -->
+    <meta name="theme-color" content="#FAF8F7" />
+    <!-- 禁止搜索引擎收录 -->
+    <meta name="robots" content="noindex, nofollow" />
+    <!-- 防止页面防盗链导致外链图片加载失败 -->
+    <meta name="referrer" content="no-referrer-when-downgrade" />
+    <title>documentFragment.</title>
+    <!-- 1. 若资源在独立子域名（365.kangwuyi.com），提前建立 DNS + TLS 连接 -->
+    <link rel="preconnect" href="https://365.kangwuyi.com" crossorigin />
+    <!-- 2. 紧跟其后同步加载基准重置样式（置于 archive.css 等业务样式之前） -->
+    <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/modern-normalize.min.css" />
+    <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/github-markdown.min.css" />
+    <link rel="stylesheet" href="../assets/css/journal.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="wrap-dot" aria-hidden="true"></div>
+
+      <header class="journal-topbar">
+        <a class="journal-back" href="index.html">↩</a>
+        <p class="journal-wordmark"><span>日期</span> / 月份</p>
+        <img
+          class="hero-kangkang"
+          src="https://365.kangwuyi.com/kangkang-black.webp"
+          data-cubox-image-id="1222674c9e98f1e5c3e917e332f692cf"
+          data-cubox-image-index="1"
+          data-cubox-image-load="false" />
+      </header>
+
+      <main class="journal-layout">
+        <aside class="journal-aside" aria-label="Journal">
+          <img
+            class="hero-wuyizhiyin"
+            src="https://365.kangwuyi.com/seal-wuyizhiyin.png"
+            data-cubox-image-id="ef03b3aaad473c8a2e45ab74bbe3f8e4"
+            data-cubox-image-index="0"
+            data-cubox-image-load="false" />
+        </aside>
+
+        <article class="journal-entry">
+          <header class="journal-entry-header">
+            <h1 class="md-title">documentFragment.</h1>
+          </header>
+          <div class="md-content markdown-body"><h1>DocumentFragment</h1>
+<p>今天遇到一个需求，我的online笔记本里关于源码解析的文章文本格式是这样的：</p>
+<p><img src="../static/img/documentFragment/4.png" alt=""></p>
+<p>而我现在需要改成左边描述，右边源码的格式，如下图：</p>
+<p><img src="../static/img/documentFragment/5.png" alt=""></p>
+<p>作为合格的前端我肯定不会去苦哈哈的重新写一篇，或者每一行每一个标签的去更改<code>calss</code>类名以求得更改样式，我的文本存储格式是md--&gt;html--&gt; 特定规则的html，所以最轻松的做法是在前端浏览器层做文章，所以我写了一段jquery代码：</p>
+<pre><code class="language-js">var ul = document.createElement(&quot;ul&quot;).addClass(&#39;sections&#39;);
+var liList=[];
+$(&#39;#container-hiddle&#39;).children().each(function(i,n){
+  var obj = $(n);
+  if(obj.is(&#39;pre&#39;)){
+    var content = document.createElement(&quot;div&quot;).addClass(&#39;content&#39;),
+      highlight = document.createElement(&quot;div&quot;).addClass(&#39;highlight&#39;);
+    content.append(highlight);
+    $(liList[i-1]).find(&#39;.annotation&#39;).append(content);
+  }else {
+    var li = document.createElement(&quot;li&quot;).attr(&#39;id&#39;,&#39;section-&#39;+(i+1)),
+      annotation = document.createElement(&quot;div&quot;).addClass(&#39;annotation&#39;);
+    if(obj.is(&#39;h1&#39;)){
+      var li = document.createElement(&quot;li&quot;).attr(&#39;id&#39;,&#39;section-&#39;+(i+1)),
+        annotation = document.createElement(&quot;div&quot;).addClass(&#39;annotation&#39;);
+      annotation.append(obj);
+    }else{
+      var pilwrap = document.createElement(&quot;div&quot;).addClass(&#39;pilwrap&#39;),
+      pilcrow = document.createElement(&quot;a&quot;).addClass(&#39;annotation&#39;).attr(&#39;href&#39;,&#39;#section-&#39;+(i+1)).attr(&#39;text&#39;,&#39;¶&#39;);
+      pilwrap.append(pilcrow);
+      annotation.append(pilwrap);
+      annotation.append(obj);
+    }
+    li.append(annotation);
+    liList.push(li);
+  }
+  ul.append(liList.join(&#39;&#39;))
+  $(&#39;#container-show&#39;).append(ul)
+});
+</code></pre>
+<p>这是第二版，第一版纯jquery已经被pass，第二版jquery+原生js，一次遍历几百个dom元素并插入，效果依然die，浏览器依然直接崩溃：</p>
+<p><img src="../static/img/documentFragment/1.png" alt=""></p>
+<p>工具栏里甚至直接显示空白，所以只能再改第三本，纯原生js：</p>
+<pre><code class="language-js">if(container_children[i].nodeName===&#39;PRE&#39;){
+  var content = document.createElement(&quot;div&quot;),
+    highlight = document.createElement(&quot;div&quot;);
+  highlight.appendChild(childClone);
+  content.appendChild(highlight);
+  var oFragmengChildren = oFragmeng.children;
+  console.log(oFragmengChildren)
+  console.log(typeof oFragmengChildren)
+  console.log(oFragmengChildren[i])
+  var oFragmengChildrenClone = oFragmeng.children[i-prenum].item(0);
+  oFragmengChildrenClone.appendChild(content);
+  oFragmeng.children[i-prenum]=oFragmengChildrenClone;
+  prenum=prenum+1;
+}
+</code></pre>
+<p><img src="../static/img/documentFragment/2.png" alt=""></p>
+<pre><code class="language-js">content.appendChild(highlight);
+var oFragmengChildren = oFragmeng.children;
+console.log(oFragmengChildren)
+console.log(typeof oFragmengChildren)
+console.log(i)
+console.log(oFragmengChildren[&#39;section-&#39;+i].children)
+console.log(oFragmengChildren[&#39;section-&#39;+i].firstElementChild.children )
+console.log(oFragmengChildren[&#39;section-&#39;+i].querySelectorAll(&#39;div.pilwrap&#39;) )
+</code></pre>
+<p>借助一些如<a href="https://developer.mozilla.org/zh-CN/docs/Web/API/DocumentFragment/querySelectorAll">DocumentFragment.querySelectorAll()</a>的方法，测试还是可以行的通的，所以直接按逻辑开始码代码：</p>
+<pre><code class="language-js">var presign = false;
+var itmp = 0;
+var oFragmeng = document.createDocumentFragment();
+var container_children = document.getElementById(&#39;container-hiddle&#39;).childNodes;
+for (var i = 0, length = container_children.length; i &lt; length; i += 1) {
+    var childClone = container_children[i].cloneNode(true);
+    if (container_children[i].nodeName === &#39;H1&#39; &amp;&amp; container_children[i].nodeName !== &#39;#text&#39;) {
+        itmp = itmp + 1
+        var li = document.createElement(&quot;li&quot;);
+        li.setAttribute(&#39;id&#39;, &#39;section-&#39; + itmp);
+        var annotation = document.createElement(&quot;div&quot;);
+        annotation.setAttribute(&#39;class&#39;, &#39;annotation&#39;);
+        annotation.appendChild(childClone);
+        li.appendChild(annotation);
+        oFragmeng.appendChild(li);
+    } else if (container_children[i].nodeName !== &#39;#text&#39;) {
+        itmp = itmp + 1
+        var li = document.createElement(&quot;li&quot;);
+        var annotation = document.createElement(&quot;div&quot;);
+        var pilwrap = document.createElement(&quot;div&quot;);
+        var pilcrow = document.createElement(&quot;a&quot;);
+        li.setAttribute(&#39;id&#39;, &#39;section-&#39; + itmp);
+        annotation.setAttribute(&#39;class&#39;, &#39;annotation&#39;);
+        pilwrap.setAttribute(&#39;class&#39;, &#39;pilwrap&#39;);
+        pilcrow.setAttribute(&#39;class&#39;, &#39;pilcrow&#39;);
+        pilcrow.href = &#39;#section-&#39; + itmp;
+        pilcrow.text = &#39;¶&#39;
+        pilwrap.appendChild(pilcrow);
+        annotation.appendChild(pilwrap);
+        if (container_children[i].nodeName === &#39;PRE&#39;) {
+            var content = document.createElement(&quot;div&quot;);
+            var highlight = document.createElement(&quot;div&quot;);
+            content.setAttribute(&#39;class&#39;, &#39;content&#39;);
+            highlight.setAttribute(&#39;class&#39;, &#39;highlight&#39;);
+            content.appendChild(highlight);
+            highlight.appendChild(childClone);
+            li.appendChild(annotation);
+            li.appendChild(content);
+            oFragmeng.appendChild(li);
+            presign = true;
+        } else {
+            if (presign) {
+                itmp = itmp - 1;
+                oFragmeng.children[&#39;section-&#39; + itmp].firstElementChild.appendChild(childClone);
+                presign = false;
+            } else {
+                annotation.appendChild(childClone);
+                li.appendChild(annotation);
+                oFragmeng.appendChild(li);
+            }
+        }
+    }
+}
+document.getElementById(&#39;ul-show&#39;).appendChild(oFragmeng);
+oFragmeng = null;
+</code></pre>
+<p>至此，一次成功渲染，再添加<code>console.time()</code>、<code>console.timeEnd()</code>方法测试一下时间：</p>
+<pre><code class="language-js">console.time(&#39;test documentFragment&#39;);
+  // todo
+console.timeEnd(&#39;test documentFragment&#39;);
+</code></pre>
+<p>得出结果<code>20.035ms</code>：</p>
+<p><img src="../static/img/documentFragment/3.png" alt=""></p>
+<p>原生js与jquery相比，某些场景优势依然很大。</p>
+</div>
+        </article>
+      </main>
+    </div>
+  </body>
+</html>

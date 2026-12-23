@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- 1. 字符编码：必须放在 <head> 最前面，防止中文乱码 -->
+    <meta charset="UTF-8" />
+    <!-- 2. 移动端视口适配：确保手机浏览器正常缩放，不会出现页面过小 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- 3. 页面描述（SEO 核心）：显示在 Google/百度搜索结果标题下方的摘要（建议 120～150 字符内） -->
+    <meta name="description" content="This is 365.kangwuyi.com." />
+    <!-- 4. 作者信息 -->
+    <meta name="author" content="Jian Kang (KK)" />
+    <!-- 5. 浏览器顶栏主题色（移动端 Safari / Chrome 顶部状态栏配色，可按你的页面背景色调整） -->
+    <meta name="theme-color" content="#FAF8F7" />
+    <!-- 禁止搜索引擎收录 -->
+    <meta name="robots" content="noindex, nofollow" />
+    <!-- 防止页面防盗链导致外链图片加载失败 -->
+    <meta name="referrer" content="no-referrer-when-downgrade" />
+    <title>内存</title>
+    <!-- 1. 若资源在独立子域名（365.kangwuyi.com），提前建立 DNS + TLS 连接 -->
+    <link rel="preconnect" href="https://365.kangwuyi.com" crossorigin />
+    <!-- 2. 紧跟其后同步加载基准重置样式（置于 archive.css 等业务样式之前） -->
+    <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/modern-normalize.min.css" />
+    <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/github-markdown.min.css" />
+    <link rel="stylesheet" href="../assets/css/journal.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="wrap-dot" aria-hidden="true"></div>
+
+      <header class="journal-topbar">
+        <a class="journal-back" href="index.html">↩</a>
+        <p class="journal-wordmark"><span>日期</span> / 月份</p>
+        <img
+          class="hero-kangkang"
+          src="https://365.kangwuyi.com/kangkang-black.webp"
+          data-cubox-image-id="1222674c9e98f1e5c3e917e332f692cf"
+          data-cubox-image-index="1"
+          data-cubox-image-load="false" />
+      </header>
+
+      <main class="journal-layout">
+        <aside class="journal-aside" aria-label="Journal">
+          <img
+            class="hero-wuyizhiyin"
+            src="https://365.kangwuyi.com/seal-wuyizhiyin.png"
+            data-cubox-image-id="ef03b3aaad473c8a2e45ab74bbe3f8e4"
+            data-cubox-image-index="0"
+            data-cubox-image-load="false" />
+        </aside>
+
+        <article class="journal-entry">
+          <header class="journal-entry-header">
+            <h1 class="md-title">内存</h1>
+          </header>
+          <div class="md-content markdown-body"><h1>内存</h1>
+<h2>内存分配</h2>
+<pre><code class="language-js">var obj = {a:1};
+</code></pre>
+<p>在给一个变量赋值的时候已经在浏览器中开辟了一块内存出来。这块内存在浏览器中占了一定的空间，这个时候，我们可以称变量<code>obj</code>为栈，称<code>{a:1}</code>为堆。</p>
+<p><img src="../static/img/%E5%86%85%E5%AD%98/1.jpg" alt=""></p>
+<p>栈上只是存了一个指针，指针就是堆上对象的地址，程序代码通过这个指针句柄可以操作堆上的对象。</p>
+<pre><code class="language-js">var obj = {a:1};
+var newObj = obj;
+</code></pre>
+<p>声明一个变量<code>newObj</code>，将<code>obj</code>复制给<code>newObj</code>，<code>newObj</code>通过<code>obj</code>获得<code>{a:1}</code>这个对象地址，也就是说它们并非两个不同的对象，实际上他们的在<code>栈</code>上存储的指针都是指向同一个<code>堆</code>对象。所以有一个很经典的关于指针的实例。</p>
+<pre><code class="language-js">var a = {n:1};  
+var b = a;  
+a.x = a = {n:2};  
+console.log(a.x);
+console.log(b.x);
+==&gt; undefined
+==&gt; Object {n: 2}
+</code></pre>
+<p><img src="../static/img/%E5%86%85%E5%AD%98/2.png" alt=""></p>
+<p><em><strong>图片来源<a href="http://pythontutor.com/">pythontutor</a></strong></em></p>
+<h2>内存有效管理</h2>
+<p>相关问题：</p>
+<ul>
+<li>内存泄漏</li>
+<li>频繁的垃圾收集暂停</li>
+<li>整体内存膨胀</li>
+</ul>
+<h2>内存泄漏</h2>
+<blockquote>
+<p>Delete一个Object的属性会让此对象变慢（多耗费15倍的内存）</p>
+</blockquote>
+<pre><code class="language-js">var o = { x: &#39;y&#39; };
+delete o.x; // 此时o会成一个慢对象
+o.x;
+//解决方法:
+var o = { x: &#39;y&#39; };
+o = null;
+</code></pre>
+<blockquote>
+<p>在闭包中引入闭包外部的变量时，当闭包结束时此对象无法被垃圾回收（GC）。</p>
+</blockquote>
+<pre><code class="language-js">var a = function() {
+  var largeStr = new Array(1000000).join(&#39;x&#39;);
+  return function() {
+  return largeStr;
+  }
+}();
+</code></pre>
+<blockquote>
+<p>当原有的COM被移除时，子结点引用没有被移除则无法回收（DOM泄露）</p>
+</blockquote>
+<pre><code class="language-js">var select = document.querySelector;
+var treeRef = select(&#39;#tree&#39;);
+//在COM树中leafRef是treeFre的一个子结点
+var leafRef = select(&#39;#leaf&#39;);
+var body = select(&#39;body&#39;);
+body.removeChild(treeRef); // #tree不能被回收入，因为treeRef还在
+//解决方法:
+treeRef = null; // tree还不能被回收，因为叶子结果leafRef还在
+leafRef = null; // 现在#tree可以被释放了。
+</code></pre>
+<blockquote>
+<p>定时器也是常见产生内存泄露的地方（Timers计（定）时器泄露）</p>
+</blockquote>
+<pre><code class="language-js">for (var i = 0; i &lt; 90000; i++) {
+  var buggyObject = {
+  callAgain: function() {
+  var ref = this;
+  var val = setTimeout(function() {
+  ref.callAgain();
+  }, 90000);
+  }
+  }
+  buggyObject.callAgain(); // 虽然你想回收但是timer还在
+  buggyObject = null;
+}
+</code></pre>
+</div>
+        </article>
+      </main>
+    </div>
+  </body>
+</html>

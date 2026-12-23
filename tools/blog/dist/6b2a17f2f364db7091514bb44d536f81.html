@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- 1. 字符编码：必须放在 <head> 最前面，防止中文乱码 -->
+    <meta charset="UTF-8" />
+    <!-- 2. 移动端视口适配：确保手机浏览器正常缩放，不会出现页面过小 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- 3. 页面描述（SEO 核心）：显示在 Google/百度搜索结果标题下方的摘要（建议 120～150 字符内） -->
+    <meta name="description" content="This is 365.kangwuyi.com." />
+    <!-- 4. 作者信息 -->
+    <meta name="author" content="Jian Kang (KK)" />
+    <!-- 5. 浏览器顶栏主题色（移动端 Safari / Chrome 顶部状态栏配色，可按你的页面背景色调整） -->
+    <meta name="theme-color" content="#FAF8F7" />
+    <!-- 禁止搜索引擎收录 -->
+    <meta name="robots" content="noindex, nofollow" />
+    <!-- 防止页面防盗链导致外链图片加载失败 -->
+    <meta name="referrer" content="no-referrer-when-downgrade" />
+    <title>滚动条</title>
+    <!-- 1. 若资源在独立子域名（365.kangwuyi.com），提前建立 DNS + TLS 连接 -->
+    <link rel="preconnect" href="https://365.kangwuyi.com" crossorigin />
+    <!-- 2. 紧跟其后同步加载基准重置样式（置于 archive.css 等业务样式之前） -->
+    <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/modern-normalize.min.css" />
+    <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/github-markdown.min.css" />
+    <link rel="stylesheet" href="../assets/css/journal.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="wrap-dot" aria-hidden="true"></div>
+
+      <header class="journal-topbar">
+        <a class="journal-back" href="index.html">↩</a>
+        <p class="journal-wordmark"><span>日期</span> / 月份</p>
+        <img
+          class="hero-kangkang"
+          src="https://365.kangwuyi.com/kangkang-black.webp"
+          data-cubox-image-id="1222674c9e98f1e5c3e917e332f692cf"
+          data-cubox-image-index="1"
+          data-cubox-image-load="false" />
+      </header>
+
+      <main class="journal-layout">
+        <aside class="journal-aside" aria-label="Journal">
+          <img
+            class="hero-wuyizhiyin"
+            src="https://365.kangwuyi.com/seal-wuyizhiyin.png"
+            data-cubox-image-id="ef03b3aaad473c8a2e45ab74bbe3f8e4"
+            data-cubox-image-index="0"
+            data-cubox-image-load="false" />
+        </aside>
+
+        <article class="journal-entry">
+          <header class="journal-entry-header">
+            <h1 class="md-title">滚动条</h1>
+          </header>
+          <div class="md-content markdown-body"><h1>webkit滚动条伪属性</h1>
+<!-- toc --><h2>scrollbar</h2>
+<blockquote>
+<p>WebKit now supports styling of the scrollbars in overflow sections, listboxes, dropdown menus and textareas. [^^webkit_scrollbars_website_desc]</p>
+</blockquote>
+<p>[^^webkit_scrollbars_website_desc]:<a href="https://webkit.org/blog/363/styling-scrollbars/">Styling Scrollbars</a>，webkit浏览器内核相关于滚动条样式的文章。</p>
+<p>源于浏览器厂商的各自为政，所以直至目前为止兼容所有浏览器的滚动条样式尚不存在，CSS3的推广使这种状况有所缓减，但有什么用呢(。・`ω´・)。webkit支持相关的<code>|&amp;#58;&amp;#58;-webkit-scrollbar</code>等伪类，可以替换webkit默认的滚动条样式从而进行自定义样式渲染，我先假定一个<code>红橙黄绿青蓝紫</code>的颜色配色方案来区分滚动条的组成部分。</p>
+<table>
+<thead>
+<tr>
+<th>伪类+伪元素</th>
+<th>背景颜色</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>::-webkit-scrollbar</td>
+<td><span style="color:Black">████</span> Black</td>
+</tr>
+<tr>
+<td>::-webkit-scrollbar-button:start:decrement</td>
+<td><span style="color:Red">████</span> Red</td>
+</tr>
+<tr>
+<td>::-webkit-scrollbar-button:vertical:start:increment</td>
+<td><span style="color:Orange">████</span> Orange</td>
+</tr>
+<tr>
+<td>::-webkit-scrollbar-track-piece:vertical:start</td>
+<td><span style="color:Yellow">████</span> Yellow</td>
+</tr>
+<tr>
+<td>::-webkit-scrollbar-thumb:vertical</td>
+<td><span style="color:Green">████</span> Green</td>
+</tr>
+<tr>
+<td>::-webkit-scrollbar-track-piece:vertical:end</td>
+<td><span style="color:Lime">████</span> Lime</td>
+</tr>
+<tr>
+<td>::-webkit-scrollbar-button:vertical:end:decrement</td>
+<td><span style="color:Navy">████</span> Navy</td>
+</tr>
+<tr>
+<td>::-webkit-scrollbar-button:end:increment</td>
+<td><span style="color:Purple">████</span> Purple</td>
+</tr>
+<tr>
+<td>::-webkit-scrollbar-track</td>
+<td><span style="color:Fuchsia">████</span> Fuchsia</td>
+</tr>
+<tr>
+<td>::-webkit-scrollbar-corner</td>
+<td><span style="color:Gray">████</span> Gray</td>
+</tr>
+<tr>
+<td>::-webkit-resizer</td>
+<td><span style="color:Maroon">████</span> Maroon</td>
+</tr>
+<tr>
+<td>具体实现如下：</td>
+<td></td>
+</tr>
+</tbody></table>
+<iframe width="100%" height="300" src="https://jsfiddle.net/kahn1990/n1awL5ac/4/embedded/html,css,result/" allowfullscreen="allowfullscreen" frameborder="0"></iframe><p>可以看到整个滚动条拥有一个黑色的滚动条背景，在此基础上又在上一层粘附滚动按钮和轨道，再细分即按钮碎片和滚到碎片、滑块等。</p>
+<h2>scrollbar基本伪类</h2>
+<table>
+<thead>
+<tr>
+<th>伪类</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>::-webkit-scrollbar</td>
+<td>滚动条整体</td>
+</tr>
+<tr>
+<td>::-webkit-scrollbar-button</td>
+<td>滚动条两端按钮</td>
+</tr>
+<tr>
+<td>::-webkit-scrollbar-track</td>
+<td>外层轨道</td>
+</tr>
+<tr>
+<td>::-webkit-scrollbar-track-piece</td>
+<td>内层轨道</td>
+</tr>
+<tr>
+<td>::-webkit-scrollbar-thumb</td>
+<td>拖动条</td>
+</tr>
+<tr>
+<td>::-webkit-scrollbar-corner</td>
+<td>边角</td>
+</tr>
+<tr>
+<td>::-webkit-resizer</td>
+<td>定义右下角拖动块的样式</td>
+</tr>
+</tbody></table>
+<p><img src="../static/img/%E6%BB%9A%E5%8A%A8%E6%9D%A1/2.png" alt="滚动条样式"></p>
+<p><em><strong>图片源于<a href="https://css-tricks.com/">css-tricks</a>网站内<code>CHRIS COYIER</code>的文章<a href="https://css-tricks.com/custom-scrollbars-in-webkit/">Custom Scrollbars in WebKit</a>，略有修改。</strong></em></p>
+<iframe name="archives" src="../static/iframe/%E6%BB%9A%E5%8A%A8%E6%9D%A1/3.html" frameborder="0" height="380px"></iframe><p>这个实例源于<a href="https://trac.webkit.org">trac webkit</a>网站的<a href="https://twitter.com/hyatt_dave">Dave Hyatt</a>在2009年写的一个官方示例[^^overflow_scrollbar_combinations_desc]，额距今大约7年前。。。</p>
+<p>[^^overflow_scrollbar_combinations_desc]:<a href="http://trac.webkit.org/export/41842/trunk/LayoutTests/scrollbars/overflow-scrollbar-combinations.html">overflow scrollbar combinations</a></p>
+<p>CSS3标准新增了一些其他伪类，关于这些可以参考<a href="https://www.w3.org/TR/selectors/#pseudo-elements">Selectors Level 3</a>。</p>
+<h3>简单样式</h3>
+<pre><code class="language-css">::-webkit-scrollbar {
+    width: 16px;
+    height: 16px;
+}
+::-webkit-scrollbar-button:start:decrement,
+::-webkit-scrollbar-button:end:increment {
+    display: block;
+}
+::-webkit-scrollbar-button:vertical:start:increment, ::-webkit-scrollbar-button:vertical:end:decrement {
+    display: none;
+}
+::-webkit-scrollbar-button:end:increment {
+    background-image: url(../images/scroll_cntrl_dwn.png);
+}
+::-webkit-scrollbar-button:start:decrement {
+    background-image: url(../images/scroll_cntrl_up.png);
+}
+::-webkit-scrollbar-track-piece:vertical:start {
+    background-image: url(../images/scroll_gutter_top.png), url(../images/scroll_gutter_mid.png);
+    background-repeat: no-repeat, repeat-y;
+}
+::-webkit-scrollbar-track-piece:vertical:end {
+    background-image: url(../images/scroll_gutter_btm.png), url(../images/scroll_gutter_mid.png);
+    background-repeat: no-repeat, repeat-y;
+    background-position: bottom left, 0 0;
+}
+::-webkit-scrollbar-thumb:vertical {
+    height: 56px;
+    -webkit-border-image: url(../images/scroll_thumb.png) 8 0 8 0 stretch stretch;
+    border-width: 8 0 8 0;
+}
+</code></pre>
+<p>根据伪类重定义样式，参考于<a href="http://almaer.com/">almaer</a>：</p>
+<iframe name="archives" src="../static/iframe/%E6%BB%9A%E5%8A%A8%E6%9D%A1/2.html" frameborder="0"></iframe><h2>伪元素</h2>
+<table>
+<thead>
+<tr>
+<th>伪元素</th>
+<th>中文描述</th>
+<th>英文描述</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>:horizontal</td>
+<td>横向滚动条</td>
+<td>The horizontal pseudo-class applies to any scrollbar pieces that have a horizontal orientation</td>
+</tr>
+<tr>
+<td>:vertical</td>
+<td>竖向滚动条</td>
+<td>The vertical pseudo-class applies to any scrollbar pieces that have a vertical orientation</td>
+</tr>
+<tr>
+<td>:decrement</td>
+<td>具有向下箭头或向右箭头按钮的滚动条)</td>
+<td>The decrement pseudo-class applies to buttons and track pieces. It indicates whether or not the button or track piece will decrement the view’s position when used (e.g., up on a vertical scrollbar, left on a horizontal scrollbar)</td>
+</tr>
+<tr>
+<td>:increment</td>
+<td>具有向上箭头或向左箭头按钮的滚动条)</td>
+<td>The increment pseudo-class applies to buttons and track pieces. It indicates whether or not a button or track piece will increment the view’s position when used (e.g., down on a vertical scrollbar, right on a horizontal scrollbar)</td>
+</tr>
+<tr>
+<td>:start</td>
+<td>部件在滑道前方的滚动条</td>
+<td>The start pseudo-class applies to buttons and track pieces. It indicates whether the object is placed before the thumb</td>
+</tr>
+<tr>
+<td>:end</td>
+<td>部件在滑道后方的滚动条</td>
+<td>The end pseudo-class applies to buttons and track pieces. It indicates whether the object is placed after the thumb</td>
+</tr>
+<tr>
+<td>:double-button</td>
+<td>在滑道两端同时具有上下箭头按钮</td>
+<td>The double-button pseudo-class applies to buttons and track pieces. It is used to detect whether a button is part of a pair of buttons that are together at the same end of a scrollbar. For track pieces it indicates whether the track piece abuts a pair of buttons</td>
+</tr>
+<tr>
+<td>:single-button</td>
+<td>在滑道两端只有单个箭头按钮的滚动条</td>
+<td>The single-button pseudo-class applies to buttons and track pieces. It is used to detect whether a button is by itself at the end of a scrollbar. For track pieces it indicates whether the track piece abuts a singleton button</td>
+</tr>
+<tr>
+<td>:no-button</td>
+<td>滑道两端没有箭头按钮的滚动条</td>
+<td>Applies to track pieces and indicates whether or not the track piece runs to the edge of the scrollbar, i.e., there is no button at that end of the track</td>
+</tr>
+<tr>
+<td>:corner-present</td>
+<td>横竖交点存在一个公共角落的滚动条</td>
+<td>Applies to all scrollbar pieces and indicates whether or not a scrollbar corner is present</td>
+</tr>
+<tr>
+<td>:window-inactive</td>
+<td>当前窗口处于未激活状态的滚动条</td>
+<td>Applies to all scrollbar pieces and indicates whether or not the window containing the scrollbar is currently active. (In recent nightlies, this pseudo-class now applies to ::selection as well. We plan to extend it to work with any content and to propose it as a new standard pseudo-class.)</td>
+</tr>
+<tr>
+<td>:enabled</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>:disabled</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>:hover</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>:active</td>
+<td>-</td>
+<td>-</td>
+</tr>
+</tbody></table>
+<p>这里我对美学意义上的作图功力尚浅（画的图惨不忍睹。。），所以直接安利了一张<a href="http://manos.malihu.gr/jquery-custom-content-scroller/">jQuery custom content scroller</a>官网[^^malihu_custom_scrollbar_plugin_desc]里的关于浏览器<code>scrollbar</code>的图片，先把坑位占上再慢慢填图。</p>
+<p>[^^malihu_custom_scrollbar_plugin_desc]:<a href="https://github.com/malihu/malihu-custom-scrollbar-plugin">malihu custom scrollbar plugin</a>是<a href="http://manos.malihu.gr">Manos</a>开发的一款流行<a href="http://jquery.com/">Jquery</a>插件，并jQuery UI，可以通过灵活的通过 CSS 定义你的滚动条。同时可以定义垂直的和水平的滚动条，而且通过<a href="https://github.com/malihu/malihu-custom-scrollbar-plugin">malihu custom scrollbar plugin</a>提供了鼠标滚动的支持，滚动的过程中，还可以缓冲滚动使得滚动更加的平滑。可以自动调整滚动条的位置并且可以定义滚动到的位置等，下载地址<a href="http://www.uibox.in/item/163">uibox malihu-custom-scrollbar-plugin</a>。</p>
+<p><img src="../static/img/%E6%BB%9A%E5%8A%A8%E6%9D%A1/1.png" alt="scrollbar"></p>
+<p>这些样式里或多或少都用到了一些伪元素：</p>
+<iframe name="archives" src="../static/iframe/%E6%BB%9A%E5%8A%A8%E6%9D%A1/1.html" frameborder="0" height="230px"></iframe><h2>IE滚动条</h2>
+<table>
+<thead>
+<tr>
+<th>类名</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>scrollbar-arrow-color</td>
+<td>三角箭头的颜色</td>
+</tr>
+<tr>
+<td>scrollbar-face-color</td>
+<td>立体滚动条的颜色，包括箭头部分的背景色</td>
+</tr>
+<tr>
+<td>scrollbar-3dlight-color</td>
+<td>立体滚动条亮边的颜色</td>
+</tr>
+<tr>
+<td>scrollbar-highlight-color</td>
+<td>滚动条的高亮颜色</td>
+</tr>
+<tr>
+<td>scrollbar-shadow-color</td>
+<td>立体滚动条阴影的颜色</td>
+</tr>
+<tr>
+<td>scrollbar-darkshadow-color</td>
+<td>立体滚动条外阴影的颜色</td>
+</tr>
+<tr>
+<td>scrollbar-track-color</td>
+<td>立体滚动条背景颜色</td>
+</tr>
+<tr>
+<td>scrollbar-base-color</td>
+<td>滚动条的基色</td>
+</tr>
+</tbody></table>
+<p>关于这些类，我找到一个很好玩得flash动态的展示它们的作用。</p>
+<iframe name="archives" src="../static/iframe/%E6%BB%9A%E5%8A%A8%E6%9D%A1/4.html" frameborder="0" height="240px"></iframe><h2>scroll事件</h2>
+<p><a href="http://www.quirksmode.org/dom/events/scroll.html">scroll and mousewheel</a></p>
+<p>(未完待续)</p>
+</div>
+        </article>
+      </main>
+    </div>
+  </body>
+</html>

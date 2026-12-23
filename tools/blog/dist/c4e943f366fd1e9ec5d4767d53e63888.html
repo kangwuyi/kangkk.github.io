@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- 1. 字符编码：必须放在 <head> 最前面，防止中文乱码 -->
+    <meta charset="UTF-8" />
+    <!-- 2. 移动端视口适配：确保手机浏览器正常缩放，不会出现页面过小 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- 3. 页面描述（SEO 核心）：显示在 Google/百度搜索结果标题下方的摘要（建议 120～150 字符内） -->
+    <meta name="description" content="This is 365.kangwuyi.com." />
+    <!-- 4. 作者信息 -->
+    <meta name="author" content="Jian Kang (KK)" />
+    <!-- 5. 浏览器顶栏主题色（移动端 Safari / Chrome 顶部状态栏配色，可按你的页面背景色调整） -->
+    <meta name="theme-color" content="#FAF8F7" />
+    <!-- 禁止搜索引擎收录 -->
+    <meta name="robots" content="noindex, nofollow" />
+    <!-- 防止页面防盗链导致外链图片加载失败 -->
+    <meta name="referrer" content="no-referrer-when-downgrade" />
+    <title>正则</title>
+    <!-- 1. 若资源在独立子域名（365.kangwuyi.com），提前建立 DNS + TLS 连接 -->
+    <link rel="preconnect" href="https://365.kangwuyi.com" crossorigin />
+    <!-- 2. 紧跟其后同步加载基准重置样式（置于 archive.css 等业务样式之前） -->
+    <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/modern-normalize.min.css" />
+    <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/github-markdown.min.css" />
+    <link rel="stylesheet" href="../assets/css/journal.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="wrap-dot" aria-hidden="true"></div>
+
+      <header class="journal-topbar">
+        <a class="journal-back" href="index.html">↩</a>
+        <p class="journal-wordmark"><span>日期</span> / 月份</p>
+        <img
+          class="hero-kangkang"
+          src="https://365.kangwuyi.com/kangkang-black.webp"
+          data-cubox-image-id="1222674c9e98f1e5c3e917e332f692cf"
+          data-cubox-image-index="1"
+          data-cubox-image-load="false" />
+      </header>
+
+      <main class="journal-layout">
+        <aside class="journal-aside" aria-label="Journal">
+          <img
+            class="hero-wuyizhiyin"
+            src="https://365.kangwuyi.com/seal-wuyizhiyin.png"
+            data-cubox-image-id="ef03b3aaad473c8a2e45ab74bbe3f8e4"
+            data-cubox-image-index="0"
+            data-cubox-image-load="false" />
+        </aside>
+
+        <article class="journal-entry">
+          <header class="journal-entry-header">
+            <h1 class="md-title">正则</h1>
+          </header>
+          <div class="md-content markdown-body"><h1>正则</h1>
+<!-- toc --><h2>内置函数</h2>
+<p><img src="../static/img/%E6%AD%A3%E5%88%99/4.jpg" alt="正则logo"></p>
+<h3>exec</h3>
+<p>exec 返回值属性为对象。</p>
+<pre><code class="language-js">var reg = /k/,
+	str = &#39;kahn1990&#39;;
+console.log(typeof reg.exec(str));
+==&gt; &#39;object&#39;
+</code></pre>
+<p>其中共包含大约 (n+1) 个属性：index、input、数组。第三个属性为数组中的元素，匹配到一个则为 0，匹配到 n 个则为 (n-1)。</p>
+<pre><code class="language-js">var reg = /k/,
+	str = &#39;kahn1990&#39;;
+for( var key in reg.exec(str)){
+	console.log(&#39;reg.exec(str)属性：&#39;+key+&#39;，其值为&#39;+reg.exec(str)[key]+&#39;；&#39;)
+}
+==&gt; reg.exec(str)属性：index，其值为0；
+==&gt; reg.exec(str)属性：input，其值为kahn1990；
+==&gt; reg.exec(str)属性：0，其值为k；
+==&gt; undefined
+</code></pre>
+<p>在 exec 中设置 g 修饰符会更新正则表达式的 lastIndex 属性，表示本次匹配之后，下次匹配的索引从 lastIndex 开始。</p>
+<pre><code class="language-js">var reg = /k/,
+	str = &#39;kahn1990&#39;;
+console.log(reg.exec(str).index);
+==&gt; 0
+console.log(reg.exec(str).index);
+==&gt; 0
+var reg = /k/g,
+	str = &#39;kahn1990&#39;;
+console.log(reg.exec(str).index);
+==&gt; 0
+console.log(reg.exec(str).index);
+==&gt; 1
+</code></pre>
+<h3>match</h3>
+<p>类似 exec，并同样具有 index 和 input 属性。</p>
+<pre><code class="language-js">var reg = /k/,
+	str = &#39;kahn1990&#39;;
+console.log(typeof str.match(reg));
+==&gt; &#39;object&#39;
+</code></pre>
+<p>match 方法中 g 修饰符作用在完成匹配之后会继续匹配所有字符串直至结束，并且失去 index 和 input 属性。</p>
+<h3>replace</h3>
+<p>replace 用于替换匹配到的字符串。</p>
+<pre><code class="language-js">var reg = /k/,
+	str = &#39;kahn1990&#39;;
+console.log(str.replace(reg, &#39;j&#39;);
+==&gt; &#39;jahn1990&#39;
+</code></pre>
+<p>replace 方法中设置 g 修饰符之后会替换所有匹配的字符串。</p>
+<pre><code class="language-js">var reg = /9/,
+	str = &#39;kahn1990&#39;;
+console.log(str.replace(reg, &#39;88&#39;);
+==&gt; &#39;kahn1880&#39;
+</code></pre>
+<p>replace 函数中使用 $ 引用子正则表达式匹配内容。</p>
+<pre><code class="language-js">var reg = /（\w+)-(\w+)/,
+	str = &#39;kahn1990-kangjian&#39;;
+console.log(str.replace(reg, &#39;$2-$2&#39;);
+==&gt; &#39;kangjian-kangjian&#39;
+</code></pre>
+<p>在 replace 函数中 $ 符号有特殊含义，如果需要特意替换为 $ 符号需要使用 $$ 进行匹配。</p>
+<h3>search</h3>
+<p>search 返回正则表达式第一次匹配的位置。</p>
+<pre><code class="language-js">var reg = /1/,
+	str = &#39;kahn1990&#39;;
+console.log(str.search(reg);
+==&gt; 4
+</code></pre>
+<h3>split</h3>
+<p>split 返回正则表达式第一次匹配的位置。</p>
+<pre><code class="language-js">var reg = /\W/,
+	str = &#39;kahn1990-kangjian&#39;;
+console.log(str.split(reg));
+==&gt; [&quot;kahn1990&quot;, &quot;kangjian&quot;]
+</code></pre>
+<h3>test</h3>
+<p>test 检查 str 是否匹配成功，返回值为布尔类型。</p>
+<pre><code class="language-js">var reg = /k/,
+	str = &#39;kahn1990&#39;;
+console.log(typeof reg.test(str));
+==&gt; true
+</code></pre>
+<h2>RegExp</h2>
+<ul>
+<li>new RegExp(patern[, flag])</li>
+</ul>
+<p>对于<code>RegExp</code>对象，我在自己制作的html静态文件生成工具<a href="%5Bkangcafe.github.io/app.js%5D(https://github.com/kangcafe/kangcafe.github.io/blob/master/app.js):%E7%AC%AC255%E8%A1%8C%60footnoteMap%60%E5%8F%82%E6%95%B0%E9%99%84%E8%BF%91%E3%80%82">^^kangcafe_github_io</a>上恰好有使用。</p>
+<pre><code class="language-js">var content=&#39;this is ^footnote,^footnote:here!&#39;,
+	reg = new RegExp(&quot;\\^+[a-zA-Z0-9_\u4e00-\u9fa5]+(?!:)&quot;, &quot;igm&quot;);
+console.log(content.match(reg,&#39;g&#39;));
+==&gt; [&quot;^footnote&quot;]
+</code></pre>
+<p><code>flag</code> 参数由 &quot;i&quot;、&quot;g&quot;、&quot;m&quot;组合而成：</p>
+<p><img src="../static/img/%E6%AD%A3%E5%88%99/1.png" alt="flag"></p>
+<p>如上面我使用的<code>new RegExp(&quot;\\[\\^+[a-zA-Z0-9_\u4e00-\u9fa5]+\\](?!:)&quot;, &quot;igm&quot;)</code>就是<code>igm</code>三项组合在一起。</p>
+<table>
+<thead>
+<tr>
+<th>模式匹配符</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>i</td>
+<td>ignorCase忽略大小写（不区分大小写）</td>
+</tr>
+<tr>
+<td>m</td>
+<td>mutiple允许多行匹配（搜索复数行）</td>
+</tr>
+<tr>
+<td>g</td>
+<td>globle进行全局匹配，指匹配到目标串的结尾（全文匹配）</td>
+</tr>
+</tbody></table>
+<p>除此之外还有另一种写法：</p>
+<table>
+<thead>
+<tr>
+<th>模式匹配符</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>new RegExp(patern[, flag]).ignorCase</td>
+<td>返回有没有指定 i选项 的布尔值</td>
+</tr>
+<tr>
+<td>new RegExp(patern[, flag]).source</td>
+<td>返回有没有指定 g选项 的布尔值</td>
+</tr>
+<tr>
+<td>new RegExp(patern[, flag]).global</td>
+<td>返回正则表达式部分的字符串</td>
+</tr>
+</tbody></table>
+<pre><code class="language-js">var reg = new RegExp(&quot;\\[\\^+[a-zA-Z0-9_\u4e00-\u9fa5]+\\](?!:)&quot;, &quot;igm&quot;);
+console.log(reg.ignoreCase);
+==&gt; true
+console.log(reg.global);
+==&gt; true
+console.log(reg.source);
+==&gt; \[\^+[a-zA-Z0-9_一-龥]+\](?!:)
+</code></pre>
+<ul>
+<li>RegExp.$</li>
+</ul>
+<p>RegExp.$ 的形式与意义如下。</p>
+<table>
+<thead>
+<tr>
+<th>形式</th>
+<th>意义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>RegExp.$n</td>
+<td>第 n 个括号里的字符串。详细内容见后文。</td>
+</tr>
+<tr>
+<td>RegExp.$&amp;</td>
+<td>等同于 RegExp.lastMatch 。</td>
+</tr>
+<tr>
+<td>RegExp.$`</td>
+<td>等同于 RegExp.leftContext 。</td>
+</tr>
+<tr>
+<td>RegExp.$&quot;</td>
+<td>等同于 RegExp.rightContext 。</td>
+</tr>
+<tr>
+<td>RegExp.$+</td>
+<td>等同于 RegExp.lastParen 。</td>
+</tr>
+<tr>
+<td>RegExp.$_</td>
+<td>等同于 RegExp.input 。</td>
+</tr>
+<tr>
+<td>RegExp.$*</td>
+<td>等同于 RegExp.multiline 。</td>
+</tr>
+</tbody></table>
+<h3>正则表达式语法</h3>
+<p><img src="../static/img/%E6%AD%A3%E5%88%99/3.png" alt="正则语法"></p>
+<p>正则表达式可以用下面的形式来进行匹配。</p>
+<table>
+<thead>
+<tr>
+<th>正则表达式</th>
+<th>意义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A</td>
+<td>字符A</td>
+</tr>
+<tr>
+<td>ABC</td>
+<td>字符串ABC</td>
+</tr>
+<tr>
+<td>[ABC]</td>
+<td>A、B、C其中一个字符</td>
+</tr>
+<tr>
+<td>[A-C]</td>
+<td>从A到C的其中一个字符</td>
+</tr>
+<tr>
+<td>[^ABC]</td>
+<td>不是A、B、C的任意一个字符</td>
+</tr>
+<tr>
+<td>.</td>
+<td>任意一个字符</td>
+</tr>
+<tr>
+<td>A</td>
+<td>匹配前面的子表达式零次或多次。例如，&quot;AP&quot; 能匹配 &quot;A&quot; 以及 &quot;APP&quot;。 * 等价于{0,}。</td>
+</tr>
+<tr>
+<td>A+</td>
+<td>匹配前面的子表达式一次或多次。例如，&quot;AP+&quot; 能匹配 &quot;AP&quot; 以及 &quot;APP&quot;，但不能匹配 &quot;A&quot;。+ 等价于 {1,}。</td>
+</tr>
+<tr>
+<td>A?</td>
+<td>匹配前面的子表达式零次或一次。例如，&quot;do(es)?&quot; 可以匹配 &quot;do&quot; 或 &quot;does&quot; 中的&quot;do&quot; 。? 等价于 {0,1}。</td>
+</tr>
+<tr>
+<td>^A</td>
+<td>以A开始的字符串</td>
+</tr>
+<tr>
+<td>A$</td>
+<td>以A结束的字符串</td>
+</tr>
+<tr>
+<td>ABC|DEF|GHI</td>
+<td>ABC或DEF或GHI</td>
+</tr>
+<tr>
+<td>A{2}</td>
+<td>2个A（AA）</td>
+</tr>
+<tr>
+<td>A{2,}</td>
+<td>2个以上A（AA、AAA、AAAA、...）</td>
+</tr>
+<tr>
+<td>A{2,3}</td>
+<td>2个～3个A（AA、AAA）</td>
+</tr>
+<tr>
+<td>^</td>
+<td>匹配输入字符串的开始位置。如果设置了RegExp对象的Multiline属性，^也匹配“\n”或“\r”之后的位置</td>
+</tr>
+<tr>
+<td>$</td>
+<td>匹配输入字符串的结束位置。如果设置了RegExp对象的Multiline属性，$也匹配“\n”或“\r”之前的位置</td>
+</tr>
+<tr>
+<td>*</td>
+<td>匹配前面的子表达式零次或多次。例如，zo*能匹配“z”以及“zoo”。*等价于{0,}</td>
+</tr>
+<tr>
+<td>+</td>
+<td>匹配前面的子表达式一次或多次。例如，“zo+”能匹配“zo”以及“zoo”，但不能匹配“z”。+等价于{1,}</td>
+</tr>
+<tr>
+<td>?</td>
+<td>匹配前面的子表达式零次或一次。例如，“do(es)?”可以匹配“do”或“does”中的“do”。?等价于{0,1}</td>
+</tr>
+<tr>
+<td>{n}</td>
+<td>n是一个非负整数。匹配确定的n次。例如，“o{2}”不能匹配“Bob”中的“o”，但是能匹配“food”中的两个o</td>
+</tr>
+<tr>
+<td>{n,}</td>
+<td>n是一个非负整数。至少匹配n次。例如，“o{2,}”不能匹配“Bob”中的“o”，但能匹配“foooood”中的所有o。“o{1,}”等价于“o+”。“o{0,}”则等价于“o*”</td>
+</tr>
+<tr>
+<td>{n,m}</td>
+<td>m和n均为非负整数，其中n&lt;=m。最少匹配n次且最多匹配m次。例如，“o{1,3}”将匹配“fooooood”中的前三个o。“o{0,1}”等价于“o?”。请注意在逗号和两个数之间不能有空格</td>
+</tr>
+<tr>
+<td>?</td>
+<td>当该字符紧跟在任何一个其他限制符（*,+,?，{n}，{n,}，{n,m}）后面时，匹配模式是非贪婪的。非贪婪模式尽可能少的匹配所搜索的字符串，而默认的贪婪模式则尽可能多的匹配所搜索的字符串。例如，对于字符串“oooo”，“o+?”将匹配单个“o”，而“o+”将匹配所有“o”</td>
+</tr>
+<tr>
+<td>.</td>
+<td>匹配除“\n”之外的任何单个字符。要匹配包括“\n”在内的任何字符，请使用像“[.\n]”的模式</td>
+</tr>
+<tr>
+<td>(pattern)</td>
+<td>匹配pattern并获取这一匹配。所获取的匹配可以从产生的Matches集合得到，在VBScript中使用SubMatches集合，在JScript中则使用$0…$9属性。要匹配圆括号字符，请使用“(”或“)”</td>
+</tr>
+<tr>
+<td>(?:pattern)</td>
+<td>匹配pattern但不获取匹配结果，也就是说这是一个非获取匹配，不进行存储供以后使用。这在使用或字符“(|)”来组合一个模式的各个部分是很有用。例如“industr(?:y|ies)”就是一个比“industry|industries”更简略的表达式</td>
+</tr>
+<tr>
+<td>(?=pattern)</td>
+<td>正向预查，在任何匹配pattern的字符串开始处匹配查找字符串。这是一个非获取匹配，也就是说，该匹配不需要获取供以后使用。例如，“Windows(?=95|98|NT|2000)”能匹配“Windows2000”中的“Windows”，但不能匹配“Windows3.1”中的“Windows”。预查不消耗字符，也就是说，在一个匹配发生后，在最后一次匹配之后立即开始下一次匹配的搜索，而不是从包含预查的字符之后开始</td>
+</tr>
+<tr>
+<td>(?!pattern)</td>
+<td>负向预查，在任何不匹配pattern的字符串开始处匹配查找字符串。这是一个非获取匹配，也就是说，该匹配不需要获取供以后使用。例如“Windows(?!95|98|NT|2000)”能匹配“Windows3.1”中的“Windows”，但不能匹配“Windows2000”中的“Windows”。预查不消耗字符，也就是说，在一个匹配发生后，在最后一次匹配之后立即开始下一次匹配的搜索，而不是从包含预查的字符之后开始</td>
+</tr>
+<tr>
+<td>x|y</td>
+<td>匹配x或y。例如，“z|food”能匹配“z”或“food”。“(z|f)ood”则匹配“zood”或“food”</td>
+</tr>
+<tr>
+<td>[xyz]</td>
+<td>字符集合。匹配所包含的任意一个字符。例如，“[abc]”可以匹配“plain”中的“a”</td>
+</tr>
+<tr>
+<td>[^xyz]</td>
+<td>负值字符集合。匹配未包含的任意字符。例如，“[^abc]”可以匹配“plain”中的“p”。</td>
+</tr>
+<tr>
+<td>[a-z]</td>
+<td>字符范围。匹配指定范围内的任意字符。例如，“[a-z]”可以匹配“a”到“z”范围内的任意小写字母字符。</td>
+</tr>
+<tr>
+<td>[^a-z]</td>
+<td>负值字符范围。匹配任何不在指定范围内的任意字符。例如，“[^a-z]”可以匹配任何不在“a”到“z”范围内的任意字符。</td>
+</tr>
+<tr>
+<td>|	将下一个字符标记为一个特殊字符、或一个原义字符、或一个向后引用、或一个八进制转义符</td>
+<td></td>
+</tr>
+<tr>
+<td>\b</td>
+<td>匹配单词的边界，也就是指单词和空格间的位置</td>
+</tr>
+<tr>
+<td>\B</td>
+<td>匹配非单词边界</td>
+</tr>
+<tr>
+<td>\cx</td>
+<td>匹配由x指明的控制字符</td>
+</tr>
+<tr>
+<td>\cM</td>
+<td>Control-M或回车符</td>
+</tr>
+<tr>
+<td>\cA</td>
+<td>Ctrl-A</td>
+</tr>
+<tr>
+<td>\d</td>
+<td>匹配一个数字字符，等价于[0-9]</td>
+</tr>
+<tr>
+<td>\D</td>
+<td>匹配一个非数字字符，等价于[^0-9]</td>
+</tr>
+<tr>
+<td>\f</td>
+<td>匹配一个换页符，等价于\x0c和\cL</td>
+</tr>
+<tr>
+<td>\n</td>
+<td>匹配一个换行符，等价于\x0a和\cJ</td>
+</tr>
+<tr>
+<td>\r</td>
+<td>匹配一个回车符，等价于\x0d和\cM</td>
+</tr>
+<tr>
+<td>\s</td>
+<td>匹配任何空白字符，包括空格、制表符、换页符等等，等价于[\f\n\r\t\v]</td>
+</tr>
+<tr>
+<td>\S</td>
+<td>匹配任何非空白字符，等价于[^\f\n\r\t\v]</td>
+</tr>
+<tr>
+<td>\t</td>
+<td>匹配一个制表符，等价于\x09和\cI</td>
+</tr>
+<tr>
+<td>\v</td>
+<td>匹配一个垂直制表符，等价于\x0b和\cK</td>
+</tr>
+<tr>
+<td>\w</td>
+<td>匹配包括下划线的任何单词字符，等价于[A-Za-z0-9_]</td>
+</tr>
+<tr>
+<td>\W</td>
+<td>匹配任何非单词字符，等价于[^A-Za-z0-9_]</td>
+</tr>
+<tr>
+<td>\2</td>
+<td>匹配第2个 (...) 的字符串</td>
+</tr>
+<tr>
+<td>\o033</td>
+<td>8进制数033的字符</td>
+</tr>
+<tr>
+<td>\x1b</td>
+<td>16进制数1b的字符</td>
+</tr>
+<tr>
+<td>[\b]</td>
+<td>退格</td>
+</tr>
+<tr>
+<td>\xn</td>
+<td>匹配n，其中n为十六进制转义值。十六进制转义值必须为确定的两个数字长</td>
+</tr>
+<tr>
+<td>\x41</td>
+<td>匹配&#39;A&#39;，‘\x041’等价于\x04&amp;1</td>
+</tr>
+<tr>
+<td>\num</td>
+<td>匹配num，其中num是一个正整数。对所获取的匹配的引用</td>
+</tr>
+<tr>
+<td>(.)\1</td>
+<td>匹配两个连续的相同字符</td>
+</tr>
+<tr>
+<td>\nm</td>
+<td>标识一个八进制转义值或一个向后引用。如果\nm之前至少有nm个获得子表达式，则nm为向后引用。如果\nm之前至少有n个获取，则n为一个后跟文字m的向后引用。如果前面的条件都不满足，若n和m均为八进制数字（0-7），则\nm将匹配八进制转义值nm。</td>
+</tr>
+<tr>
+<td>\nml</td>
+<td>如果n为八进制数字（0-3），且m和l均为八进制数字（0-7），则匹配八进制转义值nml</td>
+</tr>
+<tr>
+<td>\un</td>
+<td>匹配n，其中n是一个用四个十六进制数字表示的Unicode字符</td>
+</tr>
+</tbody></table>
+<h3>匹配</h3>
+<p><code>RegExp</code>对象和其他几个正则相关函数如何关联使用。</p>
+<table>
+<thead>
+<tr>
+<th>RegExp</th>
+<th>正则相关函数</th>
+<th>实例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>RegExp</td>
+<td>exec</td>
+<td>RegExp.exec([str])</td>
+</tr>
+<tr>
+<td>RegExp</td>
+<td>match</td>
+<td>str.match(RegExp)</td>
+</tr>
+</tbody></table>
+<pre><code class="language-js">var reg = new RegExp(&quot;[0-9]+&quot;);
+console.log(reg.exec(&quot;abc123&quot;));
+==&gt; [&quot;123&quot;, index: 3, input: &quot;abc123&quot;]
+console.log(&quot;abc123&quot;.match(reg));
+==&gt; [&quot;123&quot;, index: 3, input: &quot;abc123&quot;]
+console.log(&quot;abc123&quot;.match(/[0-9]+/));
+==&gt; [&quot;123&quot;, index: 3, input: &quot;abc123&quot;]
+</code></pre>
+<ul>
+<li>regexp.compile(patern[, flag])</li>
+</ul>
+<p>把正则表达式预先编译为内部表达式以提高匹配的速度。</p>
+<pre><code class="language-js">var reg = new RegExp(&quot;&quot;),
+	str = &quot;abc123&quot;;
+reg.compile(&quot;[0-9]+&quot;);
+console.log(str.match(reg));
+==&gt; [&quot;123&quot;, index: 3, input: &quot;abc123&quot;]
+</code></pre>
+<ul>
+<li>RegExp.input</li>
+</ul>
+<p>把匹配字符串传递给<code>exec</code>函数。等同与<code>$_</code>。</p>
+<pre><code class="language-js">var reg = new RegExp(&quot;[0-9]+&quot;);
+reg.input = &quot;abc123&quot;;
+console.log(reg.exec());
+==&gt; null
+console.log(reg.exec(reg.input));
+==&gt; [&quot;123&quot;]
+</code></pre>
+<h2>懒惰贪婪</h2>
+<p>贪婪匹配input标签</p>
+<pre><code class="language-js">&lt;input(.*?)value=&quot;(.*?)&quot;([^&gt;]*?)&gt;
+</code></pre>
+<h2>常用正则</h2>
+<p>统一空格个数</p>
+<pre><code class="language-js">var reg = /\s+/g,
+	str = &#39;k  a h  n   1  9  9    0&#39;;
+console.log(str.replace(reg, &#39; &#39;));
+==&gt; &#39;k a h n 1 9 9 0&#39;
+</code></pre>
+<p>判断字符串是否由数字组成</p>
+<pre><code class="language-js">var reg = /^\d*$/,
+	str = &#39;13100888202&#39;;
+console.log(reg.test(str));
+==&gt; true
+</code></pre>
+<p>电话号码正则</p>
+<pre><code class="language-js">var reg = /^\d{3,4}-\d{7,8}(-d{3,4})?$/,
+	str = &#39;0455-7711221&#39;;
+console.log(reg.test(str));
+==&gt; true
+</code></pre>
+<p>手机号码正则</p>
+<table>
+<thead>
+<tr>
+<th>描述</th>
+<th>正则</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>国内13、15、18开头</td>
+<td>^(13[0-9]|14[5|7]|15[0|1|2|3|5|6|7|8|9]|18[0|1|2|3|5|6|7|8|9])\d{8}$</td>
+</tr>
+<tr>
+<td>国内13、15开头</td>
+<td>^0*(13|15)\d{9}$</td>
+</tr>
+<tr>
+<td>国内</td>
+<td>^((13[0-9])|(14[0-9])|(15[0-9])|(17[0-9])|(18[0-9]))\d{8}$</td>
+</tr>
+</tbody></table>
+<p>判断IE的版本</p>
+<pre><code class="language-js">^.*MSIE [5-8](?:\\.[0-9]+)?(?!.*Trident\\/[5-9]\\.0).*$
+</code></pre>
+<p>删除字符串两侧的空白字符</p>
+<pre><code class="language-js">var reg = /^\s+|\s+$/g,
+	str = &#39; 131 &#39;;
+console.log(str.replace(reg,&#39;&#39;).length);
+==&gt; 3
+</code></pre>
+<p>删除字符串左侧的空白字符</p>
+<pre><code class="language-js">var reg = /^\s+$/g,
+	str = &#39; 131 &#39;;
+console.log(str.replace(reg,&#39;&#39;).length);
+==&gt; 4
+</code></pre>
+<p>删除字符串右侧的空白字符</p>
+<pre><code class="language-js">var reg = /\s+$/g,
+	str = &#39; 131 &#39;;
+console.log(str.replace(reg,&#39;&#39;).length);
+==&gt; 4
+</code></pre>
+<h3>身份证号码正则</h3>
+<table>
+<thead>
+<tr>
+<th>描述</th>
+<th>正则</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>校验身份证号码</td>
+<td>(^\d{15}$)|(^\d{17}([0-9]|X|x)$)</td>
+</tr>
+<tr>
+<td>校验身份证号码</td>
+<td>^(\d{14}|\d{17})(\d|[xX])$</td>
+</tr>
+<tr>
+<td>校验身份证号码</td>
+<td>d{15}|d{18}</td>
+</tr>
+<tr>
+<td>15位</td>
+<td>^[1-9]\d{7}((0\d)|(1[0-2]))(([0|1|2]\d)|3[0-1])\d{3}$</td>
+</tr>
+<tr>
+<td>18位</td>
+<td>^[1-9]\d{5}[1-9]\d{3}((0\d)|(1[0-2]))(([0|1|2]\d)|3[0-1])\d{3}([0-9]|X)$</td>
+</tr>
+</tbody></table>
+<h3>文件相关</h3>
+<table>
+<thead>
+<tr>
+<th>描述</th>
+<th>正则</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>匹配文本并指定行数</td>
+<td>\S+?\s*?[\n\r]\S*?\S+?</td>
+</tr>
+<tr>
+<td>去掉文件的后缀名</td>
+<td>.\w+$</td>
+</tr>
+<tr>
+<td>验证文件路径和扩展名</td>
+<td>^([a-zA-Z]\:|\\)\\([^\\]+\\)<em>[^\/:</em>?&quot;&lt;&gt;|]+\.txt(l)?$</td>
+</tr>
+</tbody></table>
+<h3>验证邮箱</h3>
+<table>
+<thead>
+<tr>
+<th>正则</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>^([a-zA-Z0-9_-])+@([a-zA-Z0-9_-])+(.[a-zA-Z0-9_-)+</td>
+</tr>
+<tr>
+<td>^[a-zA-Z0-9][\w.-]<em>[a-zA-Z0-9]@[a-zA-Z0-9][\w.-]</em>[a-zA-Z0-9].[a-zA-Z][a-zA-Z.]*[a-zA-Z]$</td>
+</tr>
+<tr>
+<td>w+([-+.]w+)<em>@w+([-.]w+)</em>.w+([-.]w+)*</td>
+</tr>
+<tr>
+<td>[\\w!#$%&amp;&#39;<em>+/=?^_<code>{&amp;#124;}~-]+(?:\\.[&amp;#92;&amp;#92;w!#$%&amp;&#39;*+/=?^_</code>{|}~-]+)</em>@(?:<a href="?:%5B&#92;&#92;w-%5D*%5B&#92;&#92;w%5D">\\w</a>?\\.)+[\\w](?:[\\w-]*[\\w])?</td>
+</tr>
+</tbody></table>
+<p>尝试匹配input，之所以写着个正则，是因为想要做一个隐藏的input标签，埋在markdown文件里，效果不是很理想，记录待查。</p>
+<pre><code class="language-js">var reg = /&lt;!--(.*)\s+md-uuid=(.*)?\s+&gt;[\s\S+]*?--&gt;/g;
+reg.exec(&quot;&lt;!-- &lt;input value=footnote type=text md-uuid=hkh-k15- &gt; --&gt;&quot;)
+==&gt; [&quot;&lt;!-- &lt;input value=footnote type=text md-uuid=hkh-k15- &gt; --&gt;&quot;, &quot; &lt;input value=footnote type=text&quot;, &quot;hkh-k15-&quot;]
+reg.exec(&quot;&lt;!-- &lt;input value=footnote type=text id=md-uuid &gt; --&gt;pe=text id=md-uuid=hkh-k15- &gt; --&gt;&quot;)
+==&gt; null
+var reg = /(\&lt;\!\-\-)[\s+]*?&lt;input(.*?)md-uuid=(.*)?\s+&gt;[\s\S+]*?--&gt;/g;
+reg.exec(&quot;&lt;!-- &lt;input value=footnote type=text id=md-uuid &gt; --&gt;pe=text id=md-uuid=hkh-k15- &gt; --&gt;&quot;)
+==&gt; [&quot;&lt;!-- &lt;input value=footnote type=text id=md-uuid &gt; --&gt;pe=text id=md-uuid=hkh-k15- &gt; --&gt;&quot;, &quot;&lt;!--&quot;, &quot; value=footnote type=text id=md-uuid &gt; --&gt;pe=text id=&quot;, &quot;hkh-k15-&quot;]
+</code></pre>
+<p>看上去好像很难<code>贪婪</code>匹配到第一个<code>&lt;!-- &lt;input&gt; --&gt;</code>内的<code>md-uuid</code>值，所以改变思路，先匹配到<code>&lt;!-- &lt;input&gt; --&gt;</code>，然后徐徐图之。</p>
+<pre><code class="language-js">var regStr = /&lt;!--\s&lt;input\smd-uuid=[a-zA-Z0-9\-]+.+?&gt;\s--&gt;/g,
+	regResult = regStr.exec(&#39;&lt;!-- &lt;input value=footnote type=text md-uuid=idnum876-id &gt; --&gt;pe=text id=md-uuid=hkh-k15- &gt; --&gt;&#39;),
+	fileNameUuid;
+if (regResult &amp;&amp; regResult.length &gt; 0) {
+	 var regMdUuidBox = /md-uuid=[a-zA-Z0-9\-]+/g;
+	 var regMdUuidResult = regMdUuidBox.exec(regResult[0]);
+	 if (regMdUuidResult &amp;&amp; regMdUuidResult.length &gt; 0) {
+			 fileNameUuid = regMdUuidResult[0].replace(/\s/g, &#39;&#39;).split(&#39;=&#39;)[1]
+	 }
+}
+</code></pre>
+<p>深度匹配括号内容[^^shendu_kuohao_sf]</p>
+<p>[^^shendu_kuohao_sf]:<a href="https://segmentfault.com/q/1010000006080054?_ea=1016779">正则表达式匹配最里层括号的内容</a>:<a href="https://segmentfault.com/u/dfzy5566">中立生物 </a>在<a href="thttps://segmentfault.com">segmentfaul</a>上提出了这个问题。</p>
+<pre><code class="language-js">var str1 = &#39;(subject_id = &quot;A&quot; OR (status_id = &quot;Open&quot; AND (status_id = &quot;C&quot; OR level_id = &quot;D&quot;)))&#39;;
+console.log(str1.match(/\([^()]+\)/));
+==&gt; [&quot;(status_id = &quot;C&quot; OR level_id = &quot;D&quot;)&quot;]
+var str2 = &#39;(subject_id = &quot;A&quot; OR subject_id = &quot;Food&quot; OR (subject_id = &quot;C&quot; OR (status_id = &quot;Open&quot; AND (status_id = &quot;C&quot; OR (level_id = &quot;D&quot; AND subject_id = &quot;(Cat)&quot;)))))&#39;;
+console.log(str2.match(/\([^()]*\&quot;[^&quot;]*\&quot;[^()]*\)/));
+==&gt; [&quot;(level_id = &quot;D&quot; AND subject_id = &quot;(Cat)&quot;)&quot;]
+</code></pre>
+<p>只含有汉字、数字、字母、下划线不能以下划线开头和结尾：</p>
+<pre><code class="language-js">var str = &#39;54&#39;;
+console.log(str.match(/^(?!_)(?!.*?_$)[a-zA-Z0-9_\u4e00-\u9fa5]+$/));
+==&gt; [&quot;54&quot;]
+var str2 = &#39;54_&#39;;
+console.log(str.match(/^(?!_)(?!.*?_$)[a-zA-Z0-9_\u4e00-\u9fa5]+$/));
+==&gt; null
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>描述</th>
+<th>正则</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>匹配中文</td>
+<td>[\u4e00-\u9fa5]</td>
+</tr>
+<tr>
+<td>英文字母</td>
+<td>[a-zA-Z]</td>
+</tr>
+<tr>
+<td>数字</td>
+<td>[0-9]</td>
+</tr>
+<tr>
+<td>至少一个汉字、数字、字母、下划线</td>
+<td>[a-zA-Z0-9_\u4e00-\u9fa5]+</td>
+</tr>
+<tr>
+<td>由数字、26个英文字母或下划线组成的字符串</td>
+<td>^\w+$</td>
+</tr>
+<tr>
+<td>(?!.*?_$)</td>
+<td>不能以_结尾</td>
+</tr>
+<tr>
+<td>(?!_)</td>
+<td>不能以_开头</td>
+</tr>
+<tr>
+<td>匹配双字节字符(包括汉字在内)</td>
+<td>[^x00-xff]</td>
+</tr>
+<tr>
+<td>字符串仅能是中文</td>
+<td>^[\u4e00-\u9fa5]{0,}$</td>
+</tr>
+</tbody></table>
+<p>抽取网页中的颜色代码（Color Hex Codes）</p>
+<pre><code class="language-js">\\#([a-fA-F]|[0-9]){3,6}
+</code></pre>
+<p>搜索相同属性值的CSS</p>
+<pre><code class="language-js">^\\s*[a-zA-Z\\-]+\\s*[:]{1}\\s[a-zA-Z0-9\\s.#]+[;]{1}
+</code></pre>
+<h3>html标签相关</h3>
+<table>
+<thead>
+<tr>
+<th>描述</th>
+<th>正则</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>匹配首尾空白字符</td>
+<td>&lt;(S*?)[^&gt;]<em>&gt;.</em>?|&lt;.*?/&gt;</td>
+</tr>
+<tr>
+<td>匹配源码中的链接</td>
+<td>&lt;a\s(\s*\w*?\s*=\s*&quot;.+?&quot;)<em>(\s</em>href\s*=\s*&quot;.+?&quot;)(\s*\w*?\s*=\s*&quot;.+?&quot;)<em>\s</em>&gt;[\s\S]*?&lt;/a&gt;</td>
+</tr>
+<tr>
+<td>正则判断标签是否闭合</td>
+<td>&lt;([a-z]+)(\s*\w*?\s*=\s*&quot;.+?&quot;)<em>(\s</em>?&gt;[\s\S]<em>?(&lt;/\1&gt;)+|\s</em>/&gt;)</td>
+</tr>
+<tr>
+<td>匹配链接的文字</td>
+<td>&lt;a\s(?:\s*\w*?\s*=\s*&quot;.+?&quot;)<em>(?:\s</em>href\s*=\s*&quot;.+?&quot;)(?:\s*\w*?\s*=\s*&quot;.+?&quot;)<em>\s</em>&gt;[\s\S]*?&lt;/a&gt;</td>
+</tr>
+<tr>
+<td>提取网页中所有图片信息</td>
+<td>\&lt; <em>[img][^\&gt;]</em>[src] *= <em>[\&quot;\&#39;]{0,1}([^\&quot;\&#39;\ &gt;]</em>)</td>
+</tr>
+<tr>
+<td>提取页面超链接</td>
+<td>(&lt;a\s*(?!.<em>\brel=)[^&gt;]</em>)(href=&quot;https?://)((?!(?:(?:www\.)?&#39;.implode(&#39;|(?:www\.)?&#39;, $follow_list).&#39;))[^&quot;]+)&quot;((?!.<em>\brel=)[^&gt;]</em>)(?:[^&gt;]*)&gt;</td>
+</tr>
+<tr>
+<td>移除HMTL中的注释</td>
+<td><!--(.*?)--></td>
+</tr>
+<tr>
+<td>匹配HTML标签</td>
+<td>&lt;/?\w+((\s+\w+(\s*=\s*(?:&quot;.<em>?&quot;|&#39;.</em>?&#39;|[\^&#39;&quot;&gt;\s]+))?)+\s*|\s*)/?&gt;</td>
+</tr>
+</tbody></table>
+<h3>空格相关</h3>
+<table>
+<thead>
+<tr>
+<th>描述</th>
+<th>正则</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>匹配首尾空白字符</td>
+<td>^s*|s*$</td>
+</tr>
+</tbody></table>
+<p>匹配中国邮政编码</p>
+<pre><code class="language-js">[1-9]d{5}(?!d)
+</code></pre>
+<h3>密码强度相关</h3>
+<table>
+<thead>
+<tr>
+<th>描述</th>
+<th>正则</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>包含大小写字母和数字的组合，不能使用特殊字符，长度在8-10之间</td>
+<td>^(?=.<em>\d)(?=.</em>[a-z])(?=.*[A-Z]).{8,10}$</td>
+</tr>
+<tr>
+<td>单词首字母大写</td>
+<td>/\b(\w)|\s(\w)/g</td>
+</tr>
+<tr>
+<td>判断是否为数字和字母组合</td>
+<td>^([a-z]+(?=[0-9])|[0-9]+(?=[a-z]))[a-z0-9]+$</td>
+</tr>
+<tr>
+<td>包含点、字母、空格、逗号、数字，但开头换个结尾不能是字母之外的字符</td>
+<td>^[a-zA-Z][.a-zA-Z\s,0-9]*?[a-zA-Z]+$</td>
+</tr>
+<tr>
+<td>只能由中文、英文、数字、下划线、4-16个字符</td>
+<td>^[\u4E00-\u9FA5\uf900-\ufa2d\w]{4,16}$</td>
+</tr>
+</tbody></table>
+<h3>URL相关</h3>
+<table>
+<thead>
+<tr>
+<th>描述</th>
+<th>正则</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>匹配网址URL</td>
+<td>http://([w-]+.)+[w-]+(/[w- ./?%&amp;=]*)?</td>
+</tr>
+<tr>
+<td>匹配网址URL</td>
+<td>[a-zA-z]+://[^s]*</td>
+</tr>
+<tr>
+<td>匹配ip地址</td>
+<td>d+.d+.d+.d+</td>
+</tr>
+<tr>
+<td>匹配URL</td>
+<td>http://[\w-]<em>(.[\w-]</em>)+</td>
+</tr>
+<tr>
+<td>校验IP-v4地址</td>
+<td>\b(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\b</td>
+</tr>
+<tr>
+<td>校验IP-v6地址</td>
+<td>(([0-9a-fA-F]{1,4}:){7,7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5}|[0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6})|:((:[0-9a-fA-F]{1,4}){1,7}|:)|fe80:(:[0-9a-fA-F]{0,4}){0,4}%[0-9a-zA-Z]{1,}|::(ffff(:0{1,4}){0,1}:){0,1}((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\.){3,3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])|([0-9a-fA-F]{1,4}:){1,4}:((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\.){3,3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9]))</td>
+</tr>
+<tr>
+<td>检查URL的前缀</td>
+<td>^[a-zA-Z]+:\/\/</td>
+</tr>
+<tr>
+<td>提取URL链接</td>
+<td>^(f|ht){1}(tp|tps):\/\/([\w-]+\.)+[\w-]+(\/[\w- ./?%&amp;=]*)?</td>
+</tr>
+</tbody></table>
+<h3>匹配特定数字</h3>
+<table>
+<thead>
+<tr>
+<th>描述</th>
+<th>正则</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>匹配正整数</td>
+<td>^[1-9]d*$</td>
+</tr>
+<tr>
+<td>匹配负整数</td>
+<td>^-[1-9]d*$</td>
+</tr>
+<tr>
+<td>匹配整数</td>
+<td>^-?[1-9]d*$</td>
+</tr>
+<tr>
+<td>匹配非负整数（正整数 + 0）</td>
+<td>^[1-9]d*|0$</td>
+</tr>
+<tr>
+<td>匹配非正整数（负整数 + 0）</td>
+<td>^-[1-9]d*|0$</td>
+</tr>
+<tr>
+<td>匹配正浮点数</td>
+<td>^[1-9]d*.d*|0.d*[1-9]d*$</td>
+</tr>
+<tr>
+<td>匹配负浮点数</td>
+<td>^-([1-9]d*.d*|0.d*[1-9]d*)$</td>
+</tr>
+<tr>
+<td>匹配浮点数</td>
+<td>^-?([1-9]d*.d*|0.d*[1-9]d*|0?.0+|0)$</td>
+</tr>
+<tr>
+<td>匹配非负浮点数（正浮点数 + 0）</td>
+<td>^[1-9]d*.d*|0.d*[1-9]d*|0?.0+|0$</td>
+</tr>
+<tr>
+<td>匹配非正浮点数（负浮点数 + 0）</td>
+<td>^(-([1-9]d*.d*|0.d*[1-9]d*))|0?.0+|0$</td>
+</tr>
+<tr>
+<td>精确到2位小数</td>
+<td>^[0-9]+(.[0-9]{2})?$</td>
+</tr>
+<tr>
+<td>只能输入数字和小数点</td>
+<td>^\d*.?\d{0,2}$</td>
+</tr>
+<tr>
+<td>开头数字诺干，小数点后数字一到两位</td>
+<td>^(\d*.\d{0,2}|\d+).*$</td>
+</tr>
+</tbody></table>
+<h3>日期相关</h3>
+<table>
+<thead>
+<tr>
+<th>描述</th>
+<th>正则</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>验证一年的12个月</td>
+<td>^(0?[1-9]|1[0-2])$</td>
+</tr>
+<tr>
+<td>验证一个月的31天</td>
+<td>^((0?[1-9])|((1|2)[0-9])|30|31)$</td>
+</tr>
+<tr>
+<td>校验基本日期格式</td>
+<td>^(\d{1,4})(-|\/)(\d{1,2})\2(\d{1,2})$</td>
+</tr>
+<tr>
+<td>验证日期格式</td>
+<td>^\d{4}(-|/)\d{1,2}(-|/)\d{1,2}$</td>
+</tr>
+<tr>
+<td>“yyyy-mm-dd“ 格式的日期校验，已考虑平闰年</td>
+<td>^(?:(?!0000)[0-9]{4}-(?:(?:0[1-9]|1[0-2])-(?:0[1-9]|1[0-9]|2[0-8])|(?:0[13-9]|1[0-2])-(?:29|30)|(?:0[13578]|1[02])-31)|(?:[0-9]{2}(?:0[48]|[2468][048]|[13579][26])|(?:0[48]|[2468][048]|[13579][26])00)-02-29)$</td>
+</tr>
+</tbody></table>
+</div>
+        </article>
+      </main>
+    </div>
+  </body>
+</html>

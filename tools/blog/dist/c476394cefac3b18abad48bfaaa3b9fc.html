@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- 1. 字符编码：必须放在 <head> 最前面，防止中文乱码 -->
+    <meta charset="UTF-8" />
+    <!-- 2. 移动端视口适配：确保手机浏览器正常缩放，不会出现页面过小 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- 3. 页面描述（SEO 核心）：显示在 Google/百度搜索结果标题下方的摘要（建议 120～150 字符内） -->
+    <meta name="description" content="This is 365.kangwuyi.com." />
+    <!-- 4. 作者信息 -->
+    <meta name="author" content="Jian Kang (KK)" />
+    <!-- 5. 浏览器顶栏主题色（移动端 Safari / Chrome 顶部状态栏配色，可按你的页面背景色调整） -->
+    <meta name="theme-color" content="#FAF8F7" />
+    <!-- 禁止搜索引擎收录 -->
+    <meta name="robots" content="noindex, nofollow" />
+    <!-- 防止页面防盗链导致外链图片加载失败 -->
+    <meta name="referrer" content="no-referrer-when-downgrade" />
+    <title>Strider</title>
+    <!-- 1. 若资源在独立子域名（365.kangwuyi.com），提前建立 DNS + TLS 连接 -->
+    <link rel="preconnect" href="https://365.kangwuyi.com" crossorigin />
+    <!-- 2. 紧跟其后同步加载基准重置样式（置于 archive.css 等业务样式之前） -->
+    <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/modern-normalize.min.css" />
+    <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/github-markdown.min.css" />
+    <link rel="stylesheet" href="../assets/css/journal.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="wrap-dot" aria-hidden="true"></div>
+
+      <header class="journal-topbar">
+        <a class="journal-back" href="index.html">↩</a>
+        <p class="journal-wordmark"><span>日期</span> / 月份</p>
+        <img
+          class="hero-kangkang"
+          src="https://365.kangwuyi.com/kangkang-black.webp"
+          data-cubox-image-id="1222674c9e98f1e5c3e917e332f692cf"
+          data-cubox-image-index="1"
+          data-cubox-image-load="false" />
+      </header>
+
+      <main class="journal-layout">
+        <aside class="journal-aside" aria-label="Journal">
+          <img
+            class="hero-wuyizhiyin"
+            src="https://365.kangwuyi.com/seal-wuyizhiyin.png"
+            data-cubox-image-id="ef03b3aaad473c8a2e45ab74bbe3f8e4"
+            data-cubox-image-index="0"
+            data-cubox-image-load="false" />
+        </aside>
+
+        <article class="journal-entry">
+          <header class="journal-entry-header">
+            <h1 class="md-title">Strider</h1>
+          </header>
+          <div class="md-content markdown-body"><h1>Strider</h1>
+<p><a href="git@github.com:DoctorMcKay/node-steamcommunity.git">Strider</a>是一个开源的持续集成和部署平台，使用Javascript Node.js和MongoDB架构，BSD许可证，概念上类似Travis 和 Jenkins，Strider是易设置使用和定制的。</p>
+<h2>安装Node</h2>
+<pre><code class="language-bash">wget https://nodejs.org/dist/v4.4.2/node-v4.4.2.tar.gz
+tar zxf node-v4.4.2.tar.gz
+cd node-v4.4.2
+./configure &amp;&amp; make &amp;&amp; sudo make install
+</code></pre>
+<h2>安装Strider</h2>
+<pre><code class="language-bash">git clone https://github.com/Strider-CD/strider
+cd strider
+npm install  # 安装依赖包
+</code></pre>
+<h3>添加striderrc文件</h3>
+<pre><code class="language-bash">vi .striderrc
+</code></pre>
+<pre><code class="language-html">{
+&quot;db_uri&quot;: &quot;mongodb://dongwm:dongwm@ds015720.mlab.com:15720/strider-dongwm&quot;,  # 我的VPS不够1G内存， 不能安装MongoDB， 使用 MongoLab的免费服务来测试
+&quot;smtp_host&quot;: &quot;smtp.mailgun.org&quot;,  # Mailgun提供每天可发送300封邮件的免费服务， 我们用它来测试
+&quot;smtp_user&quot;: &quot;postmaster@sandboxabe8d2f42ac8424fa8dd4c5ab1f1d92b.mailgun.org&quot;,
+&quot;smtp_pass&quot;: &quot;4e0c2880f7aaf6c1b5f39bb88acabee1&quot;
+}
+</code></pre>
+<h3>创建管理员用户</h3>
+<pre><code class="language-html">DB_URI=mongodb://dongwm:dongwm@ds015720.mlab.com:15720/strider-dongwm node bin/strider addUser
+</code></pre>
+<h3>关联github</h3>
+<p>这里移动要先到<a href="https://github.com/settings/applications/new">github</a>注册一个开发者账号</p>
+<p>之后在服务器端输入变量。</p>
+<pre><code class="language-bash">export SERVER_NAME=http://VPS:3000
+export PLUGIN_GITHUB_APP_ID=Client ID
+export PLUGIN_GITHUB_APP_SECRET=Client Secret
+source ~/.bashrc
+NODE_ENV=production npm start
+</code></pre>
+<p>更具体的信息参考<a href="https://github.com/Strider-CD/strider-gitlab">strider-gitlab</a>。</p>
+</div>
+        </article>
+      </main>
+    </div>
+  </body>
+</html>

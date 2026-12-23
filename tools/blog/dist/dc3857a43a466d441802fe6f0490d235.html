@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- 1. 字符编码：必须放在 <head> 最前面，防止中文乱码 -->
+    <meta charset="UTF-8" />
+    <!-- 2. 移动端视口适配：确保手机浏览器正常缩放，不会出现页面过小 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- 3. 页面描述（SEO 核心）：显示在 Google/百度搜索结果标题下方的摘要（建议 120～150 字符内） -->
+    <meta name="description" content="This is 365.kangwuyi.com." />
+    <!-- 4. 作者信息 -->
+    <meta name="author" content="Jian Kang (KK)" />
+    <!-- 5. 浏览器顶栏主题色（移动端 Safari / Chrome 顶部状态栏配色，可按你的页面背景色调整） -->
+    <meta name="theme-color" content="#FAF8F7" />
+    <!-- 禁止搜索引擎收录 -->
+    <meta name="robots" content="noindex, nofollow" />
+    <!-- 防止页面防盗链导致外链图片加载失败 -->
+    <meta name="referrer" content="no-referrer-when-downgrade" />
+    <title>redis</title>
+    <!-- 1. 若资源在独立子域名（365.kangwuyi.com），提前建立 DNS + TLS 连接 -->
+    <link rel="preconnect" href="https://365.kangwuyi.com" crossorigin />
+    <!-- 2. 紧跟其后同步加载基准重置样式（置于 archive.css 等业务样式之前） -->
+    <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/modern-normalize.min.css" />
+    <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/github-markdown.min.css" />
+    <link rel="stylesheet" href="../assets/css/journal.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="wrap-dot" aria-hidden="true"></div>
+
+      <header class="journal-topbar">
+        <a class="journal-back" href="index.html">↩</a>
+        <p class="journal-wordmark"><span>日期</span> / 月份</p>
+        <img
+          class="hero-kangkang"
+          src="https://365.kangwuyi.com/kangkang-black.webp"
+          data-cubox-image-id="1222674c9e98f1e5c3e917e332f692cf"
+          data-cubox-image-index="1"
+          data-cubox-image-load="false" />
+      </header>
+
+      <main class="journal-layout">
+        <aside class="journal-aside" aria-label="Journal">
+          <img
+            class="hero-wuyizhiyin"
+            src="https://365.kangwuyi.com/seal-wuyizhiyin.png"
+            data-cubox-image-id="ef03b3aaad473c8a2e45ab74bbe3f8e4"
+            data-cubox-image-index="0"
+            data-cubox-image-load="false" />
+        </aside>
+
+        <article class="journal-entry">
+          <header class="journal-entry-header">
+            <h1 class="md-title">redis</h1>
+          </header>
+          <div class="md-content markdown-body"><h1>redis</h1>
+<h2>安装</h2>
+<pre><code class="language-bash">apt-cache search redis
+apt-get install redis-server
+</code></pre>
+<ul>
+<li>配置文件：/etc/redis/redis.conf</li>
+<li>服务路径：/etc/init.d/redis-server</li>
+</ul>
+<h2>设置访问密码</h2>
+<pre><code class="language-bash">vi /etc/redis/redis.conf
+</code></pre>
+<p>在redis.conf文件中查找<code>requirepass</code>字符串</p>
+<pre><code class="language-bash">/requirepass
+</code></pre>
+<p>取消注释requirepass</p>
+<p>登陆Redis服务器，输入密码</p>
+<pre><code class="language-bash">redis-cli -a redisredis
+</code></pre>
+<h2>启动redis</h2>
+<pre><code class="language-bash">cd /etc/init.d
+redis-server &amp;
+</code></pre>
+<h2>检查Redis服务器系统进程</h2>
+<pre><code class="language-bash">ps -aux|grep redis
+</code></pre>
+<pre><code>redis     6578  0.0  0.7  39844  7280 ?        Ssl  21:55   0:00 /usr/bin/redis-server *:6379               
+root      6585  0.0  0.0  11740   932 pts/0    S+   22:00   0:00 grep --color=auto redis
+</code></pre>
+<h2>通过启动命令检查Redis服务器状态</h2>
+<pre><code class="language-bash">netstat -nlt|grep 6379
+</code></pre>
+<pre><code>tcp        0      0 0.0.0.0:6379            0.0.0.0:*               LISTEN     
+tcp6       0      0 :::6379                 :::*                    LISTEN
+</code></pre>
+<h2>远程访问</h2>
+<p>默认情况下，Redis服务器不允许远程访问，只允许本机访问，所以我们需要设置打开远程访问的功能。</p>
+<p>打开Redis服务器的配置文件redis.conf</p>
+<pre><code class="language-bash">vi /etc/redis/redis.conf
+</code></pre>
+<p>注释<code>bind</code></p>
+<pre><code class="language-bash">#bind 127.0.0.1
+</code></pre>
+<p>修改后，重启Redis服务器。</p>
+<pre><code class="language-bash">service redis-server restart
+</code></pre>
+<h2>问题处理</h2>
+<pre><code>&gt; java.net.ConnectException: 拒绝连接
+</code></pre>
+</div>
+        </article>
+      </main>
+    </div>
+  </body>
+</html>

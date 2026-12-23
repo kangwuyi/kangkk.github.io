@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- 1. 字符编码：必须放在 <head> 最前面，防止中文乱码 -->
+    <meta charset="UTF-8" />
+    <!-- 2. 移动端视口适配：确保手机浏览器正常缩放，不会出现页面过小 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- 3. 页面描述（SEO 核心）：显示在 Google/百度搜索结果标题下方的摘要（建议 120～150 字符内） -->
+    <meta name="description" content="This is 365.kangwuyi.com." />
+    <!-- 4. 作者信息 -->
+    <meta name="author" content="Jian Kang (KK)" />
+    <!-- 5. 浏览器顶栏主题色（移动端 Safari / Chrome 顶部状态栏配色，可按你的页面背景色调整） -->
+    <meta name="theme-color" content="#FAF8F7" />
+    <!-- 禁止搜索引擎收录 -->
+    <meta name="robots" content="noindex, nofollow" />
+    <!-- 防止页面防盗链导致外链图片加载失败 -->
+    <meta name="referrer" content="no-referrer-when-downgrade" />
+    <title>深拷贝-浅拷贝</title>
+    <!-- 1. 若资源在独立子域名（365.kangwuyi.com），提前建立 DNS + TLS 连接 -->
+    <link rel="preconnect" href="https://365.kangwuyi.com" crossorigin />
+    <!-- 2. 紧跟其后同步加载基准重置样式（置于 archive.css 等业务样式之前） -->
+    <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/modern-normalize.min.css" />
+    <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/github-markdown.min.css" />
+    <link rel="stylesheet" href="../assets/css/journal.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="wrap-dot" aria-hidden="true"></div>
+
+      <header class="journal-topbar">
+        <a class="journal-back" href="index.html">↩</a>
+        <p class="journal-wordmark"><span>日期</span> / 月份</p>
+        <img
+          class="hero-kangkang"
+          src="https://365.kangwuyi.com/kangkang-black.webp"
+          data-cubox-image-id="1222674c9e98f1e5c3e917e332f692cf"
+          data-cubox-image-index="1"
+          data-cubox-image-load="false" />
+      </header>
+
+      <main class="journal-layout">
+        <aside class="journal-aside" aria-label="Journal">
+          <img
+            class="hero-wuyizhiyin"
+            src="https://365.kangwuyi.com/seal-wuyizhiyin.png"
+            data-cubox-image-id="ef03b3aaad473c8a2e45ab74bbe3f8e4"
+            data-cubox-image-index="0"
+            data-cubox-image-load="false" />
+        </aside>
+
+        <article class="journal-entry">
+          <header class="journal-entry-header">
+            <h1 class="md-title">深拷贝-浅拷贝</h1>
+          </header>
+          <div class="md-content markdown-body"><h1>深拷贝浅拷贝</h1>
+<h2>浅拷贝</h2>
+<p>简单讲，浅拷贝就是复制一份引用，所有引用对象都指向一份数据，并且都可以修改这份数据。</p>
+<pre><code class="language-js">var a = {n:1};  
+var b = a;  
+b.n = 2;  
+console.log(b);
+==&gt; Object {n: 2}
+</code></pre>
+<p><img src="../static/img/%E6%B7%B1%E6%8B%B7%E8%B4%9D%E6%B5%85%E6%8B%B7%E8%B4%9D/1.png" alt=""></p>
+<p>这种简单的操作对象赋值引用的方式我们可以称之为浅复制，浅复制故名思义它是对整个对象体复制的，没有开辟新内存。</p>
+<h2>深拷贝</h2>
+<p>深度复制是对对象枚举，通过查找最末一层值不为对象的属性，然后将该值赋值给新的对象的同名属性上去，由于字符串或者数字的赋值是开辟新内存的。</p>
+<pre><code class="language-js">var a = {n:1};  
+var b = new Objec.create(a);
+</code></pre>
+<p><img src="../static/img/%E6%B7%B1%E6%8B%B7%E8%B4%9D%E6%B5%85%E6%8B%B7%E8%B4%9D/3.png" alt="">
+<img src="../static/img/%E6%B7%B1%E6%8B%B7%E8%B4%9D%E6%B5%85%E6%8B%B7%E8%B4%9D/4.png" alt="">
+<img src="../static/img/%E6%B7%B1%E6%8B%B7%E8%B4%9D%E6%B5%85%E6%8B%B7%E8%B4%9D/5.png" alt=""></p>
+<p>es5新增的create（）
+var obj={x:1,arr:[1,2]};
+var b=new Objec.create(obj); 创建一个新的空对象并且原形指向obj
+此时b就是obj的一个副本，并且地址和obj不一样；
+此时如果我们修改b对象中属性的值不影响obj对象；</p>
+<p>所以 var b = Object.create(a.prototype); // b 继承了a的原型
+这个说法是错误的，应该是b.<strong>proto</strong>=== a.prototype,严格等于
+结论：b的原型指向a的prototype属性</p>
+<p>/<em>var F=function(){}
+var son=new F();
+console.log(son.<strong>proto</strong>==F.prototype)//true</em>/</p>
+<p>/* var F={a:1}
+var son=Object.create(F);
+console.log(son.<strong>proto</strong>);  {a:1}*/</p>
+<p>/<em>var F=function(){this.a=3; };
+var f=new F();
+var son=Object.create(F.prototype);
+console.log(son.<strong>proto</strong>== F.prototype);//true</em>/</p>
+<p>new就是该对象的 _ proto _属性指向该类的prototype
+而create就直接指向显示的指向</p>
+<pre><code class="language-js">if (!Object.create) {
+    Object.create = function (o) {
+    function F() {}  //定义了一个隐式的构造函数
+    F.prototype = o;
+    return new F();  //其实还是通过new来实现的
+    };
+  }
+</code></pre>
+</div>
+        </article>
+      </main>
+    </div>
+  </body>
+</html>

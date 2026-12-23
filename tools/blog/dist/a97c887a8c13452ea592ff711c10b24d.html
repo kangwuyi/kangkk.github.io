@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- 1. 字符编码：必须放在 <head> 最前面，防止中文乱码 -->
+    <meta charset="UTF-8" />
+    <!-- 2. 移动端视口适配：确保手机浏览器正常缩放，不会出现页面过小 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- 3. 页面描述（SEO 核心）：显示在 Google/百度搜索结果标题下方的摘要（建议 120～150 字符内） -->
+    <meta name="description" content="This is 365.kangwuyi.com." />
+    <!-- 4. 作者信息 -->
+    <meta name="author" content="Jian Kang (KK)" />
+    <!-- 5. 浏览器顶栏主题色（移动端 Safari / Chrome 顶部状态栏配色，可按你的页面背景色调整） -->
+    <meta name="theme-color" content="#FAF8F7" />
+    <!-- 禁止搜索引擎收录 -->
+    <meta name="robots" content="noindex, nofollow" />
+    <!-- 防止页面防盗链导致外链图片加载失败 -->
+    <meta name="referrer" content="no-referrer-when-downgrade" />
+    <title>Redux浅论</title>
+    <!-- 1. 若资源在独立子域名（365.kangwuyi.com），提前建立 DNS + TLS 连接 -->
+    <link rel="preconnect" href="https://365.kangwuyi.com" crossorigin />
+    <!-- 2. 紧跟其后同步加载基准重置样式（置于 archive.css 等业务样式之前） -->
+    <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/modern-normalize.min.css" />
+    <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/github-markdown.min.css" />
+    <link rel="stylesheet" href="../assets/css/journal.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="wrap-dot" aria-hidden="true"></div>
+
+      <header class="journal-topbar">
+        <a class="journal-back" href="index.html">↩</a>
+        <p class="journal-wordmark"><span>日期</span> / 月份</p>
+        <img
+          class="hero-kangkang"
+          src="https://365.kangwuyi.com/kangkang-black.webp"
+          data-cubox-image-id="1222674c9e98f1e5c3e917e332f692cf"
+          data-cubox-image-index="1"
+          data-cubox-image-load="false" />
+      </header>
+
+      <main class="journal-layout">
+        <aside class="journal-aside" aria-label="Journal">
+          <img
+            class="hero-wuyizhiyin"
+            src="https://365.kangwuyi.com/seal-wuyizhiyin.png"
+            data-cubox-image-id="ef03b3aaad473c8a2e45ab74bbe3f8e4"
+            data-cubox-image-index="0"
+            data-cubox-image-load="false" />
+        </aside>
+
+        <article class="journal-entry">
+          <header class="journal-entry-header">
+            <h1 class="md-title">Redux浅论</h1>
+          </header>
+          <div class="md-content markdown-body"><!-- kk-show true kk-show stop -->
+<!-- kk-mtime 2015-某月-某日 kk-mtime stop -->
+<h1>redux</h1>
+<!-- toc --><p><img src="../static/img/redux/logo_1.png" alt="ReduxLogo"></p>
+<blockquote>
+<p>Redux is a predictable state container for JavaScript apps<a href="%5Bredux.js%E6%96%87%E6%A1%A3%5D(http://redux.js.org/)%EF%BC%8C%E6%BA%90%E8%87%AA%60redux.js%60%E6%96%87%E6%A1%A3%E4%B8%AD%E9%A6%96%E9%A1%B5%E7%9A%84%E4%B8%80%E6%AE%B5%E8%AF%9D%EF%BC%8C%E5%AF%B9%60redux%60%E7%89%B9%E6%80%A7%E7%9A%84%E5%AE%98%E6%96%B9%E6%8F%8F%E8%BF%B0%E3%80%82">^^redux_website_title_desc</a>.</p>
+</blockquote>
+<h2>Redux特性</h2>
+<p>在过去的十几年里<a href="https://en.wikipedia.org/wiki/Web_page">web page</a>一直都以指数递增的方式发展，无论是概念上还是编程上想要彻底读懂这门设计的艺术已经变得不可为，如今在许多大型网站中的一个页面从<code>DOM</code>与<code>Event</code>的微观角度往往聚集着一系列复杂并琐碎的行为功能<a href="%E8%A1%8C%E4%B8%BA%E5%8A%9F%E8%83%BD%E6%98%AF%E5%AF%B9%E7%9B%AE%E7%9A%84%E5%8A%9F%E8%83%BD%E5%92%8C%E6%9C%89%E7%94%A8%E8%A1%8C%E4%B8%BA%E7%9A%84%E4%B8%80%E7%A7%8D%E6%8A%BD%E8%B1%A1%E3%80%82%E8%BF%99%E9%87%8C%E7%89%B9%E6%8C%87%E5%9C%A8%22web&nbsp;page%22%E4%B8%AD%E5%AF%B9%E8%A7%86%E5%9B%BE%E7%9A%84%E6%8C%89%E9%92%AE%E7%AD%89%60DOM%60%E5%85%83%E7%B4%A0%E7%82%B9%E5%87%BB%E3%80%81%E9%A1%B5%E9%9D%A2%E8%B7%AF%E7%94%B1%E5%88%87%E6%8D%A2%E7%AD%89%E5%8A%9F%E8%83%BD%E7%9A%84%E6%93%8D%E4%BD%9C%E8%A1%8C%E4%B8%BA%EF%BC%8C%E5%9C%A8redux%E4%B8%AD%E8%A2%AB%E7%A7%B0%E4%B8%BA%5Baction%5D(http://redux.js.org/docs/basics/Actions.html)%E3%80%82">^^behavioral_functionality_desc</a>，它们聚合在一起构成了我们今天可以在浏览器端可操作的视图，正是如此，怎样管理这些行为功能被提上日程，诸多才华横溢的工程师们引申出状态管理的概念，制作出许多优秀的作品，如<a href="https://github.com/reactjs/redux">Redux</a>、<a href="https://github.com/facebook/flux">flux</a>、<a href="https://github.com/acdlite/flummox">flummox</a>、<a href="https://github.com/mobxjs/mobx">mobxjs</a>、<a href="https://github.com/reflux/refluxjs">refluxjs</a>、<a href="https://github.com/martyjs/marty">martyjs</a>、<a href="https://github.com/jakesgordon/javascript-state-machine">javascript-state-machine</a>、<a href="https://github.com/vuejs/vuex">vuex</a>等，其中又以<code>redux</code>和<code>flux</code>最为流行。</p>
+<p><img src="../static/img/redux/action-store-view.png" alt="svg"></p>
+<p>Redux诞生的出发点是作为一个javascript应用状态（state）容器，借鉴flux的数据单向流动、<a href="http://elm-lang.org/">elm</a>的<a href="http://guide.elm-lang.org/architecture/">The Elm Architecture</a>、<a href="https://github.com/timoxley/functional-javascript-workshop">函数式编程</a>、<a href="https://en.wikipedia.org/wiki/Currying">柯里化（Currying）</a>函数、<a href="https://en.wikipedia.org/wiki/Composite_pattern">组合模式（Composite pattern）</a>的等思想。将视图（view）中可操作的这些行为类比为动作（action），每个动作传递都附带状态（state）信息，状态引导动作对redux状态容器<a href="http://redux.js.org/docs/basics/Store.html">store</a>更新进而对视图更新，store对状态（state）进行同一管理，可以说store可预测状态容器是redux的骨架也不为过。</p>
+<h3>Redux原则</h3>
+<p>无论什么框架都会设定一些属于它的规则，规则恒定，附者云起进而形成生态，react如是redux也是如此，在redux中所以规定了三条原则（<a href="http://redux.js.org/docs/introduction/ThreePrinciples.html">Three Principles</a>），即“Single source of truth”、“State is read-only”和“Changes are made with pure functions”，用于描述在redux整个生命周期内怎样去管理和维护store树。</p>
+<ul>
+<li>Single source of truth：唯一数据源。State被存储在一颗唯一的<code>object tree</code>上，即store对象树。</li>
+<li>State is read-only：State只读。在每个组件（Component）或者reducer等内部，State树内所有<code>key-&gt;value</code>只读。</li>
+<li>Changes are made with pure functions：这里的纯函数（pure functions）特指reducer函数。State树内的state只能依靠纯函数reducer对store进行更新。</li>
+</ul>
+<h3>单向数据流</h3>
+<p>姑且先讲reducer函数怎样更新store放下，先讨论store变更为什么会引起state变化。这里就要引申到单向数据流（Unidirectional data flow）的理论，单向数据流动即从模型到视图的数据流动，它区别于<code>双向数据绑定</code>的方式，用react中的术语解释的话就是，当某个组件的数据<code>prop</code>需要变化并且通过相关方法操作更新store对象树内某个碎片state之后，redux会返回一个新的store会从父节点传递到子节点，依次向下遍历整棵组件树，以组件为单位寻找使用了变化的<code>prop</code>的组件进行渲染。</p>
+<p>假定一个react渲染的页面，黄色部分代表页面<code>DOM</code>结构树，蓝色是各个组件，组件之间的包含关系为<code>A ⊇ {B, C} &amp;&amp; C ⊇ D</code>，其中<code>B</code>和<code>C</code>子组件都引用了store树上的<code>props.test</code>属性，这是一个非常典型的从上到下单向流动的阶梯式模型。</p>
+<p><img src="../static/img/redux/redux-stroe-up-down.png" alt="svg"></p>
+<p>现在发生变化，当在<code>B</code>组件内某个操作（UI交互、API调用等）更新了state值（即<code>props.test</code>属性值），这个操作本身并不会对<code>B</code>组件的视图和渲染进行干扰和操作，但是<code>B</code>组件和<code>D</code>组件会在store树内的相应state值变化后触发组件使view发生改变。如果是在传统页面中，这是事件和DOM结构之间的一对一，在数据双向绑定概念中是事件与DOM结构的多对多，在react开发中应该是事件与VDOM一对一，但是在redux接管数据源后就变成了事件与VDOM之间没有直接关系，VDOM的渲染间接由store对象树决定。</p>
+<p><img src="../static/img/redux/redux-stroe-up-down_2.png" alt="svg"></p>
+<p>紫色线条是数据流向，紫色方框是触发渲染的子组件，数据从顶层store开始向下流淌，store顶层数据发生改变后会分别触发存在<code>props.test</code>属性的子组件进行重新渲染更新<code>DOM</code>，以达到视图渲染可控、状态重现可控的目的。</p>
+<!--
+### 反向数据流
+### 同步数据流
+### 异步数据流
+--><h2>Store</h2>
+<p>Store作为状态容器、唯一数据源，由一个<code>createStore(reducer, preloadedState, enhancer)</code>函数创建，在项目部署过程中使用createStore函数一般会在项目根目录下单独列一个文件。</p>
+<pre class="pre-no-border">
+.
+├── bin
+│   └── ...
+├── ...
+├── src
+│   ├── components
+│   │   └── ...
+│   ├── containers
+│   │   └── ...
+│   ├── routes
+│   │   └── ...
+│   ├── store
+│   │   ├── createStore.js
+│   │   └── reducers.js
+│   └── utils
+│       └── ...
+└── ...
+</pre><pre><code class="language-js">import {createStore} from &#39;redux&#39;;
+import makeRootReducer from &#39;./reducers&#39;;
+...
+export default (initialState = {}, history) =&gt; {
+  const store         = createStore(
+    makeRootReducer(),
+    initialState,
+  );
+
+  return store
+}
+</code></pre>
+<p>在__createStore.js__文件中createStore函数传入了__makeRootReducer__和__initialState__两个值，其中makeRootReducer就是通常所说的root reducer，只不过本文所示例的reducer皆为异步加载，所以可能和其它文章写的root reducer方式不一样，详细的内容下文会有叙述。阅读redux源码的<a href="https://github.com/reactjs/redux/blob/master/src/createStore.js">createStore</a>函数可以看到最后返回四个核心对象和一个<a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Symbol">symbol</a>对象，也就是说在示例中<code>makeRootReducer()=reducer</code>、<code>initialState=preloadedState</code>。</p>
+<pre><code class="language-js">import $$observable from &#39;symbol&#39;;
+export default function createStore(reducer, preloadedState, enhancer) {
+  ...
+  return {
+    dispatch,
+    subscribe,
+    getState,
+    replaceReducer,
+    [$$observable]: observable
+  }
+}
+</code></pre>
+<p>[^-&gt;createStore(reducer, preloadedState, enhancer)-&gt;currentReducer = reducer-&gt;currentState = preloadedState-&gt;function ensureCanMutateNextListeners(){}-&gt;function getState(){}-&gt;function subscribe(listener){}-&gt;function dispatch(action){}-&gt;function replaceReducer(nextReducer){}-&gt;function observable(){}-&gt;return {dispatch,subscribe,getState,replaceReducer,[$$observable]: observable}-&gt;]</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>使用方式</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>dispatch</td>
+<td>store.dispatch(action)</td>
+<td>action参数将参与store更新，并分发给subscribe函数正在监听的reducer</td>
+</tr>
+<tr>
+<td>subscribe</td>
+<td>store.subscribe(listener)</td>
+<td>listener监听者，实际上就是回调函数</td>
+</tr>
+<tr>
+<td>getState</td>
+<td>store.getState()</td>
+<td>获取state</td>
+</tr>
+<tr>
+<td>replaceReducer</td>
+<td>store.replaceReducer(nextReducer)</td>
+<td>刷新reducer并初始化store</td>
+</tr>
+</tbody></table>
+<h3>Dispatch</h3>
+<p>Dispatch方法用于更新store状态树，流程是在dispatch接受一个action，由action决定调用reducer转换状态树， 且通知监听者数据已发生变化，从dispatch源码中看到函数<code>currentReducer(currentState, action)</code>传递state、action，观察者列表<code>listeners</code>直接for循环遍历执行<code>listeners[i]()</code>。</p>
+<pre><code class="language-js">function dispatch(action) {
+   ...
+     currentState = currentReducer(currentState, action)
+   ...
+
+   var listeners = currentListeners = nextListeners
+   for (var i = 0; i &lt; listeners.length; i++) {
+     listeners[i]()
+   }
+
+   return action
+ }
+</code></pre>
+<p>在主流的redux思想里有一种说法叫“redux命令行模式”，其中dispatch比作分发器，这个形容很贴切。Dispatch方法就是接收action并将action里的信息分发给store和reducer，这里画了一个简单的图示以<code>dispatch(action)</code>方式展现dispatch函数的执行过程。</p>
+<pre><code class="language-js">const action = { type: &#39;ADD&#39;, payload: &#39;***&#39;};
+dispatch(action);
+</code></pre>
+<p><img src="../static/img/redux/dispatch-desc.png" alt="svg"></p>
+<p>除此之外dispatch函数的执行方法两种形式，其一是<code>bindActionCreators(action)</code>方式，bindActionCreators函数在本文的后面也有说到。</p>
+<pre><code class="language-js">const action = { type: &#39;ADD&#39;, payload: &#39;***&#39;};
+const bindActionCreators = require(&#39;redux&#39;).bindActionCreators;
+bindActionCreators(action);
+</code></pre>
+<p>其二是<code>dispatch action creator</code>方式，大多数项目中应用的都是这种方式。</p>
+<pre><code class="language-js">function addTodo(text) {
+  return {
+    type: ADD,
+    payload: text,
+  }
+}
+store.dispatch(addTodo(&#39;***&#39;));
+</code></pre>
+<p>每次执行dispatch，通过subscribe注册的listener都会被执行，当listener列表较多时<code>listeners[i]()</code>都会被执行由此产生性能损耗，从工程师的角度更难定位到哪个具体的reducer内的监听者被触发，这个时候需要一些辅助工具借助<code>applyMiddleware</code>函数扩展中间件来帮助开发者。</p>
+<pre><code class="language-js">import {applyMiddleware} from &#39;redux&#39;;
+import thunk from &#39;redux-thunk&#39;;
+const store = applyMiddleware([thunk])(createStore);
+const dispatch = store.dispatch;
+</code></pre>
+<blockquote>
+<p>Middleware is the suggested way to extend Redux with custom functionality[^^redux_middleware_wedsite_desc].</p>
+</blockquote>
+<p>更全面具体一些的扩展就要说到redux中间件的概念，如果熟悉expressjs[^^redux_expressjs_middleware_list_desc]或者koajs[^^redux_koa_middleware_list_desc]，应该会对<a href="https://github.com/alsotang/node-lessons/tree/master/lesson18">Middleware</a>很熟悉，在redux中的中间件是一个高阶函数，通俗讲更多的是对现有dispatch函数进行扩展，其逻辑倾向于AOP[^^aspect_oriented_programming_desc]，意在将散布在各处的横切代码（cross-cutting code）以及一些被重复使用的功能性组件被重复使用。</p>
+<p><img src="../static/img/redux/redux-middleware.png" alt="svg"></p>
+<pre><code class="language-js">import {applyMiddleware, compose, createStore} from &#39;redux&#39;;
+import {routerMiddleware} from &#39;react-router-redux&#39;;
+import thunkMiddleware from &#39;redux-thunk&#39;;
+import {persistState} from &#39;redux-devtools&#39;;
+import makeRootReducer from &#39;./reducers&#39;;
+import DevTools from &#39;../containers/DevTools&#39;;
+
+export default (initialState = {}, history) =&gt; {
+  ...
+  const middleware = [thunkMiddleware, routerMiddleware(history), ...debugware];
+  const enhancers = [];
+  ...
+      enhancers.push(devToolsExtension())
+  ...
+  const store         = createStore(
+    makeRootReducer(),
+    initialState,
+    compose(
+      applyMiddleware(...middleware),
+      ...enhancers
+    )
+  );
+  ...
+      store.replaceReducer(reducers(store.asyncReducers))
+  ...
+  return store
+}
+
+</code></pre>
+<h3>Subscribe</h3>
+<p>Subscribe从设计的角度来说是一个订阅者，监听事件变化。</p>
+<pre><code class="language-js">function subscribe(listener) {
+  ...
+  ensureCanMutateNextListeners()
+  nextListeners.push(listener)
+
+  return function unsubscribe() {
+    ...
+    ensureCanMutateNextListeners()
+    var index = nextListeners.indexOf(listener)
+    nextListeners.splice(index, 1)
+  }
+}
+</code></pre>
+<h3>GetState</h3>
+<p>getState是获取当前store的state(currentState)；</p>
+<pre><code class="language-js">function getState() {
+    return currentState
+  }
+</code></pre>
+<h3>ReplaceReducer</h3>
+<p>动态替换reducer函数</p>
+<pre><code class="language-js">function replaceReducer(nextReducer) {
+   ...
+   currentReducer = nextReducer
+   dispatch({ type: ActionTypes.INIT })
+ }
+</code></pre>
+<h3>State</h3>
+<p>State对象存储在store状态树中，state只能通过<code>dispatch(action)</code>来触发更新，更新逻辑由reducer来执行，需要注意的是当state变化时会返回全新的对象，而不是修改传入的参数。</p>
+<p><img src="../static/img/redux/store-state-view.png" alt="svg"></p>
+<p>这里示例的逻辑由四步分组成，第一部分是定义子路由，在子路由中引入用于收集reducer的回调函数，我命名为injectReducer，当然也可以命名其它的名字，如collectReducer、pushReducer等等都可以</p>
+<pre><code class="language-js">import { injectReducer } from &#39;../../store/reducers&#39;;
+
+export default (store) =&gt; ({
+  path: &#39;login&#39;,
+  getComponent (nextState, cb) {
+    require.ensure([], (require) =&gt; {
+      const LoginPage = require(&#39;./components/Login&#39;).default;
+      const reducer = require(&#39;./extend/reducer&#39;).default;
+      injectReducer(store, { key: &#39;login_reducer&#39;, reducer });
+      cb(null, LoginPage);
+    }, &#39;login&#39;)
+  }
+})
+</code></pre>
+<p>在第一部分中store和reducer已经被传入injectReducer中，第二部分就是injectReducer函数的内部逻辑。</p>
+<pre><code class="language-js">import { combineReducers } from &#39;redux&#39;
+import { routerReducer as router } from &#39;react-router-redux&#39;
+
+export const makeRootReducer = (asyncReducers) =&gt; {
+  return combineReducers({
+    router,
+    ...asyncReducers
+  })
+};
+
+export const injectReducer = (store, { key, reducer }) =&gt; {
+  store.asyncReducers[key] = reducer;
+  store.replaceReducer(makeRootReducer(store.asyncReducers))
+};
+
+export default makeRootReducer
+</code></pre>
+<p>InjectReducer函数内用replaceReducer方法将store重新计算，这里这样做的缘由是第一部分的子路由是异步加载的，并不是在服务器开始时直接加载完毕，而是随着用户在客户端不断操作页面异步更新reducer以及加载组件等信息。</p>
+<pre><code class="language-js">import {applyMiddleware, compose, createStore} from &#39;redux&#39;;
+...
+import makeRootReducer from &#39;./reducers&#39;;
+
+export default (initialState = {}, history) =&gt; {
+  ...
+  const store         = createStore(
+    makeRootReducer(),
+    initialState,
+    compose(
+      applyMiddleware(...middleware),
+      ...enhancers
+    )
+  );
+  ...
+    store.replaceReducer(reducers(store.asyncReducers))
+  ...
+  return store
+}
+</code></pre>
+<p>第三部分是初始化store。</p>
+<pre><code class="language-js">import CoreLayout from &#39;../layouts/CoreLayout/components/CoreLayout&#39;;
+import {Dashboard} from &#39;./module&#39;
+
+export const createRoutes = (store) =&gt; ({
+  path      : &#39;/&#39;,
+  component : CoreLayout,
+  indexRoute: Home,
+  getChildRoutes(location, cb) {
+    cb(null, [
+      Dashboard(store)
+    ])
+  }
+});
+
+export default createRoutes
+</code></pre>
+<p>第四部分是初始化路由，按道理顺序应该是第四部分=&gt;第三部分=&gt;第一部分=&gt;第二部分，但是如果考虑异步等信息的话，我个人认为按逻辑优先级应该是这样排比较好。</p>
+<h4>State扁平化</h4>
+<pre><code class="language-bash">npm install --save normalizr
+</code></pre>
+<p>Store树对象或者组件自身state树对象实质上是<a href="https://en.wikipedia.org/wiki/JSON">JSON</a>对象，所以在redux开发过程中，为避免不同数据之间相互引用或返回相互嵌套的值，可以使用<a href="https://github.com/paularmstrong/normalizr">normalizr</a>对state扁平化、范式化处理。</p>
+<h5>可变对象</h5>
+<p>可变对象可以用<code>Object.assign</code>或者lodash的<code>cloneDeep</code>函数。</p>
+<pre><code class="language-js">const assign = Object.assign || require(&#39;object.assign&#39;);
+assign({}, state, {
+    ADD: action.newState
+  })
+</code></pre>
+<h5>不可变对象</h5>
+<p><a href="https://en.wikipedia.org/wiki/Immutable_object">不可变对象（immutable state）</a>是指在创建后不可再被修改的对象，它可以通过引用级的比对检查来提升渲染性能，在redux开发中一般会使用<a href="https://facebook.github.io/immutable-js/">immutablejs</a>实现不可变对象，需要注意的是immutablejs每次操作之后总是返回一个新的数据，原有的数据不会改变。</p>
+<p>immutablejs通过结构共享来解决的数据拷贝时的性能问题，即当数据对象<code>key-&gt;value</code>键值对被改变时，immutablejs会只<code>clone</code>数据对象被改变对象节点的父节点以上的部分，其他保持不变，由此达到旧对象与immutablejs返回的新对象共享部分数据并提高性能。</p>
+<p><img src="../static/img/redux/immutablejs-node-expample.png" alt="svg">
+测试：</p>
+<ul>
+<li><a href="https://www.npmjs.com/package/deep-freeze-node">deep-freeze-node</a></li>
+</ul>
+<h4>Reselect</h4>
+<p>Selector扩展组件，由于<a href="https://github.com/reactjs/reselect">reselect</a>带有缓存功能，所以使用它可以避免不必要的selector计算</p>
+<h2>Action</h2>
+<p>Action同样是一个javascript对象，通常包含<code>type</code>等一些字段。</p>
+<h3>Action Creator</h3>
+<p>“Action Creator”是action的创造者，本质上就是一个函数，返回值是一个action，“Action Creator”可以是同步也可以是异步。</p>
+<h4>同步Action Creator</h4>
+<pre><code class="language-js">function add() {
+    return { tyle: &#39;ADD&#39; }
+}
+dispatch(add());
+</code></pre>
+<h4>异步Action Creator</h4>
+<p>redux-thunks 和 redux-promise 分别是使用异步回调和 Promise 来解决异步 action 问题的。</p>
+<p>如果直接用<a href="https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API">Fetch API</a>，可能一些浏览器并不支持，所以还是需要添加垫片<a href="https://www.npmjs.com/package/isomorphic-fetch">isomorphic-fetch</a></p>
+<pre><code class="language-js">function fetchDataAsync() {
+    return function (dispatch) {
+      fetch(&#39;/posttest&#39;, {
+        method : &#39;POST&#39;,
+        headers: {
+          &#39;Content-Type&#39;: &quot;application/json&quot;,
+          &#39;Accept&#39;      : &quot;application/json&quot;
+        },
+        body   : JSON.stringify({item: &#39;text&#39;})
+      }).then(res =&gt; {
+        if (res.ok) {
+          dispatch({type: LOGIN_REQUEST, loginRequest: true});
+          ...
+        }
+      }, e =&gt; {
+        ...
+      });
+    }
+}
+</code></pre>
+<h3>bindActionCreators</h3>
+<p><code>bindActionCreators()</code>可以自动把多个action创建函数绑定到<code>dispatch()</code>方法上。</p>
+<p>借鉴store对reducer的封装（减少传入 state 参数）。可以对dispatch进行再一层封装，将多参数转化为单参数的形式，经 bindActionCreators包装过后的“Action Creator”形成了具有改变全局state数据的多个函数，将这些函数分发到各个地方，即能通过调用这些函数来改变全局的state。</p>
+<pre><code class="language-js">var actionCreators = bindActionCreators ( actionCreators , store.dispatch ) ;
+</code></pre>
+<h2>Reducer</h2>
+<p>Reducer是一个javaScript函数，命名上也与<a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/Reduce">Array.prototype.reduce()</a>相像，函数签名为<code>(previousState, action) =&gt; newState</code>，接受previousState和action两个参数，根据<code>action.type</code>中携带的信息对previousState做出相应的处理，并返回一个新的state。另外在redux中一个action可以触发多个reducer，一个reducer中也可以包含多种“action.type”的处理，所以二者关系为多对多。。</p>
+<pre><code class="language-js">import {SET_AUTH} from &#39;./actionType&#39;;
+const assign = Object.assign || require(&#39;object.assign&#39;);
+
+const initialState = {
+  loggedIn    : require(&#39;./action&#39;).default()(),
+};
+
+const ACTION_HANDLERS = {
+  [SET_AUTH]     : (state, action) =&gt; assign({}, state, {
+    loggedIn: action.newState
+  })
+};
+
+export default function (state = initialState, action) {
+  const handler = ACTION_HANDLERS[action.type];
+
+  return handler ? handler(state, action) : state
+}
+</code></pre>
+<h3>combineReducers</h3>
+<p><code>combineReducers()</code>将调用一系列 reducer，并根据对应的 key 来筛选出 state 中的一部分数据给相应的 reducer，这样也意味着每一个小的 reducer 将只能处理 state 的一部分数据，如：filterReducer 将只能处理及返回 state.filter 的数据，如果需要使用到其他 state 数据，那还是需要为这类 reducer 传入整个 state。</p>
+<pre><code class="language-js">import { combineReducers } from &#39;redux&#39;
+...
+  combineReducers({
+    router,
+    ...asyncReducers
+  })
+...
+</code></pre>
+<h2>React-redux</h2>
+<p>React通过Context属性，可以将属性props直接给子component，无须通过props层层传递, Provider获得store然后将其传递给子元素。</p>
+<pre><code class="language-js">export default class Provider extends Component {
+  getChildContext() {
+    return { store: this.store }
+  }
+  constructor(props, context) {
+    super(props, context)
+    this.store = props.store
+  }
+  componentWillReceiveProps(nextProps) {
+    const { store } = this
+    const { store: nextStore } = nextProps
+
+    if (store !== nextStore) {
+      warnAboutReceivingStore()
+    }
+  }
+  render() {
+    let { children } = this.props
+    return Children.only(children)
+  }
+}
+Provider.childContextTypes = {
+   store: storeShape.isRequired
+}
+</code></pre>
+<p>Provider中的store可以在子组件中用contextTypes获取。</p>
+<pre><code class="language-js">childrenComponent.contextTypes = {
+    store: storeShape
+}
+</code></pre>
+<p>需要注意的是由于react-redux，我们一般对绑定的组件称为<code>Smart and Dumb Components</code>。</p>
+<table>
+<thead>
+<tr>
+<th align="left"></th>
+<th align="left">Location</th>
+<th align="left">Use React-Redux</th>
+<th align="left">To read data, they</th>
+<th align="left">To change data, they</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">“Smart” Components</td>
+<td align="left">Top level, route handlers</td>
+<td align="left">Yes</td>
+<td align="left">Subscribe to Redux state</td>
+<td align="left">Dispatch Redux actions</td>
+</tr>
+<tr>
+<td align="left">“Dumb” Components</td>
+<td align="left">Middle and leaf components</td>
+<td align="left">No</td>
+<td align="left">Read data from props</td>
+<td align="left">Invoke callbacks from props</td>
+</tr>
+</tbody></table>
+<h3>Provider</h3>
+<p>Provider将store放到context中，connect就可以获取store，使用store的方法，比如dispatch。其实没有被connect的组件通过声明contextTypes属性也是可以获取store，使用store的方法的，但是这个时候，如果使用dispatch修改了store的state，React-Redux并不能把修改后的state作为props给React组件，可能会导致UI和数据不同步，所以这个时候一定要清楚自己在做什么。</p>
+<pre><code class="language-js">import React, { Component, PropTypes } from &#39;react&#39;;
+import { Router } from &#39;react-router&#39;;
+import { Provider } from &#39;react-redux&#39;;
+class AppContainer extends Component {
+  static propTypes = {
+    history: PropTypes.object.isRequired,
+    routes: PropTypes.object.isRequired,
+    store: PropTypes.object.isRequired
+  };
+  render () {
+    const { history, routes, store } = this.props;
+    return (
+      &lt;Provider store={store}&gt;
+        &lt;div style={{ height: &#39;100%&#39; }}&gt;
+          &lt;Router history={history} children={routes} /&gt;
+        &lt;/div&gt;
+      &lt;/Provider&gt;
+    )
+  }
+}
+export default AppContainer
+</code></pre>
+<h3>Connect</h3>
+<pre><code class="language-bash">npm i --save react-redux
+</code></pre>
+<p>Connect是由<a href="https://github.com/reactjs/react-redux">react-redux</a>提供的一个高阶函数。源码中connect函数接收<code>mapStateToProps、mapDispatchToProps、mergeProps、options</code>四个参数返回一个用于生产Component的函数wrapWithConnect，然后再将组件Component作为参数注入<code>wrapWithConnect(WrappedComponent)</code>函数。</p>
+<table>
+<thead>
+<tr>
+<th align="left">参数</th>
+<th align="left">描述</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">mapStateToProps</td>
+<td align="left">将state作为返回结果绑定到组件的props对象上</td>
+</tr>
+<tr>
+<td align="left">mapDispatchToProps</td>
+<td align="left"></td>
+</tr>
+<tr>
+<td align="left">mergeProps</td>
+<td align="left"></td>
+</tr>
+<tr>
+<td align="left">options</td>
+<td align="left">&nbsp;</td>
+</tr>
+</tbody></table>
+<pre><code class="language-js">export default function connect(mapStateToProps, mapDispatchToProps, mergeProps, options = {}) {
+  ...
+  return function wrapWithConnect(WrappedComponent) {
+    ...
+  }
+}
+</code></pre>
+<p>[^-&gt;connect(mapStateToProps, mapDispatchToProps, mergeProps, options = {})-&gt;wrapWithConnect(WrappedComponent)-&gt;class Connect extends Component{}-&gt;Connect.contextTypes = {store: storeShape};Connect.propTypes = {store: storeShape}-&gt;return hoistStatics(Connect, WrappedComponent)-&gt;]</p>
+<p>值得一说的是hoistStatics函数源于<code>hoist-non-react-statics</code>第三方，作用是将原来组件中的元素拷贝到目标组件。在使用connect函数的时候直接在已声明的component后面引用connect。</p>
+<pre><code class="language-js">import React, {Component} from &#39;react&#39;;
+...
+import {connect} from &#39;react-redux&#39;;
+
+class Login extends Component {
+  ...
+  render() {
+    ...
+  }
+}
+...
+export default connect(mapStateToProps, mapDispatchToProps)(Login)
+</code></pre>
+<p>Connect不只为react组件提供store中的state数据及扩展dispatch方法，它还为定义的组件添加了一系列事件操作，这些事件的核心点就是store，然后可以在自己定义的组件内获得store。</p>
+<pre><code class="language-js">constructor(){
+  //获取store
+  this.store = props.store || context.store
+  const storeState = this.store.getState()
+  //把store的state作为组件的state，后面通过更新state更新组件
+  this.state = { storeState }
+  //清除组件的状态，内部是一系列的标示还原
+  this.clearCache()
+}
+</code></pre>
+<h2>附录</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Github源码</th>
+<th align="left">描述</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><a href="https://github.com/erikras/ducks-modular-redux">ducks-modular-redux</a></td>
+<td align="left">{ctionTypes, actions, reducer}规则解决方案</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/coryhouse/react-slingshot">react-slingshot</a></td>
+<td align="left"></td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/sotojuan/saga-login-flow">saga-login-flow</a></td>
+<td align="left"></td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/mxstbr/login-flow">login-flow</a></td>
+<td align="left"></td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/yelouafi/redux-saga">redux-saga</a></td>
+<td align="left"></td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/mjrussell/redux-auth-wrapper">redux-auth-wrapper</a></td>
+<td align="left"></td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/dvajs/dva">dva</a></td>
+<td align="left"></td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/lewis617/react-redux-tutorial">react-redux-tutorial</a></td>
+<td align="left"></td>
+</tr>
+<tr>
+<td align="left"><a href="http://cn.redux.js.org/">reduxjs doc</a></td>
+<td align="left">reduxjs中文档案</td>
+</tr>
+<tr>
+<td align="left"><a href="http://www.alloyteam.com/2015/09/react-redux/">alloyteam:react-redux</a></td>
+<td align="left">React 数据流管理架构之 Redux 介绍</td>
+</tr>
+</tbody></table>
+<p>[^^redux_middleware_wedsite_desc]:<a href="http://redux.js.org/docs/api/applyMiddleware.html">applyMiddleware(...middlewares)</a>:Middleware is the suggested way to extend Redux with custom functionality. Middleware lets you wrap the store&#39;s dispatch method for fun and profit. The key feature of middleware is that it is composable. Multiple middleware can be combined together, where each middleware requires no knowledge of what comes before or after it in the chain.
+[^^redux_expressjs_middleware_list_desc]:<a href="http://expressjs.com/">expressjs</a>，中间件的介绍为<a href="http://expressjs.com/en/4x/api.html#express.methods">expressjs-middleware</a>，概括来说中间件<code>middleware</code>函数能够访问请求对象 <code>req</code>、响应对象 <code>res</code> 以及应用程序的请求/响应循环中的下一个中间件<code>middleware</code>函数。下一个中间件函数通常由名为<code>next</code>的变量来表示。
+[^^redux_koa_middleware_list_desc]:<a href="http://koajs.com/">koajs</a>，中间件的介绍为<a href="https://github.com/koajs/koa/wiki">koajs-middleware</a>。
+[^^aspect_oriented_programming_desc]:<a href="https://en.wikipedia.org/wiki/Aspect-oriented_programming">AOP（Aspect-Oriented Programming）</a>，面向切面编程，通过预编译方式和运行期动态代理实现程序功能的统一维护的一种技术，被认为是<a href="https://en.wikipedia.org/wiki/Object-oriented_programming">OOP</a>的一种延续（补充和完善<code>OOP</code>）。</p>
+</div>
+        </article>
+      </main>
+    </div>
+  </body>
+</html>

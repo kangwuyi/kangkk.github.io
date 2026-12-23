@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- 1. 字符编码：必须放在 <head> 最前面，防止中文乱码 -->
+    <meta charset="UTF-8" />
+    <!-- 2. 移动端视口适配：确保手机浏览器正常缩放，不会出现页面过小 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- 3. 页面描述（SEO 核心）：显示在 Google/百度搜索结果标题下方的摘要（建议 120～150 字符内） -->
+    <meta name="description" content="This is 365.kangwuyi.com." />
+    <!-- 4. 作者信息 -->
+    <meta name="author" content="Jian Kang (KK)" />
+    <!-- 5. 浏览器顶栏主题色（移动端 Safari / Chrome 顶部状态栏配色，可按你的页面背景色调整） -->
+    <meta name="theme-color" content="#FAF8F7" />
+    <!-- 禁止搜索引擎收录 -->
+    <meta name="robots" content="noindex, nofollow" />
+    <!-- 防止页面防盗链导致外链图片加载失败 -->
+    <meta name="referrer" content="no-referrer-when-downgrade" />
+    <title>json_parse</title>
+    <!-- 1. 若资源在独立子域名（365.kangwuyi.com），提前建立 DNS + TLS 连接 -->
+    <link rel="preconnect" href="https://365.kangwuyi.com" crossorigin />
+    <!-- 2. 紧跟其后同步加载基准重置样式（置于 archive.css 等业务样式之前） -->
+    <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/modern-normalize.min.css" />
+    <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/github-markdown.min.css" />
+    <link rel="stylesheet" href="../assets/css/journal.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="wrap-dot" aria-hidden="true"></div>
+
+      <header class="journal-topbar">
+        <a class="journal-back" href="index.html">↩</a>
+        <p class="journal-wordmark"><span>日期</span> / 月份</p>
+        <img
+          class="hero-kangkang"
+          src="https://365.kangwuyi.com/kangkang-black.webp"
+          data-cubox-image-id="1222674c9e98f1e5c3e917e332f692cf"
+          data-cubox-image-index="1"
+          data-cubox-image-load="false" />
+      </header>
+
+      <main class="journal-layout">
+        <aside class="journal-aside" aria-label="Journal">
+          <img
+            class="hero-wuyizhiyin"
+            src="https://365.kangwuyi.com/seal-wuyizhiyin.png"
+            data-cubox-image-id="ef03b3aaad473c8a2e45ab74bbe3f8e4"
+            data-cubox-image-index="0"
+            data-cubox-image-load="false" />
+        </aside>
+
+        <article class="journal-entry">
+          <header class="journal-entry-header">
+            <h1 class="md-title">json_parse</h1>
+          </header>
+          <div class="md-content markdown-body"><pre><code class="language-js">define(function (require, exports, module) {
+  &quot;use strict&quot;;
+
+  var at,     // The index of the current character
+    ch,     // The current character
+    escapee = {
+      &#39;&quot;&#39;: &#39;&quot;&#39;,
+      &#39;\\&#39;: &#39;\\&#39;,
+      &#39;/&#39;: &#39;/&#39;,
+      b: &#39;\b&#39;,
+      f: &#39;\f&#39;,
+      n: &#39;\n&#39;,
+      r: &#39;\r&#39;,
+      t: &#39;\t&#39;
+    },
+    text,
+
+    error = function (m) {
+
+      // Call error when something is wrong.
+
+      throw {
+        name: &#39;SyntaxError&#39;,
+        message: m,
+        at: at,
+        text: text
+      };
+    },
+
+    next = function (c) {
+
+      // If a c parameter is provided, verify that it matches the current character.
+
+      if (c &amp;&amp; c !== ch) {
+        error(&quot;Expected &#39;&quot; + c + &quot;&#39; instead of &#39;&quot; + ch + &quot;&#39;&quot;);
+      }
+
+      // Get the next character. When there are no more characters,
+      // return the empty string.
+
+      ch = text.charAt(at);
+      at += 1;
+      return ch;
+    },
+
+    number = function () {
+
+      // Parse a number value.
+
+      var number,
+        string = &#39;&#39;;
+
+      if (ch === &#39;-&#39;) {
+        string = &#39;-&#39;;
+        next(&#39;-&#39;);
+      }
+      while (ch &gt;= &#39;0&#39; &amp;&amp; ch &lt;= &#39;9&#39;) {
+        string += ch;
+        next();
+      }
+      if (ch === &#39;.&#39;) {
+        string += &#39;.&#39;;
+        while (next() &amp;&amp; ch &gt;= &#39;0&#39; &amp;&amp; ch &lt;= &#39;9&#39;) {
+          string += ch;
+        }
+      }
+      if (ch === &#39;e&#39; || ch === &#39;E&#39;) {
+        string += ch;
+        next();
+        if (ch === &#39;-&#39; || ch === &#39;+&#39;) {
+          string += ch;
+          next();
+        }
+        while (ch &gt;= &#39;0&#39; &amp;&amp; ch &lt;= &#39;9&#39;) {
+          string += ch;
+          next();
+        }
+      }
+      number = +string;
+      if (isNaN(number)) {
+        error(&quot;Bad number&quot;);
+      } else {
+        return number;
+      }
+    },
+
+    string = function () {
+
+      // Parse a string value.
+
+      var hex,
+        i,
+        string = &#39;&#39;,
+        uffff;
+
+      // When parsing for string values, we must look for &quot; and \ characters.
+
+      if (ch === &#39;&quot;&#39;) {
+        while (next()) {
+          if (ch === &#39;&quot;&#39;) {
+            next();
+            return string;
+          } else if (ch === &#39;\\&#39;) {
+            next();
+            if (ch === &#39;u&#39;) {
+              uffff = 0;
+              for (i = 0; i &lt; 4; i += 1) {
+                hex = parseInt(next(), 16);
+                if (!isFinite(hex)) {
+                  break;
+                }
+                uffff = uffff * 16 + hex;
+              }
+              string += String.fromCharCode(uffff);
+            } else if (typeof escapee[ch] === &#39;string&#39;) {
+              string += escapee[ch];
+            } else {
+              break;
+            }
+          } else if (ch == &quot;\n&quot; || ch == &quot;\r&quot;) {
+            break;
+          } else {
+            string += ch;
+          }
+        }
+      }
+      error(&quot;Bad string&quot;);
+    },
+
+    white = function () {
+
+      // Skip whitespace.
+
+      while (ch &amp;&amp; ch &lt;= &#39; &#39;) {
+        next();
+      }
+    },
+
+    word = function () {
+
+      // true, false, or null.
+
+      switch (ch) {
+        case &#39;t&#39;:
+          next(&#39;t&#39;);
+          next(&#39;r&#39;);
+          next(&#39;u&#39;);
+          next(&#39;e&#39;);
+          return true;
+        case &#39;f&#39;:
+          next(&#39;f&#39;);
+          next(&#39;a&#39;);
+          next(&#39;l&#39;);
+          next(&#39;s&#39;);
+          next(&#39;e&#39;);
+          return false;
+        case &#39;n&#39;:
+          next(&#39;n&#39;);
+          next(&#39;u&#39;);
+          next(&#39;l&#39;);
+          next(&#39;l&#39;);
+          return null;
+      }
+      error(&quot;Unexpected &#39;&quot; + ch + &quot;&#39;&quot;);
+    },
+
+    value,  // Place holder for the value function.
+
+    array = function () {
+
+      // Parse an array value.
+
+      var array = [];
+
+      if (ch === &#39;[&#39;) {
+        next(&#39;[&#39;);
+        white();
+        if (ch === &#39;]&#39;) {
+          next(&#39;]&#39;);
+          return array;   // empty array
+        }
+        while (ch) {
+          array.push(value());
+          white();
+          if (ch === &#39;]&#39;) {
+            next(&#39;]&#39;);
+            return array;
+          }
+          next(&#39;,&#39;);
+          white();
+        }
+      }
+      error(&quot;Bad array&quot;);
+    },
+
+    object = function () {
+
+      // Parse an object value.
+
+      var key,
+        object = {};
+
+      if (ch === &#39;{&#39;) {
+        next(&#39;{&#39;);
+        white();
+        if (ch === &#39;}&#39;) {
+          next(&#39;}&#39;);
+          return object;   // empty object
+        }
+        while (ch) {
+          key = string();
+          white();
+          next(&#39;:&#39;);
+          if (Object.hasOwnProperty.call(object, key)) {
+            error(&#39;Duplicate key &quot;&#39; + key + &#39;&quot;&#39;);
+          }
+          object[key] = value();
+          white();
+          if (ch === &#39;}&#39;) {
+            next(&#39;}&#39;);
+            return object;
+          }
+          next(&#39;,&#39;);
+          white();
+        }
+      }
+      error(&quot;Bad object&quot;);
+    };
+
+  value = function () {
+
+    // Parse a JSON value. It could be an object, an array, a string, a number,
+    // or a word.
+
+    white();
+    switch (ch) {
+      case &#39;{&#39;:
+        return object();
+      case &#39;[&#39;:
+        return array();
+      case &#39;&quot;&#39;:
+        return string();
+      case &#39;-&#39;:
+        return number();
+      default:
+        return ch &gt;= &#39;0&#39; &amp;&amp; ch &lt;= &#39;9&#39; ? number() : word();
+    }
+  };
+
+  // Return the json_parse function. It will have access to all of the above
+  // functions and variables.
+
+  return function (source, reviver) {
+    var result;
+
+    text = source;
+    at = 0;
+    ch = &#39; &#39;;
+    result = value();
+    white();
+    if (ch) {
+      error(&quot;Syntax error&quot;);
+    }
+
+    // If there is a reviver function, we recursively walk the new structure,
+    // passing each name/value pair to the reviver function for possible
+    // transformation, starting with a temporary root object that holds the result
+    // in an empty key. If there is not a reviver function, we simply return the
+    // result.
+
+    return typeof reviver === &#39;function&#39; ? function walk(holder, key) {
+      var k, v, value = holder[key];
+      if (value &amp;&amp; typeof value === &#39;object&#39;) {
+        for (k in value) {
+          if (Object.hasOwnProperty.call(value, k)) {
+            v = walk(value, k);
+            if (v !== undefined) {
+              value[k] = v;
+            } else {
+              delete value[k];
+            }
+          }
+        }
+      }
+      return reviver.call(holder, key, value);
+    }({ &#39;&#39;: result }, &#39;&#39;) : result;
+  };
+});
+</code></pre>
+</div>
+        </article>
+      </main>
+    </div>
+  </body>
+</html>

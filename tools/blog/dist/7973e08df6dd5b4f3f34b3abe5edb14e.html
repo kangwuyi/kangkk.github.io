@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- 1. 字符编码：必须放在 <head> 最前面，防止中文乱码 -->
+    <meta charset="UTF-8" />
+    <!-- 2. 移动端视口适配：确保手机浏览器正常缩放，不会出现页面过小 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- 3. 页面描述（SEO 核心）：显示在 Google/百度搜索结果标题下方的摘要（建议 120～150 字符内） -->
+    <meta name="description" content="This is 365.kangwuyi.com." />
+    <!-- 4. 作者信息 -->
+    <meta name="author" content="Jian Kang (KK)" />
+    <!-- 5. 浏览器顶栏主题色（移动端 Safari / Chrome 顶部状态栏配色，可按你的页面背景色调整） -->
+    <meta name="theme-color" content="#FAF8F7" />
+    <!-- 禁止搜索引擎收录 -->
+    <meta name="robots" content="noindex, nofollow" />
+    <!-- 防止页面防盗链导致外链图片加载失败 -->
+    <meta name="referrer" content="no-referrer-when-downgrade" />
+    <title>BEM命名方式</title>
+    <!-- 1. 若资源在独立子域名（365.kangwuyi.com），提前建立 DNS + TLS 连接 -->
+    <link rel="preconnect" href="https://365.kangwuyi.com" crossorigin />
+    <!-- 2. 紧跟其后同步加载基准重置样式（置于 archive.css 等业务样式之前） -->
+    <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/modern-normalize.min.css" />
+    <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/github-markdown.min.css" />
+    <link rel="stylesheet" href="../assets/css/journal.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="wrap-dot" aria-hidden="true"></div>
+
+      <header class="journal-topbar">
+        <a class="journal-back" href="index.html">↩</a>
+        <p class="journal-wordmark"><span>日期</span> / 月份</p>
+        <img
+          class="hero-kangkang"
+          src="https://365.kangwuyi.com/kangkang-black.webp"
+          data-cubox-image-id="1222674c9e98f1e5c3e917e332f692cf"
+          data-cubox-image-index="1"
+          data-cubox-image-load="false" />
+      </header>
+
+      <main class="journal-layout">
+        <aside class="journal-aside" aria-label="Journal">
+          <img
+            class="hero-wuyizhiyin"
+            src="https://365.kangwuyi.com/seal-wuyizhiyin.png"
+            data-cubox-image-id="ef03b3aaad473c8a2e45ab74bbe3f8e4"
+            data-cubox-image-index="0"
+            data-cubox-image-load="false" />
+        </aside>
+
+        <article class="journal-entry">
+          <header class="journal-entry-header">
+            <h1 class="md-title">BEM命名方式</h1>
+          </header>
+          <div class="md-content markdown-body"><h1>BEM</h1>
+<!-- toc --><p>当我们构建一个小的web应用的时候，怎样合理的组织页面样式并不是一个大的问题，而一但web应用体量逐渐增大的时候，就需要一定的规范和技巧来减少大的应用开发过程中<code>front-end developers</code>和<code>back-end developers</code>的联调消耗，应对这种场景由此产生了SMACSS[^^smacss_desc]、OOCSS[^^oocss_desc]以及BEM[^^bem_web_desc]等技术。</p>
+<p>[^^smacss_desc]:<a href="http://smacss.com/">smacss</a>:SMACSS (pronounced “smacks”) is more style guide than rigid framework. There is no library within here for you to download or install. SMACSS is a way to examine your design process and as a way to fit those rigid frameworks into a flexible thought process. It is an attempt to document a consistent approach to site development when using CSS.</p>
+<p>[^^oocss_desc]:<a href="http://oocss.org/">oocss</a>:In the OOCSS framework the media object describes a content block containing a fixed-size media element (e.g. image or video) along with other variable-size content (e.g. text). Another example is the module object, which describes a generic content block with a required body area and optional header and footer areas.The wiki is <a href="https://github.com/stubbornella/oocss/wiki">Object Oriented CSS</a>.</p>
+<p>[^^bem_web_desc]:<a href="https://en.bem.info/">bem</a>:Frontend Development Methodology</p>
+<blockquote>
+<p>BEM Methodology will massively improve code maintainability and speed up the development process[^^BEM_Methodology_desc].</p>
+</blockquote>
+<p>[^^BEM_Methodology_desc]:<a href="https://www.toptal.com/css/introduction-to-bem-methodology">Introduction To BEM Methodology</a>:What is BEM Methodology?</p>
+<p><code>BEM</code>是<code>Block</code>、<code>Element</code>和<code>Modifier</code>的缩写，其思想是通过模块化命名dom元素进行css样式的管理，以增强css和类名的可读性和易用性（所以这种命名方式只能用于classes而不能用于IDs）。</p>
+<h2>Block</h2>
+<p>这里的<code>Block</code>是抽象的产物，按照<a href="http://joshmedeski.com/">Josh Medeski</a>的说法：‘The block is the container or context where the element finds itself. [^^block_desc]’，<a href="https://en.bem.info/">BEM</a>解释在整体web应用中任何一个模块都是一个对象，即<code>Block</code>（模块对象），每一个模块一一对应相应的css样式，比如一个简洁的<a href="https://www.baidu.com/">百度</a>页面：</p>
+<p>[^^block_desc]:<a href="http://webdesign.tutsplus.com/articles/an-introduction-to-the-bem-methodology--cms-19403">An Introduction to the BEM Methodology</a>:Block、Element、Modifiers.</p>
+<p><img src="../static/img/bem/1.png" alt="百度"></p>
+<p>将它的每一部分都进行边框线划分：</p>
+<p><img src="../static/img/bem/2.png" alt="百度"></p>
+<p>此时按照<a href="https://en.bem.info/">BEM</a>的思想，每一个边框内的元素都是一个<code>Block</code>对象，彼此之间相互独立又存在相互嵌套。假设其中的某个<code>div</code>存在<code>.content</code>类名，中间嵌套<code>input</code>。</p>
+<pre><code class="language-html">&lt;div class=&quot;content&quot;&gt;
+  &lt;input type=&quot;text&quot; class=&quot;search&quot;&gt;
+&lt;/div&gt;
+</code></pre>
+<p>其css样式：</p>
+<pre><code class="language-css">.content {/* Styles */}
+.search {/* Styles */}
+</code></pre>
+<p>看上去和我们平常组织的css样式写法并无区别，其中差异更多的是思想上的不同，也就是为下面<code>Element</code>和<code>Modifier</code>概念的引申进行铺垫。</p>
+<h2>Element</h2>
+<p>这里我们期望<code>Element</code>代表一个功能性的事件元素，比如：</p>
+<pre><code class="language-html">&lt;div class=&quot;content__section&quot;&gt;
+  &lt;input type=&quot;text&quot; class=&quot;search__input&quot;&gt;
+&lt;/div&gt;
+</code></pre>
+<p>其css样式：</p>
+<pre><code class="language-css">.content__section {/* Styles */}
+.search__input {/* Styles */}
+</code></pre>
+<h2>Modifier</h2>
+<p><code>Modifier</code>用于修饰，</p>
+<pre><code class="language-html">&lt;div class=&quot;content__section--featured&quot;&gt;
+  &lt;input type=&quot;text&quot; class=&quot;search__input--icon&quot;&gt;
+&lt;/div&gt;
+</code></pre>
+<p>其css样式：</p>
+<pre><code class="language-css">.content__section--featured {/* Styles */}
+.search__input--icon {/* Styles */}
+</code></pre>
+<h2>约定</h2>
+<p><code>Block</code>命名通常应用常见的<code>.content</code>、<code>.header</code>、<code>.footer</code>、<code>.sidebar</code>、<code>.area</code>等，有时可能我们期望<code>Block</code>的命名能够更长且详尽一些，如<code>.content</code>变为<code>.content-box</code>，即约定可以用<code>-</code>来延长<code>Block</code>。</p>
+<pre><code class="language-css">.content-box {/* Styles */}
+</code></pre>
+<p><code>Block</code>与<code>Element</code>之间连接用<code>__</code>，或者说每一个<code>Element</code>都是由<code>__</code>开始的。</p>
+<pre><code class="language-css">.content__section {/* Styles */}
+</code></pre>
+<p><code>Block</code>与<code>Modifier</code>之间连接用<code>--</code>，如<code>section--featured</code>。另一个约定的规范是用<code>_</code>进行连接，如<code>section_featured</code>。</p>
+<pre><code class="language-css">.section--featured {/* Styles */}
+</code></pre>
+<p>通常我们在一个div的<code>.header</code>标签里可能添加了需要修饰的<code>.header--fix</code>，但是不是所有的<code>.header</code>功能性类模块都要进行<code>.header--fix</code>处理，所以最好如下：</p>
+<pre><code class="language-html">&lt;div class=&quot;header header--fix&quot;&gt;
+  &lt;!-- html --&gt;
+&lt;/div&gt;
+</code></pre>
+<p><a href="https://en.bem.info/">BEM</a>的命名替换方案有<a href="http://csswizardry.com/2013/01/mindbemding-getting-your-head-round-bem-syntax/">Harry Roberts style</a>和<a href="http://csswizardry.com/2010/12/css-camel-case-seriously-sucks/">CamelCase style</a></p>
+<p>Harry Roberts style示例：</p>
+<pre><code class="language-css">.block-name__element-name--modifier-name {/* Styles */}
+</code></pre>
+<p>约定规范的原文如下：</p>
+<blockquote>
+<ul>
+<li>Names are written in lowercase</li>
+<li>Words within the names of BEM entities are separated by a hyphen -</li>
+<li>An element name is separated from a block name by a double underscore __</li>
+<li>Boolean modifiers are delimited by double hyphens --</li>
+<li>Key-value type modifiers are not used</li>
+</ul>
+</blockquote>
+<p>CamelCase style示例：</p>
+<pre><code class="language-css">.BlockName__ElementName_ModifierName {/* Styles */}
+</code></pre>
+<h2>实践</h2>
+<p>在我所阅读的<code>《How to Use BEM Methodology》</code>一文中有张图片形象的展示了如何应用<code>BEM</code>技术构建合理规范的UI，并列举了<code>XML</code>→<code>JSON</code>→<code>HTML</code>之间的对应关系。</p>
+<p><img src="../static/img/bem/3.jpg" alt="BEM Example in Different Formats"></p>
+<p>XML：</p>
+<pre><code class="language-xml">&lt;block:header&gt;
+  &lt;block:logo/&gt;
+  &lt;block:search-from&gt;
+    &lt;block:input/&gt;
+    &lt;block:button/&gt;
+  &lt;/block&gt;
+  &lt;block:lang-switcher/&gt;
+&lt;/block&gt;
+</code></pre>
+<p>JSON：</p>
+<pre><code class="language-json">{
+  block: &#39;header&#39;,
+  content: [
+    { block: &#39;logo&#39; },
+    {
+      block: &#39;search-form&#39;,
+      content: [
+        { block: &#39;input&#39; },
+        { block: &#39;button&#39; }
+      ]
+    },
+    { block: &#39;lang-switcher&#39; }
+  ]
+}
+</code></pre>
+<p>HTML：</p>
+<pre><code class="language-html">&lt;header class=”header”&gt;
+  &lt;img class=”header__logo”&gt;
+  &lt;form class=”header__search-from”&gt;
+    &lt;input class=”header__search-from__input” type=”input”&gt;
+    &lt;button class=”header__search-from__button” type=”button”&gt;
+  &lt;/form&gt;
+  &lt;div class=”header__lang-switcher”&gt;&lt;/div&gt;
+&lt;/header&gt;
+</code></pre>
+<p>从图中我们可以看出BEM更倾向于<code>模块对象（Block）</code>和<code>语义化</code>，但这里其实也是有争议的，比如<code>Thierry Koblentz</code>就提出：&#39;If you check the W3C&#39;s &quot;<a href="https://www.w3.org/QA/Tips/goodclassnames">Tips for Webmasters</a>&quot; ,where it says &quot;Good names don&#39;t change,&quot; you&#39;ll see that the argument is about maintenance, not semantics per se[^^challenging_css_best_practices_atomic_approach]&#39;的论证观点用于阐述HTML标签的类名不应该过分强调语义化。</p>
+<p>[^^challenging_css_best_practices_atomic_approach]:<a href="https://www.smashingmagazine.com/2013/10/challenging-css-best-practices-atomic-approach/#regarding-unsemantic-class-names">Challenging CSS Best Practices</a>:REGARDING UNSEMANTIC CLASS NAMES.</p>
+<p><code>TOMISLAV MATIJEVIĆ</code>对于BEM有一个形象的比喻，他将一个<code>Block</code>看作是一个人（person）。</p>
+<p><img src="../static/img/bem/4.jpg" alt="female"></p>
+<p>人具有身体部位和不同性别，这里假定描述一个女生（female）的手部（hand）、腿部（leg）和左手（hand-left）。</p>
+<p><img src="../static/img/bem/5.jpg" alt="female"></p>
+<p>用SASS描述CSS：</p>
+<pre><code class="language-scss">.person {
+  &amp;__hand {/* Styles */}
+  &amp;__leg {/* Styles */}
+  &amp;--female {
+    /* Styles */
+    &amp;__hand {
+      /* Styles */
+      &amp;--left {/* Styles */}
+    }
+    &amp;__leg {/* Styles */}
+  }
+}
+</code></pre>
+<p>如果想更快速的书写样式，<code>TOMISLAV MATIJEVIĆ</code>集成了SASS书写BEM的方法：</p>
+<pre><code class="language-scss">// Block Element
+// @param {String} $element - Element&#39;s name
+@mixin element($element) {
+    &amp;__#{$element} {
+        @content;
+    }
+}
+// Block Modifier
+// @param {String} $modifier - Modifier&#39;s name
+@mixin modifier($modifier) {
+    &amp;--#{$modifier} {
+        @content;
+    }
+}
+.person {
+  @include element(&#39;hand&#39;) {/* Person hand */}
+  @include element(&#39;leg&#39;) {/* Person leg */}
+  @include modifier(&#39;female&#39;) {
+    /* Person female */
+    @include element(&#39;hand&#39;) {
+      /* Person female hand */
+      @include modifier(&#39;left&#39;) {
+        /* Person female left hand */
+      }
+    }
+  }
+}
+</code></pre>
+<p>输出效果：</p>
+<pre><code class="language-css">.person__hand {/* Person hand */}
+.person__leg {/* Person leg */}
+.person--female {/* Person female */}
+.person--female__hand {/* Person female hand */}
+.person--female__hand--left {/* Person female left hand */}
+</code></pre>
+<h2>构建BEM</h2>
+<p>构建需要使用<a href="https://en.bem.info/toolbox/enb/">ENB</a>，具体方法官网上也有详尽描述：<a href="https://en.bem.info/platform/tutorials/start-with-project-stub/">Starting your own BEM project</a>。</p>
+<h2>CssReset</h2>
+<table>
+<thead>
+<tr>
+<th align="left"></th>
+<th align="left"></th>
+<th align="left"></th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Normalize.css<a href="%5BNormalize.css%5D(http://necolas.github.io/normalize.css/)">^^normalize_css_desc</a></td>
+<td align="left">CSS Tools[^^css_tools_desc]</td>
+<td align="left">aliceui<a href="%5BAlice%5D(https://github.com/aliceui/aliceui.github.io):%E6%94%AF%E4%BB%98%E5%AE%9D%E5%89%8D%E7%AB%AF%E6%A0%B7%E5%BC%8F%E3%80%82">^^aliceui_desc</a></td>
+</tr>
+</tbody></table>
+<p>具体的css reset选择可以阅读<a href="http://wiseheartdesign.com/">John W. Long</a>的Modular CSS typography[^^modular_css_tyog_desc]，也许可以提供一些灵感。</p>
+<p>[^^css_tools_desc]:<a href="http://meyerweb.com/eric/tools/css/reset/">CSS Tools</a></p>
+<p>[^^modular_css_tyog_desc]:<a href="http://thesassway.com/advanced/modular-css-typography">Modular CSS typography</a></p>
+<h2>参考</h2>
+<ul>
+<li><a href="https://www.smashingmagazine.com/2012/04/a-new-front-end-methodology-bem/">A New Front-End Methodology: BEM</a></li>
+<li><a href="https://github.com/veged/xjst">xjst</a></li>
+<li><a href="http://montagestudio.com/blog/2013/10/24/BEM-syntax-with-ux-in-mind/">A BEM syntax with UX in mind</a></li>
+<li><a href="http://docs.emmet.io/filters/bem/">Yandex BEM/OOCSS</a></li>
+<li><a href="http://csswizardry.com/2013/01/mindbemding-getting-your-head-round-bem-syntax/">MindBEMding – getting your head ’round BEM syntax</a></li>
+</ul>
+</div>
+        </article>
+      </main>
+    </div>
+  </body>
+</html>
