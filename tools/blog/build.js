@@ -1,3 +1,4 @@
+const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 const ejs = require('ejs');
@@ -29,7 +30,11 @@ function encodeUrlPath(filePath) {
   return filePath.split(path.sep).map((part) => encodeURIComponent(part)).join('/');
 }
 
-function rewriteMarkdownReferences(content, sourceFile, outputPath) {
+function createHashedPageName(value) {
+  return `${crypto.createHash('md5').update(value, 'utf8').digest('hex')}.html`;
+}
+
+function rewriteMarkdownReferences(content, sourceFile, outputPath, markdownOutputPaths) {
   const outputDirectoryForPage = path.dirname(path.resolve(outputDirectory, outputPath));
 
   return content.replace(/(\b(?:href|src)\s*=\s*)(["'])(.*?)\2/gi, (match, attribute, quote, value) => {
@@ -56,12 +61,9 @@ function rewriteMarkdownReferences(content, sourceFile, outputPath) {
     } else if (path.extname(projectPath).toLowerCase() === '.md') {
       const sourceTarget = path.resolve(path.dirname(sourceFile), decodedPath);
       if (!isWithinDirectory(markdownDirectory, sourceTarget)) return match;
-      const relativeMarkdownPath = path.relative(markdownDirectory, sourceTarget);
-      target = path.resolve(
-        outputDirectory,
-        'markdown',
-        relativeMarkdownPath.replace(/\.md$/i, '.html')
-      );
+      const markdownOutputPath = markdownOutputPaths.get(sourceTarget);
+      if (!markdownOutputPath) return match;
+      target = path.resolve(outputDirectory, markdownOutputPath);
     } else {
       return match;
     }
@@ -93,56 +95,68 @@ function buildSite() {
     .sort((left, right) => left.name.localeCompare(right.name));
   const categories = categoryDirectories.map((directory) => ({
     name: directory.name,
-    slug: directory.name
+    slug: directory.name,
+    outputPath: createHashedPageName(directory.name)
   }));
   const pages = [];
   const allPosts = [];
+  const markdownOutputPaths = new Map();
+  const markdownEntriesByCategory = new Map();
 
   for (const categoryDirectory of categoryDirectories) {
-    const category = categories.find((item) => item.name === categoryDirectory.name);
-    const categoryPosts = [];
-
-    for (const sourceFile of listMarkdownFiles(path.join(markdownDirectory, categoryDirectory.name))) {
-      const relativeMarkdownPath = path.relative(markdownDirectory, sourceFile);
-      const relativeHtmlPath = path.join(
-        'markdown',
-        relativeMarkdownPath.replace(/\.md$/i, '.html')
-      );
+    const categoryName = categoryDirectory.name;
+    const markdownEntries = listMarkdownFiles(
+      path.join(markdownDirectory, categoryName)
+    ).map((sourceFile) => {
       const title = path.basename(sourceFile, path.extname(sourceFile));
-      const post = {
-        title,
-        url: encodeUrlPath(relativeHtmlPath)
-      };
-      const content = rewriteMarkdownReferences(
-        marked.parse(fs.readFileSync(sourceFile, 'utf8')),
+      const outputPath = createHashedPageName(`${categoryName}${title}`);
+      const entry = {
         sourceFile,
-        relativeHtmlPath
+        title,
+        outputPath,
+        url: encodeUrlPath(outputPath)
+      };
+
+      markdownOutputPaths.set(path.resolve(sourceFile), outputPath);
+      allPosts.push(entry);
+      return entry;
+    });
+    markdownEntriesByCategory.set(categoryName, markdownEntries);
+  }
+
+  for (const category of categories) {
+    const categoryPosts = markdownEntriesByCategory.get(category.name);
+
+    for (const post of categoryPosts) {
+      const content = rewriteMarkdownReferences(
+        marked.parse(fs.readFileSync(post.sourceFile, 'utf8')),
+        post.sourceFile,
+        post.outputPath,
+        markdownOutputPaths
       );
 
       pages.push({
-        outputPath: relativeHtmlPath,
+        outputPath: post.outputPath,
         content: ejs.render(journalTemplate, {
-          journal: { title, content }
+          journal: { title: post.title, content }
         })
       });
-      categoryPosts.push(post);
-      allPosts.push(post);
     }
 
     pages.push({
-      outputPath: path.join('category', `${categoryDirectory.name}.html`),
+      outputPath: category.outputPath,
       content: ejs.render(archiveTemplate, {
         archive: {
-          assetPrefix: '../../',
+          assetPrefix: '../',
           categories: categories.map((item) => ({
             name: item.name,
             slug: item.slug,
-            href: `${encodeURIComponent(item.slug)}.html`
+            href: encodeUrlPath(item.outputPath)
           })),
           currentCategorySlug: category.slug,
           posts: categoryPosts.map((post) => ({
             title: post.title,
-            url: `../${post.url}`
+            url: post.url
           }))
         }
       })
@@ -157,10 +171,14 @@ function buildSite() {
         categories: categories.map((item) => ({
           name: item.name,
           slug: item.slug,
-          href: `category/${encodeURIComponent(item.slug)}.html`
+          href: encodeUrlPath(item.outputPath)
         })),
         currentCategorySlug: null,
-        posts: allPosts
+        titleListClass: 'this-archive-list',
+        posts: categories.map((category) => ({
+          title: category.name,
+          url: encodeUrlPath(category.outputPath)
+        }))
       }
     })
   });

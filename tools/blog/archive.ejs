@@ -73,7 +73,7 @@
         <a class="next" href="https://365.kangwuyi.com/tools/blog/index.html">
           Back to Home... <span aria-hidden="true"></span>
         </a>
-        <div class="title-lists">
+        <div class="title-lists<% if (archive.titleListClass) { %> <%= archive.titleListClass %><% } %>">
           <% archive.posts.forEach(function(post) { %>
           <div class="title-item">
             <a href="<%= post.url %>"><%= post.title %></a>
