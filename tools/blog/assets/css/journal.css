@@ -16,7 +16,9 @@ body {
   left: 35%;
   width: 2px;
   height: 100%;
-  background-color: #fa0001;
+  background-color: rgba(250, 0, 1, 0.45);
+  box-shadow: 0 0 4px 1px rgba(250, 0, 1, 0.55);
+  pointer-events: none;
 }
 .wrap::after {
   content: "";
@@ -25,7 +27,8 @@ body {
   left: 0;
   width: 100%;
   height: 2px;
-  background-color: #fa0001;
+  background-color: rgba(250, 0, 1, 0.45);
+  box-shadow: 0 0 4px 1px rgba(250, 0, 1, 0.55);
 }
 .wrap-dot {
   position: absolute;
@@ -34,4 +37,5 @@ body {
   width: 10px;
   height: 10px;
   background-color: #fa0001;
+  box-shadow: 0 0 4px 1px rgba(250, 0, 1, 0.55);
 }
