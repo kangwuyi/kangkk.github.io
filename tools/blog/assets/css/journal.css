@@ -1,0 +1,37 @@
+body {
+  background-color: white;
+  overflow: hidden;
+}
+.wrap {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background-color: white;
+  padding: 10px;
+}
+.wrap::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 35%;
+  width: 2px;
+  height: 100%;
+  background-color: #fa0001;
+}
+.wrap::after {
+  content: "";
+  position: absolute;
+  top: 20%;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: #fa0001;
+}
+.wrap-dot {
+  position: absolute;
+  top: 2%;
+  left: 28%;
+  width: 10px;
+  height: 10px;
+  background-color: #fa0001;
+}
