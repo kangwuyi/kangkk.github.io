@@ -63,12 +63,17 @@ function renderArchive(url) {
     slug: category.slug,
     href: `/?category=${encodeURIComponent(category.slug)}`
   }));
-  const posts = example.posts
-    .filter((post) => !selectedCategory || post.category === selectedCategory.slug)
-    .map((post) => ({
-      title: post.title,
-      url: `/journal.html?id=${encodeURIComponent(post.slug)}`
-    }));
+  const posts = selectedCategory
+    ? example.posts
+        .filter((post) => post.category === selectedCategory.slug)
+        .map((post) => ({
+          title: post.title,
+          url: `/journal.html?id=${encodeURIComponent(post.slug)}`
+        }))
+    : categories.map((category) => ({
+        title: category.name,
+        url: category.href
+      }));
 
   return ejs.render(fs.readFileSync(archiveTemplatePath, 'utf8'), {
     archive: {
