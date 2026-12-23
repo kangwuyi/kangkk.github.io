@@ -4,10 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title><%= journal.title %></title>
+    <link rel="stylesheet" href="<%= journal.assetPrefix %>assets/css/journal.css" />
   </head>
   <body>
-    <div class="md-title"><%= journal.title %></div>
-
-    <div class="md-content"><%- journal.content %></div>
+    <div class="wrap">
+      <div class="md-title"><%= journal.title %></div>
+      <div class="md-content"><%- journal.content %></div>
+    </div>
   </body>
 </html>
