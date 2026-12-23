@@ -138,7 +138,12 @@ function buildSite() {
       pages.push({
         outputPath: post.outputPath,
         content: ejs.render(journalTemplate, {
-          journal: { title: post.title, content }
+          journal: {
+            assetPrefix: '../',
+            archiveUrl: 'index.html',
+            title: post.title,
+            content
+          }
         })
       });
     }

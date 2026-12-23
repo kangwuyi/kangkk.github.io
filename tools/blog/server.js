@@ -96,6 +96,8 @@ function renderJournal(url) {
   if (!post) return null;
   return ejs.render(fs.readFileSync(journalTemplatePath, 'utf8'), {
     journal: {
+      assetPrefix: '',
+      archiveUrl: '/',
       title: post.title,
       content: post.content
     }

@@ -20,13 +20,41 @@
     <link rel="preconnect" href="https://365.kangwuyi.com" crossorigin />
     <!-- 2. 紧跟其后同步加载基准重置样式（置于 archive.css 等业务样式之前） -->
     <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/modern-normalize.min.css" />
+    <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/github-markdown.min.css" />
     <link rel="stylesheet" href="<%= journal.assetPrefix %>assets/css/journal.css" />
   </head>
   <body>
     <div class="wrap">
-      <div class="wrap-dot"></div>
-      <div class="md-title"><%= journal.title %></div>
-      <div class="md-content"><%- journal.content %></div>
+      <div class="wrap-dot" aria-hidden="true"></div>
+
+      <header class="journal-topbar">
+        <a class="journal-back" href="<%= journal.archiveUrl %>">↩</a>
+        <p class="journal-wordmark"><span>日期</span> / 月份</p>
+        <img
+          class="hero-kangkang"
+          src="https://365.kangwuyi.com/kangkang-black.webp"
+          data-cubox-image-id="1222674c9e98f1e5c3e917e332f692cf"
+          data-cubox-image-index="1"
+          data-cubox-image-load="false" />
+      </header>
+
+      <main class="journal-layout">
+        <aside class="journal-aside" aria-label="Journal">
+          <img
+            class="hero-wuyizhiyin"
+            src="https://365.kangwuyi.com/seal-wuyizhiyin.png"
+            data-cubox-image-id="ef03b3aaad473c8a2e45ab74bbe3f8e4"
+            data-cubox-image-index="0"
+            data-cubox-image-load="false" />
+        </aside>
+
+        <article class="journal-entry">
+          <header class="journal-entry-header">
+            <h1 class="md-title"><%= journal.title %></h1>
+          </header>
+          <div class="md-content markdown-body"><%- journal.content %></div>
+        </article>
+      </main>
     </div>
   </body>
 </html>
