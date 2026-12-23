@@ -6,8 +6,9 @@ const { marked } = require('marked');
 
 const markdownDirectory = path.join(__dirname, 'markdown');
 const outputDirectory = path.join(__dirname, 'dist');
-const archiveTemplatePath = path.join(__dirname, 'archive.ejs');
-const journalTemplatePath = path.join(__dirname, 'journal.ejs');
+const templatesDirectory = path.join(__dirname, 'templates');
+const archiveTemplatePath = path.join(templatesDirectory, 'archive.ejs');
+const journalTemplatePath = path.join(templatesDirectory, 'journal.ejs');
 
 function isWithinDirectory(directory, file) {
   const relative = path.relative(directory, file);

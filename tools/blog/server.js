@@ -4,8 +4,9 @@ const path = require('node:path');
 const ejs = require('ejs');
 
 const examplePath = path.join(__dirname, 'example.json');
-const archiveTemplatePath = path.join(__dirname, 'archive.ejs');
-const journalTemplatePath = path.join(__dirname, 'journal.ejs');
+const templatesDirectory = path.join(__dirname, 'templates');
+const archiveTemplatePath = path.join(templatesDirectory, 'archive.ejs');
+const journalTemplatePath = path.join(templatesDirectory, 'journal.ejs');
 const staticDirectories = ['assets', 'static', 'lib', 'markdown'].map((directory) =>
   path.resolve(__dirname, directory)
 );
