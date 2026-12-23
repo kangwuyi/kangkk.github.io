@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="car-art" viewBox="0 0 240 210">
+          <g fill="none" stroke="#171717" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="120" cy="105" r="95" stroke-width="2.4" />
+            <path d="M39 78a82 82 0 0 1 152-29" stroke="#ff765f" stroke-width="2.3" />
+            <path d="M43 69a73 73 0 0 1 139-22" stroke="#ff765f" stroke-width="2.3" />
+            <path d="M46 133a77 77 0 0 0 123 31" stroke="#ff765f" stroke-width="2.3" />
+            <path d="M54 143a67 67 0 0 0 103 20" stroke="#ff765f" stroke-width="2.3" />
+            <path d="M64 152a56 56 0 0 0 77 12" stroke="#ff765f" stroke-width="2.3" />
+            <path d="M186 145a74 74 0 0 1-9 10" stroke="#ff765f" stroke-width="2.3" />
+            <path d="M31 94c7 3 12 4 19 5" stroke="#ff684d" stroke-width="4" />
+            <path d="M42 117c-1 8 1 15 5 20" stroke="#ff684d" stroke-width="2" />
+            <path d="M49 117c-2 8 1 16 6 21" stroke="#ff684d" stroke-width="2" />
+            <path
+              d="M153 124c10 2 14 12 17 26 3 15 2 27-6 30-7 2-14-6-18-20-4-15-3-31 7-36Z"
+              stroke="#ff765f"
+              stroke-width="2" />
+            <path
+              d="M155 132c5 1 8 9 10 19 2 9 2 18-2 19-4 1-8-7-10-16-3-10-3-20 2-22Z"
+              stroke="#ff765f"
+              stroke-width="1.8" />
+            <path
+              d="M45 87 58 65c2-4 5-6 10-7l42-3c11-1 23 0 31 7l28 24 13 7c7 4 11 11 10 18l-3 15c-1 6-5 10-11 12l-18 5-3-13c-2-9-8-14-15-13-9 2-11 10-8 22l-69-7c-1-11-6-17-14-17-9 0-13 7-12 16l-7-4c-4-2-6-7-6-12V99c0-5 2-9 6-12Z"
+              stroke-width="2.7" />
+            <path d="m60 67 42-5c8-1 11 1 15 7l13 22-69-5 0-13c0-3-1-5-1-6Z" stroke-width="2.2" />
+            <path d="m122 62 18 2c5 1 9 3 13 7l18 19-38 2-12-24c-1-2-1-4 1-6Z" stroke-width="2.2" />
+            <path d="M118 65 130 90M105 64l-1 23M52 87l9-15c2-3 5-4 9-4" stroke-width="1.7" />
+            <path d="m40 92 20 4M142 96l38 1M150 103l15 3" stroke-width="2" />
+            <path d="m47 105 13 4M92 104l12 3" stroke="#171717" stroke-width="2" />
+            <path d="m34 94-2 10 8 3M188 96l7 3-2 10-9 2" stroke="#ff684d" stroke-width="2" />
+            <path d="m185 121 11 2M42 115l-2 8 8 4" stroke-width="2" />
+            <path d="m114 111 15 3" stroke-width="1.7" />
+          </g>
+          <g fill="#171717">
+            <text
+              x="68"
+              y="123"
+              font-family="Georgia, 'Times New Roman', serif"
+              font-size="28"
+              font-style="italic"
+              transform="rotate(8 68 123)">
+              kwy
+            </text>
+            <path d="m103 112 8 3-1 9 9-7-9-7-1 5Z" fill="#ff684d" />
+          </g>
+        </symbol>
+</svg>

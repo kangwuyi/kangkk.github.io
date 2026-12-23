@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="brand-logo" viewBox="0 0 100 92">
+          <g transform="rotate(-12 52 47)">
+            <text
+              x="17"
+              y="16"
+              fill="#ff684d"
+              font-family="Arial, Helvetica, sans-serif"
+              font-size="5.5"
+              font-weight="700"
+              letter-spacing=".35">
+              ADVENTURE IS NOW
+            </text>
+            <text
+              x="12"
+              y="63"
+              fill="#111"
+              font-family="Impact, 'Arial Narrow', Arial, sans-serif"
+              font-size="37"
+              font-weight="900"
+              letter-spacing="-1.5"
+              textLength="78"
+              lengthAdjust="spacingAndGlyphs">
+              BRUNO
+            </text>
+            <path d="M87 64h12" stroke="#ff684d" stroke-width="3" />
+          </g>
+        </symbol>
+</svg>
