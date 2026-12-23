@@ -17,6 +17,7 @@
     "prettier-plugin-ejs": "^1.0.4"
   },
   "dependencies": {
-    "ejs": "^7.0.2"
+    "ejs": "^7.0.2",
+    "marked": "^18.4.4"
   }
 }
