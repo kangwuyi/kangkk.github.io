@@ -75,6 +75,7 @@ function renderArchive(url) {
       assetPrefix: '',
       categories,
       currentCategorySlug: selectedCategory?.slug ?? null,
+      titleListClass: selectedCategory ? undefined : 'this-archive-list',
       posts
     }
   });
