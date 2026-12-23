@@ -70,7 +70,7 @@ http.createServer((req, res) => {
   ) || null;
 
   // 3. 读取同目录下的 template.ejs
-  const templatePath = path.join(__dirname, '2333/archive.ejs');
+  const templatePath = path.join(__dirname, 'archive.ejs');
   const html = ejs.render(fs.readFileSync(templatePath, 'utf-8'), {
     pageTitle: currentCategory ? `分类：${currentCategory}` : '全部文章',
     categories,
