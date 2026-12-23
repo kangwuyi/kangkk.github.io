@@ -1,0 +1,18 @@
+{
+  "source": "https://frosty.inc/404?via=404sdesign",
+  "selection": "The 404 chunk uses 11 random cases plus a default fallback; the 12 referenced GIF candidates are listed below.",
+  "gifs": [
+    {"file": "Chomp.gif", "source": "/images/gifs/Chomp.gif", "dimensions": "609x619"},
+    {"file": "Flower.gif", "source": "/images/gifs/Flower.gif", "dimensions": "621x565"},
+    {"file": "IceCube.gif", "source": "/images/gifs/IceCube.gif", "dimensions": "540x510"},
+    {"file": "PuffFloat.gif", "source": "/images/gifs/PuffFloat.gif", "dimensions": "465x722"},
+    {"file": "Reading-V2.gif", "source": "/images/gifs/Reading-V2.gif", "dimensions": "1080x976"},
+    {"file": "Tear.gif", "source": "/images/gifs/Tear.gif", "dimensions": "483x473"},
+    {"file": "Toaster.gif", "source": "/images/gifs/Toaster.gif", "dimensions": "352x600"},
+    {"file": "Fizzum-Dance-V2.gif", "source": "/images/gifs/Fizzum-Dance-V2.gif", "dimensions": "988x1202"},
+    {"file": "Fizzum-Snowman-V2.gif", "source": "/images/gifs/Fizzum-Snowman-V2.gif", "dimensions": "1080x960"},
+    {"file": "Flower-Chuckle-V2.gif", "source": "/images/gifs/Flower-Chuckle-V2.gif", "dimensions": "1635x1025"},
+    {"file": "Flower-Power-V2.gif", "source": "/images/gifs/Flower-Power-V2.gif", "dimensions": "817x953"},
+    {"file": "Grimm-Fall-V2.gif", "source": "/images/gifs/Grimm-Fall-V2.gif", "dimensions": "684x604"}
+  ]
+}

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#faf9f9">
+    <title>403 — Forbidden</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Arial, Helvetica, sans-serif;
+        font-synthesis: none;
+        text-rendering: geometricPrecision;
+        background: #faf9f9;
+        color: #d9d4d4;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 100%;
+        min-width: 320px;
+        height: 100%;
+        min-height: 100%;
+        margin: 0;
+      }
+
+      body {
+        overflow: hidden;
+      }
+
+      .page {
+        position: relative;
+        width: 100%;
+        height: 100vh;
+        height: 100svh;
+        min-height: 100vh;
+        min-height: 100svh;
+      }
+
+      .top,
+      .middle,
+      .bottom {
+        position: absolute;
+        right: 16px;
+        left: 16px;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        align-items: center;
+      }
+
+      .top {
+        top: 14px;
+      }
+
+      .middle {
+        top: 49%;
+        transform: translateY(-50%);
+      }
+
+      .bottom {
+        bottom: 25px;
+        align-items: end;
+      }
+
+      .brand,
+      .code,
+      .home-link {
+        color: inherit;
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 1;
+        text-decoration: none;
+      }
+
+      .code {
+        justify-self: center;
+      }
+
+      .top .code:last-child,
+      .middle .code:last-child,
+      .bottom .code:last-child {
+        justify-self: end;
+      }
+
+      .home-link {
+        justify-self: center;
+        transition: color 160ms ease;
+      }
+
+      .home-link:hover,
+      .home-link:focus-visible {
+        color: #ff0800;
+      }
+
+      .home-link:focus-visible,
+      .brand:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 4px;
+      }
+
+      .error {
+        display: flex;
+        align-items: end;
+        gap: 16px;
+        width: 390px;
+        color: #ff0800;
+      }
+
+      .error h1 {
+        flex: 0 0 auto;
+        margin: 0;
+        font-size: clamp(48px, 5.7vw, 56px);
+        font-weight: 800;
+        letter-spacing: -0.075em;
+        line-height: 0.78;
+      }
+
+      .error p {
+        max-width: 270px;
+        margin: 0;
+        font-size: clamp(11px, 1.25vw, 14px);
+        font-weight: 700;
+        line-height: 1.02;
+      }
+
+      @media (max-width: 600px) {
+        .top,
+        .middle,
+        .bottom {
+          right: 12px;
+          left: 12px;
+        }
+
+        .brand,
+        .code,
+        .home-link {
+          font-size: 12px;
+        }
+
+        .bottom {
+          grid-template-columns: minmax(0, 1fr) auto;
+          bottom: 18px;
+        }
+
+        .bottom .code:nth-child(2) {
+          display: none;
+        }
+
+        .error {
+          gap: 10px;
+          width: auto;
+        }
+
+        .error h1 {
+          font-size: 48px;
+        }
+
+        .error p {
+          max-width: 170px;
+          font-size: 11px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header class="top" aria-label="Page header">
+        <a class="brand" href="../">bleibtgleich</a>
+        <span class="code" aria-hidden="true">403</span>
+        <span class="code" aria-hidden="true">403</span>
+      </header>
+
+      <nav class="middle" aria-label="Page navigation">
+        <span class="code" aria-hidden="true">403</span>
+        <a class="home-link" href="../">back to home</a>
+        <span class="code" aria-hidden="true">403</span>
+      </nav>
+
+      <footer class="bottom">
+        <section class="error" aria-labelledby="error-code">
+          <h1 id="error-code">403</h1>
+          <p>indicates that the browser reached the server, but access to the requested resource was denied.</p>
+        </section>
+        <span class="code" aria-hidden="true">403</span>
+        <span class="code" aria-hidden="true">403</span>
+      </footer>
+    </main>
+  </body>
+</html>
