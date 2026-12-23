@@ -1,0 +1,194 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.page[data-not] .page-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.page[data-not] .page-curtain span {
+  display: block;
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 20%;
+  background: #3000F0;
+  transform: scale(1);
+  transform-origin: right top;
+}
+
+.page[data-not] .page-curtain span:nth-of-type(1) { top: 0; }
+.page[data-not] .page-curtain span:nth-of-type(2) { top: 20%; }
+.page[data-not] .page-curtain span:nth-of-type(3) { top: 40%; }
+.page[data-not] .page-curtain span:nth-of-type(4) { top: 60%; }
+.page[data-not] .page-curtain span:nth-of-type(5) { top: 80%; }
+
+.page[data-not] .page-curtain.is-active span {
+  transform: scale(0, 1);
+  transition: transform 1s cubic-bezier(.645,.045,.355,1);
+}
+
+.page[data-not] .page-curtain.is-active span:nth-of-type(2) { transition-delay: .1s; }
+.page[data-not] .page-curtain.is-active span:nth-of-type(3) { transition-delay: .2s; }
+.page[data-not] .page-curtain.is-active span:nth-of-type(4) { transition-delay: .3s; }
+.page[data-not] .page-curtain.is-active span:nth-of-type(5) { transition-delay: .4s; }
+
+.page[data-not] .page-not,
+.page[data-not] .page-not .not-main {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.page[data-not] .page-not .not-main {
+  background: #3000F0;
+}
+
+.page[data-not] .page-not .not-main .main-container {
+  position: relative;
+  height: 20%;
+  padding: 15px;
+}
+
+.page[data-not] .page-not .not-main .main-container::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: #FF0098;
+}
+
+html.page-ready:not(.page-curtain-complete) .page[data-not] .main-container::after {
+  display: none;
+}
+
+.page[data-not] .page-not .not-main .main-container:nth-of-type(odd) {
+  background: #3000F0;
+}
+
+.page[data-not] .page-not .not-main .main-container:nth-of-type(even) {
+  background: #FF0098;
+}
+
+.page[data-not] .page-not .not-main .main-container:nth-of-type(n+6) {
+  display: none;
+}
+
+.page[data-not] .main-container .container-line {
+  position: relative;
+  height: 100%;
+}
+
+.page[data-not] .main-container .container-line span {
+  display: block;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(100vw - 30px);
+  height: 100%;
+}
+
+.page[data-not] .main-container .container-line span img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.page[data-not] .main-container .container-line span .ex1,
+.page[data-not] .main-container .container-line span .ex2,
+.page[data-not] .main-container .container-line span .ex3 {
+  display: block;
+  position: absolute;
+  top: 0;
+  width: 5.8%;
+  height: 100%;
+  animation: rotateY 1s linear infinite;
+}
+
+.page[data-not] .main-container .container-line span .ex1 { left: 20.5%; }
+.page[data-not] .main-container .container-line span .ex2 { left: 47.25%; }
+.page[data-not] .main-container .container-line span .ex3 { left: 74%; }
+
+.page[data-not] .main-container:nth-of-type(1) .container-line span:nth-of-type(1),
+.page[data-not] .main-container:nth-of-type(1) .container-line span:nth-of-type(2) { animation-delay: .1s; }
+.page[data-not] .main-container:nth-of-type(2) .container-line span:nth-of-type(1),
+.page[data-not] .main-container:nth-of-type(2) .container-line span:nth-of-type(2) { animation-delay: .2s; }
+.page[data-not] .main-container:nth-of-type(3) .container-line span:nth-of-type(1),
+.page[data-not] .main-container:nth-of-type(3) .container-line span:nth-of-type(2) { animation-delay: .3s; }
+.page[data-not] .main-container:nth-of-type(4) .container-line span:nth-of-type(1),
+.page[data-not] .main-container:nth-of-type(4) .container-line span:nth-of-type(2) { animation-delay: .4s; }
+.page[data-not] .main-container:nth-of-type(5) .container-line span:nth-of-type(1),
+.page[data-not] .main-container:nth-of-type(5) .container-line span:nth-of-type(2) { animation-delay: .5s; }
+.page[data-not] .main-container:nth-of-type(6) .container-line span:nth-of-type(1),
+.page[data-not] .main-container:nth-of-type(6) .container-line span:nth-of-type(2) { animation-delay: .6s; }
+.page[data-not] .main-container:nth-of-type(7) .container-line span:nth-of-type(1),
+.page[data-not] .main-container:nth-of-type(7) .container-line span:nth-of-type(2) { animation-delay: .7s; }
+.page[data-not] .main-container:nth-of-type(8) .container-line span:nth-of-type(1),
+.page[data-not] .main-container:nth-of-type(8) .container-line span:nth-of-type(2) { animation-delay: .8s; }
+.page[data-not] .main-container:nth-of-type(9) .container-line span:nth-of-type(1),
+.page[data-not] .main-container:nth-of-type(9) .container-line span:nth-of-type(2) { animation-delay: .9s; }
+.page[data-not] .main-container:nth-of-type(10) .container-line span:nth-of-type(1),
+.page[data-not] .main-container:nth-of-type(10) .container-line span:nth-of-type(2) { animation-delay: 1s; }
+
+.page[data-not] .main-container .container-line span:nth-of-type(1) {
+  animation: separate1 4s cubic-bezier(.645,.045,.355,1) infinite;
+}
+
+.page[data-not] .main-container .container-line span:nth-of-type(2) {
+  animation: separate2 4s cubic-bezier(.645,.045,.355,1) infinite;
+}
+
+.page[data-not] .main-container:last-of-type::after {
+  display: none;
+}
+
+@media screen and (max-width: 959px) {
+  .page[data-not] .page-not .not-main .main-container {
+    height: 10%;
+  }
+
+  .page[data-not] .page-not .not-main .main-container:nth-of-type(n+6) {
+    display: block;
+  }
+}
+
+.page-visibility-paused .page[data-not] *,
+.page-visibility-paused .page[data-not] *::before,
+.page-visibility-paused .page[data-not] *::after {
+  animation-play-state: paused !important;
+}
+
+@keyframes rotateY {
+  from { rotate: y 0deg; }
+  to { rotate: y 360deg; }
+}
+
+@keyframes separate1 {
+  0%,100% { transform: scale(1,1); transform-origin: right center; }
+  25% { transform: scale(0,1); transform-origin: right center; }
+  50% { transform: scale(0,1); transform-origin: left center; }
+  75% { transform: scale(1,1); transform-origin: left center; }
+}
+
+@keyframes separate2 {
+  0%,100% { transform: scale(0,1); transform-origin: left center; }
+  25% { transform: scale(1,1); transform-origin: left center; }
+  50% { transform: scale(1,1); transform-origin: right center; }
+  75% { transform: scale(0,1); transform-origin: right center; }
+}

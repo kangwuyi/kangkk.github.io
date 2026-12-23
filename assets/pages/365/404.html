@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+  <meta charset="utf-8">
+  <title>TOTETOT RECORDS - NOT FOUND</title>
+
+  <style>
+    html:not(.page-ready) .page[data-not] .page-not {
+      visibility: hidden;
+    }
+
+    html:not(.page-ready) .page[data-not] .page-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      background: #3000F0;
+    }
+
+    html:not(.page-ready) .page[data-not] .page-curtain span {
+      background: #3000F0;
+    }
+  </style>
+  <style id="external-style">
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.page[data-not] .page-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.page[data-not] .page-curtain span {
+  display: block;
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 20%;
+  background: #3000F0;
+  transform: scale(1);
+  transform-origin: right top;
+}
+
+.page[data-not] .page-curtain span:nth-of-type(1) { top: 0; }
+.page[data-not] .page-curtain span:nth-of-type(2) { top: 20%; }
+.page[data-not] .page-curtain span:nth-of-type(3) { top: 40%; }
+.page[data-not] .page-curtain span:nth-of-type(4) { top: 60%; }
+.page[data-not] .page-curtain span:nth-of-type(5) { top: 80%; }
+
+.page[data-not] .page-curtain.is-active span {
+  transform: scale(0, 1);
+  transition: transform 1s cubic-bezier(.645,.045,.355,1);
+}
+
+.page[data-not] .page-curtain.is-active span:nth-of-type(2) { transition-delay: .1s; }
+.page[data-not] .page-curtain.is-active span:nth-of-type(3) { transition-delay: .2s; }
+.page[data-not] .page-curtain.is-active span:nth-of-type(4) { transition-delay: .3s; }
+.page[data-not] .page-curtain.is-active span:nth-of-type(5) { transition-delay: .4s; }
+
+.page[data-not] .page-not,
+.page[data-not] .page-not .not-main {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.page[data-not] .page-not .not-main {
+  background: #3000F0;
+}
+
+.page[data-not] .page-not .not-main .main-container {
+  position: relative;
+  height: 20%;
+  padding: 15px;
+}
+
+.page[data-not] .page-not .not-main .main-container::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: #FF0098;
+}
+
+html.page-ready:not(.page-curtain-complete) .page[data-not] .main-container::after {
+  display: none;
+}
+
+.page[data-not] .page-not .not-main .main-container:nth-of-type(odd) {
+  background: #3000F0;
+}
+
+.page[data-not] .page-not .not-main .main-container:nth-of-type(even) {
+  background: #FF0098;
+}
+
+.page[data-not] .page-not .not-main .main-container:nth-of-type(n+6) {
+  display: none;
+}
+
+.page[data-not] .main-container .container-line {
+  position: relative;
+  height: 100%;
+}
+
+.page[data-not] .main-container .container-line span {
+  display: block;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(100vw - 30px);
+  height: 100%;
+}
+
+.page[data-not] .main-container .container-line span img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.page[data-not] .main-container .container-line span .ex1,
+.page[data-not] .main-container .container-line span .ex2,
+.page[data-not] .main-container .container-line span .ex3 {
+  display: block;
+  position: absolute;
+  top: 0;
+  width: 5.8%;
+  height: 100%;
+  animation: rotateY 1s linear infinite;
+}
+
+.page[data-not] .main-container .container-line span .ex1 { left: 20.5%; }
+.page[data-not] .main-container .container-line span .ex2 { left: 47.25%; }
+.page[data-not] .main-container .container-line span .ex3 { left: 74%; }
+
+.page[data-not] .main-container:nth-of-type(1) .container-line span:nth-of-type(1),
+.page[data-not] .main-container:nth-of-type(1) .container-line span:nth-of-type(2) { animation-delay: .1s; }
+.page[data-not] .main-container:nth-of-type(2) .container-line span:nth-of-type(1),
+.page[data-not] .main-container:nth-of-type(2) .container-line span:nth-of-type(2) { animation-delay: .2s; }
+.page[data-not] .main-container:nth-of-type(3) .container-line span:nth-of-type(1),
+.page[data-not] .main-container:nth-of-type(3) .container-line span:nth-of-type(2) { animation-delay: .3s; }
+.page[data-not] .main-container:nth-of-type(4) .container-line span:nth-of-type(1),
+.page[data-not] .main-container:nth-of-type(4) .container-line span:nth-of-type(2) { animation-delay: .4s; }
+.page[data-not] .main-container:nth-of-type(5) .container-line span:nth-of-type(1),
+.page[data-not] .main-container:nth-of-type(5) .container-line span:nth-of-type(2) { animation-delay: .5s; }
+.page[data-not] .main-container:nth-of-type(6) .container-line span:nth-of-type(1),
+.page[data-not] .main-container:nth-of-type(6) .container-line span:nth-of-type(2) { animation-delay: .6s; }
+.page[data-not] .main-container:nth-of-type(7) .container-line span:nth-of-type(1),
+.page[data-not] .main-container:nth-of-type(7) .container-line span:nth-of-type(2) { animation-delay: .7s; }
+.page[data-not] .main-container:nth-of-type(8) .container-line span:nth-of-type(1),
+.page[data-not] .main-container:nth-of-type(8) .container-line span:nth-of-type(2) { animation-delay: .8s; }
+.page[data-not] .main-container:nth-of-type(9) .container-line span:nth-of-type(1),
+.page[data-not] .main-container:nth-of-type(9) .container-line span:nth-of-type(2) { animation-delay: .9s; }
+.page[data-not] .main-container:nth-of-type(10) .container-line span:nth-of-type(1),
+.page[data-not] .main-container:nth-of-type(10) .container-line span:nth-of-type(2) { animation-delay: 1s; }
+
+.page[data-not] .main-container .container-line span:nth-of-type(1) {
+  animation: separate1 4s cubic-bezier(.645,.045,.355,1) infinite;
+}
+
+.page[data-not] .main-container .container-line span:nth-of-type(2) {
+  animation: separate2 4s cubic-bezier(.645,.045,.355,1) infinite;
+}
+
+.page[data-not] .main-container:last-of-type::after {
+  display: none;
+}
+
+@media screen and (max-width: 959px) {
+  .page[data-not] .page-not .not-main .main-container {
+    height: 10%;
+  }
+
+  .page[data-not] .page-not .not-main .main-container:nth-of-type(n+6) {
+    display: block;
+  }
+}
+
+.page-visibility-paused .page[data-not] *,
+.page-visibility-paused .page[data-not] *::before,
+.page-visibility-paused .page[data-not] *::after {
+  animation-play-state: paused !important;
+}
+
+@keyframes rotateY {
+  from { rotate: y 0deg; }
+  to { rotate: y 360deg; }
+}
+
+@keyframes separate1 {
+  0%,100% { transform: scale(1,1); transform-origin: right center; }
+  25% { transform: scale(0,1); transform-origin: right center; }
+  50% { transform: scale(0,1); transform-origin: left center; }
+  75% { transform: scale(1,1); transform-origin: left center; }
+}
+
+@keyframes separate2 {
+  0%,100% { transform: scale(0,1); transform-origin: left center; }
+  25% { transform: scale(1,1); transform-origin: left center; }
+  50% { transform: scale(1,1); transform-origin: right center; }
+  75% { transform: scale(0,1); transform-origin: right center; }
+}
+
+  </style>
+  <script>
+    const syncAnimationVisibility = () => {
+      document.documentElement.classList.toggle('page-visibility-paused', document.hidden);
+    };
+
+    window.addEventListener('load', () => {
+      document.documentElement.classList.add('page-ready');
+      document.querySelector('.page .page-curtain')?.classList.add('is-active');
+      window.setTimeout(() => {
+        document.documentElement.classList.add('page-curtain-complete');
+      }, 1500);
+      syncAnimationVisibility();
+    }, { once: true });
+    document.addEventListener('visibilitychange', syncAnimationVisibility);
+    window.addEventListener('pagehide', () => {
+      document.documentElement.classList.add('page-visibility-paused');
+    });
+    window.addEventListener('pageshow', syncAnimationVisibility);
+  </script>
+</head>
+
+<body>
+  <div class="page" data-not>
+    <div class="page-curtain"><span></span> <span></span> <span></span> <span></span> <span></span></div>
+    <div class="page-not">
+      <div class="not-main">
+        <div class="main-container">
+          <div class="container-line"><span><img class="ex1" data-resource="40X-0-red.svg" alt=""><img class="ex2"
+                data-resource="40X-0-red.svg" alt=""><img class="ex3" data-resource="40X-0-red.svg" alt=""><img
+                data-resource="4444-red.svg" alt=""></span><span><img class="ex1" data-resource="40X-0-red.svg"
+                alt=""><img class="ex2" data-resource="40X-0-red.svg" alt=""><img class="ex3"
+                data-resource="40X-0-red.svg" alt=""><img data-resource="4444-red.svg" alt=""></span></div>
+        </div>
+        <div class="main-container">
+          <div class="container-line"><span><img class="ex1" data-resource="40X-0-blue.svg" alt=""><img class="ex2"
+                data-resource="40X-0-blue.svg" alt=""><img class="ex3" data-resource="40X-0-blue.svg" alt=""><img
+                data-resource="4444-blue.svg" alt=""></span><span><img class="ex1" data-resource="40X-0-blue.svg"
+                alt=""><img class="ex2" data-resource="40X-0-blue.svg" alt=""><img class="ex3"
+                data-resource="40X-0-blue.svg" alt=""><img data-resource="4444-blue.svg" alt=""></span></div>
+        </div>
+        <div class="main-container">
+          <div class="container-line"><span><img class="ex1" data-resource="40X-0-red.svg" alt=""><img class="ex2"
+                data-resource="40X-0-red.svg" alt=""><img class="ex3" data-resource="40X-0-red.svg" alt=""><img
+                data-resource="4444-red.svg" alt=""></span><span><img class="ex1" data-resource="40X-0-red.svg"
+                alt=""><img class="ex2" data-resource="40X-0-red.svg" alt=""><img class="ex3"
+                data-resource="40X-0-red.svg" alt=""><img data-resource="4444-red.svg" alt=""></span></div>
+        </div>
+        <div class="main-container">
+          <div class="container-line"><span><img class="ex1" data-resource="40X-0-blue.svg" alt=""><img class="ex2"
+                data-resource="40X-0-blue.svg" alt=""><img class="ex3" data-resource="40X-0-blue.svg" alt=""><img
+                data-resource="4444-blue.svg" alt=""></span><span><img class="ex1" data-resource="40X-0-blue.svg"
+                alt=""><img class="ex2" data-resource="40X-0-blue.svg" alt=""><img class="ex3"
+                data-resource="40X-0-blue.svg" alt=""><img data-resource="4444-blue.svg" alt=""></span></div>
+        </div>
+        <div class="main-container">
+          <div class="container-line"><span><img class="ex1" data-resource="40X-0-red.svg" alt=""><img class="ex2"
+                data-resource="40X-0-red.svg" alt=""><img class="ex3" data-resource="40X-0-red.svg" alt=""><img
+                data-resource="4444-red.svg" alt=""></span><span><img class="ex1" data-resource="40X-0-red.svg"
+                alt=""><img class="ex2" data-resource="40X-0-red.svg" alt=""><img class="ex3"
+                data-resource="40X-0-red.svg" alt=""><img data-resource="4444-red.svg" alt=""></span></div>
+        </div>
+        <div class="main-container">
+          <div class="container-line"><span><img class="ex1" data-resource="40X-0-blue.svg" alt=""><img class="ex2"
+                data-resource="40X-0-blue.svg" alt=""><img class="ex3" data-resource="40X-0-blue.svg" alt=""><img
+                data-resource="4444-blue.svg" alt=""></span><span><img class="ex1" data-resource="40X-0-blue.svg"
+                alt=""><img class="ex2" data-resource="40X-0-blue.svg" alt=""><img class="ex3"
+                data-resource="40X-0-blue.svg" alt=""><img data-resource="4444-blue.svg" alt=""></span></div>
+        </div>
+        <div class="main-container">
+          <div class="container-line"><span><img class="ex1" data-resource="40X-0-red.svg" alt=""><img class="ex2"
+                data-resource="40X-0-red.svg" alt=""><img class="ex3" data-resource="40X-0-red.svg" alt=""><img
+                data-resource="4444-red.svg" alt=""></span><span><img class="ex1" data-resource="40X-0-red.svg"
+                alt=""><img class="ex2" data-resource="40X-0-red.svg" alt=""><img class="ex3"
+                data-resource="40X-0-red.svg" alt=""><img data-resource="4444-red.svg" alt=""></span></div>
+        </div>
+        <div class="main-container">
+          <div class="container-line"><span><img class="ex1" data-resource="40X-0-blue.svg" alt=""><img class="ex2"
+                data-resource="40X-0-blue.svg" alt=""><img class="ex3" data-resource="40X-0-blue.svg" alt=""><img
+                data-resource="4444-blue.svg" alt=""></span><span><img class="ex1" data-resource="40X-0-blue.svg"
+                alt=""><img class="ex2" data-resource="40X-0-blue.svg" alt=""><img class="ex3"
+                data-resource="40X-0-blue.svg" alt=""><img data-resource="4444-blue.svg" alt=""></span></div>
+        </div>
+        <div class="main-container">
+          <div class="container-line"><span><img class="ex1" data-resource="40X-0-red.svg" alt=""><img class="ex2"
+                data-resource="40X-0-red.svg" alt=""><img class="ex3" data-resource="40X-0-red.svg" alt=""><img
+                data-resource="4444-red.svg" alt=""></span><span><img class="ex1" data-resource="40X-0-red.svg"
+                alt=""><img class="ex2" data-resource="40X-0-red.svg" alt=""><img class="ex3"
+                data-resource="40X-0-red.svg" alt=""><img data-resource="4444-red.svg" alt=""></span></div>
+        </div>
+        <div class="main-container">
+          <div class="container-line"><span><img class="ex1" data-resource="40X-0-blue.svg" alt=""><img class="ex2"
+                data-resource="40X-0-blue.svg" alt=""><img class="ex3" data-resource="40X-0-blue.svg" alt=""><img
+                data-resource="4444-blue.svg" alt=""></span><span><img class="ex1" data-resource="40X-0-blue.svg"
+                alt=""><img class="ex2" data-resource="40X-0-blue.svg" alt=""><img class="ex3"
+                data-resource="40X-0-blue.svg" alt=""><img data-resource="4444-blue.svg" alt=""></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const svgResources = {
+        "40X-0-blue.svg": "<?xml version=\"1.0\" encoding=\"iso-8859-1\"?>\n<!-- Generator: Adobe Illustrator 25.2.3, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->\n<svg version=\"1.1\" id=\"&#x30EC;&#x30A4;&#x30E4;&#x30FC;_1\"\n\t xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" x=\"0px\" y=\"0px\" viewBox=\"0 0 222.354 222.354\"\n\t style=\"enable-background:new 0 0 222.354 222.354;\" xml:space=\"preserve\" preserveAspectRatio=\"none\">\n<path style=\"fill-rule:evenodd;clip-rule:evenodd;fill:#3000F0;\" d=\"M107.477,9.855C107.477,4.311,102.549,0,96.39,0\n\tc-6.467,0-11.087,4.312-11.087,9.855s4.62,10.163,11.087,10.163C102.549,20.018,107.477,15.399,107.477,9.855z\"/>\n<path style=\"fill-rule:evenodd;clip-rule:evenodd;fill:#3000F0;\" d=\"M114.869,9.855c0,5.544,4.927,10.163,11.087,10.163\n\tc6.467,0,11.087-4.62,11.087-10.163S132.422,0,125.956,0C119.795,0,114.868,4.312,114.869,9.855L114.869,9.855z\"/>\n<path style=\"fill-rule:evenodd;clip-rule:evenodd;fill:#3000F0;\" d=\"M79.143,18.171c0-5.543-4.928-9.855-11.4-9.855\n\ts-11.087,4.312-11.087,9.855c0,5.852,4.619,10.471,11.087,10.471S79.143,24.022,79.143,18.171z\"/>\n<path style=\"fill-rule:evenodd;clip-rule:evenodd;fill:#3000F0;\" d=\"M143.201,18.171c0,5.852,4.928,10.471,11.395,10.471\n\ts11.087-4.62,11.087-10.471c0-5.543-4.619-9.855-11.087-9.855S143.201,12.627,143.201,18.171z\"/>\n<path style=\"fill-rule:evenodd;clip-rule:evenodd;fill:#3000F0;\" d=\"M55.737,35.725c0-5.852-5.236-10.471-11.7-10.471\n\ts-11.394,4.62-11.394,10.471s4.927,10.471,11.395,10.471S55.737,41.577,55.737,35.725z\"/>\n<path style=\"fill-rule:evenodd;clip-rule:evenodd;fill:#3000F0;\" d=\"M166.607,35.725c0,5.852,5.236,10.471,11.7,10.471\n\ts11.395-4.62,11.395-10.471s-4.924-10.471-11.392-10.471S166.607,29.874,166.607,35.725z\"/>\n<path style=\"fill-rule:evenodd;clip-rule:evenodd;fill:#3000F0;\" d=\"M38.49,58.515c0-5.852-5.235-10.471-11.7-10.471\n\ts-11.4,4.62-11.4,10.471s5.236,10.471,11.4,10.471S38.49,64.059,38.49,58.515z\"/>\n<path style=\"fill-rule:evenodd;clip-rule:evenodd;fill:#3000F0;\" d=\"M183.854,58.515c0,5.851,5.543,10.471,11.7,10.471\n\ts11.395-4.62,11.395-10.471s-4.925-10.471-11.392-10.471S183.854,52.664,183.854,58.515z\"/>\n<path style=\"fill-rule:evenodd;clip-rule:evenodd;fill:#3000F0;\" d=\"M29.255,84.693c0-5.852-5.236-10.471-11.7-10.471\n\tS6.159,78.842,6.159,84.693c0,5.544,4.927,10.471,11.395,10.471s11.697-4.928,11.697-10.471H29.255z\"/>\n<path style=\"fill-rule:evenodd;clip-rule:evenodd;fill:#3000F0;\" d=\"M193.096,84.693c0,5.544,5.235,10.471,11.7,10.471\n\ts11.4-4.928,11.4-10.471c0-5.852-4.93-10.471-11.4-10.471s-11.703,4.619-11.703,10.471H193.096z\"/>\n<path style=\"fill-rule:evenodd;clip-rule:evenodd;fill:#3000F0;\" d=\"M26.174,111.793c0-5.852-5.235-10.472-11.7-10.472\n\ts-11.395,4.62-11.395,10.472s4.928,10.471,11.395,10.471s11.697-4.618,11.697-10.469L26.174,111.793z\"/>\n<path style=\"fill-rule:evenodd;clip-rule:evenodd;fill:#3000F0;\" d=\"M196.174,111.793c0,5.851,5.235,10.471,11.7,10.471\n\ts11.4-4.62,11.4-10.471s-4.93-10.472-11.4-10.472s-11.701,4.622-11.701,10.474L196.174,111.793z\"/>\n<path style=\"fill-rule:evenodd;clip-rule:evenodd;fill:#3000F0;\" d=\"M29.251,138.584c0-5.235-5.236-10.163-11.7-10.163\n\ts-11.398,4.932-11.398,10.163c0,5.852,4.927,10.471,11.395,10.471S29.251,144.44,29.251,138.584z\"/>\n<path style=\"fill-rule:evenodd;clip-rule:evenodd;fill:#3000F0;\" d=\"M193.093,138.584c0,5.852,5.235,10.471,11.7,10.471\n\ts11.4-4.619,11.4-10.471c0-5.235-4.93-10.163-11.4-10.163S193.094,133.353,193.093,138.584L193.093,138.584z\"/>\n<path style=\"fill-rule:evenodd;clip-rule:evenodd;fill:#3000F0;\" d=\"M38.493,164.762c0-5.543-5.543-10.471-11.7-10.471\n\ts-11.4,4.62-11.4,10.471c0,5.544,4.928,10.163,11.4,10.163s11.697-4.615,11.697-10.159L38.493,164.762z\"/>\n<path style=\"fill-rule:evenodd;clip-rule:evenodd;fill:#3000F0;\" d=\"M183.857,164.762c0,5.544,5.235,10.163,11.7,10.163\n\ts11.395-4.619,11.395-10.163c0-5.851-5.236-10.471-11.395-10.471s-11.703,4.624-11.703,10.475L183.857,164.762z\"/>\n<path style=\"fill-rule:evenodd;clip-rule:evenodd;fill:#3000F0;\" d=\"M55.737,186.94c0-5.851-5.236-10.471-11.7-10.471\n\ts-11.395,4.62-11.395,10.471s4.927,10.471,11.395,10.471S55.737,192.792,55.737,186.94z\"/>\n<path style=\"fill-rule:evenodd;clip-rule:evenodd;fill:#3000F0;\" d=\"M166.607,186.94c0,5.852,5.236,10.471,11.7,10.471\n\ts11.395-4.619,11.395-10.471s-4.927-10.471-11.395-10.471S166.607,181.089,166.607,186.94z\"/>\n<path style=\"fill-rule:evenodd;clip-rule:evenodd;fill:#3000F0;\" d=\"M79.143,204.184c0-5.852-4.928-10.163-11.4-10.163\n\ts-11.082,4.314-11.082,10.163c0,5.543,4.619,9.855,11.087,9.855S79.143,209.73,79.143,204.184z\"/>\n<path style=\"fill-rule:evenodd;clip-rule:evenodd;fill:#3000F0;\" d=\"M143.201,204.184c0,5.543,4.928,9.855,11.395,9.855\n\ts11.087-4.309,11.087-9.855c0-5.852-4.619-10.163-11.087-10.163S143.201,198.335,143.201,204.184z\"/>\n<path style=\"fill-rule:evenodd;clip-rule:evenodd;fill:#3000F0;\" d=\"M107.477,212.499c0-5.544-4.927-10.163-11.087-10.163\n\tc-6.467,0-11.087,4.619-11.087,10.163s4.62,9.855,11.087,9.855c6.16,0.003,11.087-4.308,11.087-9.852V212.499z\"/>\n<path style=\"fill-rule:evenodd;clip-rule:evenodd;fill:#3000F0;\" d=\"M114.869,212.499c0,5.544,4.927,9.855,11.087,9.855\n\tc6.467,0,11.087-4.311,11.087-9.855s-4.62-10.163-11.087-10.163c-6.16,0.003-11.087,4.622-11.087,10.166V212.499z\"/>\n</svg>\n",
+        "40X-0-red.svg": "<?xml version=\"1.0\" encoding=\"iso-8859-1\"?>\n<!-- Generator: Adobe Illustrator 25.2.3, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->\n<svg version=\"1.1\" id=\"&#x30EC;&#x30A4;&#x30E4;&#x30FC;_1\"\n\t xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" x=\"0px\" y=\"0px\" viewBox=\"0 0 222.354 222.354\"\n\t style=\"enable-background:new 0 0 222.354 222.354;\" xml:space=\"preserve\" preserveAspectRatio=\"none\">\n<path style=\"fill-rule:evenodd;clip-rule:evenodd;fill:#FF0098;\" d=\"M107.477,9.855C107.477,4.311,102.549,0,96.39,0\n\tc-6.467,0-11.087,4.312-11.087,9.855s4.62,10.163,11.087,10.163C102.549,20.018,107.477,15.399,107.477,9.855z\"/>\n<path style=\"fill-rule:evenodd;clip-rule:evenodd;fill:#FF0098;\" d=\"M114.869,9.855c0,5.544,4.927,10.163,11.087,10.163\n\tc6.467,0,11.087-4.62,11.087-10.163S132.422,0,125.956,0C119.795,0,114.868,4.312,114.869,9.855L114.869,9.855z\"/>\n<path style=\"fill-rule:evenodd;clip-rule:evenodd;fill:#FF0098;\" d=\"M79.143,18.171c0-5.543-4.928-9.855-11.4-9.855\n\ts-11.087,4.312-11.087,9.855c0,5.852,4.619,10.471,11.087,10.471S79.143,24.022,79.143,18.171z\"/>\n<path style=\"fill-rule:evenodd;clip-rule:evenodd;fill:#FF0098;\" d=\"M143.201,18.171c0,5.852,4.928,10.471,11.395,10.471\n\ts11.087-4.62,11.087-10.471c0-5.543-4.619-9.855-11.087-9.855S143.201,12.627,143.201,18.171z\"/>\n<path style=\"fill-rule:evenodd;clip-rule:evenodd;fill:#FF0098;\" d=\"M55.737,35.725c0-5.852-5.236-10.471-11.7-10.471\n\ts-11.394,4.62-11.394,10.471s4.927,10.471,11.395,10.471S55.737,41.577,55.737,35.725z\"/>\n<path style=\"fill-rule:evenodd;clip-rule:evenodd;fill:#FF0098;\" d=\"M166.607,35.725c0,5.852,5.236,10.471,11.7,10.471\n\ts11.395-4.62,11.395-10.471s-4.924-10.471-11.392-10.471S166.607,29.874,166.607,35.725z\"/>\n<path style=\"fill-rule:evenodd;clip-rule:evenodd;fill:#FF0098;\" d=\"M38.49,58.515c0-5.852-5.235-10.471-11.7-10.471\n\ts-11.4,4.62-11.4,10.471c0,5.851,5.236,10.471,11.4,10.471S38.49,64.059,38.49,58.515z\"/>\n<path style=\"fill-rule:evenodd;clip-rule:evenodd;fill:#FF0098;\" d=\"M183.854,58.515c0,5.851,5.543,10.471,11.7,10.471\n\ts11.395-4.62,11.395-10.471s-4.925-10.471-11.392-10.471S183.854,52.664,183.854,58.515z\"/>\n<path style=\"fill-rule:evenodd;clip-rule:evenodd;fill:#FF0098;\" d=\"M29.255,84.693c0-5.852-5.236-10.471-11.7-10.471\n\tS6.159,78.842,6.159,84.693c0,5.544,4.927,10.471,11.395,10.471s11.697-4.928,11.697-10.471H29.255z\"/>\n<path style=\"fill-rule:evenodd;clip-rule:evenodd;fill:#FF0098;\" d=\"M193.096,84.693c0,5.544,5.235,10.471,11.7,10.471\n\ts11.4-4.928,11.4-10.471c0-5.852-4.93-10.471-11.4-10.471s-11.703,4.619-11.703,10.471H193.096z\"/>\n<path style=\"fill-rule:evenodd;clip-rule:evenodd;fill:#FF0098;\" d=\"M26.174,111.793c0-5.852-5.235-10.472-11.7-10.472\n\ts-11.395,4.62-11.395,10.472s4.928,10.471,11.395,10.471s11.697-4.618,11.697-10.469L26.174,111.793z\"/>\n<path style=\"fill-rule:evenodd;clip-rule:evenodd;fill:#FF0098;\" d=\"M196.174,111.793c0,5.851,5.235,10.471,11.7,10.471\n\ts11.4-4.62,11.4-10.471s-4.93-10.472-11.4-10.472s-11.701,4.622-11.701,10.474L196.174,111.793z\"/>\n<path style=\"fill-rule:evenodd;clip-rule:evenodd;fill:#FF0098;\" d=\"M29.251,138.584c0-5.235-5.236-10.163-11.7-10.163\n\ts-11.398,4.932-11.398,10.163c0,5.852,4.927,10.471,11.395,10.471S29.251,144.44,29.251,138.584z\"/>\n<path style=\"fill-rule:evenodd;clip-rule:evenodd;fill:#FF0098;\" d=\"M193.093,138.584c0,5.852,5.235,10.471,11.7,10.471\n\ts11.4-4.619,11.4-10.471c0-5.235-4.93-10.163-11.4-10.163S193.094,133.353,193.093,138.584L193.093,138.584z\"/>\n<path style=\"fill-rule:evenodd;clip-rule:evenodd;fill:#FF0098;\" d=\"M38.493,164.762c0-5.543-5.543-10.471-11.7-10.471\n\ts-11.4,4.62-11.4,10.471c0,5.544,4.928,10.163,11.4,10.163s11.697-4.615,11.697-10.159L38.493,164.762z\"/>\n<path style=\"fill-rule:evenodd;clip-rule:evenodd;fill:#FF0098;\" d=\"M183.857,164.762c0,5.544,5.235,10.163,11.7,10.163\n\ts11.395-4.619,11.395-10.163c0-5.851-5.236-10.471-11.395-10.471s-11.703,4.624-11.703,10.475L183.857,164.762z\"/>\n<path style=\"fill-rule:evenodd;clip-rule:evenodd;fill:#FF0098;\" d=\"M55.737,186.94c0-5.851-5.236-10.471-11.7-10.471\n\ts-11.395,4.62-11.395,10.471s4.927,10.471,11.395,10.471S55.737,192.792,55.737,186.94z\"/>\n<path style=\"fill-rule:evenodd;clip-rule:evenodd;fill:#FF0098;\" d=\"M166.607,186.94c0,5.852,5.236,10.471,11.7,10.471\n\ts11.395-4.619,11.395-10.471s-4.927-10.471-11.395-10.471S166.607,181.089,166.607,186.94z\"/>\n<path style=\"fill-rule:evenodd;clip-rule:evenodd;fill:#FF0098;\" d=\"M79.143,204.184c0-5.852-4.928-10.163-11.4-10.163\n\ts-11.082,4.314-11.082,10.163c0,5.543,4.619,9.855,11.087,9.855S79.143,209.73,79.143,204.184z\"/>\n<path style=\"fill-rule:evenodd;clip-rule:evenodd;fill:#FF0098;\" d=\"M143.201,204.184c0,5.543,4.928,9.855,11.395,9.855\n\ts11.087-4.309,11.087-9.855c0-5.852-4.619-10.163-11.087-10.163S143.201,198.335,143.201,204.184z\"/>\n<path style=\"fill-rule:evenodd;clip-rule:evenodd;fill:#FF0098;\" d=\"M107.477,212.499c0-5.544-4.927-10.163-11.087-10.163\n\tc-6.467,0-11.087,4.619-11.087,10.163s4.62,9.855,11.087,9.855c6.16,0.003,11.087-4.308,11.087-9.852V212.499z\"/>\n<path style=\"fill-rule:evenodd;clip-rule:evenodd;fill:#FF0098;\" d=\"M114.869,212.499c0,5.544,4.927,9.855,11.087,9.855\n\tc6.467,0,11.087-4.311,11.087-9.855s-4.62-10.163-11.087-10.163c-6.16,0.003-11.087,4.622-11.087,10.166L114.869,212.499z\"/>\n</svg>\n",
+        "4444-blue.svg": "<?xml version=\"1.0\" encoding=\"iso-8859-1\"?>\n<!-- Generator: Adobe Illustrator 25.2.3, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->\n<svg version=\"1.1\" id=\"&#x30EC;&#x30A4;&#x30E4;&#x30FC;_1\"\n\t xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" x=\"0px\" y=\"0px\" viewBox=\"0 0 3808 224\"\n\t style=\"enable-background:new 0 0 3808 224;\" xml:space=\"preserve\" preserveAspectRatio=\"none\">\n<path id=\"_4444O4444O4444O4444\" style=\"fill-rule:evenodd;clip-rule:evenodd;fill:#3000F0;\" d=\"M168.893,140.129h-22.679V1.463H94.7\n\tL0.1,144.989v34.666h97.52v40.822h48.6v-40.822h22.679v-39.526H168.893z M50.315,140.129l47.3-75.164v75.164H50.315z\n\t M367.181,140.129H344.5V1.463h-51.511l-94.6,143.526v34.666H295.9v40.822h48.6v-40.822h22.679v-39.526H367.181z M248.603,140.129\n\tl47.3-75.164v75.164H248.6H248.603z M565.469,140.129H542.79V1.463h-51.513l-94.6,143.526v34.666h97.52v40.822h48.6v-40.822h22.679\n\tv-39.526H565.469z M446.891,140.129l47.3-75.164v75.164H446.891z M763.757,140.129h-22.679V1.463h-51.513l-94.6,143.526v34.666\n\th97.52v40.822h48.6v-40.822h22.679v-39.526H763.757z M645.179,140.129l47.3-75.164v75.164H645.179z M1187.79,140.126h-22.68V1.463\n\th-51.52l-94.6,143.526v34.666h97.52v40.822h48.6v-40.822h22.68v-39.526V140.126z M1069.21,140.126l47.3-75.164v75.164H1069.21z\n\t M1386.07,140.126h-22.68V1.463h-51.51l-94.6,143.526v34.666h97.52v40.822h48.59v-40.822h22.68v-39.526V140.126z M1267.49,140.126\n\tl47.31-75.164v75.164H1267.49z M1584.36,140.126h-22.68V1.463h-51.51l-94.6,143.526v34.666h97.51v40.822h48.6v-40.822h22.68v-39.526\n\tV140.126z M1465.78,140.126l47.3-75.164v75.164H1465.78z M1782.65,140.126h-22.68V1.463h-51.51l-94.61,143.526v34.666h97.52v40.822\n\th48.6v-40.822h22.68v-39.526V140.126z M1664.07,140.126l47.3-75.164v75.164H1664.07z M2206.68,140.126H2184V1.463h-51.52\n\tl-94.6,143.526v34.666h97.52v40.822h48.6v-40.822h22.68v-39.526V140.126z M2088.1,140.126l47.3-75.164v75.164H2088.1z\n\t M2404.97,140.126h-22.68V1.463h-51.52l-94.6,143.526v34.666h97.52v40.822h48.6v-40.822h22.68v-39.526V140.126z M2286.39,140.126\n\tl47.3-75.164v75.164H2286.39z M2603.25,140.126h-22.68V1.463h-51.51l-94.6,143.526v34.666h97.52v40.822h48.59v-40.822h22.68v-39.526\n\tV140.126z M2484.669,140.126l47.31-75.164v75.164H2484.669z M2801.54,140.126h-22.68V1.463h-51.51l-94.6,143.526v34.666h97.51\n\tv40.822h48.6v-40.822h22.68v-39.526V140.126z M2682.959,140.126l47.3-75.164v75.164H2682.959z M3225.57,140.126h-22.68V1.463h-51.51\n\tl-94.61,143.526v34.666h97.52v40.822h48.6v-40.822h22.68v-39.526V140.126z M3106.99,140.126l47.3-75.164v75.164H3106.99z\n\t M3423.86,140.126h-22.68V1.463h-51.52l-94.6,143.526v34.666h97.52v40.822h48.6v-40.822h22.68v-39.526V140.126z M3305.28,140.126\n\tl47.3-75.164v75.164H3305.28z M3609.19,140.126h-22.68V1.463h-51.52l-94.6,143.526v34.666h97.52v40.822h48.6v-40.822h22.68v-39.526\n\tV140.126z M3490.61,140.126l47.3-75.164v75.164H3490.61z M3807.47,140.126h-22.68V1.463h-51.51l-94.6,143.526v34.666h97.52v40.822\n\th48.59v-40.822h22.68v-39.526V140.126z M3688.89,140.126l47.31-75.164v75.164H3688.89z\"/>\n</svg>\n",
+        "4444-red.svg": "<?xml version=\"1.0\" encoding=\"iso-8859-1\"?>\n<!-- Generator: Adobe Illustrator 25.2.3, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->\n<svg version=\"1.1\" id=\"&#x30EC;&#x30A4;&#x30E4;&#x30FC;_1\"\n\t xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" x=\"0px\" y=\"0px\" viewBox=\"0 0 3808 224\"\n\t style=\"enable-background:new 0 0 3808 224;\" xml:space=\"preserve\" preserveAspectRatio=\"none\">\n<path id=\"_4444O4444O4444O4444\" style=\"fill-rule:evenodd;clip-rule:evenodd;fill:#FF0098;\" d=\"M168.893,140.129h-22.679V1.463H94.7\n\tL0.1,144.989v34.666h97.52v40.822h48.6v-40.822h22.679v-39.526H168.893z M50.315,140.129l47.3-75.164v75.164\n\tC97.615,140.129,50.315,140.129,50.315,140.129z M367.181,140.129H344.5V1.463h-51.511l-94.6,143.526v34.666H295.9v40.822h48.6\n\tv-40.822h22.679v-39.526H367.181z M248.603,140.129l47.3-75.164v75.164H248.6H248.603z M565.469,140.129H542.79V1.463h-51.513\n\tl-94.6,143.526v34.666h97.52v40.822h48.6v-40.822h22.679v-39.526H565.469z M446.891,140.129l47.3-75.164v75.164H446.891z\n\t M763.757,140.129h-22.679V1.463h-51.513l-94.6,143.526v34.666h97.52v40.822h48.6v-40.822h22.679v-39.526H763.757z M645.179,140.129\n\tl47.3-75.164v75.164H645.179z M1187.79,140.126h-22.68V1.463h-51.52l-94.6,143.526v34.666h97.52v40.822h48.6v-40.822h22.68v-39.526\n\tV140.126z M1069.21,140.126l47.3-75.164v75.164H1069.21z M1386.07,140.126h-22.68V1.463h-51.51l-94.6,143.526v34.666h97.52v40.822\n\th48.59v-40.822h22.68v-39.526V140.126z M1267.49,140.126l47.31-75.164v75.164H1267.49z M1584.36,140.126h-22.68V1.463h-51.51\n\tl-94.6,143.526v34.666h97.51v40.822h48.6v-40.822h22.68v-39.526V140.126z M1465.78,140.126l47.3-75.164v75.164H1465.78z\n\t M1782.65,140.126h-22.68V1.463h-51.51l-94.61,143.526v34.666h97.52v40.822h48.6v-40.822h22.68v-39.526V140.126z M1664.07,140.126\n\tl47.3-75.164v75.164H1664.07z M2206.68,140.126H2184V1.463h-51.52l-94.6,143.526v34.666h97.52v40.822h48.6v-40.822h22.68v-39.526\n\tV140.126z M2088.1,140.126l47.3-75.164v75.164H2088.1z M2404.97,140.126h-22.68V1.463h-51.52l-94.6,143.526v34.666h97.52v40.822\n\th48.6v-40.822h22.68v-39.526V140.126z M2286.39,140.126l47.3-75.164v75.164H2286.39z M2603.25,140.126h-22.68V1.463h-51.51\n\tl-94.6,143.526v34.666h97.52v40.822h48.59v-40.822h22.68v-39.526V140.126z M2484.669,140.126l47.31-75.164v75.164H2484.669z\n\t M2801.54,140.126h-22.68V1.463h-51.51l-94.6,143.526v34.666h97.51v40.822h48.6v-40.822h22.68v-39.526V140.126z M2682.959,140.126\n\tl47.3-75.164v75.164H2682.959z M2825.91,112.609 M3225.57,140.126h-22.68V1.463h-51.51l-94.61,143.526v34.666h97.52v40.822h48.6\n\tv-40.822h22.68v-39.526V140.126z M3106.99,140.126l47.3-75.164v75.164H3106.99z M3423.86,140.126h-22.68V1.463h-51.52l-94.6,143.526\n\tv34.666h97.52v40.822h48.6v-40.822h22.68v-39.526V140.126z M3305.28,140.126l47.3-75.164v75.164H3305.28z M3609.19,140.126h-22.68\n\tV1.463h-51.52l-94.6,143.526v34.666h97.52v40.822h48.6v-40.822h22.68v-39.526V140.126z M3490.61,140.126l47.3-75.164v75.164H3490.61\n\tz M3807.47,140.126h-22.68V1.463h-51.51l-94.6,143.526v34.666h97.52v40.822h48.59v-40.822h22.68v-39.526V140.126z M3688.89,140.126\n\tl47.31-75.164v75.164H3688.89z\"/>\n</svg>\n"
+      };
+      document.querySelectorAll('[data-resource]').forEach((image) => {
+        const svg = svgResources[image.dataset.resource];
+        image.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+      });
+    })();
+  </script>
+</body>
+
+</html>

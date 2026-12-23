@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+  <meta charset="utf-8">
+  <title>TOTETOT RECORDS - NOT FOUND</title>
+
+  <style>
+    html:not(.page-ready) .page[data-not] .page-not {
+      visibility: hidden;
+    }
+
+    html:not(.page-ready) .page[data-not] .page-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      background: #3000F0;
+    }
+
+    html:not(.page-ready) .page[data-not] .page-curtain span {
+      background: #3000F0;
+    }
+  </style>
+  <link href="./style.min.css" rel="stylesheet">
+  <script>
+    const syncAnimationVisibility = () => {
+      document.documentElement.classList.toggle('page-visibility-paused', document.hidden);
+    };
+
+    window.addEventListener('load', () => {
+      document.documentElement.classList.add('page-ready');
+      document.querySelector('.page .page-curtain')?.classList.add('is-active');
+      window.setTimeout(() => {
+        document.documentElement.classList.add('page-curtain-complete');
+      }, 1500);
+      syncAnimationVisibility();
+    }, { once: true });
+    document.addEventListener('visibilitychange', syncAnimationVisibility);
+    window.addEventListener('pagehide', () => {
+      document.documentElement.classList.add('page-visibility-paused');
+    });
+    window.addEventListener('pageshow', syncAnimationVisibility);
+  </script>
+</head>
+
+<body>
+  <div class="page" data-not>
+    <div class="page-curtain"><span></span> <span></span> <span></span> <span></span> <span></span></div>
+    <div class="page-not">
+      <div class="not-main">
+        <div class="main-container">
+          <div class="container-line"><span><img class="ex1" src="./40X-0-red.svg" alt=""><img class="ex2"
+                src="./40X-0-red.svg" alt=""><img class="ex3" src="./40X-0-red.svg" alt=""><img
+                src="./4444-red.svg" alt=""></span><span><img class="ex1" src="./40X-0-red.svg"
+                alt=""><img class="ex2" src="./40X-0-red.svg" alt=""><img class="ex3"
+                src="./40X-0-red.svg" alt=""><img src="./4444-red.svg" alt=""></span></div>
+        </div>
+        <div class="main-container">
+          <div class="container-line"><span><img class="ex1" src="./40X-0-blue.svg" alt=""><img class="ex2"
+                src="./40X-0-blue.svg" alt=""><img class="ex3" src="./40X-0-blue.svg" alt=""><img
+                src="./4444-blue.svg" alt=""></span><span><img class="ex1" src="./40X-0-blue.svg"
+                alt=""><img class="ex2" src="./40X-0-blue.svg" alt=""><img class="ex3"
+                src="./40X-0-blue.svg" alt=""><img src="./4444-blue.svg" alt=""></span></div>
+        </div>
+        <div class="main-container">
+          <div class="container-line"><span><img class="ex1" src="./40X-0-red.svg" alt=""><img class="ex2"
+                src="./40X-0-red.svg" alt=""><img class="ex3" src="./40X-0-red.svg" alt=""><img
+                src="./4444-red.svg" alt=""></span><span><img class="ex1" src="./40X-0-red.svg"
+                alt=""><img class="ex2" src="./40X-0-red.svg" alt=""><img class="ex3"
+                src="./40X-0-red.svg" alt=""><img src="./4444-red.svg" alt=""></span></div>
+        </div>
+        <div class="main-container">
+          <div class="container-line"><span><img class="ex1" src="./40X-0-blue.svg" alt=""><img class="ex2"
+                src="./40X-0-blue.svg" alt=""><img class="ex3" src="./40X-0-blue.svg" alt=""><img
+                src="./4444-blue.svg" alt=""></span><span><img class="ex1" src="./40X-0-blue.svg"
+                alt=""><img class="ex2" src="./40X-0-blue.svg" alt=""><img class="ex3"
+                src="./40X-0-blue.svg" alt=""><img src="./4444-blue.svg" alt=""></span></div>
+        </div>
+        <div class="main-container">
+          <div class="container-line"><span><img class="ex1" src="./40X-0-red.svg" alt=""><img class="ex2"
+                src="./40X-0-red.svg" alt=""><img class="ex3" src="./40X-0-red.svg" alt=""><img
+                src="./4444-red.svg" alt=""></span><span><img class="ex1" src="./40X-0-red.svg"
+                alt=""><img class="ex2" src="./40X-0-red.svg" alt=""><img class="ex3"
+                src="./40X-0-red.svg" alt=""><img src="./4444-red.svg" alt=""></span></div>
+        </div>
+        <div class="main-container">
+          <div class="container-line"><span><img class="ex1" src="./40X-0-blue.svg" alt=""><img class="ex2"
+                src="./40X-0-blue.svg" alt=""><img class="ex3" src="./40X-0-blue.svg" alt=""><img
+                src="./4444-blue.svg" alt=""></span><span><img class="ex1" src="./40X-0-blue.svg"
+                alt=""><img class="ex2" src="./40X-0-blue.svg" alt=""><img class="ex3"
+                src="./40X-0-blue.svg" alt=""><img src="./4444-blue.svg" alt=""></span></div>
+        </div>
+        <div class="main-container">
+          <div class="container-line"><span><img class="ex1" src="./40X-0-red.svg" alt=""><img class="ex2"
+                src="./40X-0-red.svg" alt=""><img class="ex3" src="./40X-0-red.svg" alt=""><img
+                src="./4444-red.svg" alt=""></span><span><img class="ex1" src="./40X-0-red.svg"
+                alt=""><img class="ex2" src="./40X-0-red.svg" alt=""><img class="ex3"
+                src="./40X-0-red.svg" alt=""><img src="./4444-red.svg" alt=""></span></div>
+        </div>
+        <div class="main-container">
+          <div class="container-line"><span><img class="ex1" src="./40X-0-blue.svg" alt=""><img class="ex2"
+                src="./40X-0-blue.svg" alt=""><img class="ex3" src="./40X-0-blue.svg" alt=""><img
+                src="./4444-blue.svg" alt=""></span><span><img class="ex1" src="./40X-0-blue.svg"
+                alt=""><img class="ex2" src="./40X-0-blue.svg" alt=""><img class="ex3"
+                src="./40X-0-blue.svg" alt=""><img src="./4444-blue.svg" alt=""></span></div>
+        </div>
+        <div class="main-container">
+          <div class="container-line"><span><img class="ex1" src="./40X-0-red.svg" alt=""><img class="ex2"
+                src="./40X-0-red.svg" alt=""><img class="ex3" src="./40X-0-red.svg" alt=""><img
+                src="./4444-red.svg" alt=""></span><span><img class="ex1" src="./40X-0-red.svg"
+                alt=""><img class="ex2" src="./40X-0-red.svg" alt=""><img class="ex3"
+                src="./40X-0-red.svg" alt=""><img src="./4444-red.svg" alt=""></span></div>
+        </div>
+        <div class="main-container">
+          <div class="container-line"><span><img class="ex1" src="./40X-0-blue.svg" alt=""><img class="ex2"
+                src="./40X-0-blue.svg" alt=""><img class="ex3" src="./40X-0-blue.svg" alt=""><img
+                src="./4444-blue.svg" alt=""></span><span><img class="ex1" src="./40X-0-blue.svg"
+                alt=""><img class="ex2" src="./40X-0-blue.svg" alt=""><img class="ex3"
+                src="./40X-0-blue.svg" alt=""><img src="./4444-blue.svg" alt=""></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

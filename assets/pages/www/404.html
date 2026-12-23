@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — Page Not Found</title>
+  <style>
+*, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    @media (min-width: 441px) and (min-height: 500px) {
+      html {
+        font-size: clamp(100%, calc(100% + (100vw - 440px) / 40), 130%);
+      }
+    }
+
+    @media (min-width: 1024px), (min-width: 740px) and (min-height: 500px) {
+      html {
+        font-size: min(100%, 1.5625vw);
+      }
+    }
+
+    body {
+      width: 100%;
+      height: 100%;
+      background-color: #FAF8F7;
+      overflow: hidden;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+
+    .stage {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      height: 100svh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      contain: strict;
+    }
+
+    .grid-wrapper {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      contain: layout style;
+      will-change: transform;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transform: translate3d(0px, 0px, 0px);
+    }
+
+    .layer.base-flow {
+      position: relative;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cell {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cell.empty {
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .cell img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+  </style>
+  <style id="dynamic-layout"></style>
+</head>
+
+<body>
+  <main id="MainContent" role="main" tabindex="-1">
+    <h1 class="sr-only">404 - Page Not Found</h1>
+    <section class="stage" aria-hidden="true">
+      <div id="grid-wrapper" class="grid-wrapper"></div>
+    </section>
+  </main>
+
+  <script>
+(() => {
+      const wrapper = document.getElementById("grid-wrapper");
+      const layoutStyle = document.getElementById("dynamic-layout");
+      const abortController = new AbortController();
+      const DESKTOP_MQ = "(min-width: 1024px), (min-width: 740px) and (min-height: 500px)";
+
+      // 精确解析求解 Motion One spring(stiffness: 300, damping: 20, mass: 1)
+      const springAt = (tMs, from, to) => {
+        const stiffness = 300, damping = 20, mass = 1;
+        const w0 = Math.sqrt(stiffness / mass) / 1000;
+        const zeta = damping / (2 * Math.sqrt(stiffness * mass));
+        const wd = w0 * Math.sqrt(1 - zeta * zeta);
+        const delta = to - from;
+        const env = Math.exp(-zeta * w0 * tMs);
+        return to - env * ((zeta * w0 * delta / wd) * Math.sin(wd * tMs) + delta * Math.cos(wd * tMs));
+      };
+
+      let animations = [];
+
+      const buildScene = () => {
+        animations.forEach((a) => a.cancel());
+        animations = [];
+
+        const isDesktop = window.matchMedia(DESKTOP_MQ).matches;
+        const rootFontSize = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+        const vh = window.innerHeight;
+
+        // 统一使用整数物理像素网格步长，彻底杜绝亚像素舍入误差导致的轻微变形与边界错位
+        let cellW, cellH, pad, rowGap;
+        if (isDesktop) {
+          cellH = Math.round(Math.min(16.5 * rootFontSize, 0.21 * vh));
+          cellW = Math.round(cellH * 364 / 450);
+          pad = Math.round(Math.min(0.625 * rootFontSize, 0.008 * vh));
+          rowGap = Math.round(Math.min(1.75 * rootFontSize, 0.022 * vh));
+        } else {
+          cellH = Math.round(7 * rootFontSize * 1.15);
+          cellW = Math.round(cellH * 364 / 450);
+          pad = Math.round(0.25 * rootFontSize);
+          rowGap = Math.round(1.5 * rootFontSize);
+        }
+
+        const stepX = cellW + pad * 2;
+        const stepY = cellH + pad * 2 + rowGap;
+
+        layoutStyle.textContent = `
+          .row { margin-bottom: ${rowGap}px; }
+          .row:last-child { margin-bottom: 0px; }
+          .cell {
+            width: ${stepX}px;
+            height: ${cellH + pad * 2}px;
+            padding: ${pad}px;
+          }
+          .cell img {
+            width: ${cellW}px;
+            height: ${cellH}px;
+          }
+        `;
+
+        // 严格复刻原版 ap.main.js 时间轴与拓扑闭环：
+        // 0ms ~ 400ms:    横向静止在初始偏移 (dirX * stepX, 0)
+        // 400ms ~ 1250ms: 横向弹簧移入到 (0, 0)
+        // 1250ms ~ 1650ms: 居中静止展示标准 04 阵列 (0, 0)
+        // 1650ms ~ 2500ms: 纵向弹簧错位到 (0, dirY * stepY)
+        // 2500ms ~ 2800ms: 保持结束位置停顿，因为棋盘格横向偏移 1 格与纵向偏移 1 格完全同构，
+        //                  下一循环 0ms 从 (dirX * stepX, 0) 开始时画面像素 100% 重合，零跳变、零形变！
+        const TOTAL_MS = 2800;
+        const STEPS = 32;
+
+        const layers = [
+          { el: wrapper.querySelector(".layer-odd-odd"),   dirX: -1, dirY: -1 },
+          { el: wrapper.querySelector(".layer-odd-even"),  dirX: -1, dirY:  1 },
+          { el: wrapper.querySelector(".layer-even-odd"),  dirX:  1, dirY: -1 },
+          { el: wrapper.querySelector(".layer-even-even"), dirX:  1, dirY:  1 }
+        ];
+
+        layers.forEach(({ el, dirX, dirY }) => {
+          if (!el) return;
+          const startX = dirX * stepX;
+          const endY = dirY * stepY;
+
+          const keyframes = [
+            { transform: `translate3d(${startX}px, 0px, 0px)`, offset: 0 },
+            { transform: `translate3d(${startX}px, 0px, 0px)`, offset: 400 / TOTAL_MS }
+          ];
+
+          for (let i = 1; i <= STEPS; i++) {
+            const p = i / STEPS;
+            const x = i === STEPS ? 0 : Math.round(springAt(p * 850, startX, 0) * 10) / 10;
+            keyframes.push({
+              transform: `translate3d(${x}px, 0px, 0px)`,
+              offset: (400 + p * 850) / TOTAL_MS
+            });
+          }
+
+          keyframes.push({
+            transform: `translate3d(0px, 0px, 0px)`,
+            offset: 1650 / TOTAL_MS
+          });
+
+          for (let i = 1; i <= STEPS; i++) {
+            const p = i / STEPS;
+            const y = i === STEPS ? endY : Math.round(springAt(p * 850, 0, endY) * 10) / 10;
+            keyframes.push({
+              transform: `translate3d(0px, ${y}px, 0px)`,
+              offset: (1650 + p * 850) / TOTAL_MS
+            });
+          }
+
+          keyframes.push({
+            transform: `translate3d(0px, ${endY}px, 0px)`,
+            offset: 1
+          });
+
+          const anim = el.animate(keyframes, {
+            duration: TOTAL_MS,
+            iterations: Infinity,
+            easing: "linear"
+          });
+          // 统一锁定起始时间轴，确保 4 个图层每一帧绝对同步
+          anim.startTime = 0;
+          animations.push(anim);
+        });
+      };
+
+      const EMBEDDED_SVG_0 = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"364\" height=\"450\" viewBox=\"0 0 364 450\">\n  <path fill=\"#131313\" d=\"M181.598 450C143.85 449.859 111.369 440.877 84.1551 423.055C57.0877 405.233 36.2384 379.42 21.6074 345.615C7.12264 311.81 -0.0464592 271.146 0.0998509 223.621C0.0998509 176.238 7.34213 135.856 21.8268 102.475C36.4579 69.0948 57.3071 43.7058 84.3744 26.3084C111.588 8.76945 143.996 0 181.598 0C219.199 0 251.534 8.76945 278.601 26.3084C305.815 43.8472 326.737 69.3069 341.368 102.687C355.999 135.926 363.242 176.238 363.095 223.621C363.095 271.287 355.78 312.023 341.149 345.827C326.664 379.632 305.888 405.446 278.821 423.267C251.753 441.089 219.346 450 181.598 450ZM181.598 373.833C207.348 373.833 227.905 361.315 243.267 336.28C258.63 311.245 266.238 273.692 266.092 223.621C266.092 190.665 262.58 163.225 255.557 141.301C248.681 119.378 238.878 102.9 226.149 91.867C213.566 80.8345 198.716 75.3183 181.598 75.3183C155.993 75.3183 135.51 87.6945 120.147 112.447C104.785 137.199 97.0304 174.257 96.884 223.621C96.884 257.001 100.322 284.866 107.199 307.214C114.222 329.42 124.098 346.11 136.827 357.284C149.556 368.317 164.479 373.833 181.598 373.833Z\" fill-rule=\"evenodd\"/>\n</svg>";
+      const EMBEDDED_SVG_4 = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"364\" height=\"450\" viewBox=\"0 0 364 450\">\n  <path\n    fill=\"#131313\"\n    d=\"M0.164062 370.922V295.995L188.15 0.0234375H252.791V103.734H214.534L96.0259 291.161V294.677H363.164V370.922H0.164062Z\"\n  />\n  <path\n    fill=\"#131313\"\n    d=\"M216.293 450.023V348.07L218.052 314.892V0.0234375H307.318V450.023H216.293Z\"\n  />\n</svg>";
+      Promise.resolve([
+        `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(EMBEDDED_SVG_0)}`,
+        `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(EMBEDDED_SVG_4)}`
+      ]).then(([url0, url4]) => {
+        const ROWS = 8;
+        const COLS = 17;
+        const GROUPS = [
+          { rowEven: false, colEven: false, cls: "layer-odd-odd base-flow" },
+          { rowEven: false, colEven: true,  cls: "layer-odd-even" },
+          { rowEven: true,  colEven: false, cls: "layer-even-odd" },
+          { rowEven: true,  colEven: true,  cls: "layer-even-even" }
+        ];
+
+        const frag = document.createDocumentFragment();
+
+        GROUPS.forEach((group) => {
+          const layer = document.createElement("div");
+          layer.className = `layer ${group.cls}`;
+          let layerHtml = "";
+
+          for (let r = 0; r < ROWS; r++) {
+            const isRowEven = r % 2 === 1;
+            layerHtml += `<div class="row">`;
+
+            for (let c = 0; c < COLS; c++) {
+              const isColEven = c % 2 === 1;
+              if (isRowEven === group.rowEven && isColEven === group.colEven) {
+                const src = (r + c) % 2 === 0 ? url0 : url4;
+                layerHtml += `<div class="cell"><img src="${src}" decoding="async" alt="" /></div>`;
+              } else {
+                layerHtml += `<div class="cell empty"></div>`;
+              }
+            }
+            layerHtml += `</div>`;
+          }
+
+          layer.innerHTML = layerHtml;
+          frag.appendChild(layer);
+        });
+
+        wrapper.appendChild(frag);
+        buildScene();
+
+        let resizeTimer = null;
+        window.addEventListener("resize", () => {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(buildScene, 150);
+        }, { passive: true, signal: abortController.signal });
+
+        document.addEventListener("visibilitychange", () => {
+          animations.forEach((a) => {
+            if (document.hidden) a.pause();
+            else a.play();
+          });
+        }, { signal: abortController.signal });
+
+        window.addEventListener("pagehide", () => {
+          abortController.abort();
+          clearTimeout(resizeTimer);
+          animations.forEach((a) => a.cancel());
+          animations.length = 0;
+        }, { once: true });
+      });
+    })();
+
+  </script>
+</body>
+
+</html>
