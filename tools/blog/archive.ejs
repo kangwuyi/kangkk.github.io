@@ -7,6 +7,14 @@
     <link rel="stylesheet" href="<%= archive.assetPrefix %>assets/css/archive.css" />
   </head>
   <body>
+    <%
+    function randomPebbleRadius() {
+      const corner = () => `${46 + Math.floor(Math.random() * 9)}%`;
+      const horizontal = Array.from({ length: 4 }, corner).join(' ');
+      const vertical = Array.from({ length: 4 }, corner).join(' ');
+      return `${horizontal} / ${vertical}`;
+    }
+    %>
     <main class="page">
       <nav class="navigation" aria-label="Main navigation">
         <svg class="menu-mark" viewBox="0 0 16 14" aria-hidden="true">
@@ -78,7 +86,9 @@
         <div class="title-lists<% if (archive.titleListClass) { %> <%= archive.titleListClass %><% } %>">
           <% archive.posts.forEach(function(post) { %>
           <div class="title-item">
-            <a href="<%= post.url %>"><%= post.title %></a>
+            <a href="<%= post.url %>" style="--pebble-radius: <%= randomPebbleRadius() %>;">
+              <%= post.title %>
+            </a>
           </div>
           <% }); %>
         </div>
