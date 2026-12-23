@@ -21,7 +21,7 @@
       const name = typeof category === 'string' ? category : category.name;
       const slug = typeof category === 'string' ? category.toLowerCase() : category.slug;
       const href = `/category/${slug}.html`; // 按你的静态文件输出目录规则拼接
-    %>
+              %>
 
             <% if (currentCategory === name || currentCategory === slug) { %>
             <a class="call-link" href="<%= href %>">
