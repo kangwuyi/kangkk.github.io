@@ -4,7 +4,7 @@ const path = require('node:path'); // 1. 新增 path 模块
 const ejs = require('ejs');
 
 const categories = ['Tech', 'Life', 'Notes'];
-const staticDirectories = ['assets', 'static', 'lib', 'markdown', '2333'].map((directory) =>
+const staticDirectories = ['assets', 'static', 'lib', 'markdown'].map((directory) =>
   path.resolve(__dirname, directory)
 );
 const staticContentTypes = new Map([
@@ -32,20 +32,15 @@ function resolveStaticAsset(pathname) {
   const contentType = staticContentTypes.get(path.extname(relativePath).toLowerCase());
   if (!contentType) return null;
 
-  const candidates = [path.resolve(__dirname, relativePath)];
-  if (!relativePath.includes(path.sep)) {
-    candidates.push(path.resolve(__dirname, '2333', relativePath));
-  }
-
-  const file = candidates.find((candidate) => {
-    const isAllowed = staticDirectories.some((directory) => {
-      const relative = path.relative(directory, candidate);
-      return relative && !relative.startsWith(`..${path.sep}`) && relative !== '..' && !path.isAbsolute(relative);
-    });
-    return isAllowed && fs.existsSync(candidate) && fs.statSync(candidate).isFile();
+  const file = path.resolve(__dirname, relativePath);
+  const isAllowed = staticDirectories.some((directory) => {
+    const relative = path.relative(directory, file);
+    return relative && !relative.startsWith(`..${path.sep}`) && relative !== '..' && !path.isAbsolute(relative);
   });
 
-  return file ? { file, contentType } : { status: 404 };
+  return isAllowed && fs.existsSync(file) && fs.statSync(file).isFile()
+    ? { file, contentType }
+    : { status: 404 };
 }
 
 http.createServer((req, res) => {
