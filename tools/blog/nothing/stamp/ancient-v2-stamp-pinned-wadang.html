@@ -1,0 +1,371 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>置顶汉瓦当长乐未央圆印 · 古风印章独立展示</title><style>
+    :root {
+      /* 主题色偏暖白色，与屏幕背景无缝融合 */
+      --screen-bg: #faf8f4;
+      --paper-base: #fcfbf8;
+      --paper-fiber-edge: #e9e1d0;
+      --paper-card: #ffffff;
+      --paper-aged: #f3efe6;
+
+      /* 高反差油墨与印泥色系 */
+      --ink-black: #141311;
+      --ink-charcoal: #47423a;
+      --ink-muted: #7d7569;
+
+      /* 三色古印泥：朱砂红、靛青蓝、松烟黑 */
+      --stamp-vermilion: #c42314;
+      --stamp-navy: #163663;
+      --stamp-charcoal: #1e1c19;
+
+      --tape-color: rgba(232, 212, 162, 0.74);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--screen-bg);
+      color: var(--ink-black);
+      font-family: "Times New Roman", "Georgia", "Songti SC", "STSong", "SimSun", serif;
+      min-height: 100vh;
+      padding: 54px 20px 80px;
+      display: flex;
+      justify-content: center;
+      position: relative;
+      overflow-x: hidden;
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          rgba(20, 19, 17, 0.014) 0px,
+          rgba(20, 19, 17, 0.014) 1px,
+          transparent 1px,
+          transparent 5px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          rgba(20, 19, 17, 0.014) 0px,
+          rgba(20, 19, 17, 0.014) 1px,
+          transparent 1px,
+          transparent 5px
+        ),
+        radial-gradient(circle at 10% 12%, rgba(218, 198, 158, 0.14) 0%, transparent 32%),
+        radial-gradient(circle at 90% 88%, rgba(210, 190, 150, 0.16) 0%, transparent 36%);
+    }
+
+    /* ================= Figma 古风印章高分设计体系（朱文阳刻 / 白文阴刻 / 随形自然石章 / 葫芦章 / 瓦当圆印 / 碑拓印 / 竖式引首章 / 连珠印） ================= */
+    .seal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Songti SC", "STSong", "SimSun", "KaiTi", serif;
+      font-weight: 900;
+      user-select: none;
+      pointer-events: none;
+      position: relative;
+      /* 使用 SVG 滤镜让印章边缘与文字产生真实的金石残破斑驳感 */
+      filter: url(#seal-erosion);
+    }
+
+    /* 古印章 1：汉印四方朱文阳刻（二×二竖排，右起读，带金石残破边界） */
+    .seal-zhuwen-square {
+      width: 56px;
+      height: 56px;
+      border: 3px solid var(--stamp-vermilion);
+      color: var(--stamp-vermilion);
+      background: rgba(196, 35, 20, 0.05);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      padding: 3px;
+      font-size: 16px;
+      line-height: 1;
+      text-align: center;
+      transform: rotate(-4deg);
+      box-shadow: inset 0 0 0 1px rgba(196, 35, 20, 0.35);
+    }
+
+    .seal-zhuwen-square span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .seal-zhuwen-square::before {
+      content: "";
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 50%;
+      width: 1px;
+      background: rgba(196, 35, 20, 0.35);
+    }
+
+    /* 古印章 2：秦汉白文阴刻方印（高饱和朱砂实底 + 镂空古体白字，色反对比极强） */
+    .seal-baiwen-square {
+      width: 52px;
+      height: 52px;
+      background: var(--stamp-vermilion);
+      color: var(--paper-card);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      padding: 4px;
+      font-size: 15px;
+      line-height: 1;
+      text-align: center;
+      transform: rotate(5deg);
+      border-radius: 3px;
+    }
+
+    .seal-baiwen-square span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* 古印章 3：长条竖式闲章（引首章，用于卡片或标题侧边） */
+    .seal-vertical-strip {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      border: 2.5px solid var(--stamp-vermilion);
+      color: var(--stamp-vermilion);
+      background: rgba(196, 35, 20, 0.04);
+      padding: 7px 4px;
+      font-size: 13px;
+      letter-spacing: 0.16em;
+      line-height: 1;
+      transform: rotate(-2.5deg);
+      border-radius: 2px;
+    }
+
+    /* 古印章 4：暗蓝印泥双环汉瓦当圆印（“长乐未央”式古砖瓦当格局） */
+    .seal-wadang-circle {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      border: 3px solid var(--stamp-navy);
+      color: var(--stamp-navy);
+      background: rgba(22, 54, 99, 0.05);
+      box-shadow: inset 0 0 0 2px var(--stamp-navy);
+      transform: rotate(8deg);
+      position: relative;
+    }
+
+    .seal-wadang-circle .wadang-grid {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 1.2px solid var(--stamp-navy);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      position: relative;
+      font-size: 13px;
+      padding: 5px;
+    }
+
+    .seal-wadang-circle .wadang-grid::before {
+      content: "";
+      position: absolute;
+      top: 0; bottom: 0; left: 50%;
+      width: 1px;
+      background: var(--stamp-navy);
+    }
+
+    .seal-wadang-circle .wadang-grid::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; top: 50%;
+      height: 1px;
+      background: var(--stamp-navy);
+    }
+
+    .seal-wadang-circle .center-boss {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--paper-card);
+      border: 2px solid var(--stamp-navy);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+    }
+
+    .seal-wadang-circle span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* 古印章 5：松烟黑沉印泥·吉语葫芦形古印 */
+    .seal-gourd {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: var(--stamp-charcoal);
+      transform: rotate(-7deg);
+    }
+
+    .seal-gourd .gourd-top {
+      width: 30px;
+      height: 28px;
+      border: 2.5px solid var(--stamp-charcoal);
+      border-bottom: none;
+      border-radius: 50% 50% 35% 35%;
+      background: rgba(30, 28, 25, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      margin-bottom: -3px;
+    }
+
+    .seal-gourd .gourd-bottom {
+      width: 44px;
+      height: 44px;
+      border: 2.5px solid var(--stamp-charcoal);
+      border-radius: 42% 42% 50% 50%;
+      background: rgba(30, 28, 25, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      line-height: 1.1;
+      text-align: center;
+    }
+
+    /* 古印章 6：黑沉印泥·碑拓阴刻八角古玺 */
+    .seal-stone-rubbing {
+      background: var(--stamp-charcoal);
+      color: var(--paper-card);
+      padding: 7px 14px;
+      font-size: 13px;
+      letter-spacing: 0.18em;
+      transform: rotate(3deg);
+      clip-path: polygon(10% 0%, 90% 0%, 100% 30%, 100% 70%, 90% 100%, 10% 100%, 0% 70%, 0% 30%);
+    }
+
+    /* 古印章 7：暗蓝印泥·随形自然石章（模拟天然寿山石不规则外轮廓） */
+    .seal-natural-stone {
+      border: 2.8px solid var(--stamp-navy);
+      color: var(--stamp-navy);
+      background: rgba(22, 54, 99, 0.05);
+      padding: 8px 12px;
+      font-size: 13px;
+      line-height: 1.25;
+      letter-spacing: 0.12em;
+      transform: rotate(-5deg);
+      border-radius: 46% 54% 38% 62% / 58% 42% 58% 42%;
+    }
+
+    /* 古印章 8：朱砂红·双联连珠印（上下双印合一，上白文下朱文） */
+    .seal-linked-pair {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transform: rotate(4deg);
+    }
+
+    .seal-linked-pair .top-bai {
+      background: var(--stamp-vermilion);
+      color: var(--paper-card);
+      padding: 3px 7px;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      border-radius: 2px;
+    }
+
+    .seal-linked-pair .bottom-zhu {
+      border: 2px solid var(--stamp-vermilion);
+      color: var(--stamp-vermilion);
+      padding: 2px 6px;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      border-radius: 2px;
+    }
+
+    .stamp-vermilion-strip {
+      color: var(--stamp-vermilion);
+      border: 2.5px solid var(--stamp-vermilion);
+      background: rgba(196, 35, 20, 0.05);
+      padding: 4px 10px;
+      font-family: "Courier New", monospace;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      transform: rotate(-1.5deg);
+      filter: url(#seal-erosion);
+    }
+
+.pinned-stamps-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+.pinned-header-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+.card-corner-seal {
+      position: absolute;
+      right: 12px;
+      bottom: 10px;
+      opacity: 0.9;
+    }
+.aside-shell {
+      margin-bottom: 16px;
+      filter: drop-shadow(3px 3px 0 rgba(20, 19, 17, 0.16));
+    }
+.aside-card {
+      border: 1.5px solid var(--ink-black);
+      background: var(--paper-card);
+      padding: 14px;
+      position: relative;
+      clip-path: polygon(
+        0% 0%, 100% 0%, 100% 96.5%,
+        68% 99.6%, 54% 97.2%, 22% 99.8%, 0% 98.2%
+      );
+    }
+.aside-card h3 {
+      font-family: "Helvetica Neue", "PingFang SC", sans-serif;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      border-bottom: 1.5px solid var(--ink-black);
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      color: var(--ink-black);
+    }
+.stamps-showcase {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      place-items: center;
+      gap: 16px 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(20, 19, 17, 0.25);
+    }
+  .stamp-preview { width:340px; min-height:170px; display:flex; align-items:center; justify-content:center; padding:20px; background:var(--paper-card); border:1px solid var(--paper-fiber-edge); }
+  .strip-preview .pinned-header-row { justify-content:center; }
+  .corner-preview { position:relative; width:260px; height:180px; background:var(--paper-card); border:1px solid var(--paper-fiber-edge); }
+  .pinned-preview .pinned-stamps-group { justify-content:center; }
+</style></head><body><svg width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden"><defs><filter id="seal-erosion" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.14" numOctaves="3" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+      </filter></defs></svg><main class="stamp-preview pinned-preview"><div class="pinned-stamps-group"><div class="seal seal-wadang-circle">
+                    <div class="wadang-grid">
+                      <span>长</span><span>乐</span>
+                      <span>未</span><span>央</span>
+                      <div class="center-boss"></div>
+                    </div>
+                  </div></div></main></body></html>
