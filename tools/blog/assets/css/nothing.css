@@ -17,6 +17,10 @@
   --stamp-charcoal: #1f1d1a;
 
   --tape-color: rgba(232, 212, 162, 0.74);
+
+  --vermilion-red: #d63218;
+  --cobalt-blue: #16468c;
+  --tape-tint: rgba(232, 214, 168, 0.48);
 }
 
 * {
@@ -630,7 +634,36 @@ body {
   text-decoration-thickness: 2.5px;
   color: var(--ink-muted);
 }
+/* 高反差号外通栏条 */
+.headline-strip {
+  background: var(--ink-black);
+  color: var(--paper-card);
+  padding: 9px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 26px;
+  border-left: 6px solid var(--vermilion-red);
+  position: relative;
+  z-index: 4;
+}
 
+.headline-strip h2 {
+  font-family: "Helvetica Neue", "PingFang SC", sans-serif;
+  font-size: 14.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.badge-pill {
+  background: var(--vermilion-red);
+  color: #fff;
+  font-family: "Courier New", monospace;
+  font-size: 10.5px;
+  font-weight: bold;
+  padding: 2px 8px;
+  letter-spacing: 0.08em;
+}
 @media (max-width: 840px) {
   .columns-grid {
     grid-template-columns: 1fr;
