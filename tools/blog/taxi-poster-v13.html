@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taxi! — Adaptive Letterpress Poster (Annotated Edition)</title>
+  <style>
+    /* ==========================================================================
+       1. 全局重置与全屏视口锁定样式
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden; /* 禁止出现滚动条，保证海报严格适配单屏视口 */
+      background-color: #f6f3ee; /* 暖米白色活版印刷棉纸底色 */
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+
+    /* 铺满全屏的海报主容器 */
+    .poster-fullscreen {
+      width: 100vw;
+      height: 100vh;
+      position: fixed;
+      inset: 0;
+      background-color: #f6f3ee;
+    }
+
+    svg.poster-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* ==========================================================================
+       2. 活版印刷字体（Wood Type）与交互样式
+       ========================================================================== */
+    /* 四周红色木活字样式 */
+    .wood-type-red {
+      fill: #da2924; /* 经典伦敦交通/活版朱红色 */
+      font-family: "Impact", "Arial Narrow", "Helvetica Neue Condensed Bold", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      user-select: none;
+    }
+
+    /* 红色文本独立超链接样式 */
+    .red-text-link {
+      cursor: pointer;
+      text-decoration: none;
+      outline: none;
+    }
+
+    .red-text-link text {
+      transition: fill 0.16s ease, opacity 0.16s ease;
+    }
+
+    /* 鼠标悬停或键盘聚焦时油墨加深反馈 */
+    .red-text-link:hover text,
+    .red-text-link:focus text {
+      fill: #8c0c08;
+      opacity: 0.92;
+    }
+
+    /* 中央黑色木活字样式（pointer-events: none 避免遮挡边缘红色链接点击） */
+    .wood-type-black {
+      fill: #151414; /* 炭黑活版油墨色 */
+      font-family: "Impact", "Arial Narrow", "Helvetica Neue Condensed Bold", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-weight: 900;
+      letter-spacing: -0.015em;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* 底部纯文本签名样式 */
+    .signature-name {
+      fill: #4f4b47;
+      font-family: "Snell Roundhand", "Brush Script MT", "Apple Chancery", "KaiTi", "STKaiti", cursive, Georgia, serif;
+      font-style: italic;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    /* 底部签名年份样式 */
+    .signature-year {
+      fill: #5c5854;
+      font-family: "Snell Roundhand", "Brush Script MT", "Apple Chancery", Georgia, serif;
+      font-style: italic;
+      letter-spacing: 0.04em;
+    }
+
+    /* 底部版权说明小字样式 */
+    .micro-caption {
+      fill: #595551;
+      font-family: Helvetica, Arial, sans-serif;
+      letter-spacing: 0.03em;
+    }
+  </style>
+</head>
+<body>
+  <div class="poster-fullscreen">
+    <!-- 主 SVG 画布：viewBox 会在 JS 中随窗口宽高动态同步为 1:1 屏幕像素坐标系 -->
+    <svg id="poster-svg" class="poster-svg" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+      <defs>
+        <!-- 滤镜 1：纸张微纤维肌理（通过分形噪声叠加极淡的纸张颗粒感） -->
+        <filter id="paper-texture" x="0%" y="0%" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="4" seed="14" result="paperNoise" />
+          <feColorMatrix type="matrix" values="0 0 0 0 0.84  0 0 0 0 0.81  0 0 0 0 0.77  0 0 0 0.075 0" in="paperNoise" result="tintedNoise" />
+          <feComposite in="tintedNoise" in2="SourceGraphic" operator="over" />
+        </filter>
+
+        <!-- 滤镜 2：红色活版油墨质感（轻微边缘置换模拟压印凹凸 + 颗粒透明遮罩模拟油墨不均） -->
+        <filter id="letterpress-red" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="turbulence" baseFrequency="0.06" numOctaves="3" seed="9" result="edgeWarp" />
+          <feDisplacementMap in="SourceGraphic" in2="edgeWarp" scale="1.1" xChannelSelector="R" yChannelSelector="G" result="warpedGlyph" />
+          <feTurbulence type="fractalNoise" baseFrequency="0.14 0.26" numOctaves="4" seed="31" result="inkGrain" />
+          <feComponentTransfer in="inkGrain" result="inkAlpha">
+            <feFuncA type="table" tableValues="0.48 0.66 0.82 0.94 1 1 0.90 0.74" />
+          </feComponentTransfer>
+          <feComposite in="warpedGlyph" in2="inkAlpha" operator="in" />
+        </filter>
+
+        <!-- 滤镜 3：黑色木活字重油墨质感（纵向木纹纹理 + 斑驳油墨颗粒） -->
+        <filter id="letterpress-black" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="turbulence" baseFrequency="0.03 0.16" numOctaves="3" seed="23" result="woodGrain" />
+          <feDisplacementMap in="SourceGraphic" in2="woodGrain" scale="1.3" xChannelSelector="R" yChannelSelector="B" result="warpedHero" />
+          <feTurbulence type="fractalNoise" baseFrequency="0.21" numOctaves="4" seed="64" result="heroGrain" />
+          <feComponentTransfer in="heroGrain" result="heroAlpha">
+            <feFuncA type="table" tableValues="0.64 0.81 0.92 1 1 0.95 0.84" />
+          </feComponentTransfer>
+          <feComposite in="warpedHero" in2="heroAlpha" operator="in" />
+        </filter>
+      </defs>
+
+      <!-- 纸张背景层 -->
+      <rect id="paper-background" x="0" y="0" width="100%" height="100%" fill="#f6f3ee" filter="url(#paper-texture)" />
+
+      <!-- 红色文本渲染层：每条红色文本都会作为独立的 <a> 超链接插入此容器 -->
+      <g id="red-texts-layer" class="wood-type-red" filter="url(#letterpress-red)"></g>
+
+      <!-- 中央黑色大文本渲染层：每个字符作为独立节点聚团随机分布，整体视觉重心居中于屏幕正中心 -->
+      <g id="black-text-layer" class="wood-type-black" filter="url(#letterpress-black)"></g>
+
+      <!-- 左下角红色设计节方印 -->
+      <g id="footer-stamp">
+        <rect width="19" height="19" fill="#da2924" />
+        <text x="2.0" y="5.8" fill="#f6f3ee" font-size="4.2" font-weight="700">The</text>
+        <text x="2.0" y="10.2" fill="#f6f3ee" font-size="4.2" font-weight="700">London</text>
+        <text x="2.0" y="14.5" fill="#f6f3ee" font-size="4.2" font-weight="700">Poster</text>
+        <text x="2.0" y="18.0" fill="#f6f3ee" font-size="3.4" font-weight="700">2009</text>
+      </g>
+
+      <!-- 右下角纯文本签名组（方便直接修改下方 signatureConfig 替换作者与年份） -->
+      <g id="footer-signature-group">
+        <line id="signature-divider" stroke="#5c5854" stroke-width="0.7" />
+        <text id="signature-author-text" class="signature-name" text-anchor="end"></text>
+        <text id="signature-year-text" class="signature-year" text-anchor="start"></text>
+      </g>
+
+      <!-- 底部版权信息小字 -->
+      <text id="footer-caption" class="micro-caption">
+        Designed by Alan Kitching. The Typography Workshop. One in a series of 20 limited edition posters commissioned for the 2009 London Design Festival. © The Typography Workshop 2009.
+      </text>
+    </svg>
+  </div>
+
+  <script>
+    /* ============================================================================
+       一、核心配置区（可直接修改此处自定义内容、签名、间距与比例规则）
+       ============================================================================ */
+
+    // 基准参考设计画布尺寸（用于按比例映射初始坐标，最终渲染会 100% 适配当前实际屏幕宽高）
+    const baseCanvasWidth = 564;
+    const baseCanvasHeight = 800;
+
+    // 1. 中央黑色大文本配置：
+    //    - content: 中心主文本（支持任意英文、中文或符号，每个字符都会拆分为独立节点）
+    //    - randomScaleMin / randomScaleMax: 每个黑色字符的随机大小波动倍率区间
+    //    - minBlackToRedMaxRatio / maxBlackToRedMaxRatio: 黑色最大字符尺寸必须是红色最大字符尺寸的 2.0 ~ 3.0 倍之间
+    const blackTextConfig = {
+      content: "TAXI!",
+      randomScaleMin: 0.78,
+      randomScaleMax: 1.24,
+      minBlackToRedMaxRatio: 2.05,
+      maxBlackToRedMaxRatio: 2.95
+    };
+
+    // 2. 底部纯文本签名配置（修改此处即可直接更换你自己的签名与年份）
+    const signatureConfig = {
+      authorName: "Alan Kitching",
+      yearText: "2009"
+    };
+
+    // 3. 全局防重叠间距与红色字号下限配置：
+    //    - minimumTextGapPx: 任意两段文本之间（黑与黑、黑与红、红与红）保留的最小净间距（10px）
+    //    - minimumRedFontSizePx: 红色文本的最小渲染字号下限（18px）
+    const minimumTextGapPx = 10;
+    const minimumRedFontSizePx = 18;
+
+    // 4. 四周红色文本配置列表（全部按通用文本处理，可以是任意字符、单词或数字，每条独立包裹在 <a> 超链接内）
+    //    数组每项格式: [文本内容, 基准中心X, 基准中心Y, 基准字号, 旋转角度, 横向缩放X, 纵向缩放Y, 自定义跳转URL(可选)]
+    const redTextConfigs = [
+      ["415", 64, 52, 52, -17.5, 0.92, 1.14],
+      ["196", 118, 42, 27, 72.5, 0.86, 1.10],
+      ["53", 152, 44, 25, -17.5, 0.94, 1.05],
+      ["188", 192, 40, 27, 72.5, 0.85, 1.08],
+      ["274", 228, 42, 22, -17.5, 0.82, 1.10],
+      ["19", 280, 68, 96, 72.5, 0.92, 1.18],
+      ["436", 344, 44, 38, 72.5, 0.88, 1.12],
+      ["63", 398, 54, 58, -17.5, 0.90, 1.16],
+      ["333", 454, 44, 33, 72.5, 0.85, 1.12],
+      ["57", 488, 46, 24, -17.5, 0.82, 1.14],
+      ["23", 522, 48, 44, -17.5, 0.74, 1.28],
+
+      ["1", 44, 142, 92, -17.5, 0.90, 1.20],
+      ["38", 136, 158, 140, 72.5, 0.94, 1.18],
+      ["137", 242, 138, 30, 72.5, 0.86, 1.12],
+      ["297", 34, 204, 20, -17.5, 0.78, 1.14],
+      ["14", 58, 246, 60, -17.5, 0.86, 1.16],
+      ["271", 32, 286, 18, -17.5, 0.82, 1.12],
+      ["277", 34, 320, 20, -17.5, 0.82, 1.12],
+      ["96", 84, 298, 32, 72.5, 0.86, 1.12],
+      ["92", 138, 270, 32, 72.5, 0.86, 1.12],
+
+      ["133", 462, 138, 100, -17.5, 0.88, 1.22],
+      ["45", 482, 242, 92, -17.5, 0.90, 1.18],
+      ["148", 536, 214, 20, 72.5, 0.84, 1.08],
+      ["21", 492, 338, 64, -17.5, 0.88, 1.16],
+      ["69", 536, 322, 28, -17.5, 0.85, 1.12],
+      ["156", 512, 388, 40, -17.5, 0.88, 1.14],
+      ["10", 522, 442, 46, -17.5, 0.88, 1.16],
+
+      ["360", 42, 366, 22, 72.5, 0.84, 1.10],
+      ["12", 52, 414, 44, -17.5, 0.88, 1.16],
+      ["84", 68, 488, 84, -17.5, 0.88, 1.18],
+      ["85", 142, 522, 27, -17.5, 0.90, 1.08],
+      ["36", 58, 566, 56, -17.5, 0.88, 1.16],
+      ["27", 56, 634, 58, -17.5, 0.86, 1.18],
+      ["52", 104, 628, 29, 72.5, 0.84, 1.10],
+      ["9", 50, 692, 25, -17.5, 0.96, 1.05],
+      ["53", 96, 700, 58, -17.5, 0.88, 1.16],
+
+      ["159", 198, 634, 144, 72.5, 0.94, 1.20],
+      ["68", 308, 516, 70, 72.5, 0.90, 1.15],
+      ["22", 332, 608, 44, 72.5, 0.88, 1.12],
+      ["24", 398, 504, 48, 72.5, 0.88, 1.14],
+      ["11", 384, 594, 54, -17.5, 0.86, 1.16],
+      ["390", 462, 502, 22, -17.5, 0.85, 1.10],
+      ["134", 510, 490, 27, -17.5, 0.85, 1.10],
+      ["344", 464, 558, 68, -17.5, 0.86, 1.18],
+      ["140", 534, 548, 22, 72.5, 0.85, 1.10],
+      ["43", 442, 616, 40, -17.5, 0.86, 1.14],
+      ["59", 494, 606, 52, -17.5, 0.88, 1.16],
+      ["87", 390, 670, 44, -17.5, 0.86, 1.16],
+      ["88", 412, 710, 29, 72.5, 0.86, 1.10],
+      ["2", 456, 692, 92, -17.5, 0.90, 1.18],
+      ["185", 506, 662, 40, -17.5, 0.84, 1.18],
+      ["235", 532, 704, 23, 72.5, 0.85, 1.10]
+    ];
+
+    /* ============================================================================
+       二、DOM 节点引用与 SVG 命名空间常量
+       ============================================================================ */
+    const svgNamespace = "http://www.w3.org/2000/svg";
+    const xlinkNamespace = "http://www.w3.org/1999/xlink";
+
+    const posterSvg = document.getElementById("poster-svg");
+    const redTextsLayer = document.getElementById("red-texts-layer");
+    const blackTextLayer = document.getElementById("black-text-layer");
+    const footerStamp = document.getElementById("footer-stamp");
+    const footerSignatureGroup = document.getElementById("footer-signature-group");
+    const signatureDivider = document.getElementById("signature-divider");
+    const signatureAuthorText = document.getElementById("signature-author-text");
+    const signatureYearText = document.getElementById("signature-year-text");
+    const footerCaption = document.getElementById("footer-caption");
+
+    /* ============================================================================
+       三、几何碰撞检测工具函数（有向包围盒 OBB + 分离轴定理 SAT）
+       ============================================================================ */
+
+    /**
+     * 计算任意 SVG <text> 元素经过平移、旋转、缩放后的精确屏幕四顶点坐标（有向包围盒 OBB）
+     * @param {SVGTextElement} textElement - 目标文本节点
+     * @param {number} verticalTrimRatio - 裁剪掉字体上下行高空白的比例，使碰撞盒紧贴真实墨迹边缘
+     * @param {number} spacingPadding - 向外扩展的安全缓冲区（传入 minimumTextGapPx * 0.5 可保证两物体净间距 >= 10px）
+     * @returns {Array<{x: number, y: number}>} 屏幕坐标系下的四个顶点
+     */
+    function getAccurateGlyphPolygon(textElement, verticalTrimRatio, spacingPadding) {
+      const rawBox = textElement.getBBox();
+      const ctm = textElement.getCTM();
+      const trimAmount = rawBox.height * verticalTrimRatio;
+
+      const left = rawBox.x - spacingPadding;
+      const right = rawBox.x + rawBox.width + spacingPadding;
+      const top = rawBox.y + trimAmount - spacingPadding;
+      const bottom = rawBox.y + rawBox.height - trimAmount + spacingPadding;
+
+      const localCorners = [
+        { x: left, y: top },
+        { x: right, y: top },
+        { x: right, y: bottom },
+        { x: left, y: bottom }
+      ];
+
+      // 通过当前变换矩阵（CTM）将局部坐标映射到屏幕绝对像素坐标
+      return localCorners.map((corner) => ({
+        x: ctm.a * corner.x + ctm.c * corner.y + ctm.e,
+        y: ctm.b * corner.x + ctm.d * corner.y + ctm.f
+      }));
+    }
+
+    /**
+     * 基于分离轴定理（SAT）检测两个旋转矩形是否相交，若相交则返回最小分离向量（MTV）
+     * @param {Array<{x: number, y: number}>} polygonA - 第一个多边形的四个顶点
+     * @param {Array<{x: number, y: number}>} polygonB - 第二个多边形的四个顶点
+     * @returns {{overlap: number, axisX: number, axisY: number}|null} 不相交返回 null；相交返回穿透深度与推开方向
+     */
+    function computeMinimumSeparation(polygonA, polygonB) {
+      let smallestOverlap = Infinity;
+      let separationAxisX = 0;
+      let separationAxisY = 0;
+
+      const allPolygons = [polygonA, polygonB];
+      for (let polyIndex = 0; polyIndex < allPolygons.length; polyIndex++) {
+        const currentPolygon = allPolygons[polyIndex];
+        for (let edgeIndex = 0; edgeIndex < 4; edgeIndex++) {
+          const vertexStart = currentPolygon[edgeIndex];
+          const vertexEnd = currentPolygon[(edgeIndex + 1) % 4];
+          const edgeX = vertexEnd.x - vertexStart.x;
+          const edgeY = vertexEnd.y - vertexStart.y;
+          const edgeLength = Math.hypot(edgeX, edgeY) || 1;
+
+          // 计算当前边的单位法向量作为投影轴
+          const normalX = -edgeY / edgeLength;
+          const normalY = edgeX / edgeLength;
+
+          let minProjA = Infinity;
+          let maxProjA = -Infinity;
+          let minProjB = Infinity;
+          let maxProjB = -Infinity;
+
+          for (const vertex of polygonA) {
+            const projection = normalX * vertex.x + normalY * vertex.y;
+            if (projection < minProjA) minProjA = projection;
+            if (projection > maxProjA) maxProjA = projection;
+          }
+
+          for (const vertex of polygonB) {
+            const projection = normalX * vertex.x + normalY * vertex.y;
+            if (projection < minProjB) minProjB = projection;
+            if (projection > maxProjB) maxProjB = projection;
+          }
+
+          // 若存在任意一条分离轴使投影区间不重叠，则两多边形严格分离
+          const overlap = Math.min(maxProjA, maxProjB) - Math.max(minProjA, minProjB);
+          if (overlap <= 0) {
+            return null;
+          }
+
+          // 记录最小穿透深度及从 B 指向 A 的推开方向
+          if (overlap < smallestOverlap) {
+            smallestOverlap = overlap;
+            const centerAX = polygonA.reduce((sum, pt) => sum + pt.x, 0) / 4;
+            const centerAY = polygonA.reduce((sum, pt) => sum + pt.y, 0) / 4;
+            const centerBX = polygonB.reduce((sum, pt) => sum + pt.x, 0) / 4;
+            const centerBY = polygonB.reduce((sum, pt) => sum + pt.y, 0) / 4;
+            const directionSign = (centerAX - centerBX) * normalX + (centerAY - centerBY) * normalY >= 0 ? 1 : -1;
+
+            separationAxisX = normalX * directionSign;
+            separationAxisY = normalY * directionSign;
+          }
+        }
+      }
+
+      return {
+        overlap: smallestOverlap,
+        axisX: separationAxisX,
+        axisY: separationAxisY
+      };
+    }
+
+    /* ============================================================================
+       四、字号下限保护、全局字号唯一性校验与 DOM 变换更新函数
+       ============================================================================ */
+
+    /**
+     * 计算红色文本在屏幕上的实际等效渲染字号（像素）
+     */
+    function getEffectiveRedFontSize(item) {
+      return item.fontSize * Math.min(item.scaleX, item.scaleY);
+    }
+
+    /**
+     * 硬性钳位保护：确保红色文本的实际渲染尺寸绝不低于 minimumRedFontSizePx（18px）
+     */
+    function enforceMinimumRedSize(item) {
+      const effectiveVisualFontSize = getEffectiveRedFontSize(item);
+      if (effectiveVisualFontSize < minimumRedFontSizePx) {
+        const boostRatio = minimumRedFontSizePx / Math.max(effectiveVisualFontSize, 0.1);
+        item.fontSize *= boostRatio;
+        item.textElement.setAttribute("font-size", item.fontSize.toFixed(2));
+      }
+    }
+
+    /**
+     * 全局字体大小唯一性校验：
+     * 确保画布上所有文本（黑色字符之间、红色文本之间）都不存在相同的字体大小；
+     * 仅当屏幕空间极端受限（触及 18px 下限且无法再拉大差异）时，才在可用区间内做等差阶梯收敛。
+     */
+    function enforceUniqueFontSizes(redItems, blackNodes, maxAllowedRedVisualHeight, isScreenConstrained) {
+      const distinctStepPx = isScreenConstrained ? 0.35 : 0.85;
+
+      // 1. 保证所有独立黑色字符的渲染尺寸互不相同
+      const sortedBlack = [...blackNodes].sort(
+        (a, b) => a.spec.rawHeight * a.scaleY - b.spec.rawHeight * b.scaleY
+      );
+      let prevBlackSize = -Infinity;
+      for (let i = 0; i < sortedBlack.length; i++) {
+        const node = sortedBlack[i];
+        const curSize = node.spec.rawHeight * node.scaleY;
+        if (curSize - prevBlackSize < distinctStepPx * 1.5) {
+          const targetSize = prevBlackSize + distinctStepPx * 1.5;
+          const factor = targetSize / Math.max(curSize, 1);
+          node.scaleX *= factor;
+          node.scaleY *= factor;
+          updateBlackNodeTransform(node);
+        }
+        prevBlackSize = node.spec.rawHeight * node.scaleY;
+      }
+
+      // 2. 保证所有红色文本的等效渲染字号互不相同，且每条均 >= 18px
+      const sortedRed = [...redItems].sort(
+        (a, b) => getEffectiveRedFontSize(a) - getEffectiveRedFontSize(b)
+      );
+
+      let prevRedEffective = minimumRedFontSizePx - distinctStepPx;
+      for (let i = 0; i < sortedRed.length; i++) {
+        const item = sortedRed[i];
+        enforceMinimumRedSize(item);
+        const curEffective = getEffectiveRedFontSize(item);
+
+        if (curEffective - prevRedEffective < distinctStepPx) {
+          const desiredEffective = prevRedEffective + distinctStepPx;
+          const boostRatio = desiredEffective / Math.max(curEffective, 0.1);
+          const candidateHeight = item.textElement.getBBox().height * 0.78 * item.scaleY * boostRatio;
+
+          if (!isScreenConstrained || candidateHeight <= maxAllowedRedVisualHeight * 1.02) {
+            item.fontSize *= boostRatio;
+            item.textElement.setAttribute("font-size", item.fontSize.toFixed(2));
+          }
+        }
+        prevRedEffective = getEffectiveRedFontSize(item);
+      }
+
+      // 3. 若连续递增使最大红色文本略微超出允许上限，则在 [18px, maxAllowedRedVisualHeight] 内重新按序等差分配唯一字号
+      const highestRedItem = sortedRed[sortedRed.length - 1];
+      const highestRedHeight = highestRedItem
+        ? highestRedItem.textElement.getBBox().height * 0.78 * highestRedItem.scaleY
+        : 0;
+
+      if (sortedRed.length > 1 && highestRedHeight > maxAllowedRedVisualHeight) {
+        const minEffective = minimumRedFontSizePx;
+        const maxAllowedEffective =
+          getEffectiveRedFontSize(highestRedItem) * (maxAllowedRedVisualHeight / highestRedHeight);
+
+        if (maxAllowedEffective > minEffective + 0.5) {
+          const spanStep = (maxAllowedEffective - minEffective) / (sortedRed.length - 1);
+          sortedRed.forEach((item, idx) => {
+            const targetEffective = minEffective + idx * spanStep;
+            const currentEffective = getEffectiveRedFontSize(item);
+            item.fontSize *= targetEffective / Math.max(currentEffective, 0.1);
+            item.textElement.setAttribute("font-size", item.fontSize.toFixed(2));
+          });
+        }
+      }
+    }
+
+    /**
+     * 更新单条红色文本的位置、旋转角度与缩放属性
+     */
+    function applyRedTextTransform(item) {
+      enforceMinimumRedSize(item);
+      item.groupElement.setAttribute(
+        "transform",
+        `translate(${item.centerX.toFixed(2)}, ${item.centerY.toFixed(2)}) rotate(${item.rotationAngle})`
+      );
+      item.textElement.setAttribute(
+        "transform",
+        `scale(${item.scaleX.toFixed(4)}, ${item.scaleY.toFixed(4)})`
+      );
+    }
+
+    /**
+     * 更新单个独立黑色字符的位置、随机朝向与缩放属性
+     */
+    function updateBlackNodeTransform(node) {
+      node.charWrapper.setAttribute(
+        "transform",
+        `translate(${node.posX.toFixed(2)}, ${node.posY.toFixed(2)}) rotate(${node.angle.toFixed(2)})`
+      );
+      node.charText.setAttribute(
+        "transform",
+        `scale(${node.scaleX.toFixed(4)}, ${node.scaleY.toFixed(4)})`
+      );
+    }
+
+    /* ============================================================================
+       五、主渲染引擎：全屏适配 + 黑色聚团生成 + 比例锁定 + 10px 碰撞求解
+       ============================================================================ */
+    function renderAdaptivePoster() {
+      const viewportWidth = Math.max(window.innerWidth, 320);
+      const viewportHeight = Math.max(window.innerHeight, 320);
+
+      // 将 SVG 视口同步为当前屏幕像素尺寸，实现 100% 全屏铺满
+      posterSvg.setAttribute("viewBox", `0 0 ${viewportWidth} ${viewportHeight}`);
+      redTextsLayer.innerHTML = "";
+      blackTextLayer.innerHTML = "";
+
+      const ratioX = viewportWidth / baseCanvasWidth;
+      const ratioY = viewportHeight / baseCanvasHeight;
+      const uniformScale = Math.min(ratioX, ratioY);
+      const redTextBaseScale = Math.pow(ratioX * ratioY, 0.5) * Math.min(Math.max(ratioX / ratioY, 0.72), 1.38);
+
+      /* --------------------------------------------------------------------------
+         阶段 1：生成中央黑色大文本聚团
+         - 每个字符独立成体、拥有互不相同的随机尺寸
+         - 聚团随机分布位置与多朝向（不局限于单行排列）
+         - 整团黑色字符视觉重心严格居中于屏幕正中心，且绝不超出屏幕边界
+         -------------------------------------------------------------------------- */
+      const screenCenterX = viewportWidth * 0.5;
+      const screenCenterY = viewportHeight * 0.5;
+      const blackClusterContainer = document.createElementNS(svgNamespace, "g");
+      blackClusterContainer.setAttribute(
+        "transform",
+        `translate(${screenCenterX.toFixed(2)}, ${screenCenterY.toFixed(2)})`
+      );
+      blackTextLayer.appendChild(blackClusterContainer);
+
+      const baseBlackFontSize = 100;
+      const blackCharacters = Array.from(blackTextConfig.content);
+
+      // 活字多朝向预设池：包含斜向微倾、竖排转置、正交交错等方向
+      const orientationPresets = [-22, -16, -8, 12, 24, 68, 75, -72, 90, -90, 0];
+
+      // 为每个黑色字符生成互不相同的随机缩放槽位并随机洗牌
+      const blackSlotCount = Math.max(blackCharacters.length, 1);
+      const blackDistinctScales = Array.from({ length: blackSlotCount }, (_, idx) => {
+        const progress = blackSlotCount === 1 ? 0.5 : idx / (blackSlotCount - 1);
+        const baseSlot =
+          blackTextConfig.randomScaleMin +
+          progress * (blackTextConfig.randomScaleMax - blackTextConfig.randomScaleMin);
+        const jitter =
+          blackSlotCount === 1
+            ? 0
+            : (Math.random() - 0.5) *
+              ((blackTextConfig.randomScaleMax - blackTextConfig.randomScaleMin) / (blackSlotCount * 2.5));
+        return baseSlot + jitter;
+      });
+      for (let i = blackDistinctScales.length - 1; i > 0; i--) {
+        const swapIdx = Math.floor(Math.random() * (i + 1));
+        [blackDistinctScales[i], blackDistinctScales[swapIdx]] = [
+          blackDistinctScales[swapIdx],
+          blackDistinctScales[i]
+        ];
+      }
+
+      // 测量每个独立黑色字符的原始字形尺寸
+      const rawCharSpecs = blackCharacters.map((character, charIndex) => {
+        const probeText = document.createElementNS(svgNamespace, "text");
+        probeText.setAttribute("font-size", baseBlackFontSize);
+        probeText.textContent = character;
+        blackClusterContainer.appendChild(probeText);
+        const bbox = probeText.getBBox();
+        blackClusterContainer.removeChild(probeText);
+
+        const randomFactor = blackDistinctScales[charIndex];
+        const baseOrientation = orientationPresets[Math.floor(Math.random() * orientationPresets.length)];
+        const randomAngle = baseOrientation + (Math.random() - 0.5) * 18;
+
+        return {
+          character,
+          charIndex,
+          rawWidth: Math.max(bbox.width, baseBlackFontSize * 0.28),
+          rawHeight: Math.max(bbox.height * 0.78, baseBlackFontSize * 0.45),
+          randomFactor,
+          randomAngle
+        };
+      });
+
+      const baseClusterScale = Math.min(viewportWidth, viewportHeight) * 0.0022;
+      const aspectStretchX = Math.min(Math.max(viewportWidth / viewportHeight, 0.82), 1.35);
+
+      // 使用黄金角螺旋 + 随机扰动在屏幕中心周围生成不规则聚团初始散点
+      const randomBasePhase = Math.random() * Math.PI * 2;
+      const goldenAngle = 2.399963229728653;
+
+      const blackCharacterNodes = rawCharSpecs.map((spec, idx) => {
+        const charWrapper = document.createElementNS(svgNamespace, "g");
+        const charText = document.createElementNS(svgNamespace, "text");
+
+        const scaleX = spec.randomFactor * baseClusterScale * (0.94 + idx * 0.012) * aspectStretchX;
+        const scaleY = spec.randomFactor * baseClusterScale * (1.04 + idx * 0.015);
+
+        const radius = idx === 0 ? Math.random() * 14 : (28 + Math.sqrt(idx) * 44) * baseClusterScale * 3.8;
+        const theta = randomBasePhase + idx * goldenAngle + (Math.random() - 0.5) * 0.65;
+        const posX = Math.cos(theta) * radius * aspectStretchX;
+        const posY = Math.sin(theta) * radius * 0.85;
+
+        charWrapper.setAttribute(
+          "transform",
+          `translate(${posX.toFixed(2)}, ${posY.toFixed(2)}) rotate(${spec.randomAngle.toFixed(2)})`
+        );
+        charText.setAttribute("x", "0");
+        charText.setAttribute("y", "0");
+        charText.setAttribute("text-anchor", "middle");
+        charText.setAttribute("dominant-baseline", "central");
+        charText.setAttribute("font-size", baseBlackFontSize);
+        charText.setAttribute("transform", `scale(${scaleX.toFixed(4)}, ${scaleY.toFixed(4)})`);
+        charText.textContent = spec.character;
+
+        charWrapper.appendChild(charText);
+        blackClusterContainer.appendChild(charWrapper);
+
+        return {
+          spec,
+          charWrapper,
+          charText,
+          posX,
+          posY,
+          angle: spec.randomAngle,
+          scaleX,
+          scaleY
+        };
+      });
+
+      // 黑色聚团物理仿真：向心引力收拢 + 10px 最小间距排斥分离
+      const halfGapPadding = minimumTextGapPx * 0.5;
+      for (let clusterPass = 0; clusterPass < 110; clusterPass++) {
+        // 前 55 轮施加温和向心引力使独立字符紧凑聚拢
+        if (clusterPass < 55) {
+          const gravityPull = 0.055 * (1 - clusterPass / 55);
+          blackCharacterNodes.forEach((node) => {
+            node.posX *= 1 - gravityPull;
+            node.posY *= 1 - gravityPull;
+            updateBlackNodeTransform(node);
+          });
+        }
+
+        // 实时检测任意两个黑色字符之间的净间距，不足 10px 则沿分离轴推开
+        let anyCharOverlap = false;
+        const charPolygons = blackCharacterNodes.map((node) =>
+          getAccurateGlyphPolygon(node.charText, 0.08, halfGapPadding)
+        );
+        for (let i = 0; i < blackCharacterNodes.length; i++) {
+          for (let j = i + 1; j < blackCharacterNodes.length; j++) {
+            const sep = computeMinimumSeparation(charPolygons[i], charPolygons[j]);
+            if (sep && sep.overlap > 0.05) {
+              const halfStep = (sep.overlap + 0.45) * 0.5;
+              blackCharacterNodes[i].posX += sep.axisX * halfStep;
+              blackCharacterNodes[i].posY += sep.axisY * halfStep;
+              blackCharacterNodes[j].posX -= sep.axisX * halfStep;
+              blackCharacterNodes[j].posY -= sep.axisY * halfStep;
+              updateBlackNodeTransform(blackCharacterNodes[i]);
+              updateBlackNodeTransform(blackCharacterNodes[j]);
+              anyCharOverlap = true;
+            }
+          }
+        }
+
+        if (clusterPass >= 55 && !anyCharOverlap) {
+          break;
+        }
+      }
+
+      // 将整团黑色字符的外接包围盒中心严格重新归零到屏幕正中心 (screenCenterX, screenCenterY)
+      let allBlackPolygons = blackCharacterNodes.map((node) =>
+        getAccurateGlyphPolygon(node.charText, 0.08, halfGapPadding)
+      );
+      let allBlackPts = allBlackPolygons.flat();
+      let blackMinX = Math.min(...allBlackPts.map((pt) => pt.x));
+      let blackMaxX = Math.max(...allBlackPts.map((pt) => pt.x));
+      let blackMinY = Math.min(...allBlackPts.map((pt) => pt.y));
+      let blackMaxY = Math.max(...allBlackPts.map((pt) => pt.y));
+
+      const clusterCenterShiftX = (blackMinX + blackMaxX) * 0.5 - screenCenterX;
+      const clusterCenterShiftY = (blackMinY + blackMaxY) * 0.5 - screenCenterY;
+      blackCharacterNodes.forEach((node) => {
+        node.posX -= clusterCenterShiftX;
+        node.posY -= clusterCenterShiftY;
+        updateBlackNodeTransform(node);
+      });
+
+      // 黑色聚团边界自适应缩放：确保黑色聚团在任何屏幕比例下都不超出视口边界
+      allBlackPolygons = blackCharacterNodes.map((node) =>
+        getAccurateGlyphPolygon(node.charText, 0.08, halfGapPadding)
+      );
+      allBlackPts = allBlackPolygons.flat();
+      blackMinX = Math.min(...allBlackPts.map((pt) => pt.x));
+      blackMaxX = Math.max(...allBlackPts.map((pt) => pt.x));
+      blackMinY = Math.min(...allBlackPts.map((pt) => pt.y));
+      blackMaxY = Math.max(...allBlackPts.map((pt) => pt.y));
+
+      const safeHeroMarginX = Math.max(40, viewportWidth * 0.12);
+      const safeHeroMarginY = Math.max(52, viewportHeight * 0.16);
+      const currentHalfSpanX = Math.max(screenCenterX - blackMinX, blackMaxX - screenCenterX, 1);
+      const currentHalfSpanY = Math.max(screenCenterY - blackMinY, blackMaxY - screenCenterY, 1);
+      const maxAllowedHalfSpanX = screenCenterX - safeHeroMarginX;
+      const maxAllowedHalfSpanY = screenCenterY - safeHeroMarginY;
+
+      const fitScale = Math.min(maxAllowedHalfSpanX / currentHalfSpanX, maxAllowedHalfSpanY / currentHalfSpanY);
+      const clusterFinalScale = fitScale < 1 ? fitScale : Math.min(fitScale, 1.28);
+
+      if (Math.abs(clusterFinalScale - 1) > 0.005) {
+        blackCharacterNodes.forEach((node) => {
+          node.posX *= clusterFinalScale;
+          node.posY *= clusterFinalScale;
+          node.scaleX *= clusterFinalScale;
+          node.scaleY *= clusterFinalScale;
+          updateBlackNodeTransform(node);
+        });
+      }
+
+      // 计算黑色最大字符与最小字符的视觉尺寸，锁定红色最大字符尺寸区间：
+      // 1) 黑色最大字符尺寸 = 红色最大字符尺寸的 2.0 ~ 3.0 倍之间
+      // 2) 黑色最小字符尺寸 > 红色最大字符尺寸
+      // 3) 红色最小字符尺寸 >= 18px
+      const getNodeVisualSize = (node) =>
+        Math.max(node.spec.rawHeight * node.scaleY, node.spec.rawWidth * node.scaleX * 0.85);
+
+      const maxBlackCharSize = Math.max(...blackCharacterNodes.map(getNodeVisualSize));
+      const minBlackCharSize = Math.min(...blackCharacterNodes.map(getNodeVisualSize));
+
+      const desiredBlackToRedRatio =
+        blackTextConfig.minBlackToRedMaxRatio +
+        Math.random() * (blackTextConfig.maxBlackToRedMaxRatio - blackTextConfig.minBlackToRedMaxRatio);
+
+      const targetMaxRedCharSize = Math.max(
+        minimumRedFontSizePx * 1.15,
+        Math.min(maxBlackCharSize / desiredBlackToRedRatio, minBlackCharSize * 0.90)
+      );
+
+      /* --------------------------------------------------------------------------
+         阶段 2：底部印章、纯文本签名与版权小字响应式定位
+         -------------------------------------------------------------------------- */
+      const safeEdgeMargin = 10;
+      const footerMarginX = Math.max(safeEdgeMargin, 22 * ratioX);
+      const stampScale = Math.max(0.85, uniformScale);
+      const footerBottomY = viewportHeight - Math.max(44, 54 * uniformScale);
+
+      footerStamp.setAttribute(
+        "transform",
+        `translate(${footerMarginX.toFixed(2)}, ${footerBottomY.toFixed(2)}) scale(${stampScale.toFixed(3)})`
+      );
+
+      const signatureFontSize = Math.max(12, 13.5 * uniformScale);
+      const yearFontSize = Math.max(8.5, 9.5 * uniformScale);
+      const signatureCenterX = viewportWidth * 0.72;
+      const signatureBaselineY = footerBottomY + 12 * stampScale;
+
+      signatureAuthorText.textContent = signatureConfig.authorName;
+      signatureAuthorText.setAttribute("x", (signatureCenterX - 6 * uniformScale).toFixed(2));
+      signatureAuthorText.setAttribute("y", signatureBaselineY.toFixed(2));
+      signatureAuthorText.setAttribute("font-size", signatureFontSize.toFixed(2));
+
+      signatureDivider.setAttribute("x1", (signatureCenterX + 1 * uniformScale).toFixed(2));
+      signatureDivider.setAttribute("y1", (signatureBaselineY - signatureFontSize * 0.85).toFixed(2));
+      signatureDivider.setAttribute("x2", (signatureCenterX - 3 * uniformScale).toFixed(2));
+      signatureDivider.setAttribute("y2", (signatureBaselineY + yearFontSize * 0.95).toFixed(2));
+
+      signatureYearText.textContent = signatureConfig.yearText;
+      signatureYearText.setAttribute("x", (signatureCenterX + 4 * uniformScale).toFixed(2));
+      signatureYearText.setAttribute("y", (signatureBaselineY + yearFontSize * 0.78).toFixed(2));
+      signatureYearText.setAttribute("font-size", yearFontSize.toFixed(2));
+
+      footerCaption.setAttribute("x", (footerMarginX + 36 * stampScale).toFixed(2));
+      footerCaption.setAttribute("y", (viewportHeight - Math.max(safeEdgeMargin, 18 * uniformScale)).toFixed(2));
+      footerCaption.setAttribute("font-size", Math.max(6.5, 3.15 * uniformScale).toFixed(2));
+
+      /* --------------------------------------------------------------------------
+         阶段 3：生成四周红色文本（每项独立置于 <a> 标签内，互不相同字号且 >= 18px）
+         -------------------------------------------------------------------------- */
+      const redTextItems = redTextConfigs.map(([textContent, baseCenterX, baseCenterY, baseFontSize, rotationAngle, scaleX, scaleY, customUrl], index) => {
+        const anchorElement = document.createElementNS(svgNamespace, "a");
+        const groupElement = document.createElementNS(svgNamespace, "g");
+        const textElement = document.createElementNS(svgNamespace, "text");
+        const titleElement = document.createElementNS(svgNamespace, "title");
+        const encodedSlug = encodeURIComponent(textContent);
+        const targetHref = customUrl || `#text-${encodedSlug}-${index}`;
+
+        const centerX = baseCenterX * ratioX;
+        const centerY = baseCenterY * ratioY;
+        const textLengthFactor = textContent.length > 3 ? Math.max(0.58, 3.2 / textContent.length) : 1.0;
+
+        const computedScaleX = scaleX * textLengthFactor;
+        const computedScaleY = scaleY;
+        const minAxisScale = Math.min(computedScaleX, computedScaleY);
+        const uniqueInitialOffset = (index - redTextConfigs.length * 0.5) * 0.18;
+        const computedFontSize = Math.max(
+          baseFontSize * redTextBaseScale + uniqueInitialOffset,
+          minimumRedFontSizePx / Math.max(minAxisScale, 0.1)
+        );
+
+        anchorElement.setAttribute("class", "red-text-link");
+        anchorElement.setAttribute("href", targetHref);
+        anchorElement.setAttributeNS(xlinkNamespace, "xlink:href", targetHref);
+
+        titleElement.textContent = textContent;
+
+        groupElement.setAttribute("transform", `translate(${centerX.toFixed(2)}, ${centerY.toFixed(2)}) rotate(${rotationAngle})`);
+        textElement.setAttribute("x", "0");
+        textElement.setAttribute("y", "0");
+        textElement.setAttribute("text-anchor", "middle");
+        textElement.setAttribute("dominant-baseline", "central");
+        textElement.setAttribute("font-size", computedFontSize.toFixed(2));
+        textElement.setAttribute("transform", `scale(${computedScaleX.toFixed(4)}, ${computedScaleY.toFixed(4)})`);
+        textElement.textContent = textContent;
+
+        groupElement.appendChild(textElement);
+        anchorElement.append(titleElement, groupElement);
+        redTextsLayer.appendChild(anchorElement);
+
+        const rawRedBox = textElement.getBBox();
+        const initialRedVisualSize = rawRedBox.height * 0.78 * computedScaleY;
+
+        return {
+          textContent,
+          groupElement,
+          textElement,
+          centerX,
+          centerY,
+          rotationAngle,
+          fontSize: computedFontSize,
+          scaleX: computedScaleX,
+          scaleY: computedScaleY,
+          renderedVisualSize: initialRedVisualSize
+        };
+      });
+
+      // 按比例校准红色文本最大尺寸，使其严格落在黑色最大字符的 1/3 ~ 1/2 之间
+      const currentMaxRedSize = Math.max(...redTextItems.map((item) => item.renderedVisualSize), 1);
+      const redCalibrationFactor = targetMaxRedCharSize / currentMaxRedSize;
+
+      redTextItems.forEach((item) => {
+        item.fontSize *= redCalibrationFactor;
+        enforceMinimumRedSize(item);
+        item.textElement.setAttribute("font-size", item.fontSize.toFixed(2));
+      });
+
+      // 初始阶段执行一次字号唯一性去重
+      enforceUniqueFontSizes(redTextItems, blackCharacterNodes, targetMaxRedCharSize, false);
+
+      /* --------------------------------------------------------------------------
+         阶段 4：全画布防重叠与最小 10px 间距迭代求解器
+         - 红色文本与中央黑色字符之间保留至少 10px 净间距
+         - 红色文本与红色文本之间保留至少 10px 净间距
+         - 所有红色文本严格限制在屏幕可视安全范围内（不越界、不遮挡底部签名）
+         -------------------------------------------------------------------------- */
+      const safeLimitBottom = footerBottomY - minimumTextGapPx;
+      let screenSpaceTight = false;
+
+      for (let pass = 0; pass < 180; pass++) {
+        let anyAdjustment = false;
+        const blackHeroBoxes = blackCharacterNodes.map((node) =>
+          getAccurateGlyphPolygon(node.charText, 0.08, halfGapPadding)
+        );
+        const redBoxes = redTextItems.map((item) =>
+          getAccurateGlyphPolygon(item.textElement, 0.11, halfGapPadding)
+        );
+
+        for (let currentIndex = 0; currentIndex < redTextItems.length; currentIndex++) {
+          const currentItem = redTextItems[currentIndex];
+
+          // 1) 与中央每一个黑色独立字符保持至少 10px 净间距
+          for (let blackIndex = 0; blackIndex < blackHeroBoxes.length; blackIndex++) {
+            const heroSeparation = computeMinimumSeparation(redBoxes[currentIndex], blackHeroBoxes[blackIndex]);
+            if (heroSeparation && heroSeparation.overlap > 0.05) {
+              const pushStep = heroSeparation.overlap + 0.6;
+              currentItem.centerX += heroSeparation.axisX * pushStep;
+              currentItem.centerY += heroSeparation.axisY * pushStep;
+              if (getEffectiveRedFontSize(currentItem) * 0.986 >= minimumRedFontSizePx) {
+                currentItem.scaleX *= 0.986;
+                currentItem.scaleY *= 0.986;
+              } else {
+                screenSpaceTight = true;
+              }
+              anyAdjustment = true;
+            }
+          }
+
+          // 2) 与其他所有红色文本保持至少 10px 净间距
+          for (let otherIndex = currentIndex + 1; otherIndex < redTextItems.length; otherIndex++) {
+            const otherItem = redTextItems[otherIndex];
+            const separation = computeMinimumSeparation(redBoxes[currentIndex], redBoxes[otherIndex]);
+            if (separation && separation.overlap > 0.05) {
+              const halfStep = (separation.overlap + 0.3) * 0.5;
+              currentItem.centerX += separation.axisX * halfStep;
+              currentItem.centerY += separation.axisY * halfStep;
+              otherItem.centerX -= separation.axisX * halfStep;
+              otherItem.centerY -= separation.axisY * halfStep;
+
+              if (getEffectiveRedFontSize(currentItem) * 0.991 >= minimumRedFontSizePx) {
+                currentItem.scaleX *= 0.991;
+                currentItem.scaleY *= 0.991;
+              } else {
+                screenSpaceTight = true;
+              }
+              if (getEffectiveRedFontSize(otherItem) * 0.991 >= minimumRedFontSizePx) {
+                otherItem.scaleX *= 0.991;
+                otherItem.scaleY *= 0.991;
+              } else {
+                screenSpaceTight = true;
+              }
+              anyAdjustment = true;
+            }
+          }
+
+          // 3) 视口四边与底部签名区安全边界限制，确保任何文本均不超出屏幕范围
+          const tightBox = getAccurateGlyphPolygon(currentItem.textElement, 0.11, 0);
+          const minX = Math.min(...tightBox.map((pt) => pt.x));
+          const maxX = Math.max(...tightBox.map((pt) => pt.x));
+          const minY = Math.min(...tightBox.map((pt) => pt.y));
+          const maxY = Math.max(...tightBox.map((pt) => pt.y));
+
+          if (minX < safeEdgeMargin) {
+            currentItem.centerX += safeEdgeMargin - minX;
+            if (getEffectiveRedFontSize(currentItem) * 0.992 >= minimumRedFontSizePx) {
+              currentItem.scaleX *= 0.992;
+              currentItem.scaleY *= 0.992;
+            } else {
+              screenSpaceTight = true;
+            }
+            anyAdjustment = true;
+          }
+          if (maxX > viewportWidth - safeEdgeMargin) {
+            currentItem.centerX -= maxX - (viewportWidth - safeEdgeMargin);
+            if (getEffectiveRedFontSize(currentItem) * 0.992 >= minimumRedFontSizePx) {
+              currentItem.scaleX *= 0.992;
+              currentItem.scaleY *= 0.992;
+            } else {
+              screenSpaceTight = true;
+            }
+            anyAdjustment = true;
+          }
+          if (minY < safeEdgeMargin) {
+            currentItem.centerY += safeEdgeMargin - minY;
+            if (getEffectiveRedFontSize(currentItem) * 0.992 >= minimumRedFontSizePx) {
+              currentItem.scaleX *= 0.992;
+              currentItem.scaleY *= 0.992;
+            } else {
+              screenSpaceTight = true;
+            }
+            anyAdjustment = true;
+          }
+          if (maxY > safeLimitBottom) {
+            currentItem.centerY -= maxY - safeLimitBottom;
+            if (getEffectiveRedFontSize(currentItem) * 0.992 >= minimumRedFontSizePx) {
+              currentItem.scaleX *= 0.992;
+              currentItem.scaleY *= 0.992;
+            } else {
+              screenSpaceTight = true;
+            }
+            anyAdjustment = true;
+          }
+
+          applyRedTextTransform(currentItem);
+        }
+
+        if (!anyAdjustment) {
+          break;
+        }
+      }
+
+      /* --------------------------------------------------------------------------
+         阶段 5：最终比例（2~3倍）、最小 18px 下限与全局唯一字号终检
+         -------------------------------------------------------------------------- */
+      const finalMaxRedSize = Math.max(
+        ...redTextItems.map((item) => item.textElement.getBBox().height * 0.78 * item.scaleY),
+        1
+      );
+      const finalRatio = maxBlackCharSize / finalMaxRedSize;
+      if (finalRatio > 3.0) {
+        const boostFactor = Math.min(finalRatio / 2.65, 1.18);
+        redTextItems.forEach((item) => {
+          item.fontSize *= boostFactor;
+          enforceMinimumRedSize(item);
+          item.textElement.setAttribute("font-size", item.fontSize.toFixed(2));
+        });
+      } else if (finalRatio < 2.0) {
+        const reduceFactor = finalRatio / 2.15;
+        redTextItems.forEach((item) => {
+          item.fontSize *= reduceFactor;
+          enforceMinimumRedSize(item);
+          item.textElement.setAttribute("font-size", item.fontSize.toFixed(2));
+        });
+      }
+
+      enforceUniqueFontSizes(redTextItems, blackCharacterNodes, targetMaxRedCharSize, screenSpaceTight);
+    }
+
+    // 初始化渲染并监听窗口尺寸变化（带防抖）
+    renderAdaptivePoster();
+
+    let resizeDebounceTimer = null;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeDebounceTimer);
+      resizeDebounceTimer = setTimeout(renderAdaptivePoster, 80);
+    });
+  </script>
+</body>
+</html>
