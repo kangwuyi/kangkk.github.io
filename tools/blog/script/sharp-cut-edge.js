@@ -3,6 +3,15 @@ const fs = require('fs').promises;
 const path = require('path');
 const sharp = require('sharp');
 
+async function exists(filePath) {
+  try {
+    await fs.access(filePath);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 async function main() {
   const targetArg = process.argv[2];
 
@@ -11,57 +20,59 @@ async function main() {
     process.exit(1);
   }
 
-  // 解析绝对路径，支持相对路径、绝对路径及带空格路径
-  const filePath = path.resolve(process.cwd(), targetArg);
+  const inputArgPath = path.resolve(process.cwd(), targetArg);
+  const dir = path.dirname(inputArgPath);
+  const ext = path.extname(inputArgPath);
+  const rawBaseName = path.basename(inputArgPath, ext);
 
-  try {
-    await fs.access(filePath);
-  } catch {
-    console.error(`❌ 找不到文件: ${filePath}`);
+  // 兼容用户在命令行直接传入 input.png 或 input-origin.png
+  const baseName = rawBaseName.endsWith('-origin')
+    ? rawBaseName.slice(0, -7)
+    : rawBaseName;
+
+  const targetPath = path.join(dir, `${baseName}${ext}`);        // input.png
+  const originPath = path.join(dir, `${baseName}-origin${ext}`); // input-origin.png
+
+  const hasTarget = await exists(targetPath);
+  const hasOrigin = await exists(originPath);
+
+  if (hasOrigin) {
+    // 覆盖【场景二】与【场景四】：只要存在 input-origin.png，无论 input.png 是否存在，均直接基于 origin 裁剪覆盖输出
+    const sceneLabel = hasTarget ? '场景二（两者均存在）' : '场景四（仅存在源文件）';
+    console.log(`ℹ️ ${sceneLabel}：跳过备份，直接裁剪 ${path.basename(originPath)} -> ${path.basename(targetPath)}`);
+  } else if (hasTarget) {
+    // 覆盖【场景一】：存在 input.png 但不存在 input-origin.png -> 先重命名再裁剪
+    await fs.rename(targetPath, originPath);
+    console.log(`📦 场景一（仅存在目标文件）：已将 ${path.basename(targetPath)} 重命名为 ${path.basename(originPath)}`);
+  } else {
+    // 覆盖【场景三】：两者均不存在 -> 报错退出
+    console.error(`❌ 场景三（文件均不存在）：未找到 ${targetPath} 或 ${originPath}`);
     process.exit(1);
   }
 
-  const dir = path.dirname(filePath);
-  const ext = path.extname(filePath);
-  const baseName = path.basename(filePath, ext);
-  const originPath = path.join(dir, `${baseName}-orgin${ext}`);
+  // 读取源文件尺寸用于前后对比
+  const origMeta = await sharp(originPath).metadata();
 
-  // 检查是否已存在 -orgin 备份文件，防止误将已裁切图覆盖真正的原图
-  let originExists = false;
-  try {
-    await fs.access(originPath);
-    originExists = true;
-  } catch {
-    originExists = false;
-  }
-
-  // 步骤 1：将 input.png 重命名为 input-orgin.png
-  if (!originExists) {
-    await fs.rename(filePath, originPath);
-  } else {
-    console.log(`⚠️ 检测到已存在 ${path.basename(originPath)}，跳过重命名，直接基于该原图重新裁切...`);
-  }
-
-  // 步骤 2：读取 input-orgin.png 进行无损白边裁切，输出为 input.png
-  await sharp(originPath)
+  // 执行最高无损质量裁剪并输出/覆盖 targetPath (input.png)
+  const info = await sharp(originPath)
     .trim({
-      background: '#ffffff', // 仅针对白边进行裁切
-      threshold: 2           // 容差值（纯白可用 0，带轻微杂点可用 2~5）
+      threshold: 15 // 兼容纯白边与透明边，如有需要可调整容差
     })
-    .withMetadata()          // 完整保留原图的 EXIF、ICC 色彩配置文件、DPI 等元数据
+    .withMetadata() // 完整保留 EXIF、ICC 色彩配置、DPI 等原始数据
     .png({
-      compressionLevel: 9,   // 最高无损压缩等级（不损画质，仅减小体积）
-      palette: false         // 禁用调色板量化，保留 100% 无损真彩像素
+      compressionLevel: 9,
+      palette: false // 禁用调色板量化，保持 100% 无损真彩
     })
-    .toFile(filePath);
+    .toFile(targetPath);
 
-  console.log(`✅ 裁切完成，已同时保留两个文件：\n   原始图片: ${originPath}\n   裁切结果: ${filePath}`);
+  console.log(`✅ 裁剪完成：`);
+  console.log(`   原始尺寸: ${origMeta.width} x ${origMeta.height}`);
+  console.log(`   裁切尺寸: ${info.width} x ${info.height}`);
+  console.log(`   保留原图: ${originPath}`);
+  console.log(`   输出结果: ${targetPath}`);
 }
 
 main().catch((err) => {
   console.error('❌ 处理失败:', err);
   process.exit(1);
 });
-
-// 运行方式
-// node sharp-cut-edge.js ./input.png
