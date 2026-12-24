@@ -3,14 +3,12 @@ const fs = require('node:fs');
 const path = require('node:path');
 const ejs = require('ejs');
 const { marked } = require('marked');
+const { loadJournalTemplate } = require('./journal-template');
 
 const markdownDirectory = path.join(__dirname, 'markdown');
 const outputDirectory = path.join(__dirname, 'dist');
 const templatesDirectory = path.join(__dirname, 'templates');
 const archiveTemplatePath = path.join(templatesDirectory, 'archive.ejs');
-const journalTemplatePath = path.join(templatesDirectory, 'journal.ejs');
-const codepageTemplatePath = path.join(templatesDirectory, 'codepage.ejs');
-const poemTemplatePath = path.join(templatesDirectory, 'poem.ejs');
 
 function isWithinDirectory(directory, file) {
   const relative = path.relative(directory, file);
@@ -91,9 +89,6 @@ function clearOutputDirectory() {
 
 function buildSite() {
   const archiveTemplate = fs.readFileSync(archiveTemplatePath, 'utf8');
-  const journalTemplate = fs.readFileSync(journalTemplatePath, 'utf8');
-  const codepageTemplate = fs.readFileSync(codepageTemplatePath, 'utf8');
-  const poemTemplate = fs.readFileSync(poemTemplatePath, 'utf8');
   const categoryDirectories = fs
     .readdirSync(markdownDirectory, { withFileTypes: true })
     .filter((entry) => entry.isDirectory() && !entry.name.startsWith('.'))
@@ -133,22 +128,18 @@ function buildSite() {
     const categoryPosts = markdownEntriesByCategory.get(category.name);
 
     for (const post of categoryPosts) {
+      const markdown = fs.readFileSync(post.sourceFile, 'utf8');
       const content = rewriteMarkdownReferences(
-        marked.parse(fs.readFileSync(post.sourceFile, 'utf8')),
+        marked.parse(markdown),
         post.sourceFile,
         post.outputPath,
         markdownOutputPaths
       );
-      const journalTemplateForPost =
-        category.name === 'waterChestnut'
-          ? poemTemplate
-          : category.name === 'longan'
-            ? codepageTemplate
-            : journalTemplate;
+      const journalTemplate = loadJournalTemplate(templatesDirectory, markdown);
 
       pages.push({
         outputPath: post.outputPath,
-        content: ejs.render(journalTemplateForPost, {
+        content: ejs.render(journalTemplate, {
           journal: {
             assetPrefix: '../',
             archiveUrl: 'index.html',
