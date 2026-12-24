@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>波旁鸢尾古铜火漆 · 古风印章独立展示</title><style>
+
+      :root { --paper-bg:#efe5cf; --paper-dark:#dfd0b1; --ink-black:#1e1915; --ink-muted:#4a3f35; --cinnabar:#b52b22; --cinnabar-dark:#8c1d16; --wax-crimson:#96221b; --wax-edge:#68130e; --gold-brass:#b08d44; --border-ink:rgba(30,25,21,.35); }
+      * { box-sizing:border-box; margin:0; padding:0; }
+      body { background-color:#2b241d; color:var(--ink-black); font-family:"Noto Serif SC","Songti SC","SimSun","Times New Roman",Georgia,serif; line-height:1.75; padding:24px 16px 64px; display:flex; justify-content:center; }
+      /* =========================================================
+         古风中西方印章体系 (Figma 印鉴视觉还原)
+         ========================================================= */
+      .seal-base {
+        display: inline-block;
+        mix-blend-mode: multiply;
+        user-select: none;
+        transition: transform 0.25s ease;
+      }
+
+      .seal-base:hover {
+        transform: scale(1.04);
+      }
+
+      /* 中国印章斑驳金石边缘 */
+      .cn-seal-ink {
+        filter: url(#seal-distress-filter);
+      }
+
+      /* 西方火漆印立体浮雕阴影 */
+      .wax-seal-3d {
+        filter: drop-shadow(2px 4px 5px rgba(42, 16, 10, 0.42));
+      }
+
+      /* 西方油墨戳印斑驳感 */
+      .west-ink-stamp {
+        filter: url(#seal-distress-filter);
+        opacity: 0.86;
+      }
+
+      /* 版面散落盖章定位 */
+      .stamp-floating-masthead {
+        position: absolute;
+        right: 12px;
+        top: 28px;
+        transform: rotate(9deg);
+        z-index: 6;
+      }
+
+      .stamp-floating-article-1 {
+        float: right;
+        margin: 4px 0 8px 14px;
+        transform: rotate(-6deg);
+      }
+
+      .stamp-floating-wax {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transform: rotate(-11deg);
+      }
+
+      /* 印章图鉴展示橱窗 */
+      .seal-gallery-section {
+        position: relative;
+        z-index: 5;
+        margin-top: 30px;
+        border-top: 2px solid var(--ink-black);
+        padding-top: 20px;
+      }
+
+      .gallery-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 16px;
+        border-bottom: 1px dashed var(--border-ink);
+        padding-bottom: 6px;
+      }
+
+      .gallery-header h2 {
+        font-size: 18px;
+        font-weight: 800;
+        letter-spacing: 3px;
+      }
+
+      .gallery-header span {
+        font-size: 12px;
+        color: var(--ink-muted);
+      }
+
+      .seals-showcase-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+        gap: 16px;
+      }
+
+      .seal-card {
+        background: rgba(247, 239, 222, 0.58);
+        border: 1px solid rgba(30, 25, 21, 0.22);
+        padding: 14px 10px 12px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        text-align: center;
+        position: relative;
+      }
+
+      .seal-visual-box {
+        height: 98px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 8px;
+      }
+
+      .seal-caption-title {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--ink-black);
+        margin-bottom: 2px;
+      }
+
+      .seal-caption-sub {
+        font-size: 11px;
+        color: var(--ink-muted);
+      }
+
+
+      .stamp-preview { position:relative; width:260px; min-height:190px; display:flex; align-items:center; justify-content:center; padding:12px; background-color:var(--paper-bg); background-image:radial-gradient(ellipse at 18% 12%,rgba(164,132,86,.22) 0%,transparent 52%),radial-gradient(ellipse at 85% 28%,rgba(138,108,68,.18) 0%,transparent 48%),linear-gradient(180deg,rgba(255,250,240,.28) 0%,rgba(196,174,136,.24) 100%); border:1px solid #b8a482; }
+      .stamp-preview.article-preview { display:block; width:220px; height:170px; }
+      .stamp-preview.wax-preview { justify-content:space-around; }
+      .gallery-preview { width:min(100%,1080px); padding:30px; background-color:var(--paper-bg); border:1px solid #b8a482; }
+
+</style></head><body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden"><defs><filter id="seal-distress-filter" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.14"
+            numOctaves="3"
+            seed="7"
+            result="grunge" />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="grunge"
+            scale="2.6"
+            xChannelSelector="R"
+            yChannelSelector="G"
+            result="displaced" />
+          <feComponentTransfer in="grunge" result="maskAlpha">
+            <feFuncA type="table" tableValues="0 0.2 0.85 1 1 1" />
+          </feComponentTransfer>
+          <feComposite in="displaced" in2="maskAlpha" operator="in" />
+        </filter></defs></svg>
+<main class="gallery-preview"><section class="seal-gallery-section" aria-label="馆藏印鉴独立展示"><div class="seals-showcase-grid"><div class="seal-card">
+            <div class="seal-visual-box">
+              <div class="seal-base wax-seal-3d" style="transform: rotate(8deg);">
+                <svg width="86" height="86" viewBox="0 0 100 100">
+                  <defs>
+                    <radialGradient id="goldWaxGrad" cx="35%" cy="35%" r="65%">
+                      <stop offset="0%" stop-color="#d4af5a" />
+                      <stop offset="60%" stop-color="#a67c2e" />
+                      <stop offset="92%" stop-color="#755318" />
+                      <stop offset="100%" stop-color="#54390d" />
+                    </radialGradient>
+                  </defs>
+                  <path
+                    d="M50,6 C64,7 77,11 86,21 C95,31 96,45 94,58 C92,71 84,85 72,91 C60,97 44,96 31,90 C18,84 9,72 7,58 C5,44 9,29 19,19 C28,10 38,5 50,6 Z"
+                    fill="url(#goldWaxGrad)" />
+                  <circle
+                    cx="50"
+                    cy="50"
+                    r="31"
+                    fill="#8f6822"
+                    stroke="#dfc073"
+                    stroke-width="1.8" />
+                  <!-- 法国王室鸢尾花 Fleur-de-lis 浮雕 -->
+                  <path
+                    d="M50,26 C54,34 55,42 52,50 L58,50 C62,43 66,40 70,43 C73,46 69,53 60,55 L60,59 L40,59 L40,55 C31,53 27,46 30,43 C34,40 38,43 42,50 L48,50 C45,42 46,34 50,26 Z"
+                    fill="#e5c87b" />
+                  <rect x="38" y="61" width="24" height="3.5" rx="1.5" fill="#e5c87b" />
+                  <path d="M46,66 L54,66 L50,74 Z" fill="#e5c87b" />
+                </svg>
+              </div>
+            </div>
+            <div>
+              <div class="seal-caption-title">波旁鸢尾古铜火漆</div>
+              <div class="seal-caption-sub">Fleur-de-lis · 宫廷封蜡</div>
+            </div>
+          </div></div></section></main>
+</body></html>
