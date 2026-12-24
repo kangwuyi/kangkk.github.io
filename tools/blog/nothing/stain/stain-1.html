@@ -1,0 +1,33 @@
+<!-- 自然水渍、茶杯圈、黄斑与墨迹层 -->
+<div class="stains-layer" aria-hidden="true">
+  <div class="water-stain stain-top-right"></div>
+  <div class="water-stain stain-cup-ring"></div>
+  <div class="water-stain stain-bottom-center"></div>
+  <div class="water-stain stain-bottom-left"></div>
+  <div class="foxing-clusters"></div>
+
+  <!-- 墨水飞溅点 SVG -->
+  <svg
+    class="ink-splatter"
+    style="top: 235px; right: 64px; width: 90px; height: 90px;"
+    viewBox="0 0 100 100">
+    <path d="M48,44 C53,41 59,46 57,52 C55,58 47,59 43,54 C40,49 43,46 48,44 Z" fill="#231c16" />
+    <circle cx="66" cy="37" r="2.3" fill="#231c16" />
+    <circle cx="34" cy="61" r="1.8" fill="#231c16" />
+    <circle cx="71" cy="56" r="1.2" fill="#231c16" />
+    <circle cx="41" cy="33" r="1.5" fill="#231c16" />
+  </svg>
+
+  <!-- 另一处淡茶渍飞沫 -->
+  <svg
+    class="ink-splatter"
+    style="bottom: 240px; right: 120px; width: 120px; height: 110px; opacity: 0.36;"
+    viewBox="0 0 120 110">
+    <path
+      d="M35,55 C45,42 68,45 74,58 C79,70 62,82 46,77 C32,72 27,65 35,55 Z"
+      fill="#8b5a2b"
+      filter="url(#water-stain-edge)" />
+    <circle cx="86" cy="44" r="3" fill="#8b5a2b" />
+    <circle cx="24" cy="48" r="2.2" fill="#8b5a2b" />
+  </svg>
+</div>
