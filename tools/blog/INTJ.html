@@ -1,0 +1,1858 @@
+<svg xmlns="http://w3.org" viewBox="0 0 600 620" width="600" height="620">
+  <defs>
+    <!-- 羊皮纸/手工纸朱砂雕版印泥滤镜 -->
+    <filter id="ink-architect" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.12"
+        numOctaves="5"
+        seed="501"
+        result="edge" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="edge"
+        scale="2.3"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="rough" />
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.41"
+        numOctaves="3"
+        seed="73"
+        result="pores" />
+      <feComponentTransfer in="pores" result="poreMask">
+        <feFuncA type="linear" slope="2.1" intercept="-0.67" />
+      </feComponentTransfer>
+      <feComposite in="rough" in2="poreMask" operator="out" />
+    </filter>
+
+    <!-- 建筑蓝图细密方格底纹 -->
+    <pattern id="blueprint-grid" width="12" height="12" patternUnits="userSpaceOnUse">
+      <path d="M 12,0 L 0,0 0,12" fill="none" stroke="#9B1818" stroke-width="0.65" opacity="0.45" />
+    </pattern>
+
+    <!-- 环形拉丁建筑师格言路径 -->
+    <path id="arch-top" d="M 88,320 A 212,212 0 1,1 512,320" />
+    <path id="arch-bot" d="M 512,320 A 212,212 0 1,1 88,320" />
+  </defs>
+
+  <g filter="url(#ink-architect)" fill="none" stroke="#9B1818" color="#9B1818">
+    <!-- 1. 外层维特鲁威方圆相切几何框架（Square & Circle Quadrature） -->
+    <circle cx="300" cy="320" r="278" stroke-width="6.5" />
+    <circle cx="300" cy="320" r="268" stroke-width="1.8" />
+    <!-- 内接正四边形（方圆天地方位，象征理论与现实的统一） -->
+    <rect x="104" y="124" width="392" height="392" stroke-width="2.5" />
+    <rect
+      x="104"
+      y="124"
+      width="392"
+      height="392"
+      stroke-width="1.2"
+      transform="rotate(45 300 320)"
+      opacity="0.6" />
+
+    <!-- 2. 拉丁格言环：MENS AGITAT MOLEM（思想驱动物质 · 理性主宰全局） -->
+    <g
+      fill="#9B1818"
+      stroke="none"
+      font-family="'Times New Roman', Georgia, serif"
+      font-weight="bold">
+      <text font-size="16.5" letter-spacing="5.5">
+        <textPath href="#arch-top" startOffset="50%" text-anchor="middle">
+          ✦ MENS AGITAT MOLEM · ARCHITECTUS ✦
+        </textPath>
+      </text>
+      <text font-size="15" letter-spacing="5">
+        <textPath href="#arch-bot" startOffset="50%" text-anchor="middle">
+          INTJ · NI-TE-FI-SE · RATIO SUMMA
+        </textPath>
+      </text>
+    </g>
+
+    <!-- 3. 核心蓝图圆盘与斐波那契黄金分割螺旋（Golden Spiral） -->
+    <circle cx="300" cy="320" r="190" fill="#FFFDFB" stroke="#9B1818" stroke-width="4" />
+    <circle
+      cx="300"
+      cy="320"
+      r="182"
+      fill="url(#blueprint-grid)"
+      stroke="#9B1818"
+      stroke-width="1.2" />
+
+    <!-- 黄金分割矩形分割线与对数螺旋轨迹 -->
+    <g stroke="#9B1818" stroke-width="1.4" opacity="0.8">
+      <rect x="172" y="241" width="256" height="158" />
+      <line x1="330" y1="241" x2="330" y2="399" />
+      <line x1="330" y1="338" x2="428" y2="338" />
+      <line x1="368" y1="338" x2="368" y2="399" />
+      <!-- 黄金螺旋弧线 -->
+      <path
+        d="M 172,399 A 158,158 0 0,1 330,241 A 98,98 0 0,1 428,338 A 60,60 0 0,1 368,399 A 38,38 0 0,1 330,361"
+        stroke-width="2.2" />
+    </g>
+
+    <!-- 4. 建筑师精密圆规（Dividers）与直角尺（Square）交错圣徽 -->
+    <g transform="translate(300, 320)">
+      <!-- 顶部圆规铰链圆环与尖顶 -->
+      <circle cx="0" cy="-126" r="16" fill="#FFFDFB" stroke="#9B1818" stroke-width="3.5" />
+      <circle cx="0" cy="-126" r="6" fill="#9B1818" stroke="none" />
+      <polygon points="-6,-142 0,-168 6,-142" fill="#9B1818" stroke="none" />
+
+      <!-- 圆规双臂（精密斜切金属质感，双线阴刻） -->
+      <polygon points="-10,-112 -98,118 -86,124 0,-104" fill="#9B1818" stroke="none" />
+      <line x1="-6" y1="-102" x2="-90" y2="116" stroke="#FFFDFB" stroke-width="1.5" />
+
+      <polygon points="10,-112 98,118 86,124 0,-104" fill="#9B1818" stroke="none" />
+      <line x1="6" y1="-102" x2="90" y2="116" stroke="#FFFDFB" stroke-width="1.5" />
+
+      <!-- 圆规中部的弧形微调刻度尺（Arc Scale） -->
+      <path d="M -68,26 Q 0,52 68,26" stroke="#9B1818" stroke-width="6" />
+      <path d="M -66,26 Q 0,52 66,26" stroke="#FFFDFB" stroke-width="1.8" stroke-dasharray="2 4" />
+
+      <!-- 倒置直角尺（与圆规交错构成六芒几何结构） -->
+      <path
+        d="M -112,-28 L 0,98 L 112,-28 L 98,-38 L 0,72 L -98,-38 Z"
+        fill="#FFFDFB"
+        stroke="#9B1818"
+        stroke-width="3" />
+
+      <!-- 正中央白文方印核心：“INTJ” -->
+      <rect
+        x="-46"
+        y="-22"
+        width="92"
+        height="36"
+        fill="#9B1818"
+        stroke="#FFFDFB"
+        stroke-width="2" />
+      <text
+        x="0"
+        y="4"
+        fill="#FFFDFB"
+        stroke="none"
+        font-family="'Times New Roman', Georgia, serif"
+        font-size="22"
+        font-weight="bold"
+        letter-spacing="4"
+        text-anchor="middle">
+        INTJ
+      </text>
+    </g>
+  </g>
+</svg>
+<svg xmlns="http://w3.org" viewBox="0 0 520 640" width="520" height="640">
+  <defs>
+    <!-- 铜版蚀刻朱砂印泥滤镜 -->
+    <filter id="ink-mastermind" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.12"
+        numOctaves="5"
+        seed="528"
+        result="edge" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="edge"
+        scale="2.4"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="rough" />
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.41"
+        numOctaves="3"
+        seed="84"
+        result="pores" />
+      <feComponentTransfer in="pores" result="poreMask">
+        <feFuncA type="linear" slope="2.2" intercept="-0.68" />
+      </feComponentTransfer>
+      <feComposite in="rough" in2="poreMask" operator="out" />
+    </filter>
+
+    <!-- 国际象棋黑白格底纹（Chessboard Pattern） -->
+    <pattern id="chess-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="12" height="12" fill="#9E1919" opacity="0.22" />
+      <rect x="12" y="12" width="12" height="12" fill="#9E1919" opacity="0.22" />
+      <rect
+        x="0"
+        y="0"
+        width="24"
+        height="24"
+        fill="none"
+        stroke="#9E1919"
+        stroke-width="0.6"
+        opacity="0.4" />
+    </pattern>
+  </defs>
+
+  <g filter="url(#ink-mastermind)" fill="none" stroke="#9E1919" color="#9E1919">
+    <!-- 1. 顶部城堡雉堞垛口冠冕（Battlement Crest） -->
+    <path
+      d="M 155,74 L 155,34 L 185,34 L 185,52 L 215,52 L 215,28 L 245,28 L 245,52 L 275,52 L 275,28 L 305,28 L 305,52 L 335,52 L 335,34 L 365,34 L 365,74 Z"
+      fill="#9E1919"
+      stroke="none" />
+    <line x1="155" y1="64" x2="365" y2="64" stroke="#FFFDFB" stroke-width="2" />
+
+    <!-- 2. 尖底菱形高塔盾牌外廓（三层精雕边框） -->
+    <path
+      d="M 76,82 L 444,82 L 444,345 C 444,465 365,545 260,606 C 155,545 76,465 76,345 Z"
+      fill="#FFFDFB"
+      stroke-width="7.5" />
+    <path
+      d="M 88,94 L 432,94 L 432,342 C 432,455 358,531 260,590 C 162,531 88,455 88,342 Z"
+      stroke-width="2" />
+    <!-- 盾牌内部铺设国际象棋棋盘格底纹 -->
+    <path
+      d="M 96,102 L 424,102 L 424,340 C 424,448 353,521 260,578 C 167,521 96,448 96,340 Z"
+      fill="url(#chess-grid)"
+      stroke="#9E1919"
+      stroke-width="1.5" />
+
+    <!-- 3. 上半部核心：洞察本质的全视之眼与知识三角（Eye of Providence） -->
+    <g transform="translate(260, 218)">
+      <!-- 16道放射洞察光线 -->
+      <g stroke="#9E1919" stroke-width="1.4" opacity="0.8">
+        <line x1="0" y1="-88" x2="0" y2="-112" />
+        <line x1="-45" y1="-76" x2="-62" y2="-98" />
+        <line x1="45" y1="-76" x2="62" y2="-98" />
+        <line x1="-82" y1="-36" x2="-112" y2="-48" />
+        <line x1="82" y1="-36" x2="112" y2="-48" />
+        <line x1="-92" y1="12" x2="-126" y2="16" />
+        <line x1="92" y1="12" x2="126" y2="16" />
+      </g>
+
+      <!-- 倒置与正立双层几何三角（象征高维抽象推演 Ni） -->
+      <polygon points="0,-84 96,68 -96,68" fill="#FFFDFB" stroke="#9E1919" stroke-width="4" />
+      <polygon points="0,-68 80,58 -80,58" stroke="#9E1919" stroke-width="1.5" />
+
+      <!-- 锐利冷峻的洞察之眼（Sharp Analytical Eye） -->
+      <path
+        d="M -52,14 Q 0,-26 52,14 Q 0,54 -52,14 Z"
+        fill="#FFFDFB"
+        stroke="#9E1919"
+        stroke-width="3.5" />
+      <circle cx="0" cy="14" r="18" fill="#9E1919" stroke="none" />
+      <circle cx="0" cy="14" r="7" fill="#FFFDFB" stroke="none" />
+      <!-- 瞳孔十字准星 -->
+      <line x1="-14" y1="14" x2="-8" y2="14" stroke="#FFFDFB" stroke-width="1.5" />
+      <line x1="8" y1="14" x2="14" y2="14" stroke="#FFFDFB" stroke-width="1.5" />
+    </g>
+
+    <!-- 4. 下半部核心：国际象棋“堡垒/车（Rook）”与“王（King）”融合战棋图腾 -->
+    <g transform="translate(260, 415)">
+      <!-- 城堡锯齿顶冠 -->
+      <path
+        d="M -46,-68 L -46,-88 L -28,-88 L -28,-76 L -10,-76 L -10,-88 L 10,-88 L 10,-76 L 28,-76 L 28,-88 L 46,-88 L 46,-68 Z"
+        fill="#9E1919"
+        stroke="none" />
+      <!-- 高耸塔身（双线立体雕刻） -->
+      <path d="M -38,-64 L 38,-64 L 48,58 L -48,58 Z" fill="#9E1919" stroke="none" />
+      <!-- 塔身阴刻石砖纹与箭窗（Arrow Slit） -->
+      <line x1="-40" y1="-34" x2="40" y2="-34" stroke="#FFFDFB" stroke-width="2" />
+      <line x1="-43" y1="-4" x2="43" y2="-4" stroke="#FFFDFB" stroke-width="2" />
+      <line x1="-45" y1="26" x2="45" y2="26" stroke="#FFFDFB" stroke-width="2" />
+      <!-- 中央十字箭窗 -->
+      <rect x="-4" y="-52" width="8" height="36" fill="#FFFDFB" stroke="none" />
+      <rect x="-12" y="-38" width="24" height="6" fill="#FFFDFB" stroke="none" />
+
+      <!-- 棋子阶梯底座 -->
+      <rect x="-58" y="62" width="116" height="12" rx="3" fill="#9E1919" stroke="none" />
+      <rect x="-68" y="76" width="136" height="16" rx="4" fill="#9E1919" stroke="none" />
+      <!-- 底座白文铭文：INTJ -->
+      <text
+        x="0"
+        y="88"
+        fill="#FFFDFB"
+        stroke="none"
+        font-family="'Times New Roman', serif"
+        font-size="13"
+        font-weight="bold"
+        letter-spacing="5"
+        text-anchor="middle">
+        INTJ
+      </text>
+    </g>
+  </g>
+</svg>
+<svg xmlns="http://w3.org" viewBox="0 0 580 580" width="580" height="580">
+  <defs>
+    <!-- 汉代青铜式盘金石朱砂拓片滤镜 -->
+    <filter id="ink-shipan" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.14"
+        numOctaves="5"
+        seed="555"
+        result="edge" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="edge"
+        scale="3.2"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="chipped" />
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.41"
+        numOctaves="3"
+        seed="91"
+        result="sand" />
+      <feComponentTransfer in="sand" result="mask">
+        <feFuncA type="linear" slope="2.4" intercept="-0.71" />
+      </feComponentTransfer>
+      <feComposite in="chipped" in2="mask" operator="out" />
+    </filter>
+
+    <!-- 24节气/28星宿精密刻度指针 -->
+    <g id="shipan-ticks">
+      <line x1="290" y1="98" x2="290" y2="112" stroke-width="2" />
+      <line
+        x1="290"
+        y1="100"
+        x2="290"
+        y2="108"
+        stroke-width="1.2"
+        transform="rotate(7.5 290 290)" />
+    </g>
+  </defs>
+
+  <g filter="url(#ink-shipan)" fill="none" stroke="#A31919" color="#A31919">
+    <!-- 1. 外层“地盘”正方重框（天圆地方结构） -->
+    <rect x="24" y="24" width="532" height="532" rx="6" stroke-width="8" />
+    <rect x="38" y="38" width="504" height="504" stroke-width="2" />
+
+    <!-- 四角先天八卦阳刻卦象（乾、坤、离、坎、震、巽、艮、兑） -->
+    <g stroke="#A31919" stroke-width="3.5">
+      <!-- 顶部正中：乾卦（三连） -->
+      <line x1="266" y1="54" x2="314" y2="54" />
+      <line x1="266" y1="64" x2="314" y2="64" />
+      <line x1="266" y1="74" x2="314" y2="74" />
+
+      <!-- 底部正中：坤卦（六断） -->
+      <line x1="266" y1="506" x2="286" y2="506" />
+      <line x1="294" y1="506" x2="314" y2="506" />
+      <line x1="266" y1="516" x2="286" y2="516" />
+      <line x1="294" y1="516" x2="314" y2="516" />
+      <line x1="266" y1="526" x2="286" y2="526" />
+      <line x1="294" y1="526" x2="314" y2="526" />
+
+      <!-- 左侧正中：离卦（中虚） -->
+      <line x1="54" y1="266" x2="54" y2="314" />
+      <line x1="64" y1="266" x2="64" y2="286" />
+      <line x1="64" y1="294" x2="64" y2="314" />
+      <line x1="74" y1="266" x2="74" y2="314" />
+
+      <!-- 右侧正中：坎卦（中满） -->
+      <line x1="506" y1="266" x2="506" y2="286" />
+      <line x1="506" y1="294" x2="506" y2="314" />
+      <line x1="516" y1="266" x2="516" y2="314" />
+      <line x1="526" y1="266" x2="526" y2="286" />
+      <line x1="526" y1="294" x2="526" y2="314" />
+    </g>
+
+    <!-- 四隅白文印块：“格物致知”小篆 -->
+    <g fill="#A31919" stroke="none">
+      <rect x="52" y="52" width="52" height="52" />
+      <rect x="476" y="52" width="52" height="52" />
+      <rect x="52" y="476" width="52" height="52" />
+      <rect x="476" y="476" width="52" height="52" />
+    </g>
+    <g
+      fill="#FFFDFB"
+      stroke="none"
+      font-family="'SimSun', 'STKaiti', serif"
+      font-weight="bold"
+      font-size="28"
+      text-anchor="middle">
+      <text x="78" y="88">格</text>
+      <text x="502" y="88">物</text>
+      <text x="78" y="512">致</text>
+      <text x="502" y="512">知</text>
+    </g>
+
+    <!-- 2. 内层“天盘”旋转星历圆盘与24节气刻度 -->
+    <circle cx="290" cy="290" r="196" fill="#FFFDFB" stroke="#A31919" stroke-width="5" />
+    <circle cx="290" cy="290" r="176" stroke-width="2" />
+
+    <!-- 48道天盘刻度 -->
+    <g>
+      <use href="#shipan-ticks" />
+      <use href="#shipan-ticks" transform="rotate(15 290 290)" />
+      <use href="#shipan-ticks" transform="rotate(30 290 290)" />
+      <use href="#shipan-ticks" transform="rotate(45 290 290)" />
+      <use href="#shipan-ticks" transform="rotate(60 290 290)" />
+      <use href="#shipan-ticks" transform="rotate(75 290 290)" />
+      <use href="#shipan-ticks" transform="rotate(90 290 290)" />
+      <use href="#shipan-ticks" transform="rotate(105 290 290)" />
+      <use href="#shipan-ticks" transform="rotate(120 290 290)" />
+      <use href="#shipan-ticks" transform="rotate(135 290 290)" />
+      <use href="#shipan-ticks" transform="rotate(150 290 290)" />
+      <use href="#shipan-ticks" transform="rotate(165 290 290)" />
+      <use href="#shipan-ticks" transform="rotate(180 290 290)" />
+      <use href="#shipan-ticks" transform="rotate(195 290 290)" />
+      <use href="#shipan-ticks" transform="rotate(210 290 290)" />
+      <use href="#shipan-ticks" transform="rotate(225 290 290)" />
+      <use href="#shipan-ticks" transform="rotate(240 290 290)" />
+      <use href="#shipan-ticks" transform="rotate(255 290 290)" />
+      <use href="#shipan-ticks" transform="rotate(270 290 290)" />
+      <use href="#shipan-ticks" transform="rotate(285 290 290)" />
+      <use href="#shipan-ticks" transform="rotate(300 290 290)" />
+      <use href="#shipan-ticks" transform="rotate(315 290 290)" />
+      <use href="#shipan-ticks" transform="rotate(330 290 290)" />
+      <use href="#shipan-ticks" transform="rotate(345 290 290)" />
+    </g>
+
+    <!-- 3. 核心：洛书九宫数理方阵 + 北斗七星天枢星图 -->
+    <rect x="192" y="192" width="196" height="196" stroke-width="3" />
+    <!-- 九宫格内线 -->
+    <line x1="257" y1="192" x2="257" y2="388" stroke-width="1.5" />
+    <line x1="323" y1="192" x2="323" y2="388" stroke-width="1.5" />
+    <line x1="192" y1="257" x2="388" y2="257" stroke-width="1.5" />
+    <line x1="192" y1="323" x2="388" y2="323" stroke-width="1.5" />
+
+    <!-- 洛书黑白点阵（实心阳点与空心阴点推演阵列） -->
+    <g fill="#A31919" stroke="#A31919" stroke-width="1.5">
+      <!-- 顶部中宫（九数） -->
+      <circle cx="290" cy="212" r="3.5" />
+      <circle cx="278" cy="212" r="3.5" />
+      <circle cx="302" cy="212" r="3.5" />
+      <circle cx="290" cy="224" r="3.5" />
+      <circle cx="278" cy="224" r="3.5" />
+      <circle cx="302" cy="224" r="3.5" />
+
+      <!-- 底部中宫（一数） -->
+      <circle cx="290" cy="356" r="5" />
+
+      <!-- 左侧中宫（三数） -->
+      <circle cx="224" cy="278" r="3.5" />
+      <circle cx="224" cy="290" r="3.5" />
+      <circle cx="224" cy="302" r="3.5" />
+
+      <!-- 右侧中宫（七数） -->
+      <circle cx="356" cy="278" r="3.5" />
+      <circle cx="356" cy="290" r="3.5" />
+      <circle cx="356" cy="302" r="3.5" />
+
+      <!-- 四角阴数（空心圆点） -->
+      <circle cx="224" cy="224" r="4" fill="#FFFDFB" />
+      <circle cx="356" cy="224" r="4" fill="#FFFDFB" />
+      <circle cx="224" cy="356" r="4" fill="#FFFDFB" />
+      <circle cx="356" cy="356" r="4" fill="#FFFDFB" />
+    </g>
+
+    <!-- 正中央徽记：实心朱砂圆印“INTJ” -->
+    <circle cx="290" cy="290" r="30" fill="#A31919" stroke="#FFFDFB" stroke-width="2" />
+    <text
+      x="290"
+      y="295"
+      fill="#FFFDFB"
+      stroke="none"
+      font-family="'Times New Roman', serif"
+      font-size="15"
+      font-weight="bold"
+      letter-spacing="2"
+      text-anchor="middle">
+      INTJ
+    </text>
+  </g>
+</svg>
+<svg xmlns="http://w3.org" viewBox="0 0 580 580" width="580" height="580">
+  <defs>
+    <!-- 古希腊打制银币朱砂拓印滤镜 -->
+    <filter id="ink-athena" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.13"
+        numOctaves="5"
+        seed="588"
+        result="edge" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="edge"
+        scale="3.1"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="chipped" />
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.41"
+        numOctaves="3"
+        seed="64"
+        result="sand" />
+      <feComponentTransfer in="sand" result="mask">
+        <feFuncA type="linear" slope="2.3" intercept="-0.69" />
+      </feComponentTransfer>
+      <feComposite in="chipped" in2="mask" operator="out" />
+    </filter>
+
+    <!-- 银币边缘锤揲放射纹底纹 -->
+    <pattern
+      id="coin-hatch"
+      width="6"
+      height="6"
+      patternTransform="rotate(45 0 0)"
+      patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#9B1818" stroke-width="0.9" opacity="0.55" />
+    </pattern>
+  </defs>
+
+  <g filter="url(#ink-athena)" fill="none" stroke="#9B1818" color="#9B1818">
+    <!-- 1. 非规则手工打制古银币（Hammered Coin）有机圆廓（破除死板正圆） -->
+    <path
+      d="M 290,22 C 375,20 462,62 512,135 C 558,202 566,295 542,378 C 516,466 442,535 352,554 C 262,572 162,542 98,475 C 34,408 14,306 38,214 C 62,122 138,48 232,28 C 252,24 270,22 290,22 Z"
+      stroke-width="8" />
+    <path
+      d="M 290,34 C 370,32 452,72 500,142 C 544,205 552,294 528,372 C 504,455 434,522 348,540 C 264,557 168,528 108,465 C 48,402 28,305 50,218 C 72,130 144,60 234,40 Z"
+      fill="url(#coin-hatch)"
+      stroke="#9B1818"
+      stroke-width="2" />
+
+    <!-- 2. 古希腊银币方形戳印凹框（Incuse Square，雅典四德拉克马银币标志性特征） -->
+    <rect
+      x="108"
+      y="108"
+      width="364"
+      height="364"
+      rx="14"
+      fill="#FFFDFB"
+      stroke="#9B1818"
+      stroke-width="5.5" />
+    <rect
+      x="118"
+      y="118"
+      width="344"
+      height="344"
+      rx="10"
+      stroke-width="1.8"
+      stroke-dasharray="6 4" />
+
+    <!-- 3. 左上角：智慧新月与橄榄枝叶（Olive Sprig & Crescent） -->
+    <g transform="translate(178, 178)">
+      <!-- 新月 -->
+      <path
+        d="M -18,-28 A 24,24 0 1,0 14,12 A 18,18 0 1,1 -18,-28 Z"
+        fill="#9B1818"
+        stroke="none" />
+      <!-- 橄榄枝与两片橄榄叶 -->
+      <path d="M -26,38 Q 0,14 26,-12" stroke="#9B1818" stroke-width="3" stroke-linecap="round" />
+      <path d="M -12,24 C -26,16 -28,2 -14,-4 C -6,6 -6,16 -12,24 Z" fill="#9B1818" stroke="none" />
+      <path d="M 6,6 C -8,-2 -10,-16 4,-22 C 12,-12 12,-2 6,6 Z" fill="#9B1818" stroke="none" />
+      <circle cx="18" cy="14" r="4.5" fill="#9B1818" stroke="none" />
+    </g>
+
+    <!-- 4. 核心雕塑：雅典娜的猫头鹰（Owl of Athena，巨大双目、羽毛鳞甲清晰） -->
+    <g transform="translate(295, 305)">
+      <!-- 猫头鹰头冠与双耳簇 -->
+      <path
+        d="M -52,-122 L -66,-146 L -32,-130 C -12,-136 12,-136 32,-130 L 66,-146 L 52,-122 C 68,-108 72,-84 60,-66 C 78,-36 82,12 66,64 C 54,96 34,118 12,128 L 24,148 L -24,148 L -12,128 C -34,118 -54,96 -66,64 C -82,12 -78,-36 -60,-66 C -72,-84 -68,-108 -52,-122 Z"
+        fill="#9B1818"
+        stroke="none" />
+
+      <!-- 阴刻巨大的智慧双目圆盘（Facial Discs，白线精雕放射眉羽） -->
+      <circle cx="-26" cy="-94" r="24" fill="#FFFDFB" stroke="#9B1818" stroke-width="2.5" />
+      <circle cx="-26" cy="-94" r="11" fill="#9B1818" stroke="none" />
+      <circle cx="-29" cy="-97" r="3" fill="#FFFDFB" stroke="none" />
+
+      <circle cx="26" cy="-94" r="24" fill="#FFFDFB" stroke="#9B1818" stroke-width="2.5" />
+      <circle cx="26" cy="-94" r="11" fill="#9B1818" stroke="none" />
+      <circle cx="23" cy="-97" r="3" fill="#FFFDFB" stroke="none" />
+
+      <!-- 锐利勾喙 -->
+      <polygon points="0,-84 -8,-66 0,-56 8,-66" fill="#FFFDFB" stroke="none" />
+
+      <!-- 胸腹层叠羽毛鳞甲（阴刻白线U形羽片） -->
+      <g stroke="#FFFDFB" stroke-width="2.2" fill="none">
+        <path d="M -38,-44 Q -24,-32 -10,-44 M 10,-44 Q 24,-32 38,-44" />
+        <path d="M -46,-22 Q -30,-10 -14,-22 M -14,-22 Q 0,-10 14,-22 M 14,-22 Q 30,-10 46,-22" />
+        <path d="M -48,2 Q -32,14 -16,2 M -16,2 Q 0,14 16,2 M 16,2 Q 32,14 48,2" />
+        <path d="M -42,26 Q -26,38 -10,26 M -10,26 Q 6,38 22,26 M 22,26 Q 34,38 44,26" />
+        <path d="M -32,50 Q -16,62 0,50 M 0,50 Q 16,62 32,50" />
+      </g>
+
+      <!-- 紧抓橄榄枝栖木的利爪 -->
+      <line
+        x1="-75"
+        y1="114"
+        x2="75"
+        y2="114"
+        stroke="#9B1818"
+        stroke-width="5"
+        stroke-linecap="round" />
+      <path
+        d="M -28,104 L -28,122 M -20,104 L -20,122 M 20,104 L 20,122 M 28,104 L 28,122"
+        stroke="#FFFDFB"
+        stroke-width="2.5" />
+    </g>
+
+    <!-- 5. 右侧古希腊铭文柱：ΑΘΕ · INTJ（智慧之城与理性之印） -->
+    <g
+      fill="#9B1818"
+      stroke="none"
+      font-family="'Times New Roman', Georgia, serif"
+      font-weight="bold"
+      font-size="22"
+      text-anchor="middle">
+      <text x="418" y="210">Α</text>
+      <text x="418" y="245">Θ</text>
+      <text x="418" y="280">Ε</text>
+      <line x1="406" y1="300" x2="430" y2="300" stroke="#9B1818" stroke-width="2.5" />
+      <text x="418" y="335" font-size="16">I</text>
+      <text x="418" y="362" font-size="16">N</text>
+      <text x="418" y="389" font-size="16">T</text>
+      <text x="418" y="416" font-size="16">J</text>
+    </g>
+  </g>
+</svg>
+<svg xmlns="http://w3.org" viewBox="0 0 620 620" width="620" height="620">
+  <defs>
+    <!-- 羊皮纸/古籍铜版朱砂印泥滤镜 -->
+    <filter id="ink-orloj" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.12"
+        numOctaves="5"
+        seed="601"
+        result="edge" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="edge"
+        scale="2.3"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="rough" />
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.42"
+        numOctaves="3"
+        seed="89"
+        result="pores" />
+      <feComponentTransfer in="pores" result="poreMask">
+        <feFuncA type="linear" slope="2.1" intercept="-0.67" />
+      </feComponentTransfer>
+      <feComposite in="rough" in2="poreMask" operator="out" />
+    </filter>
+
+    <!-- 细密辐射斜线蚀刻底纹 -->
+    <pattern
+      id="orloj-hatch"
+      width="5"
+      height="5"
+      patternTransform="rotate(45 0 0)"
+      patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="5" stroke="#9B1818" stroke-width="0.9" opacity="0.6" />
+    </pattern>
+
+    <!-- 24小时罗马数字外盘路径 -->
+    <path id="orloj-ring-top" d="M 74,310 A 236,236 0 1,1 546,310" />
+    <path id="orloj-ring-bot" d="M 546,310 A 236,236 0 1,1 74,310" />
+
+    <!-- 72齿精密天文齿轮单元 -->
+    <g id="clock-gear-tooth">
+      <rect x="307" y="96" width="6" height="12" fill="#9B1818" stroke="none" />
+    </g>
+  </defs>
+
+  <g filter="url(#ink-orloj)" fill="none" stroke="#9B1818" color="#9B1818">
+    <!-- 1. 外层天文钟重廓与24小时哥特刻度盘 -->
+    <circle cx="310" cy="310" r="292" stroke-width="7" />
+    <circle cx="310" cy="310" r="282" stroke-width="2" />
+    <circle cx="310" cy="310" r="218" stroke-width="3.5" />
+
+    <!-- 24小时制哥特铭文环 -->
+    <g
+      fill="#9B1818"
+      stroke="none"
+      font-family="'Times New Roman', Georgia, serif"
+      font-weight="bold">
+      <text font-size="16" letter-spacing="6">
+        <textPath href="#orloj-ring-top" startOffset="50%" text-anchor="middle">
+          XII · I · II · III · IV · V · VI · VII · VIII · IX · X · XI
+        </textPath>
+      </text>
+      <text font-size="15" letter-spacing="5">
+        <textPath href="#orloj-ring-bot" startOffset="50%" text-anchor="middle">
+          TEMPUS ET RATIO · ARCHITECTUS INTJ
+        </textPath>
+      </text>
+    </g>
+
+    <!-- 2. 72齿精密机械内齿轮环 -->
+    <g>
+      <use href="#clock-gear-tooth" />
+      <use href="#clock-gear-tooth" transform="rotate(10 310 310)" />
+      <use href="#clock-gear-tooth" transform="rotate(20 310 310)" />
+      <use href="#clock-gear-tooth" transform="rotate(30 310 310)" />
+      <use href="#clock-gear-tooth" transform="rotate(40 310 310)" />
+      <use href="#clock-gear-tooth" transform="rotate(50 310 310)" />
+      <use href="#clock-gear-tooth" transform="rotate(60 310 310)" />
+      <use href="#clock-gear-tooth" transform="rotate(70 310 310)" />
+      <use href="#clock-gear-tooth" transform="rotate(80 310 310)" />
+      <use href="#clock-gear-tooth" transform="rotate(90 310 310)" />
+      <use href="#clock-gear-tooth" transform="rotate(100 310 310)" />
+      <use href="#clock-gear-tooth" transform="rotate(110 310 310)" />
+      <use href="#clock-gear-tooth" transform="rotate(120 310 310)" />
+      <use href="#clock-gear-tooth" transform="rotate(130 310 310)" />
+      <use href="#clock-gear-tooth" transform="rotate(140 310 310)" />
+      <use href="#clock-gear-tooth" transform="rotate(150 310 310)" />
+      <use href="#clock-gear-tooth" transform="rotate(160 310 310)" />
+      <use href="#clock-gear-tooth" transform="rotate(170 310 310)" />
+      <use href="#clock-gear-tooth" transform="rotate(180 310 310)" />
+      <use href="#clock-gear-tooth" transform="rotate(190 310 310)" />
+      <use href="#clock-gear-tooth" transform="rotate(200 310 310)" />
+      <use href="#clock-gear-tooth" transform="rotate(210 310 310)" />
+      <use href="#clock-gear-tooth" transform="rotate(220 310 310)" />
+      <use href="#clock-gear-tooth" transform="rotate(230 310 310)" />
+      <use href="#clock-gear-tooth" transform="rotate(240 310 310)" />
+      <use href="#clock-gear-tooth" transform="rotate(250 310 310)" />
+      <use href="#clock-gear-tooth" transform="rotate(260 310 310)" />
+      <use href="#clock-gear-tooth" transform="rotate(270 310 310)" />
+      <use href="#clock-gear-tooth" transform="rotate(280 310 310)" />
+      <use href="#clock-gear-tooth" transform="rotate(290 310 310)" />
+      <use href="#clock-gear-tooth" transform="rotate(300 310 310)" />
+      <use href="#clock-gear-tooth" transform="rotate(310 310 310)" />
+      <use href="#clock-gear-tooth" transform="rotate(320 310 310)" />
+      <use href="#clock-gear-tooth" transform="rotate(330 310 310)" />
+      <use href="#clock-gear-tooth" transform="rotate(340 310 310)" />
+      <use href="#clock-gear-tooth" transform="rotate(350 310 310)" />
+    </g>
+
+    <!-- 3. 非对称偏心黄道交错轨（Orloj Eccentric Zodiac Rings） -->
+    <circle cx="310" cy="310" r="198" stroke-width="2.5" />
+    <!-- 偏心向左上偏移的黄道大环 -->
+    <circle cx="282" cy="286" r="154" stroke-width="6.5" />
+    <circle cx="282" cy="286" r="144" stroke-width="1.5" />
+    <circle cx="282" cy="286" r="149" stroke-width="8" stroke-dasharray="2 10.8" />
+
+    <!-- 偏心向右下偏移的回归线小环 -->
+    <circle cx="332" cy="330" r="118" stroke-width="3" stroke-dasharray="6 3" />
+
+    <!-- 4. 天文钟多指针系统（太阳指针、太阴月相指针、恒星指针） -->
+    <g transform="translate(310, 310)">
+      <!-- 太阳指针（指向右上方，带12道火焰日轮徽记） -->
+      <g transform="rotate(38)">
+        <line x1="0" y1="45" x2="0" y2="-182" stroke-width="4" />
+        <circle cx="0" cy="-128" r="16" fill="#FFFDFB" stroke="#9B1818" stroke-width="2.5" />
+        <circle cx="0" cy="-128" r="8" fill="#9B1818" stroke="none" />
+        <polygon points="0,-192 6,-172 -6,-172" fill="#9B1818" stroke="none" />
+      </g>
+
+      <!-- 太阴月相指针（指向左下方，带半黑半白立体月相球） -->
+      <g transform="rotate(-118)">
+        <line x1="0" y1="35" x2="0" y2="-165" stroke-width="3.5" />
+        <circle cx="0" cy="-110" r="14" fill="#FFFDFB" stroke="#9B1818" stroke-width="2.5" />
+        <path d="M 0,-124 A 14,14 0 0,1 0,-96 Z" fill="#9B1818" stroke="none" />
+        <polygon points="0,-176 5,-158 -5,-158" fill="#9B1818" stroke="none" />
+      </g>
+
+      <!-- 5. 中央大地地球仪核心与白文“INTJ”轴心 -->
+      <circle cx="0" cy="0" r="46" fill="#FFFDFB" stroke="#9B1818" stroke-width="4" />
+      <circle cx="0" cy="0" r="38" fill="url(#orloj-hatch)" stroke="#9B1818" stroke-width="1.2" />
+      <!-- 地球经纬弧线 -->
+      <ellipse cx="0" cy="0" rx="18" ry="38" stroke-width="1.2" />
+      <line x1="-38" y1="0" x2="38" y2="0" stroke-width="1.2" />
+      <!-- 中心铭牌 -->
+      <rect
+        x="-32"
+        y="-13"
+        width="64"
+        height="26"
+        fill="#9B1818"
+        stroke="#FFFDFB"
+        stroke-width="1.5" />
+      <text
+        x="0"
+        y="5"
+        fill="#FFFDFB"
+        stroke="none"
+        font-family="'Times New Roman', serif"
+        font-size="16"
+        font-weight="bold"
+        letter-spacing="3"
+        text-anchor="middle">
+        INTJ
+      </text>
+    </g>
+  </g>
+</svg>
+<svg xmlns="http://w3.org" viewBox="0 0 560 660" width="560" height="660">
+  <defs>
+    <!-- 17世纪铜版画星图朱砂印泥滤镜 -->
+    <filter id="ink-armillary" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.11"
+        numOctaves="5"
+        seed="624"
+        result="edge" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="edge"
+        scale="2.2"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="rough" />
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.42"
+        numOctaves="3"
+        seed="51"
+        result="pores" />
+      <feComponentTransfer in="pores" result="poreMask">
+        <feFuncA type="linear" slope="2.1" intercept="-0.67" />
+      </feComponentTransfer>
+      <feComposite in="rough" in2="poreMask" operator="out" />
+    </filter>
+
+    <!-- 铜版排线阴影底纹 -->
+    <pattern id="copper-shade" width="4" height="4" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="2" x2="4" y2="2" stroke="#9B1818" stroke-width="0.9" opacity="0.65" />
+    </pattern>
+  </defs>
+
+  <g filter="url(#ink-armillary)" fill="none" stroke="#9B1818" color="#9B1818">
+    <!-- 1. 顶部皇家天球顶冠与指针 -->
+    <polygon points="280,18 292,46 268,46" fill="#9B1818" stroke="none" />
+    <circle cx="280" cy="56" r="10" stroke-width="3" />
+
+    <!-- 2. 立体透视浑天仪（Armillary Sphere，多重交错天球环） -->
+    <g transform="translate(280, 268)">
+      <!-- 最外层子午大环（Meridian Ring） -->
+      <circle cx="0" cy="0" r="196" stroke-width="8" />
+      <circle cx="0" cy="0" r="184" stroke-width="2" />
+      <!-- 子午环刻度 -->
+      <circle cx="0" cy="0" r="190" stroke-width="6" stroke-dasharray="1.5 8.4" />
+
+      <!-- 贯穿天球的倾斜地轴（Polar Axis，23.5度黄赤交角） -->
+      <line x1="-115" y1="-198" x2="115" y2="198" stroke-width="5" />
+      <polygon points="-122,-210 -106,-196 -118,-188" fill="#9B1818" stroke="none" />
+
+      <!-- 立体透视椭圆环1：天赤道环（Celestial Equator） -->
+      <ellipse cx="0" cy="0" rx="184" ry="68" transform="rotate(-28)" stroke-width="6" />
+      <ellipse
+        cx="0"
+        cy="0"
+        rx="184"
+        ry="68"
+        transform="rotate(-28)"
+        stroke="#FFFDFB"
+        stroke-width="1.8" />
+
+      <!-- 立体透视椭圆环2：北回归线与南回归线 -->
+      <ellipse cx="-26" cy="-46" rx="158" ry="52" transform="rotate(-28)" stroke-width="3" />
+      <ellipse cx="26" cy="46" rx="158" ry="52" transform="rotate(-28)" stroke-width="3" />
+
+      <!-- 立体透视椭圆环3：斜交黄道宽带（Ecliptic Band，带星象刻度） -->
+      <ellipse cx="0" cy="0" rx="184" ry="86" transform="rotate(32)" stroke-width="14" />
+      <ellipse
+        cx="0"
+        cy="0"
+        rx="184"
+        ry="86"
+        transform="rotate(32)"
+        stroke="#FFFDFB"
+        stroke-width="9" />
+      <ellipse
+        cx="0"
+        cy="0"
+        rx="184"
+        ry="86"
+        transform="rotate(32)"
+        stroke="#9B1818"
+        stroke-width="2"
+        stroke-dasharray="3 5" />
+
+      <!-- 浑天仪正中央悬浮的“观测者之眼/理性核心球体” -->
+      <circle cx="0" cy="0" r="44" fill="#FFFDFB" stroke="#9B1818" stroke-width="4" />
+      <circle cx="0" cy="0" r="36" fill="url(#copper-shade)" stroke="#9B1818" stroke-width="1.2" />
+      <!-- 核心八芒北极星 -->
+      <path
+        d="M 0,-32 L 6,-8 L 32,0 L 6,8 L 0,32 L -6,8 L -32,0 L -6,-8 Z"
+        fill="#9B1818"
+        stroke="#FFFDFB"
+        stroke-width="1.2" />
+      <circle cx="0" cy="0" r="6" fill="#FFFDFB" stroke="none" />
+    </g>
+
+    <!-- 3. 底部巴洛克建筑基座与对称狮身人面像（Sphinx，智慧谜题守卫者） -->
+    <g transform="translate(280, 520)">
+      <!-- 托举浑天仪的半月形支架（Horizon Cradle） -->
+      <path
+        d="M -135,-65 A 150,150 0 0,0 135,-65 L 118,-48 A 128,128 0 0,1 -118,-48 Z"
+        fill="#9B1818"
+        stroke="none" />
+      <rect x="-24" y="-56" width="48" height="38" fill="#9B1818" stroke="none" />
+
+      <!-- 左侧伏卧的带翼狮身人面像（Sphinx） -->
+      <g transform="translate(-125, 22)">
+        <path
+          d="M -78,36 L 68,36 L 68,12 C 52,4 32,4 16,12 L -28,12 C -34,-12 -44,-32 -58,-34 C -72,-36 -82,-22 -78,-4 L -88,18 L -78,36 Z"
+          fill="#9B1818"
+          stroke="none" />
+        <!-- 展开的斯芬克斯羽翼 -->
+        <path
+          d="M -24,10 C -4,-18 32,-26 56,-14 C 34,-6 14,2 -4,12 Z"
+          fill="#9B1818"
+          stroke="#FFFDFB"
+          stroke-width="1.5" />
+      </g>
+
+      <!-- 右侧伏卧的带翼狮身人面像（镜像对称） -->
+      <g transform="translate(125, 22) scale(-1, 1)">
+        <path
+          d="M -78,36 L 68,36 L 68,12 C 52,4 32,4 16,12 L -28,12 C -34,-12 -44,-32 -58,-34 C -72,-36 -82,-22 -78,-4 L -88,18 L -78,36 Z"
+          fill="#9B1818"
+          stroke="none" />
+        <path
+          d="M -24,10 C -4,-18 32,-26 56,-14 C 34,-6 14,2 -4,12 Z"
+          fill="#9B1818"
+          stroke="#FFFDFB"
+          stroke-width="1.5" />
+      </g>
+
+      <!-- 底部石碑铭文台座 -->
+      <rect
+        x="-215"
+        y="58"
+        width="430"
+        height="14"
+        fill="#FFFDFB"
+        stroke="#9B1818"
+        stroke-width="2.5" />
+      <rect x="-230" y="72" width="460" height="44" fill="#9B1818" stroke="none" />
+      <rect x="-222" y="78" width="444" height="32" stroke="#FFFDFB" stroke-width="1.2" />
+      <text
+        x="0"
+        y="100"
+        fill="#FFFDFB"
+        stroke="none"
+        font-family="'Times New Roman', Georgia, serif"
+        font-size="16"
+        font-weight="bold"
+        letter-spacing="6"
+        text-anchor="middle">
+        COGNITIO · ORDO · INTJ
+      </text>
+    </g>
+  </g>
+</svg>
+<svg xmlns="http://w3.org" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <!-- 古典蚀刻版画朱砂印泥滤镜 -->
+    <filter id="ink-labyrinth" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.12"
+        numOctaves="5"
+        seed="644"
+        result="edge" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="edge"
+        scale="2.4"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="rough" />
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.41"
+        numOctaves="3"
+        seed="77"
+        result="pores" />
+      <feComponentTransfer in="pores" result="poreMask">
+        <feFuncA type="linear" slope="2.2" intercept="-0.68" />
+      </feComponentTransfer>
+      <feComposite in="rough" in2="poreMask" operator="out" />
+    </filter>
+
+    <!-- 四角拉丁方位标识 -->
+    <g id="corner-compass">
+      <polygon points="0,-16 4,-4 16,0 4,4 0,16 -4,4 -16,0 -4,-4" fill="#9E1919" stroke="none" />
+      <circle cx="0" cy="0" r="22" stroke="#9E1919" stroke-width="1.5" />
+    </g>
+  </defs>
+
+  <g filter="url(#ink-labyrinth)" fill="none" stroke="#9E1919" color="#9E1919">
+    <!-- 1. 正方形建筑平面图重边框（模拟文艺复兴花园迷宫平面图） -->
+    <rect x="24" y="24" width="552" height="552" rx="4" stroke-width="7.5" />
+    <rect x="36" y="36" width="528" height="528" stroke-width="2" />
+    <!-- 锯齿墙体刻度框 -->
+    <rect x="44" y="44" width="512" height="512" stroke-width="4" stroke-dasharray="3 5" />
+
+    <!-- 四角方位星徽 -->
+    <use href="#corner-compass" transform="translate(82, 82)" />
+    <use href="#corner-compass" transform="translate(518, 82)" />
+    <use href="#corner-compass" transform="translate(82, 518)" />
+    <use href="#corner-compass" transform="translate(518, 518)" />
+
+    <!-- 2. 多重嵌套古典迷宫墙体（Classical Concentric Labyrinth，带底部唯一入口与折返通道） -->
+    <!-- 第1重外墙（底部留出入口） -->
+    <path d="M 278,518 A 218,218 0 1,1 322,518" stroke-width="6.5" stroke-linecap="square" />
+    <!-- 第2重回廊墙 -->
+    <path d="M 278,494 A 194,194 0 1,1 322,494" stroke-width="5.5" stroke-linecap="square" />
+    <!-- 第3重回廊墙（左右设阻断折返壁） -->
+    <path d="M 278,470 A 170,170 0 1,1 322,470" stroke-width="5.5" stroke-linecap="square" />
+    <!-- 第4重回廊墙 -->
+    <path d="M 278,446 A 146,146 0 1,1 322,446" stroke-width="5" stroke-linecap="square" />
+    <!-- 第5重回廊墙 -->
+    <path d="M 278,422 A 122,122 0 1,1 322,422" stroke-width="5" stroke-linecap="square" />
+    <!-- 第6重回廊墙 -->
+    <path d="M 278,398 A 98,98 0 1,1 322,398" stroke-width="4.5" stroke-linecap="square" />
+
+    <!-- 迷宫内部的垂直连接壁与阿里阿德涅红线（Ariadne's Thread 垂直贯穿直达核心的洞察虚线） -->
+    <line x1="278" y1="398" x2="278" y2="518" stroke-width="5.5" />
+    <line x1="322" y1="422" x2="322" y2="494" stroke-width="5.5" />
+    <line x1="300" y1="74" x2="300" y2="202" stroke-width="5.5" />
+    <line x1="82" y1="300" x2="202" y2="300" stroke-width="5.5" />
+    <line x1="398" y1="300" x2="518" y2="300" stroke-width="5.5" />
+
+    <!-- 直达迷宫中心的“高维直觉虚线箭头”（象征 INTJ 绕过繁琐表象直击核心） -->
+    <line x1="300" y1="538" x2="300" y2="375" stroke-width="2.5" stroke-dasharray="4 3" />
+    <polygon points="300,368 294,380 306,380" fill="#9E1919" stroke="none" />
+
+    <!-- 3. 迷宫核心圣殿：知识之树与神经突触分形徽记（Fractal Tree of Logic） -->
+    <circle cx="300" cy="292" r="76" fill="#FFFDFB" stroke="#9E1919" stroke-width="4.5" />
+    <circle cx="300" cy="292" r="68" stroke-width="1.5" stroke-dasharray="2 3" />
+
+    <g transform="translate(300, 305)">
+      <!-- 分形逻辑之树树干与对称树枝（神经网络节点） -->
+      <line x1="0" y1="32" x2="0" y2="-48" stroke-width="4.5" stroke-linecap="round" />
+      <!-- 一级分支 -->
+      <polyline
+        points="-32,-18 0,4 32,-18"
+        stroke-width="3.5"
+        stroke-linecap="round"
+        stroke-linejoin="round" />
+      <polyline
+        points="-22,-42 0,-22 22,-42"
+        stroke-width="3"
+        stroke-linecap="round"
+        stroke-linejoin="round" />
+      <!-- 树根对称延伸 -->
+      <polyline points="-24,44 0,24 24,44" stroke-width="3" stroke-linecap="round" />
+
+      <!-- 神经网络逻辑节点圆点 -->
+      <circle cx="0" cy="-52" r="4.5" fill="#9E1919" stroke="none" />
+      <circle cx="-34" cy="-20" r="4" fill="#9E1919" stroke="none" />
+      <circle cx="34" cy="-20" r="4" fill="#9E1919" stroke="none" />
+      <circle cx="-24" cy="-44" r="3.5" fill="#9E1919" stroke="none" />
+      <circle cx="24" cy="-44" r="3.5" fill="#9E1919" stroke="none" />
+
+      <!-- 树冠中央白文篆意铭牌：“INTJ” -->
+      <rect
+        x="-34"
+        y="-8"
+        width="68"
+        height="24"
+        rx="3"
+        fill="#9E1919"
+        stroke="#FFFDFB"
+        stroke-width="1.5" />
+      <text
+        x="0"
+        y="9"
+        fill="#FFFDFB"
+        stroke="none"
+        font-family="'Times New Roman', serif"
+        font-size="15"
+        font-weight="bold"
+        letter-spacing="3"
+        text-anchor="middle">
+        INTJ
+      </text>
+    </g>
+  </g>
+</svg>
+<svg xmlns="http://w3.org" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <!-- 宋版古籍雕版朱砂印泥滤镜 -->
+    <filter id="ink-song-astro" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.13"
+        numOctaves="5"
+        seed="677"
+        result="edge" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="edge"
+        scale="2.8"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="chipped" />
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.41"
+        numOctaves="3"
+        seed="94"
+        result="sand" />
+      <feComponentTransfer in="sand" result="mask">
+        <feFuncA type="linear" slope="2.3" intercept="-0.69" />
+      </feComponentTransfer>
+      <feComposite in="chipped" in2="mask" operator="out" />
+    </filter>
+
+    <!-- 28宿星官刻度分割线（每12.85度一格） -->
+    <g id="mansion-tick">
+      <line x1="300" y1="68" x2="300" y2="112" stroke-width="1.5" />
+    </g>
+  </defs>
+
+  <g filter="url(#ink-song-astro)" fill="none" stroke="#A31919" color="#A31919">
+    <!-- 1. 外层宋代木刻雕版重边框（亚字形宫殿台基内廓） -->
+    <rect x="22" y="22" width="556" height="556" rx="6" stroke-width="8" />
+    <rect x="36" y="36" width="528" height="528" stroke-width="2" />
+
+    <!-- 四角阳刻古篆箴言印块（静 · 观 · 其 · 变） -->
+    <g fill="#A31919" stroke="none">
+      <rect x="46" y="46" width="62" height="62" rx="4" />
+      <rect x="492" y="46" width="62" height="62" rx="4" />
+      <rect x="46" y="492" width="62" height="62" rx="4" />
+      <rect x="492" y="492" width="62" height="62" rx="4" />
+    </g>
+    <g
+      fill="#FFFDFB"
+      stroke="none"
+      font-family="'SimSun', 'STKaiti', serif"
+      font-weight="bold"
+      font-size="32"
+      text-anchor="middle">
+      <text x="77" y="88">靜</text>
+      <text x="523" y="88">觀</text>
+      <text x="77" y="534">其</text>
+      <text x="523" y="534">變</text>
+    </g>
+
+    <!-- 2. 二十八宿浑象星图大圆环 -->
+    <circle cx="300" cy="300" r="232" stroke-width="5" />
+    <circle cx="300" cy="300" r="188" stroke-width="3" />
+
+    <!-- 28星宿放射分度格 -->
+    <g>
+      <use href="#mansion-tick" />
+      <use href="#mansion-tick" transform="rotate(12.85 300 300)" />
+      <use href="#mansion-tick" transform="rotate(25.7 300 300)" />
+      <use href="#mansion-tick" transform="rotate(38.55 300 300)" />
+      <use href="#mansion-tick" transform="rotate(51.4 300 300)" />
+      <use href="#mansion-tick" transform="rotate(64.25 300 300)" />
+      <use href="#mansion-tick" transform="rotate(77.1 300 300)" />
+      <use href="#mansion-tick" transform="rotate(90 300 300)" />
+      <use href="#mansion-tick" transform="rotate(102.85 300 300)" />
+      <use href="#mansion-tick" transform="rotate(115.7 300 300)" />
+      <use href="#mansion-tick" transform="rotate(128.55 300 300)" />
+      <use href="#mansion-tick" transform="rotate(141.4 300 300)" />
+      <use href="#mansion-tick" transform="rotate(154.25 300 300)" />
+      <use href="#mansion-tick" transform="rotate(167.1 300 300)" />
+      <use href="#mansion-tick" transform="rotate(180 300 300)" />
+      <use href="#mansion-tick" transform="rotate(192.85 300 300)" />
+      <use href="#mansion-tick" transform="rotate(205.7 300 300)" />
+      <use href="#mansion-tick" transform="rotate(218.55 300 300)" />
+      <use href="#mansion-tick" transform="rotate(231.4 300 300)" />
+      <use href="#mansion-tick" transform="rotate(244.25 300 300)" />
+      <use href="#mansion-tick" transform="rotate(257.1 300 300)" />
+      <use href="#mansion-tick" transform="rotate(270 300 300)" />
+      <use href="#mansion-tick" transform="rotate(282.85 300 300)" />
+      <use href="#mansion-tick" transform="rotate(295.7 300 300)" />
+      <use href="#mansion-tick" transform="rotate(308.55 300 300)" />
+      <use href="#mansion-tick" transform="rotate(321.4 300 300)" />
+      <use href="#mansion-tick" transform="rotate(334.25 300 300)" />
+      <use href="#mansion-tick" transform="rotate(347.1 300 300)" />
+    </g>
+
+    <!-- 四正方位汉字铭文：子、午、卯、酉 -->
+    <g
+      fill="#A31919"
+      stroke="none"
+      font-family="'SimSun', serif"
+      font-weight="bold"
+      font-size="22"
+      text-anchor="middle">
+      <text x="300" y="96">午</text>
+      <text x="300" y="518">子</text>
+      <text x="90" y="308">卯</text>
+      <text x="510" y="308">酉</text>
+    </g>
+
+    <!-- 3. 内圈古星图连线（紫微垣北极五星、北斗七星、黄赤道交错轨） -->
+    <circle cx="300" cy="300" r="126" stroke-width="1.5" stroke-dasharray="3 3" />
+    <!-- 倾斜黄道圆环 -->
+    <ellipse
+      cx="300"
+      cy="300"
+      rx="184"
+      ry="132"
+      transform="rotate(23.5 300 300)"
+      stroke-width="2.5" />
+
+    <!-- 北斗七星连线（天枢至摇光，象征大局掌控） -->
+    <g stroke="#A31919" stroke-width="2">
+      <polyline points="185,235 215,215 248,225 255,255 215,258 215,215" />
+      <polyline points="255,255 292,268 335,252 382,265" />
+      <!-- 古星图空心圆星点 -->
+      <circle cx="185" cy="235" r="4.5" fill="#FFFDFB" />
+      <circle cx="215" cy="215" r="4.5" fill="#FFFDFB" />
+      <circle cx="248" cy="225" r="4.5" fill="#FFFDFB" />
+      <circle cx="255" cy="255" r="4.5" fill="#FFFDFB" />
+      <circle cx="215" cy="258" r="4.5" fill="#FFFDFB" />
+      <circle cx="292" cy="268" r="4.5" fill="#FFFDFB" />
+      <circle cx="335" cy="252" r="4.5" fill="#FFFDFB" />
+      <circle cx="382" cy="265" r="5" fill="#A31919" />
+    </g>
+
+    <!-- 南斗六星连线（对称呼应） -->
+    <g stroke="#A31919" stroke-width="2">
+      <polyline points="230,365 268,355 305,368 342,352 375,375 352,398 318,392" />
+      <circle cx="230" cy="365" r="4" fill="#FFFDFB" />
+      <circle cx="268" cy="355" r="4" fill="#FFFDFB" />
+      <circle cx="305" cy="368" r="4" fill="#FFFDFB" />
+      <circle cx="342" cy="352" r="4" fill="#FFFDFB" />
+      <circle cx="375" cy="375" r="4" fill="#FFFDFB" />
+      <circle cx="352" cy="398" r="4" fill="#FFFDFB" />
+      <circle cx="318" cy="392" r="4" fill="#FFFDFB" />
+    </g>
+
+    <!-- 4. 正中央紫微帝星核心印章：“INTJ” -->
+    <circle cx="300" cy="300" r="34" fill="#A31919" stroke="#FFFDFB" stroke-width="2.5" />
+    <text
+      x="300"
+      y="306"
+      fill="#FFFDFB"
+      stroke="none"
+      font-family="'Times New Roman', serif"
+      font-size="16"
+      font-weight="bold"
+      letter-spacing="2.5"
+      text-anchor="middle">
+      INTJ
+    </text>
+  </g>
+</svg>
+<svg xmlns="http://w3.org" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <!-- 版画细腻朱砂印泥滤镜 -->
+    <filter id="ink-escher" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.12"
+        numOctaves="5"
+        seed="701"
+        result="edge" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="edge"
+        scale="2.2"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="rough" />
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.41"
+        numOctaves="3"
+        seed="42"
+        result="pores" />
+      <feComponentTransfer in="pores" result="poreMask">
+        <feFuncA type="linear" slope="2.1" intercept="-0.67" />
+      </feComponentTransfer>
+      <feComposite in="rough" in2="poreMask" operator="out" />
+    </filter>
+
+    <!-- 埃舍尔风格立体立方体等轴测网格底纹（Isometric Cubes） -->
+    <pattern id="iso-cubes" width="28" height="48.5" patternUnits="userSpaceOnUse">
+      <polygon
+        points="14,0 28,8.08 14,16.16 0,8.08"
+        fill="none"
+        stroke="#9B1818"
+        stroke-width="0.8"
+        opacity="0.55" />
+      <polygon points="0,8.08 14,16.16 14,32.32 0,24.24" fill="#9B1818" opacity="0.25" />
+      <polygon
+        points="14,16.16 28,8.08 28,24.24 14,32.32"
+        fill="none"
+        stroke="#9B1818"
+        stroke-width="0.8"
+        opacity="0.55" />
+    </pattern>
+
+    <!-- 铜版排线阴影（用于不可能三角暗面） -->
+    <pattern
+      id="penrose-dark"
+      width="4"
+      height="4"
+      patternTransform="rotate(30 0 0)"
+      patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="4" stroke="#9B1818" stroke-width="1.3" />
+    </pattern>
+    <pattern
+      id="penrose-mid"
+      width="5"
+      height="5"
+      patternTransform="rotate(-30 0 0)"
+      patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="5" stroke="#9B1818" stroke-width="0.8" />
+    </pattern>
+  </defs>
+
+  <g filter="url(#ink-escher)" fill="none" stroke="#9B1818" color="#9B1818">
+    <!-- 1. 正六边形等轴测建筑外框（三重精雕边框） -->
+    <polygon points="300,20 542,160 542,440 300,580 58,440 58,160" stroke-width="7.5" />
+    <polygon points="300,32 532,166 532,434 300,568 68,434 68,166" stroke-width="2" />
+    <!-- 内部填充埃舍尔立体方块光学视错觉底纹 -->
+    <polygon
+      points="300,40 524,170 524,430 300,560 76,430 76,170"
+      fill="url(#iso-cubes)"
+      stroke="#9B1818"
+      stroke-width="1.5" />
+
+    <!-- 六边形六角几何视错觉小立方体徽记 -->
+    <g fill="#FFFDFB" stroke="#9B1818" stroke-width="2">
+      <polygon points="300,44 316,53 316,71 300,80 284,71 284,53" />
+      <polygon points="300,520 316,529 316,547 300,556 284,547 284,529" />
+    </g>
+
+    <!-- 2. 核心视觉奇观：巨型彭罗斯不可能三角（Penrose Impossible Triangle） -->
+    <circle cx="300" cy="300" r="196" fill="#FFFDFB" stroke="#9B1818" stroke-width="4.5" />
+    <circle cx="300" cy="300" r="188" stroke-width="1.5" stroke-dasharray="4 3" />
+
+    <g transform="translate(300, 315)" stroke="#9B1818" stroke-width="3" stroke-linejoin="round">
+      <!-- 亮面横梁（白底朱线，从左下方延伸至顶部再折向右侧） -->
+      <polygon points="-132,76 -112,110 132,110 152,76 -72,76 18,-80 -2,-114" fill="#FFFDFB" />
+      <!-- 中灰面横梁（斜线排线阴影，从顶部延伸至右下方再折向左侧） -->
+      <polygon
+        points="-2,-114 -22,-80 92,110 132,110 18,-80 -92,110 -112,110"
+        fill="url(#penrose-mid)" />
+      <!-- 暗面横梁（密集排线阴影，形成空间维度视觉悖论） -->
+      <polygon
+        points="-132,76 -112,110 -2,-80 92,76 112,42 -2,-154 -152,42"
+        fill="url(#penrose-dark)" />
+
+      <!-- 三角形内部镂空窗（正倒三角穿插） -->
+      <polygon points="0,-46 -56,50 56,50" fill="#FFFDFB" stroke="#9B1818" stroke-width="3.5" />
+
+      <!-- 镂空核心内的全视之眼与“INTJ”微雕字标 -->
+      <circle cx="0" cy="18" r="14" fill="#9B1818" stroke="none" />
+      <circle cx="0" cy="18" r="5" fill="#FFFDFB" stroke="none" />
+      <rect
+        x="-32"
+        y="84"
+        width="64"
+        height="22"
+        fill="#9B1818"
+        stroke="#FFFDFB"
+        stroke-width="1.5" />
+      <text
+        x="0"
+        y="100"
+        fill="#FFFDFB"
+        stroke="none"
+        font-family="'Times New Roman', serif"
+        font-size="14"
+        font-weight="bold"
+        letter-spacing="3"
+        text-anchor="middle">
+        INTJ
+      </text>
+    </g>
+  </g>
+</svg>
+<svg xmlns="http://w3.org" viewBox="0 0 540 640" width="540" height="640">
+  <defs>
+    <!-- 维多利亚铜版图鉴朱砂印泥滤镜 -->
+    <filter id="ink-victorian-web" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.12"
+        numOctaves="5"
+        seed="733"
+        result="edge" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="edge"
+        scale="2.2"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="rough" />
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.43"
+        numOctaves="3"
+        seed="61"
+        result="pores" />
+      <feComponentTransfer in="pores" result="poreMask">
+        <feFuncA type="linear" slope="2.1" intercept="-0.67" />
+      </feComponentTransfer>
+      <feComposite in="rough" in2="poreMask" operator="out" />
+    </filter>
+
+    <!-- 蜘蛛网放射经线模块（每15度一根经线 + 弧形纬线，共24组） -->
+    <g id="web-sector">
+      <line x1="270" y1="320" x2="270" y2="85" stroke-width="1.1" />
+      <path d="M 270,260 Q 278,262 285,260" stroke-width="0.9" />
+      <path d="M 270,220 Q 283,224 296,220" stroke-width="0.9" />
+      <path d="M 270,180 Q 288,186 306,180" stroke-width="0.9" />
+      <path d="M 270,140 Q 294,148 317,140" stroke-width="0.9" />
+      <path d="M 270,100 Q 299,110 327,100" stroke-width="0.9" />
+    </g>
+  </defs>
+
+  <g filter="url(#ink-victorian-web)" fill="none" stroke="#9B1818" color="#9B1818">
+    <!-- 1. 维多利亚竖向椭圆多重精雕边框（带四向铁艺尖矛角饰） -->
+    <ellipse cx="270" cy="320" rx="236" ry="294" stroke-width="7" />
+    <ellipse cx="270" cy="320" rx="226" ry="284" stroke-width="2" />
+    <ellipse
+      cx="270"
+      cy="320"
+      rx="216"
+      ry="274"
+      stroke-width="4"
+      stroke-dasharray="2 6"
+      stroke-linecap="round" />
+
+    <!-- 2. 覆盖全幅的24扇区精密几何蜘蛛网（象征 INTJ 严丝合缝的逻辑推演网罗） -->
+    <g opacity="0.85">
+      <use href="#web-sector" />
+      <use href="#web-sector" transform="rotate(15 270 320)" />
+      <use href="#web-sector" transform="rotate(30 270 320)" />
+      <use href="#web-sector" transform="rotate(45 270 320)" />
+      <use href="#web-sector" transform="rotate(60 270 320)" />
+      <use href="#web-sector" transform="rotate(75 270 320)" />
+      <use href="#web-sector" transform="rotate(90 270 320)" />
+      <use href="#web-sector" transform="rotate(105 270 320)" />
+      <use href="#web-sector" transform="rotate(120 270 320)" />
+      <use href="#web-sector" transform="rotate(135 270 320)" />
+      <use href="#web-sector" transform="rotate(150 270 320)" />
+      <use href="#web-sector" transform="rotate(165 270 320)" />
+      <use href="#web-sector" transform="rotate(180 270 320)" />
+      <use href="#web-sector" transform="rotate(195 270 320)" />
+      <use href="#web-sector" transform="rotate(210 270 320)" />
+      <use href="#web-sector" transform="rotate(225 270 320)" />
+      <use href="#web-sector" transform="rotate(240 270 320)" />
+      <use href="#web-sector" transform="rotate(255 270 320)" />
+      <use href="#web-sector" transform="rotate(270 270 320)" />
+      <use href="#web-sector" transform="rotate(285 270 320)" />
+      <use href="#web-sector" transform="rotate(300 270 320)" />
+      <use href="#web-sector" transform="rotate(315 270 320)" />
+      <use href="#web-sector" transform="rotate(330 270 320)" />
+      <use href="#web-sector" transform="rotate(345 270 320)" />
+    </g>
+
+    <!-- 3. 核心博物学标本：展翅鬼脸天蛾（Death's-Head Hawkmoth） -->
+    <g transform="translate(270, 315)">
+      <!-- 羽状触角 -->
+      <path
+        d="M -8,-72 C -22,-98 -42,-106 -52,-98 M 8,-72 C 22,-98 42,-106 52,-98"
+        stroke-width="3"
+        stroke-linecap="round" />
+
+      <!-- 左右前翅（修长锐利的三角形飞翼，带白文留白蚀刻脉络） -->
+      <path
+        d="M -14,-46 C -78,-84 -156,-76 -184,-34 C -168,8 -108,24 -16,12 Z"
+        fill="#9B1818"
+        stroke="#FFFDFB"
+        stroke-width="2.5" />
+      <path
+        d="M 14,-46 C 78,-84 156,-76 184,-34 C 168,8 108,24 16,12 Z"
+        fill="#9B1818"
+        stroke="#FFFDFB"
+        stroke-width="2.5" />
+
+      <!-- 前翅阴刻翅脉与眼斑（White Engraving Lines） -->
+      <path
+        d="M -36,-44 C -84,-56 -128,-46 -156,-28 M -32,-26 C -76,-28 -116,-16 -142,-4 M -26,-10 C -64,-6 -96,4 -116,12"
+        stroke="#FFFDFB"
+        stroke-width="1.8" />
+      <path
+        d="M 36,-44 C 84,-56 128,-46 156,-28 M 32,-26 C 76,-28 116,-16 142,-4 M 26,-10 C 64,-6 96,4 116,12"
+        stroke="#FFFDFB"
+        stroke-width="1.8" />
+      <circle cx="-116" cy="-32" r="8" fill="#FFFDFB" stroke="none" />
+      <circle cx="-116" cy="-32" r="3.5" fill="#9B1818" stroke="none" />
+      <circle cx="116" cy="-32" r="8" fill="#FFFDFB" stroke="none" />
+      <circle cx="116" cy="-32" r="3.5" fill="#9B1818" stroke="none" />
+
+      <!-- 左右后翅（扇形下翼） -->
+      <path
+        d="M -16,14 C -68,18 -118,46 -112,86 C -84,104 -38,88 -12,56 Z"
+        fill="#9B1818"
+        stroke="#FFFDFB"
+        stroke-width="2.5" />
+      <path
+        d="M 16,14 C 68,18 118,46 112,86 C 84,104 38,88 12,56 Z"
+        fill="#9B1818"
+        stroke="#FFFDFB"
+        stroke-width="2.5" />
+      <path
+        d="M -32,34 Q -68,54 -88,76 M 32,34 Q 68,54 88,76"
+        stroke="#FFFDFB"
+        stroke-width="1.8" />
+
+      <!-- 天蛾胸部与分节腹部（胸部背板刻有白文智者头骨图腾） -->
+      <ellipse cx="0" cy="-32" rx="18" ry="26" fill="#9B1818" stroke="#FFFDFB" stroke-width="2.5" />
+      <!-- 背板上的微雕头骨图案 -->
+      <circle cx="0" cy="-36" r="8" fill="#FFFDFB" stroke="none" />
+      <rect x="-5" y="-30" width="10" height="7" fill="#FFFDFB" stroke="none" />
+      <circle cx="-3" cy="-36" r="1.8" fill="#9B1818" stroke="none" />
+      <circle cx="3" cy="-36" r="1.8" fill="#9B1818" stroke="none" />
+
+      <!-- 腹部环纹 -->
+      <path
+        d="M -14,-6 L 14,-6 L 10,88 Q 0,104 -10,88 Z"
+        fill="#9B1818"
+        stroke="#FFFDFB"
+        stroke-width="2" />
+      <line x1="-12" y1="12" x2="12" y2="12" stroke="#FFFDFB" stroke-width="2" />
+      <line x1="-11" y1="30" x2="11" y2="30" stroke="#FFFDFB" stroke-width="2" />
+      <line x1="-10" y1="48" x2="10" y2="48" stroke="#FFFDFB" stroke-width="2" />
+      <line x1="-9" y1="66" x2="9" y2="66" stroke="#FFFDFB" stroke-width="2" />
+    </g>
+
+    <!-- 4. 底部标本标签牌：INTJ · STRATEGUS -->
+    <rect
+      x="175"
+      y="516"
+      width="190"
+      height="32"
+      rx="4"
+      fill="#FFFDFB"
+      stroke="#9B1818"
+      stroke-width="2.5" />
+    <text
+      x="270"
+      y="538"
+      fill="#9B1818"
+      stroke="none"
+      font-family="'Times New Roman', Georgia, serif"
+      font-size="15"
+      font-weight="bold"
+      letter-spacing="4"
+      text-anchor="middle">
+      INTJ · STRATEGUS
+    </text>
+  </g>
+</svg>
+<svg xmlns="http://w3.org" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <!-- 军团青铜/朱砂火漆拓印滤镜 -->
+    <filter id="ink-legion" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.13"
+        numOctaves="5"
+        seed="766"
+        result="edge" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="edge"
+        scale="2.7"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="chipped" />
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.41"
+        numOctaves="3"
+        seed="72"
+        result="sand" />
+      <feComponentTransfer in="sand" result="mask">
+        <feFuncA type="linear" slope="2.2" intercept="-0.68" />
+      </feComponentTransfer>
+      <feComposite in="chipped" in2="mask" operator="out" />
+    </filter>
+
+    <!-- 工程制图斜向阴影底纹 -->
+    <pattern
+      id="eng-hatch"
+      width="5"
+      height="5"
+      patternTransform="rotate(45 0 0)"
+      patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="5" stroke="#A11919" stroke-width="0.9" opacity="0.6" />
+    </pattern>
+  </defs>
+
+  <g filter="url(#ink-legion)" fill="none" stroke="#A11919" color="#A11919">
+    <!-- 1. 外层横置菱形盾徽外廓（Diamond Lozenge Shield，彻底区别于正圆与正方） -->
+    <polygon points="300,18 582,300 300,582 18,300" stroke-width="7.5" />
+    <polygon points="300,32 568,300 300,568 32,300" stroke-width="2" />
+    <!-- 锯齿工程刻度边框 -->
+    <polygon points="300,44 556,300 300,556 44,300" stroke-width="4" stroke-dasharray="3 5" />
+
+    <!-- 四角军团雷电霹雳纹（Fulmen，罗马盾牌经典闪电徽记） -->
+    <g stroke="#A11919" stroke-width="2.5">
+      <!-- 顶部闪电 -->
+      <polyline points="300,58 292,82 308,82 300,108" />
+      <!-- 底部闪电 -->
+      <polyline points="300,542 292,518 308,518 300,492" />
+      <!-- 左侧闪电 -->
+      <polyline points="58,300 82,292 82,308 108,300" />
+      <!-- 右侧闪电 -->
+      <polyline points="542,300 518,292 518,308 492,300" />
+    </g>
+
+    <!-- 2. 中央工程蓝图方框与弹道抛物线测量网 -->
+    <rect
+      x="142"
+      y="142"
+      width="316"
+      height="316"
+      fill="#FFFDFB"
+      stroke="#A11919"
+      stroke-width="4" />
+    <rect
+      x="150"
+      y="150"
+      width="300"
+      height="300"
+      fill="url(#eng-hatch)"
+      stroke="#A11919"
+      stroke-width="1.2"
+      opacity="0.5" />
+
+    <!-- 弹道抛物线与分度象限仪弧线（Ballistic Trajectory Arcs） -->
+    <path
+      d="M 160,390 Q 300,120 440,390"
+      stroke="#A11919"
+      stroke-width="1.8"
+      stroke-dasharray="5 3" />
+    <path
+      d="M 160,390 Q 300,190 440,390"
+      stroke="#A11919"
+      stroke-width="1.5"
+      stroke-dasharray="3 3" />
+    <line
+      x1="300"
+      y1="150"
+      x2="300"
+      y2="450"
+      stroke="#A11919"
+      stroke-width="1.2"
+      stroke-dasharray="4 4" />
+
+    <!-- 3. 核心机械蓝图：古罗马双臂扭力攻城弩炮（Roman Ballista，俯视结构分解图） -->
+    <g transform="translate(300, 305)">
+      <!-- 弩炮重型木质扭力框（Torsion Frame，左右两个绞索扭力筒） -->
+      <rect
+        x="-112"
+        y="-46"
+        width="224"
+        height="28"
+        fill="#FFFDFB"
+        stroke="#A11919"
+        stroke-width="3.5" />
+      <!-- 左侧扭力绞索筒 -->
+      <rect x="-86" y="-58" width="34" height="52" fill="#A11919" stroke="none" />
+      <line x1="-78" y1="-58" x2="-78" y2="-6" stroke="#FFFDFB" stroke-width="2" />
+      <line x1="-68" y1="-58" x2="-68" y2="-6" stroke="#FFFDFB" stroke-width="2" />
+      <line x1="-58" y1="-58" x2="-58" y2="-6" stroke="#FFFDFB" stroke-width="2" />
+
+      <!-- 右侧扭力绞索筒 -->
+      <rect x="52" y="-58" width="34" height="52" fill="#A11919" stroke="none" />
+      <line x1="60" y1="-58" x2="60" y2="-6" stroke="#FFFDFB" stroke-width="2" />
+      <line x1="70" y1="-58" x2="70" y2="-6" stroke="#FFFDFB" stroke-width="2" />
+      <line x1="80" y1="-58" x2="80" y2="-6" stroke="#FFFDFB" stroke-width="2" />
+
+      <!-- 向上张开的硬木弩臂（Bow Arms） -->
+      <path d="M -72,-32 L -132,-88 L -124,-96 L -64,-38 Z" fill="#A11919" stroke="none" />
+      <path d="M 72,-32 L 132,-88 L 124,-96 L 64,-38 Z" fill="#A11919" stroke="none" />
+
+      <!-- 绷紧成V字蓄势待发的弩弦（Bowstring） -->
+      <polyline points="-128,-92 0,36 128,-92" stroke="#A11919" stroke-width="3" />
+
+      <!-- 中央滑道槽（Slider）与重型攻城弩箭（Bolt） -->
+      <rect
+        x="-12"
+        y="-76"
+        width="24"
+        height="162"
+        fill="#FFFDFB"
+        stroke="#A11919"
+        stroke-width="3" />
+      <line x1="0" y1="-118" x2="0" y2="96" stroke="#A11919" stroke-width="4.5" />
+      <!-- 锐利三角形破甲箭头 -->
+      <polygon points="0,-134 -12,-104 0,-112 12,-104" fill="#A11919" stroke="none" />
+      <!-- 尾部绞盘齿轮（Windlass Gear） -->
+      <circle cx="0" cy="88" r="18" fill="#FFFDFB" stroke="#A11919" stroke-width="3" />
+      <circle cx="0" cy="88" r="7" fill="#A11919" stroke="none" />
+      <line x1="-26" y1="88" x2="26" y2="88" stroke="#A11919" stroke-width="3" />
+    </g>
+
+    <!-- 4. 底部白文军团铭文牌：INTJ · RATIO -->
+    <rect
+      x="210"
+      y="422"
+      width="180"
+      height="28"
+      fill="#A11919"
+      stroke="#FFFDFB"
+      stroke-width="1.5" />
+    <text
+      x="300"
+      y="441"
+      fill="#FFFDFB"
+      stroke="none"
+      font-family="'Times New Roman', serif"
+      font-size="15"
+      font-weight="bold"
+      letter-spacing="4"
+      text-anchor="middle">
+      INTJ · RATIO
+    </text>
+  </g>
+</svg>
+<svg xmlns="http://w3.org" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <!-- 敦煌雕版朱砂印泥滤镜 -->
+    <filter id="ink-caisson" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.13"
+        numOctaves="5"
+        seed="788"
+        result="edge" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="edge"
+        scale="2.6"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="rough" />
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.41"
+        numOctaves="3"
+        seed="85"
+        result="pores" />
+      <feComponentTransfer in="pores" result="poreMask">
+        <feFuncA type="linear" slope="2.2" intercept="-0.68" />
+      </feComponentTransfer>
+      <feComposite in="rough" in2="poreMask" operator="out" />
+    </filter>
+
+    <!-- 藻井卷草纹锦地底纹 -->
+    <pattern id="caisson-scroll" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="5" fill="none" stroke="#9B1818" stroke-width="0.9" opacity="0.55" />
+      <circle cx="8" cy="8" r="1.5" fill="#9B1818" opacity="0.55" />
+    </pattern>
+
+    <!-- 16瓣敦煌几何莲花瓣模块 -->
+    <g id="caisson-lotus">
+      <path
+        d="M 300,146 C 314,164 316,184 300,202 C 284,184 286,164 300,146 Z"
+        fill="#FFFDFB"
+        stroke="#9B1818"
+        stroke-width="2" />
+      <path
+        d="M 300,156 C 308,168 308,180 300,190 C 292,180 292,168 300,156 Z"
+        fill="#9B1818"
+        stroke="none" />
+    </g>
+  </defs>
+
+  <g filter="url(#ink-caisson)" fill="none" stroke="#9B1818" color="#9B1818">
+    <!-- 1. 外层敦煌藻井方井重框（垂幔连珠纹边饰） -->
+    <rect x="24" y="24" width="552" height="552" rx="4" stroke-width="8" />
+    <rect x="38" y="38" width="524" height="524" stroke-width="2" />
+    <!-- 藻井连珠锦地边框 -->
+    <rect
+      x="46"
+      y="46"
+      width="508"
+      height="508"
+      fill="url(#caisson-scroll)"
+      stroke="#9B1818"
+      stroke-width="2" />
+
+    <!-- 2. 敦煌标志性“层层旋转套叠方井”（Laternendecke 几何递归结构） -->
+    <!-- 第1层正放方井 -->
+    <rect
+      x="78"
+      y="78"
+      width="444"
+      height="444"
+      fill="#FFFDFB"
+      stroke="#9B1818"
+      stroke-width="4.5" />
+    <!-- 第2层旋转45度菱形方井 -->
+    <rect
+      x="136"
+      y="136"
+      width="328"
+      height="328"
+      fill="#FFFDFB"
+      stroke="#9B1818"
+      stroke-width="4"
+      transform="rotate(45 300 300)" />
+    <!-- 第3层正放小方井 -->
+    <rect
+      x="148"
+      y="148"
+      width="304"
+      height="304"
+      fill="#FFFDFB"
+      stroke="#9B1818"
+      stroke-width="3.5" />
+
+    <!-- 四角角隅如意云头纹装饰 -->
+    <g fill="#9B1818" stroke="none">
+      <polygon points="88,88 134,88 88,134" />
+      <polygon points="512,88 466,88 512,134" />
+      <polygon points="88,512 134,512 88,466" />
+      <polygon points="512,512 466,512 512,466" />
+    </g>
+
+    <!-- 3. 中央16瓣盛唐莲华曼陀罗（象征绝对内在秩序） -->
+    <circle cx="300" cy="300" r="158" fill="#FFFDFB" stroke="#9B1818" stroke-width="4" />
+    <g>
+      <use href="#caisson-lotus" />
+      <use href="#caisson-lotus" transform="rotate(22.5 300 300)" />
+      <use href="#caisson-lotus" transform="rotate(45 300 300)" />
+      <use href="#caisson-lotus" transform="rotate(67.5 300 300)" />
+      <use href="#caisson-lotus" transform="rotate(90 300 300)" />
+      <use href="#caisson-lotus" transform="rotate(112.5 300 300)" />
+      <use href="#caisson-lotus" transform="rotate(135 300 300)" />
+      <use href="#caisson-lotus" transform="rotate(157.5 300 300)" />
+      <use href="#caisson-lotus" transform="rotate(180 300 300)" />
+      <use href="#caisson-lotus" transform="rotate(202.5 300 300)" />
+      <use href="#caisson-lotus" transform="rotate(225 300 300)" />
+      <use href="#caisson-lotus" transform="rotate(247.5 300 300)" />
+      <use href="#caisson-lotus" transform="rotate(270 300 300)" />
+      <use href="#caisson-lotus" transform="rotate(292.5 300 300)" />
+      <use href="#caisson-lotus" transform="rotate(315 300 300)" />
+      <use href="#caisson-lotus" transform="rotate(337.5 300 300)" />
+    </g>
+
+    <!-- 4. 莲心双鱼/八辐金刚法轮与白文核心印记：“INTJ” -->
+    <circle cx="300" cy="300" r="98" fill="#FFFDFB" stroke="#9B1818" stroke-width="4.5" />
+    <circle cx="300" cy="300" r="88" stroke-width="1.5" stroke-dasharray="3 3" />
+
+    <!-- 八辐理性之轮射线 -->
+    <g stroke="#9B1818" stroke-width="2.5">
+      <line x1="300" y1="212" x2="300" y2="388" />
+      <line x1="212" y1="300" x2="388" y2="300" />
+      <line x1="238" y1="238" x2="362" y2="362" />
+      <line x1="362" y1="238" x2="238" y2="362" />
+    </g>
+
+    <!-- 莲心实心朱砂方印核心：“INTJ” -->
+    <rect
+      x="252"
+      y="274"
+      width="96"
+      height="52"
+      rx="4"
+      fill="#9B1818"
+      stroke="#FFFDFB"
+      stroke-width="2.5" />
+    <text
+      x="300"
+      y="307"
+      fill="#FFFDFB"
+      stroke="none"
+      font-family="'Times New Roman', serif"
+      font-size="22"
+      font-weight="bold"
+      letter-spacing="4"
+      text-anchor="middle">
+      INTJ
+    </text>
+  </g>
+</svg>

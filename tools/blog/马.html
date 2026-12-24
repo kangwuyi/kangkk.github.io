@@ -1,0 +1,2436 @@
+<svg xmlns="http://w3.org" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <!-- 汉印金石崩边浓朱砂滤镜 -->
+    <filter id="ink-han-stone" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.13"
+        numOctaves="5"
+        seed="71"
+        result="edge" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="edge"
+        scale="3.3"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="chipped" />
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.38"
+        numOctaves="3"
+        seed="29"
+        result="sand" />
+      <feComponentTransfer in="sand" result="mask">
+        <feFuncA type="linear" slope="2.4" intercept="-0.70" />
+      </feComponentTransfer>
+      <feComposite in="chipped" in2="mask" operator="out" />
+    </filter>
+
+    <!-- 汉代卷云纹底纹 -->
+    <pattern id="han-cloud" width="24" height="16" patternUnits="userSpaceOnUse">
+      <path
+        d="M 2,12 C 6,4 14,4 18,10 C 20,13 24,10 22,6"
+        fill="none"
+        stroke="#A61919"
+        stroke-width="1.2"
+        opacity="0.55" />
+    </pattern>
+
+    <!-- 外圈36组锯齿星芒瓦当边 -->
+    <g id="han-sawtooth">
+      <polygon points="300,24 307,38 293,38" fill="#A61919" stroke="none" />
+      <circle cx="300" cy="46" r="2.2" fill="#A61919" stroke="none" />
+    </g>
+  </defs>
+
+  <g filter="url(#ink-han-stone)" fill="none" stroke="#A61919" color="#A61919">
+    <!-- 1. 外层重廓瓦当轮与36齿锯齿纹 -->
+    <circle cx="300" cy="300" r="284" stroke-width="8" />
+    <circle cx="300" cy="300" r="274" stroke-width="2" />
+
+    <g>
+      <use href="#han-sawtooth" />
+      <use href="#han-sawtooth" transform="rotate(10 300 300)" />
+      <use href="#han-sawtooth" transform="rotate(20 300 300)" />
+      <use href="#han-sawtooth" transform="rotate(30 300 300)" />
+      <use href="#han-sawtooth" transform="rotate(40 300 300)" />
+      <use href="#han-sawtooth" transform="rotate(50 300 300)" />
+      <use href="#han-sawtooth" transform="rotate(60 300 300)" />
+      <use href="#han-sawtooth" transform="rotate(70 300 300)" />
+      <use href="#han-sawtooth" transform="rotate(80 300 300)" />
+      <use href="#han-sawtooth" transform="rotate(90 300 300)" />
+      <use href="#han-sawtooth" transform="rotate(100 300 300)" />
+      <use href="#han-sawtooth" transform="rotate(110 300 300)" />
+      <use href="#han-sawtooth" transform="rotate(120 300 300)" />
+      <use href="#han-sawtooth" transform="rotate(130 300 300)" />
+      <use href="#han-sawtooth" transform="rotate(140 300 300)" />
+      <use href="#han-sawtooth" transform="rotate(150 300 300)" />
+      <use href="#han-sawtooth" transform="rotate(160 300 300)" />
+      <use href="#han-sawtooth" transform="rotate(170 300 300)" />
+      <use href="#han-sawtooth" transform="rotate(180 300 300)" />
+      <use href="#han-sawtooth" transform="rotate(190 300 300)" />
+      <use href="#han-sawtooth" transform="rotate(200 300 300)" />
+      <use href="#han-sawtooth" transform="rotate(210 300 300)" />
+      <use href="#han-sawtooth" transform="rotate(220 300 300)" />
+      <use href="#han-sawtooth" transform="rotate(230 300 300)" />
+      <use href="#han-sawtooth" transform="rotate(240 300 300)" />
+      <use href="#han-sawtooth" transform="rotate(250 300 300)" />
+      <use href="#han-sawtooth" transform="rotate(260 300 300)" />
+      <use href="#han-sawtooth" transform="rotate(270 300 300)" />
+      <use href="#han-sawtooth" transform="rotate(280 300 300)" />
+      <use href="#han-sawtooth" transform="rotate(290 300 300)" />
+      <use href="#han-sawtooth" transform="rotate(300 300 300)" />
+      <use href="#han-sawtooth" transform="rotate(310 300 300)" />
+      <use href="#han-sawtooth" transform="rotate(320 300 300)" />
+      <use href="#han-sawtooth" transform="rotate(330 300 300)" />
+      <use href="#han-sawtooth" transform="rotate(340 300 300)" />
+      <use href="#han-sawtooth" transform="rotate(350 300 300)" />
+    </g>
+
+    <circle cx="300" cy="300" r="244" stroke-width="3.5" />
+
+    <!-- 2. 汉瓦当四象十字界格与四神铭文 -->
+    <line x1="300" y1="56" x2="300" y2="145" stroke-width="4" />
+    <line x1="300" y1="455" x2="300" y2="544" stroke-width="4" />
+    <line x1="56" y1="300" x2="145" y2="300" stroke-width="4" />
+    <line x1="455" y1="300" x2="544" y2="300" stroke-width="4" />
+
+    <!-- 界格两侧双线辅纹 -->
+    <line x1="292" y1="56" x2="292" y2="145" stroke-width="1.2" />
+    <line x1="308" y1="56" x2="308" y2="145" stroke-width="1.2" />
+    <line x1="292" y1="455" x2="292" y2="544" stroke-width="1.2" />
+    <line x1="308" y1="455" x2="308" y2="544" stroke-width="1.2" />
+
+    <!-- 四象扇区（白文印块“天馬行空”篆意铭文） -->
+    <g fill="#A61919" stroke="none">
+      <!-- 左上白文印块 -->
+      <path d="M 155,112 A 208,208 0 0,1 268,72 L 268,128 A 145,145 0 0,0 192,155 Z" />
+      <!-- 右上白文印块 -->
+      <path d="M 332,72 A 208,208 0 0,1 445,112 L 408,155 A 145,145 0 0,0 332,128 Z" />
+      <!-- 左下白文印块 -->
+      <path d="M 155,488 A 208,208 0 0,0 268,528 L 268,472 A 145,145 0 0,1 192,445 Z" />
+      <!-- 右下白文印块 -->
+      <path d="M 332,528 A 208,208 0 0,0 445,488 L 408,445 A 145,145 0 0,1 332,472 Z" />
+    </g>
+
+    <!-- 印块内阴刻留白篆意文字 -->
+    <g
+      fill="#FFFDFB"
+      stroke="none"
+      font-family="'SimSun', 'STKaiti', serif"
+      font-weight="bold"
+      font-size="30"
+      text-anchor="middle">
+      <text x="220" y="122" transform="rotate(-24 220 122)">天</text>
+      <text x="380" y="122" transform="rotate(24 380 122)">馬</text>
+      <text x="220" y="498" transform="rotate(24 220 498)">午</text>
+      <text x="380" y="498" transform="rotate(-24 380 498)">歲</text>
+    </g>
+
+    <!-- 左右耳旁汉代流云卷草纹 -->
+    <g stroke-width="2.5">
+      <path d="M 82,255 C 102,235 125,248 118,268 C 112,282 95,278 100,265" />
+      <path d="M 82,345 C 102,365 125,352 118,332 C 112,318 95,322 100,335" />
+      <path d="M 518,255 C 498,235 475,248 482,268 C 488,282 505,278 500,265" />
+      <path d="M 518,345 C 498,365 475,352 482,332 C 488,318 505,322 500,335" />
+    </g>
+
+    <!-- 3. 中央核心画框：汉画像石踏云天马（双翼神骏） -->
+    <circle cx="300" cy="300" r="154" fill="#FFFDFB" stroke="#A61919" stroke-width="4.5" />
+    <circle cx="300" cy="300" r="146" fill="url(#han-cloud)" stroke="#A61919" stroke-width="1.5" />
+
+    <!-- 踏云天马剪影（昂首嘶鸣、前蹄腾空、肩生羽翼） -->
+    <g transform="translate(300, 305)">
+      <!-- 脚下托举的汉代三峰流云 -->
+      <path
+        d="M -98,74 C -75,58 -45,62 -25,74 C 0,55 35,58 60,74 C 80,62 96,68 106,78 L -106,78 Z"
+        fill="#A61919"
+        stroke="none" />
+      <path d="M -78,66 Q -55,54 -35,66 M 5,64 Q 32,52 55,66" stroke="#FFFDFB" stroke-width="2" />
+
+      <!-- 天马主体剪影（阳刻实心朱砂 + 阴刻筋骨肌肉线条） -->
+      <path
+        d="M -52,-68 C -42,-82 -26,-84 -16,-74 L -8,-88 L -4,-72 C 4,-66 8,-52 4,-38 C 18,-36 42,-34 62,-22 C 76,-12 84,8 78,28 L 96,52 L 86,58 L 66,34 C 58,42 46,44 36,40 L 46,66 L 34,70 L 20,38 C 4,40 -14,38 -28,32 L -46,56 L -74,48 L -68,38 L -46,42 L -36,22 C -46,12 -52,-4 -48,-22 L -74,-12 L -86,-28 L -76,-34 L -68,-24 L -48,-36 C -52,-48 -56,-58 -52,-68 Z"
+        fill="#A61919"
+        stroke="none" />
+
+      <!-- 飞扬的马尾（三股流线火焰尾） -->
+      <path d="M 78,-6 C 98,-26 118,-18 124,2 C 108,-6 96,2 84,12 Z" fill="#A61919" stroke="none" />
+      <path d="M 80,8 C 102,-2 118,12 116,30 C 104,18 92,18 80,22 Z" fill="#A61919" stroke="none" />
+
+      <!-- 天马肩部三层羽翼（阴刻白线勾勒神翼层次） -->
+      <path
+        d="M -14,-28 C 8,-58 46,-68 74,-58 C 52,-48 34,-42 18,-28 C 42,-42 66,-44 84,-34 C 60,-28 40,-24 22,-16 C 42,-22 60,-20 72,-12 C 46,-10 22,-10 -2,-12 Z"
+        fill="#A61919"
+        stroke="#FFFDFB"
+        stroke-width="2" />
+
+      <!-- 阴刻留白筋骨与马鬃细节 -->
+      <path d="M -22,-66 C -14,-54 -14,-38 -20,-26" stroke="#FFFDFB" stroke-width="2.2" />
+      <circle cx="-36" cy="-64" r="2.5" fill="#FFFDFB" stroke="none" />
+      <path d="M -42,-48 L -52,-44" stroke="#FFFDFB" stroke-width="1.8" />
+    </g>
+  </g>
+</svg>
+<svg xmlns="http://w3.org" viewBox="0 0 540 640" width="540" height="640">
+  <defs>
+    <!-- 凹版雕刻细腻朱砂滤镜 -->
+    <filter id="ink-heraldic" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.12" numOctaves="4" seed="45" result="n" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="n"
+        scale="2.1"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="d" />
+      <feTurbulence type="fractalNoise" baseFrequency="0.42" numOctaves="3" seed="18" result="g" />
+      <feComponentTransfer in="g" result="m">
+        <feFuncA type="linear" slope="2.1" intercept="-0.66" />
+      </feComponentTransfer>
+      <feComposite in="d" in2="m" operator="out" />
+    </filter>
+
+    <!-- 纹章学红色竖线阴影（Gules Hatching） -->
+    <pattern id="gules-hatch" width="4" height="6" patternUnits="userSpaceOnUse">
+      <line x1="2" y1="0" x2="2" y2="6" stroke="#9B1818" stroke-width="1.1" />
+    </pattern>
+
+    <!-- 纹章学点状金色底纹（Or Hatching） -->
+    <pattern id="or-dots" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#9B1818" />
+      <circle cx="5" cy="5" r="0.9" fill="#9B1818" />
+    </pattern>
+  </defs>
+
+  <g filter="url(#ink-heraldic)" fill="none" stroke="#9B1818" color="#9B1818">
+    <!-- 1. 顶部皇家五尖冠冕（Coronet） -->
+    <g transform="translate(270, 68)">
+      <path
+        d="M -88,36 L -102,-14 L -62,12 L -44,-24 L -16,10 L 0,-32 L 16,10 L 44,-24 L 62,12 L 102,-14 L 88,36 Z"
+        fill="url(#gules-hatch)"
+        stroke-width="2.5" />
+      <rect x="-92" y="36" width="184" height="14" fill="#9B1818" />
+      <!-- 冠冕珍珠宝石 -->
+      <circle cx="-102" cy="-18" r="4.5" fill="#9B1818" />
+      <circle cx="-44" cy="-28" r="4.5" fill="#9B1818" />
+      <circle cx="0" cy="-37" r="5.5" fill="#9B1818" />
+      <circle cx="44" cy="-28" r="4.5" fill="#9B1818" />
+      <circle cx="102" cy="-18" r="4.5" fill="#9B1818" />
+      <!-- 冠冕底座阴刻菱形珠宝 -->
+      <polygon points="0,39 6,43 0,47 -6,43" fill="#FFFDFB" stroke="none" />
+      <polygon points="-45,39 -39,43 -45,47 -51,43" fill="#FFFDFB" stroke="none" />
+      <polygon points="45,39 51,43 45,47 39,43" fill="#FFFDFB" stroke="none" />
+    </g>
+
+    <!-- 2. 盾牌外围繁复莨苕卷草披风（Heraldic Mantling） -->
+    <g stroke-width="1.8">
+      <!-- 左侧披风卷叶 -->
+      <path
+        d="M 165,125 C 95,120 45,165 55,225 C 62,265 95,275 82,305 C 65,340 42,365 65,410 C 82,442 115,435 125,415"
+        fill="url(#gules-hatch)" />
+      <path d="M 145,155 C 102,155 78,185 88,215 C 96,238 122,232 115,212" />
+      <path d="M 125,285 C 82,295 68,335 88,365 C 102,385 125,372 114,352" />
+
+      <!-- 右侧披风卷叶 -->
+      <path
+        d="M 375,125 C 445,120 495,165 485,225 C 478,265 445,275 458,305 C 475,340 498,365 475,410 C 458,442 425,435 415,415"
+        fill="url(#gules-hatch)" />
+      <path d="M 395,155 C 438,155 462,185 452,215 C 444,238 418,232 425,212" />
+      <path d="M 415,285 C 458,295 472,335 452,365 C 438,385 415,372 426,352" />
+    </g>
+
+    <!-- 3. 核心骑士盾牌（三层精雕边框） -->
+    <path
+      d="M 135,124 L 405,124 L 405,315 C 405,425 345,495 270,545 C 195,495 135,425 135,315 Z"
+      fill="#FFFDFB"
+      stroke-width="6.5" />
+    <path
+      d="M 144,133 L 396,133 L 396,312 C 396,416 340,483 270,531 C 200,483 144,416 144,312 Z"
+      stroke-width="1.8" />
+    <!-- 盾牌内沿铆钉点阵 -->
+    <path
+      d="M 150,139 L 390,139 L 390,310 C 390,410 336,475 270,521 C 204,475 150,410 150,310 Z"
+      stroke-width="3"
+      stroke-dasharray="1.5 7.5"
+      stroke-linecap="round" />
+
+    <!-- 盾面四分纹章底纹（左红右金交错分割） -->
+    <path d="M 154,143 L 270,143 L 270,315 L 154,315 Z" fill="url(#or-dots)" stroke="none" />
+    <path
+      d="M 270,143 L 386,143 L 386,315 L 270,315 Z"
+      fill="url(#gules-hatch)"
+      stroke="none"
+      opacity="0.45" />
+    <path
+      d="M 154,315 L 270,315 L 270,515 C 206,470 154,406 154,315 Z"
+      fill="url(#gules-hatch)"
+      stroke="none"
+      opacity="0.45" />
+    <path d="M 270,315 L 386,315 C 386,406 334,470 270,515 Z" fill="url(#or-dots)" stroke="none" />
+
+    <!-- 四象限角落圣星徽记 -->
+    <path
+      d="M 185,172 L 188,180 L 196,183 L 188,186 L 185,194 L 182,186 L 174,183 L 182,180 Z"
+      fill="#9B1818"
+      stroke="none" />
+    <path
+      d="M 355,172 L 358,180 L 366,183 L 358,186 L 355,194 L 352,186 L 344,183 L 352,180 Z"
+      fill="#9B1818"
+      stroke="none" />
+
+    <!-- 4. 盾牌中央主角：跃立独角天马（Rampant Pegasus-Unicorn） -->
+    <g transform="translate(270, 325)">
+      <!-- 螺旋独角 -->
+      <polygon points="-24,-108 -68,-154 -16,-102" fill="#9B1818" stroke="none" />
+      <line x1="-34" y1="-118" x2="-28" y2="-112" stroke="#FFFDFB" stroke-width="1.5" />
+      <line x1="-46" y1="-130" x2="-40" y2="-124" stroke="#FFFDFB" stroke-width="1.5" />
+
+      <!-- 展翅双翼（后翼与前翼层次） -->
+      <path
+        d="M 6,-45 C 38,-96 86,-116 112,-96 C 88,-84 68,-74 48,-56 C 78,-70 102,-68 118,-54 C 92,-48 68,-44 46,-34 C 72,-40 94,-34 106,-22 C 74,-20 44,-22 14,-24 Z"
+        fill="#9B1818"
+        stroke="#FFFDFB"
+        stroke-width="1.8" />
+
+      <!-- 跃立骏马身躯（后蹄站立、前蹄高举搏击姿态） -->
+      <path
+        d="M -28,-112 L -26,-126 L -16,-110 C -8,-102 -4,-88 -6,-72 C 12,-62 28,-42 32,-12 C 36,16 30,44 22,68 L 48,118 L 34,124 L 8,74 C -2,78 -12,76 -20,70 L -38,128 L -52,124 L -32,58 C -36,42 -36,24 -30,8 L -66,24 L -84,2 L -74,-6 L -60,10 L -32,-8 C -36,-24 -36,-42 -28,-58 L -68,-42 L -88,-66 L -78,-74 L -62,-56 L -32,-72 C -38,-84 -46,-88 -54,-86 L -50,-98 C -38,-102 -32,-106 -28,-112 Z"
+        fill="#9B1818"
+        stroke="none" />
+
+      <!-- 飘逸大马尾 -->
+      <path
+        d="M 32,24 C 64,14 88,42 82,84 C 72,62 60,54 44,58 C 58,72 62,92 52,110 C 44,88 34,74 24,66 Z"
+        fill="#9B1818"
+        stroke="none" />
+
+      <!-- 阴刻骏马肌肉线与鬃毛 -->
+      <path d="M -14,-96 C -6,-82 -6,-66 -12,-52" stroke="#FFFDFB" stroke-width="2" />
+      <circle cx="-24" cy="-96" r="2.2" fill="#FFFDFB" stroke="none" />
+    </g>
+
+    <!-- 5. 底部拉丁文卷轴绶带（ANNO EQUI · MERIDIES） -->
+    <g transform="translate(270, 582)">
+      <path
+        d="M -175,-22 Q 0,8 175,-22 L 195,-8 L 175,16 Q 0,42 -175,16 L -195,-8 Z"
+        fill="#FFFDFB"
+        stroke-width="2.5" />
+      <path d="M -168,-15 Q 0,13 168,-15 L 168,10 Q 0,35 -168,10 Z" stroke-width="1" />
+      <text
+        x="0"
+        y="14"
+        fill="#9B1818"
+        stroke="none"
+        font-family="'Times New Roman', Georgia, serif"
+        font-size="14"
+        font-weight="bold"
+        letter-spacing="4"
+        text-anchor="middle">
+        ANNO EQUI · MERIDIES
+      </text>
+    </g>
+  </g>
+</svg>
+<svg xmlns="http://w3.org" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <!-- 细腻朱砂印泥滤镜 -->
+    <filter id="ink-persian" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.12" numOctaves="4" seed="63" result="n" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="n"
+        scale="2.0"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="d" />
+      <feTurbulence type="fractalNoise" baseFrequency="0.44" numOctaves="3" seed="11" result="g" />
+      <feComponentTransfer in="g" result="m">
+        <feFuncA type="linear" slope="2.1" intercept="-0.67" />
+      </feComponentTransfer>
+      <feComposite in="d" in2="m" operator="out" />
+    </filter>
+
+    <!-- 波斯花砖几何十字星底纹 -->
+    <pattern id="persian-tile" width="20" height="20" patternUnits="userSpaceOnUse">
+      <polygon
+        points="10,0 13,7 20,10 13,13 10,20 7,13 0,10 7,7"
+        fill="none"
+        stroke="#A11919"
+        stroke-width="0.8"
+        opacity="0.55" />
+      <circle cx="10" cy="10" r="1.5" fill="#A11919" opacity="0.55" />
+    </pattern>
+
+    <!-- 16瓣波斯太阳花瓣（Shamsa Ray） -->
+    <g id="shamsa-petal">
+      <path
+        d="M 300,115 C 312,135 314,155 300,175 C 286,155 288,135 300,115 Z"
+        fill="#FFFDFB"
+        stroke="#A11919"
+        stroke-width="1.6" />
+      <circle cx="300" cy="142" r="3" fill="#A11919" stroke="none" />
+    </g>
+  </defs>
+
+  <g filter="url(#ink-persian)" fill="none" stroke="#A11919" color="#A11919">
+    <!-- 1. 外层尖拱菱形大轮廓（四向尖拱 + 四角半圆花瓣） -->
+    <path
+      d="M 300,16 C 345,75 415,85 455,145 C 515,185 525,255 584,300 C 525,345 515,415 455,455 C 415,515 345,525 300,584 C 255,525 185,515 145,455 C 85,415 75,345 16,300 C 75,255 85,185 145,145 C 185,85 255,75 300,16 Z"
+      stroke-width="6.5" />
+    <path
+      d="M 300,28 C 342,83 408,93 446,154 C 507,192 517,258 572,300 C 517,342 507,408 446,446 C 408,507 342,517 300,572 C 258,517 192,507 154,446 C 93,408 83,342 28,300 C 83,258 93,192 154,154 C 192,93 258,83 300,28 Z"
+      stroke-width="1.8" />
+
+    <!-- 2. 内部波斯花砖锦地填充 -->
+    <path
+      d="M 300,40 C 339,92 402,102 438,162 C 498,198 508,261 560,300 C 508,339 498,402 438,438 C 402,498 339,508 300,560 C 261,508 198,498 162,438 C 102,402 92,339 40,300 C 92,261 102,198 162,162 C 198,102 261,92 300,40 Z"
+      fill="url(#persian-tile)"
+      stroke="none" />
+
+    <!-- 四向尖角内的波斯棕榈叶饰（Palmette） -->
+    <g fill="#A11919" stroke="none">
+      <polygon points="300,46 312,76 300,92 288,76" />
+      <polygon points="300,554 312,524 300,508 288,524" />
+      <polygon points="46,300 76,288 92,300 76,312" />
+      <polygon points="554,300 524,288 508,300 524,312" />
+    </g>
+
+    <!-- 3. 中层16瓣波斯太阳轮（Shamsa） -->
+    <circle cx="300" cy="300" r="186" fill="#FFFDFB" stroke="#A11919" stroke-width="3.5" />
+    <circle cx="300" cy="300" r="178" stroke-width="1.2" stroke-dasharray="3 3" />
+
+    <g>
+      <use href="#shamsa-petal" />
+      <use href="#shamsa-petal" transform="rotate(22.5 300 300)" />
+      <use href="#shamsa-petal" transform="rotate(45 300 300)" />
+      <use href="#shamsa-petal" transform="rotate(67.5 300 300)" />
+      <use href="#shamsa-petal" transform="rotate(90 300 300)" />
+      <use href="#shamsa-petal" transform="rotate(112.5 300 300)" />
+      <use href="#shamsa-petal" transform="rotate(135 300 300)" />
+      <use href="#shamsa-petal" transform="rotate(157.5 300 300)" />
+      <use href="#shamsa-petal" transform="rotate(180 300 300)" />
+      <use href="#shamsa-petal" transform="rotate(202.5 300 300)" />
+      <use href="#shamsa-petal" transform="rotate(225 300 300)" />
+      <use href="#shamsa-petal" transform="rotate(247.5 300 300)" />
+      <use href="#shamsa-petal" transform="rotate(270 300 300)" />
+      <use href="#shamsa-petal" transform="rotate(292.5 300 300)" />
+      <use href="#shamsa-petal" transform="rotate(315 300 300)" />
+      <use href="#shamsa-petal" transform="rotate(337.5 300 300)" />
+    </g>
+
+    <!-- 4. 中央星月圣殿：飞跃新月的波斯神驹 -->
+    <circle cx="300" cy="300" r="118" fill="#FFFDFB" stroke="#A11919" stroke-width="3.5" />
+    <circle cx="300" cy="300" r="110" stroke-width="1.5" />
+
+    <g transform="translate(300, 300)">
+      <!-- 底部托起骏马的波斯弯月（Crescent） -->
+      <path d="M -88,18 A 90,90 0 0,0 88,18 A 74,64 0 0,1 -88,18 Z" fill="#A11919" stroke="none" />
+
+      <!-- 飞跃中的波斯骏马（优雅纤细的四肢、高拱马颈、佩戴波斯鞍辔） -->
+      <path
+        d="M -42,-68 L -34,-82 L -26,-68 C -16,-62 -10,-48 -14,-32 C 4,-30 28,-28 46,-16 C 60,-6 66,10 60,28 L 86,46 L 78,54 L 50,34 C 42,40 32,40 24,36 L 44,62 L 34,68 L 12,34 C -2,36 -18,34 -30,26 L -54,50 L -78,38 L -72,28 L -52,36 L -38,16 C -46,6 -50,-8 -44,-22 L -74,-14 L -86,-32 L -76,-38 L -66,-26 L -44,-36 C -48,-48 -48,-60 -42,-68 Z"
+        fill="#A11919"
+        stroke="none" />
+
+      <!-- 束结的波斯贵族马尾 -->
+      <path d="M 60,-4 C 78,-22 96,-12 100,8 C 86,0 76,6 64,14 Z" fill="#A11919" stroke="none" />
+
+      <!-- 鞍垫与缰绳装饰（阴刻白线） -->
+      <path
+        d="M -6,-28 L 24,-26 L 18,-4 L -12,-6 Z"
+        fill="#FFFDFB"
+        stroke="#A11919"
+        stroke-width="1.5" />
+      <circle cx="6" cy="-16" r="3" fill="#A11919" stroke="none" />
+      <path d="M -38,-56 L -18,-36" stroke="#FFFDFB" stroke-width="1.8" />
+
+      <!-- 骏马头顶的八芒太白金星 -->
+      <path
+        d="M 18,-78 L 21,-68 L 31,-65 L 21,-62 L 18,-52 L 15,-62 L 5,-65 L 15,-68 Z"
+        fill="#A11919"
+        stroke="none" />
+    </g>
+  </g>
+</svg>
+<svg xmlns="http://w3.org" viewBox="0 0 560 560" width="560" height="560">
+  <defs>
+    <!-- 和纸朱印泥渗墨滤镜 -->
+    <filter id="ink-samurai" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.12" numOctaves="4" seed="39" result="n" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="n"
+        scale="2.2"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="d" />
+      <feTurbulence type="fractalNoise" baseFrequency="0.41" numOctaves="3" seed="16" result="f" />
+      <feComponentTransfer in="f" result="m">
+        <feFuncA type="linear" slope="2.0" intercept="-0.65" />
+      </feComponentTransfer>
+      <feComposite in="d" in2="m" operator="out" />
+    </filter>
+
+    <!-- 传统麻叶纹（Asanoha）几何微雕底纹 -->
+    <pattern id="asanoha" width="24" height="41.56" patternUnits="userSpaceOnUse">
+      <path
+        d="M 12,0 L 24,20.78 L 12,41.56 L 0,20.78 Z M 12,0 L 12,41.56 M 0,20.78 L 24,20.78 M 0,0 L 24,41.56 M 24,0 L 0,41.56"
+        fill="none"
+        stroke="#A61C1C"
+        stroke-width="0.75"
+        opacity="0.6" />
+    </pattern>
+
+    <!-- 九曜星纹卫星单元（8颗卫星绕主星） -->
+    <g id="kuyo-star">
+      <circle cx="280" cy="84" r="16" fill="#A61C1C" stroke="#FFFDFB" stroke-width="2" />
+      <circle cx="280" cy="84" r="7" fill="none" stroke="#FFFDFB" stroke-width="1.2" />
+    </g>
+  </defs>
+
+  <g filter="url(#ink-samurai)" fill="none" stroke="#A61C1C" color="#A61C1C">
+    <!-- 1. 外层武家六角龟甲大框（三重重线） -->
+    <polygon points="280,18 506,149 506,411 280,542 54,411 54,149" stroke-width="7" />
+    <polygon points="280,29 496,154 496,406 280,531 64,406 64,154" stroke-width="2" />
+
+    <!-- 2. 六边形内部填充麻叶纹（Asanoha） -->
+    <polygon
+      points="280,36 490,158 490,402 280,524 70,402 70,158"
+      fill="url(#asanoha)"
+      stroke="none" />
+
+    <!-- 六角顶点花菱纹角花 -->
+    <g fill="#A61C1C" stroke="none">
+      <polygon points="280,38 292,54 280,70 268,54" />
+      <polygon points="280,522 292,506 280,490 268,506" />
+    </g>
+
+    <!-- 3. 中层九曜星纹环（主星环 + 8颗曜星） -->
+    <circle cx="280" cy="280" r="196" fill="#FFFDFB" stroke="#A61C1C" stroke-width="4" />
+    <circle cx="280" cy="280" r="188" stroke-width="1.5" />
+
+    <g>
+      <use href="#kuyo-star" />
+      <use href="#kuyo-star" transform="rotate(45 280 280)" />
+      <use href="#kuyo-star" transform="rotate(90 280 280)" />
+      <use href="#kuyo-star" transform="rotate(135 280 280)" />
+      <use href="#kuyo-star" transform="rotate(180 280 280)" />
+      <use href="#kuyo-star" transform="rotate(225 280 280)" />
+      <use href="#kuyo-star" transform="rotate(270 280 280)" />
+      <use href="#kuyo-star" transform="rotate(315 280 280)" />
+    </g>
+
+    <!-- 4. 内层朱红太轮（丸に十の字 / 太圈） -->
+    <circle cx="280" cy="280" r="154" stroke-width="8" />
+    <circle cx="280" cy="280" r="144" stroke-width="1.8" />
+
+    <!-- 5. 核心家纹：相马繋ぎ馬（双拴马桩与跃立战马） -->
+    <g transform="translate(280, 285)">
+      <!-- 左右两根武家拴马桩（杭 / Hitching Posts） -->
+      <g fill="#A61C1C" stroke="none">
+        <!-- 左桩 -->
+        <rect x="-102" y="-75" width="12" height="165" rx="2" />
+        <rect x="-108" y="-65" width="24" height="7" />
+        <rect x="-108" y="65" width="24" height="7" />
+        <!-- 右桩 -->
+        <rect x="90" y="-75" width="12" height="165" rx="2" />
+        <rect x="84" y="-65" width="24" height="7" />
+        <rect x="84" y="65" width="24" height="7" />
+      </g>
+
+      <!-- 牵引战马的张力缰绳（连接双桩与马首） -->
+      <path d="M -90,-60 Q -55,-45 -32,-68" stroke="#A61C1C" stroke-width="2.5" />
+      <path d="M 90,-60 Q 45,-35 -18,-62" stroke="#A61C1C" stroke-width="2.5" />
+
+      <!-- 战国跃马剪影（刚劲有力的几何化家纹轮廓） -->
+      <path
+        d="M -38,-82 L -32,-98 L -22,-80 C -12,-74 -6,-58 -10,-42 C 12,-40 38,-36 56,-22 C 70,-10 76,10 68,32 L 82,78 L 68,82 L 52,38 C 42,44 30,44 20,40 L 34,84 L 20,88 L 4,40 C -12,42 -28,38 -40,30 L -64,66 L -84,54 L -76,44 L -60,52 L -46,24 C -54,12 -58,-6 -52,-24 L -78,-10 L -88,-32 L -76,-38 L -68,-24 L -48,-38 C -52,-54 -48,-70 -38,-82 Z"
+        fill="#A61C1C"
+        stroke="none" />
+
+      <!-- 扇形战马尾羽 -->
+      <path d="M 68,-8 C 88,-24 102,-8 96,18 C 86,6 76,8 66,16 Z" fill="#A61C1C" stroke="none" />
+
+      <!-- 阴刻骏马鞍具与白文“午”字纹章 -->
+      <path
+        d="M -6,-36 L 26,-34 L 20,-10 L -12,-12 Z"
+        fill="#FFFDFB"
+        stroke="#A61C1C"
+        stroke-width="1.8" />
+      <text
+        x="7"
+        y="-17"
+        fill="#A61C1C"
+        stroke="none"
+        font-family="'SimSun', 'STKaiti', serif"
+        font-size="15"
+        font-weight="bold"
+        text-anchor="middle">
+        午
+      </text>
+    </g>
+  </g></svg
+><svg xmlns="http://w3.org" viewBox="0 0 560 600" width="560" height="600">
+  <defs>
+    <!-- 商周青铜拓片重朱砂滤镜 -->
+    <filter id="ink-bronze" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.13"
+        numOctaves="5"
+        seed="108"
+        result="edge" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="edge"
+        scale="3.2"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="chipped" />
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.39"
+        numOctaves="3"
+        seed="41"
+        result="sand" />
+      <feComponentTransfer in="sand" result="mask">
+        <feFuncA type="linear" slope="2.3" intercept="-0.70" />
+      </feComponentTransfer>
+      <feComposite in="chipped" in2="mask" operator="out" />
+    </filter>
+
+    <!-- 商周经典回字云雷纹底纹（Leiwen） -->
+    <pattern id="leiwen-bg" width="18" height="18" patternUnits="userSpaceOnUse">
+      <path
+        d="M 2,16 L 2,2 L 16,2 L 16,12 L 6,12 L 6,6 L 12,6 L 12,9 L 9,9"
+        fill="none"
+        stroke="#9B1818"
+        stroke-width="1.4"
+        opacity="0.65" />
+    </pattern>
+  </defs>
+
+  <g filter="url(#ink-bronze)" fill="none" stroke="#9B1818" color="#9B1818">
+    <!-- 1. 顶部青铜鼎双立耳（U形礼器耳廓） -->
+    <path d="M 118,88 L 118,36 C 118,24 172,24 172,36 L 172,88" stroke-width="7" />
+    <path d="M 130,88 L 130,44 C 130,38 160,38 160,44 L 160,88" stroke-width="2" />
+    <path d="M 388,88 L 388,36 C 388,24 442,24 442,36 L 442,88" stroke-width="7" />
+    <path d="M 400,88 L 400,44 C 400,38 430,38 430,44 L 430,88" stroke-width="2" />
+
+    <!-- 2. 主体青铜方鼎重边框与云雷纹锦地 -->
+    <rect x="64" y="88" width="432" height="432" stroke-width="9" />
+    <rect
+      x="78"
+      y="102"
+      width="404"
+      height="404"
+      fill="url(#leiwen-bg)"
+      stroke="#9B1818"
+      stroke-width="2" />
+
+    <!-- 底部青铜鼎双兽蹄足（Cabriole Legs） -->
+    <path d="M 108,520 L 116,576 L 154,576 L 164,520 Z" fill="#9B1818" stroke="none" />
+    <path d="M 396,520 L 406,576 L 444,576 L 452,520 Z" fill="#9B1818" stroke="none" />
+    <!-- 兽蹄足阴刻饕餮眉纹 -->
+    <path d="M 122,535 Q 135,545 148,535 M 125,552 L 145,552" stroke="#FFFDFB" stroke-width="2" />
+    <path d="M 412,535 Q 425,545 438,535 M 415,552 L 435,552" stroke="#FFFDFB" stroke-width="2" />
+
+    <!-- 3. 鼎腹四隅对称夔龙纹（Kui Dragon）守护边框 -->
+    <g stroke-width="3.5" stroke-linecap="square">
+      <!-- 左上夔龙 -->
+      <path d="M 94,165 L 94,118 L 155,118 L 155,136 L 118,136 L 118,155" />
+      <circle cx="134" cy="127" r="3.5" fill="#9B1818" stroke="none" />
+      <!-- 右上夔龙 -->
+      <path d="M 466,165 L 466,118 L 405,118 L 405,136 L 442,136 L 442,155" />
+      <circle cx="426" cy="127" r="3.5" fill="#9B1818" stroke="none" />
+      <!-- 左下夔龙 -->
+      <path d="M 94,443 L 94,490 L 155,490 L 155,472 L 118,472 L 118,453" />
+      <circle cx="134" cy="481" r="3.5" fill="#9B1818" stroke="none" />
+      <!-- 右下夔龙 -->
+      <path d="M 466,443 L 466,490 L 405,490 L 405,472 L 442,472 L 442,453" />
+      <circle cx="426" cy="481" r="3.5" fill="#9B1818" stroke="none" />
+    </g>
+
+    <!-- 4. 中央青铜铭文圣龛（朱文阳刻 + 白文阴刻交错） -->
+    <rect
+      x="132"
+      y="156"
+      width="296"
+      height="296"
+      fill="#FFFDFB"
+      stroke="#9B1818"
+      stroke-width="5" />
+    <rect x="142" y="166" width="276" height="276" stroke-width="1.8" />
+
+    <!-- 左侧白文红底篆铭：“歲在午” -->
+    <rect x="154" y="178" width="76" height="252" fill="#9B1818" stroke="none" />
+    <g
+      fill="#FFFDFB"
+      stroke="none"
+      font-family="'SimSun', 'STKaiti', serif"
+      font-weight="bold"
+      font-size="40"
+      text-anchor="middle">
+      <text x="192" y="236">歲</text>
+      <text x="192" y="316">在</text>
+      <text x="192" y="396">午</text>
+    </g>
+
+    <!-- 右侧巨幅象形金文“馬”（西周青铜器象形马铭文，有马首、大眼、飞扬马鬃与四蹄） -->
+    <g
+      transform="translate(328, 304)"
+      stroke="#9B1818"
+      stroke-width="6.5"
+      stroke-linecap="round"
+      stroke-linejoin="round">
+      <!-- 马首与目（大眼象形结构） -->
+      <path d="M -38,-96 L 26,-96 L 26,-62 L -38,-62 Z" fill="#FFFDFB" />
+      <circle cx="-12" cy="-79" r="6" fill="#9B1818" stroke="none" />
+      <!-- 马耳与顶冠 -->
+      <line x1="-24" y1="-96" x2="-32" y2="-114" />
+      <line x1="-6" y1="-96" x2="-6" y2="-114" />
+      <!-- 飞扬的三道马鬃（金文标志性右侧三撇） -->
+      <line x1="26" y1="-88" x2="54" y2="-98" />
+      <line x1="26" y1="-68" x2="56" y2="-76" />
+      <line x1="26" y1="-48" x2="54" y2="-54" />
+      <!-- 马颈与修长马身 -->
+      <path d="M -6,-62 L -6,28 L 44,28" />
+      <line x1="-6" y1="-26" x2="36" y2="-26" />
+      <line x1="-6" y1="2" x2="38" y2="2" />
+      <!-- 四足与飘逸马尾（金文四点化作四足） -->
+      <line x1="-38" y1="54" x2="-46" y2="96" />
+      <line x1="-12" y1="54" x2="-14" y2="96" />
+      <line x1="16" y1="54" x2="18" y2="96" />
+      <line x1="44" y1="28" x2="54" y2="98" />
+      <path d="M 48,46 C 64,62 66,86 58,106" stroke-width="4.5" />
+    </g>
+  </g>
+</svg>
+<svg xmlns="http://w3.org" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <!-- 古陶版画朱砂印泥滤镜 -->
+    <filter id="ink-greek" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.12" numOctaves="4" seed="67" result="n" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="n"
+        scale="2.2"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="d" />
+      <feTurbulence type="fractalNoise" baseFrequency="0.41" numOctaves="3" seed="24" result="g" />
+      <feComponentTransfer in="g" result="m">
+        <feFuncA type="linear" slope="2.1" intercept="-0.66" />
+      </feComponentTransfer>
+      <feComposite in="d" in2="m" operator="out" />
+    </filter>
+
+    <!-- 希腊回纹模块（旋转24次构成精密回纹环） -->
+    <g id="greek-meander-unit">
+      <path d="M 288,36 L 312,36 L 312,56 L 296,56 L 296,44 L 304,44 L 304,50" stroke-width="2" />
+    </g>
+
+    <!-- 希腊月桂叶环单元 -->
+    <g id="laurel-pair">
+      <path
+        d="M 300,74 C 306,82 306,92 300,98 C 294,92 294,82 300,74 Z"
+        fill="#A11919"
+        stroke="none"
+        transform="rotate(-12 300 86)" />
+      <path
+        d="M 300,74 C 306,82 306,92 300,98 C 294,92 294,82 300,74 Z"
+        fill="#A11919"
+        stroke="none"
+        transform="rotate(12 300 86)" />
+    </g>
+  </defs>
+
+  <g filter="url(#ink-greek)" fill="none" stroke="#A11919" color="#A11919">
+    <!-- 1. 外层双环与24组希腊回纹（Meander） -->
+    <circle cx="300" cy="300" r="286" stroke-width="6.5" />
+    <circle cx="300" cy="300" r="276" stroke-width="1.8" />
+
+    <g>
+      <use href="#greek-meander-unit" />
+      <use href="#greek-meander-unit" transform="rotate(15 300 300)" />
+      <use href="#greek-meander-unit" transform="rotate(30 300 300)" />
+      <use href="#greek-meander-unit" transform="rotate(45 300 300)" />
+      <use href="#greek-meander-unit" transform="rotate(60 300 300)" />
+      <use href="#greek-meander-unit" transform="rotate(75 300 300)" />
+      <use href="#greek-meander-unit" transform="rotate(90 300 300)" />
+      <use href="#greek-meander-unit" transform="rotate(105 300 300)" />
+      <use href="#greek-meander-unit" transform="rotate(120 300 300)" />
+      <use href="#greek-meander-unit" transform="rotate(135 300 300)" />
+      <use href="#greek-meander-unit" transform="rotate(150 300 300)" />
+      <use href="#greek-meander-unit" transform="rotate(165 300 300)" />
+      <use href="#greek-meander-unit" transform="rotate(180 300 300)" />
+      <use href="#greek-meander-unit" transform="rotate(195 300 300)" />
+      <use href="#greek-meander-unit" transform="rotate(210 300 300)" />
+      <use href="#greek-meander-unit" transform="rotate(225 300 300)" />
+      <use href="#greek-meander-unit" transform="rotate(240 300 300)" />
+      <use href="#greek-meander-unit" transform="rotate(255 300 300)" />
+      <use href="#greek-meander-unit" transform="rotate(270 300 300)" />
+      <use href="#greek-meander-unit" transform="rotate(285 300 300)" />
+      <use href="#greek-meander-unit" transform="rotate(300 300 300)" />
+      <use href="#greek-meander-unit" transform="rotate(315 300 300)" />
+      <use href="#greek-meander-unit" transform="rotate(330 300 300)" />
+      <use href="#greek-meander-unit" transform="rotate(345 300 300)" />
+    </g>
+
+    <circle cx="300" cy="300" r="236" stroke-width="2.5" />
+
+    <!-- 2. 奥林匹亚月桂叶花环带 -->
+    <g>
+      <use href="#laurel-pair" />
+      <use href="#laurel-pair" transform="rotate(15 300 300)" />
+      <use href="#laurel-pair" transform="rotate(30 300 300)" />
+      <use href="#laurel-pair" transform="rotate(45 300 300)" />
+      <use href="#laurel-pair" transform="rotate(60 300 300)" />
+      <use href="#laurel-pair" transform="rotate(75 300 300)" />
+      <use href="#laurel-pair" transform="rotate(90 300 300)" />
+      <use href="#laurel-pair" transform="rotate(105 300 300)" />
+      <use href="#laurel-pair" transform="rotate(120 300 300)" />
+      <use href="#laurel-pair" transform="rotate(135 300 300)" />
+      <use href="#laurel-pair" transform="rotate(150 300 300)" />
+      <use href="#laurel-pair" transform="rotate(165 300 300)" />
+      <use href="#laurel-pair" transform="rotate(180 300 300)" />
+      <use href="#laurel-pair" transform="rotate(195 300 300)" />
+      <use href="#laurel-pair" transform="rotate(210 300 300)" />
+      <use href="#laurel-pair" transform="rotate(225 300 300)" />
+      <use href="#laurel-pair" transform="rotate(240 300 300)" />
+      <use href="#laurel-pair" transform="rotate(255 300 300)" />
+      <use href="#laurel-pair" transform="rotate(270 300 300)" />
+      <use href="#laurel-pair" transform="rotate(285 300 300)" />
+      <use href="#laurel-pair" transform="rotate(300 300 300)" />
+      <use href="#laurel-pair" transform="rotate(315 300 300)" />
+      <use href="#laurel-pair" transform="rotate(330 300 300)" />
+      <use href="#laurel-pair" transform="rotate(345 300 300)" />
+    </g>
+
+    <!-- 3. 核心黑绘陶盘圆框（Tondo）：赫利俄斯四驾太阳战车（Quadriga） -->
+    <circle cx="300" cy="300" r="192" fill="#FFFDFB" stroke="#A11919" stroke-width="4.5" />
+    <circle cx="300" cy="300" r="184" stroke-width="1.5" />
+
+    <g transform="translate(300, 310)">
+      <!-- 顶部放射状太阳神日轮光芒（13道尖芒） -->
+      <circle cx="0" cy="-96" r="24" fill="#A11919" stroke="none" />
+      <circle cx="0" cy="-96" r="16" fill="#FFFDFB" stroke="#A11919" stroke-width="2" />
+      <g stroke="#A11919" stroke-width="2.2">
+        <line x1="0" y1="-124" x2="0" y2="-165" />
+        <line x1="-18" y1="-120" x2="-36" y2="-156" />
+        <line x1="18" y1="-120" x2="36" y2="-156" />
+        <line x1="-34" y1="-108" x2="-68" y2="-136" />
+        <line x1="34" y1="-108" x2="68" y2="-136" />
+        <line x1="-44" y1="-92" x2="-92" y2="-106" />
+        <line x1="44" y1="-92" x2="92" y2="-106" />
+      </g>
+
+      <!-- 中央战车车厢与御者轮廓 -->
+      <path d="M -24,-65 L 24,-65 L 32,20 L -32,20 Z" fill="#A11919" stroke="none" />
+      <!-- 战车双轮（八辐轮毂） -->
+      <circle cx="-38" cy="32" r="26" fill="#FFFDFB" stroke="#A11919" stroke-width="4" />
+      <line x1="-64" y1="32" x2="-12" y2="32" stroke-width="2" />
+      <line x1="-38" y1="6" x2="-38" y2="58" stroke-width="2" />
+      <line x1="-56" y1="14" x2="-20" y2="50" stroke-width="2" />
+      <line x1="-56" y1="50" x2="-20" y2="14" stroke-width="2" />
+
+      <circle cx="38" cy="32" r="26" fill="#FFFDFB" stroke="#A11919" stroke-width="4" />
+      <line x1="12" y1="32" x2="64" y2="32" stroke-width="2" />
+      <line x1="38" y1="6" x2="38" y2="58" stroke-width="2" />
+      <line x1="20" y1="14" x2="56" y2="50" stroke-width="2" />
+      <line x1="20" y1="50" x2="56" y2="14" stroke-width="2" />
+
+      <!-- 左侧外骏马（向左昂首跃出） -->
+      <g fill="#A11919" stroke="#FFFDFB" stroke-width="1.5">
+        <path
+          d="M -32,-20 C -58,-42 -96,-48 -118,-36 L -134,-54 L -126,-26 C -136,-14 -136,4 -124,16 L -156,42 L -144,52 L -112,26 C -98,32 -82,32 -68,26 L -88,68 L -72,72 L -50,24 L -32,12 Z" />
+      </g>
+      <!-- 左侧内骏马（微向内回首，形成重影层次） -->
+      <path
+        d="M -22,-36 C -42,-68 -72,-82 -92,-72 L -102,-90 L -96,-64 C -104,-52 -102,-36 -90,-26"
+        fill="none"
+        stroke="#A11919"
+        stroke-width="4.5"
+        stroke-linecap="round" />
+
+      <!-- 右侧外骏马（向右昂首跃出，镜像对称） -->
+      <g fill="#A11919" stroke="#FFFDFB" stroke-width="1.5" transform="scale(-1, 1)">
+        <path
+          d="M -32,-20 C -58,-42 -96,-48 -118,-36 L -134,-54 L -126,-26 C -136,-14 -136,4 -124,16 L -156,42 L -144,52 L -112,26 C -98,32 -82,32 -68,26 L -88,68 L -72,72 L -50,24 L -32,12 Z" />
+      </g>
+      <!-- 右侧内骏马（微向内回首） -->
+      <path
+        d="M 22,-36 C 42,-68 72,-82 92,-72 L 102,-90 L 96,-64 C 104,-52 102,-36 90,-26"
+        fill="none"
+        stroke="#A11919"
+        stroke-width="4.5"
+        stroke-linecap="round" />
+
+      <!-- 底部大地基座与希腊铭文 ΗΛΙΟΣ · ΙΠΠΟΣ -->
+      <rect x="-135" y="76" width="270" height="8" fill="#A11919" stroke="none" />
+      <text
+        x="0"
+        y="106"
+        fill="#A11919"
+        stroke="none"
+        font-family="'Times New Roman', Georgia, serif"
+        font-size="16"
+        font-weight="bold"
+        letter-spacing="5"
+        text-anchor="middle">
+        ΗΛΙΟΣ · ΙΠΠΟΣ
+      </text>
+    </g>
+  </g>
+</svg>
+<svg xmlns="http://w3.org" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <!-- 凯尔特羊皮纸朱砂墨印滤镜 -->
+    <filter id="ink-celtic" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.11" numOctaves="4" seed="73" result="n" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="n"
+        scale="2.3"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="d" />
+      <feTurbulence type="fractalNoise" baseFrequency="0.40" numOctaves="3" seed="19" result="g" />
+      <feComponentTransfer in="g" result="m">
+        <feFuncA type="linear" slope="2.1" intercept="-0.66" />
+      </feComponentTransfer>
+      <feComposite in="d" in2="m" operator="out" />
+    </filter>
+
+    <!-- 凯尔特双股编织绳结环模块（旋转16次首尾相扣） -->
+    <g id="celtic-braid-link">
+      <!-- 主绳股（带白色描边制造上下穿插立体感） -->
+      <path
+        d="M 278,44 C 292,28 308,64 322,44"
+        stroke="#FFFDFB"
+        stroke-width="9"
+        stroke-linecap="round" />
+      <path
+        d="M 278,44 C 292,28 308,64 322,44"
+        stroke="#9E1919"
+        stroke-width="5"
+        stroke-linecap="round" />
+      <path
+        d="M 278,56 C 292,72 308,36 322,56"
+        stroke="#FFFDFB"
+        stroke-width="9"
+        stroke-linecap="round" />
+      <path
+        d="M 278,56 C 292,72 308,36 322,56"
+        stroke="#9E1919"
+        stroke-width="5"
+        stroke-linecap="round" />
+    </g>
+
+    <!-- 凯尔特三曲结角花（Triquetra） -->
+    <g id="celtic-triquetra">
+      <path d="M 300,82 C 314,104 314,122 300,128 C 286,122 286,104 300,82 Z" stroke-width="2.5" />
+      <path
+        d="M 284,116 C 304,104 318,112 318,124 C 308,132 292,126 284,116 Z"
+        stroke-width="2.5" />
+      <path
+        d="M 316,116 C 296,104 282,112 282,124 C 292,132 308,126 316,116 Z"
+        stroke-width="2.5" />
+      <circle cx="300" cy="114" r="11" stroke-width="2" />
+    </g>
+  </defs>
+
+  <g filter="url(#ink-celtic)" fill="none" stroke="#9E1919" color="#9E1919">
+    <!-- 1. 外层圆盾边框与16组无尽凯尔特编织绳结环 -->
+    <circle cx="300" cy="300" r="286" stroke-width="6" />
+    <circle cx="300" cy="300" r="226" stroke-width="4" />
+
+    <g>
+      <use href="#celtic-braid-link" />
+      <use href="#celtic-braid-link" transform="rotate(22.5 300 300)" />
+      <use href="#celtic-braid-link" transform="rotate(45 300 300)" />
+      <use href="#celtic-braid-link" transform="rotate(67.5 300 300)" />
+      <use href="#celtic-braid-link" transform="rotate(90 300 300)" />
+      <use href="#celtic-braid-link" transform="rotate(112.5 300 300)" />
+      <use href="#celtic-braid-link" transform="rotate(135 300 300)" />
+      <use href="#celtic-braid-link" transform="rotate(157.5 300 300)" />
+      <use href="#celtic-braid-link" transform="rotate(180 300 300)" />
+      <use href="#celtic-braid-link" transform="rotate(202.5 300 300)" />
+      <use href="#celtic-braid-link" transform="rotate(225 300 300)" />
+      <use href="#celtic-braid-link" transform="rotate(247.5 300 300)" />
+      <use href="#celtic-braid-link" transform="rotate(270 300 300)" />
+      <use href="#celtic-braid-link" transform="rotate(292.5 300 300)" />
+      <use href="#celtic-braid-link" transform="rotate(315 300 300)" />
+      <use href="#celtic-braid-link" transform="rotate(337.5 300 300)" />
+    </g>
+
+    <!-- 2. 凯尔特十字架四向交错大框架（Ringed Celtic Cross） -->
+    <rect x="274" y="74" width="52" height="452" stroke-width="3" />
+    <rect x="74" y="274" width="452" height="52" stroke-width="3" />
+
+    <!-- 四向十字臂上的凯尔特三曲结（Triquetra） -->
+    <use href="#celtic-triquetra" />
+    <use href="#celtic-triquetra" transform="rotate(90 300 300)" />
+    <use href="#celtic-triquetra" transform="rotate(180 300 300)" />
+    <use href="#celtic-triquetra" transform="rotate(270 300 300)" />
+
+    <!-- 3. 中央凯尔特圣环与绳结马神艾波娜（Epona） -->
+    <circle cx="300" cy="300" r="158" fill="#FFFDFB" stroke="#9E1919" stroke-width="5" />
+    <circle cx="300" cy="300" r="148" stroke-width="1.8" stroke-dasharray="4 4" />
+
+    <!-- 凯尔特螺旋线条马神剪影（内部嵌有传统螺旋纹 Triskelion） -->
+    <g transform="translate(300, 305)">
+      <!-- 奔腾凯尔特神驹主体（流线型几何剪影） -->
+      <path
+        d="M -56,-68 L -46,-88 L -34,-68 C -22,-62 -14,-46 -18,-30 C 4,-32 34,-30 56,-16 C 72,-6 78,14 70,34 L 94,64 L 82,72 L 56,40 C 46,46 34,46 24,42 L 42,78 L 28,82 L 8,40 C -10,42 -28,38 -42,28 L -68,62 L -94,48 L -86,36 L -64,46 L -48,22 C -58,10 -62,-8 -54,-24 L -88,-12 L -102,-32 L -90,-40 L -78,-26 L -54,-38 C -60,-50 -62,-60 -56,-68 Z"
+        fill="#9E1919"
+        stroke="none" />
+
+      <!-- 螺旋卷曲的凯尔特马鬃与马尾 -->
+      <path
+        d="M -24,-62 C -12,-76 6,-72 12,-58 C 16,-48 6,-40 -2,-46"
+        stroke="#9E1919"
+        stroke-width="4"
+        stroke-linecap="round" />
+      <path
+        d="M 70,-4 C 94,-24 116,-8 112,18 C 108,36 90,38 86,24 C 84,16 94,10 100,16"
+        stroke="#9E1919"
+        stroke-width="5"
+        stroke-linecap="round" />
+
+      <!-- 马身内部的阴刻凯尔特双螺旋纹（Double Spiral，象征永恒轮回） -->
+      <path
+        d="M 14,-10 C 26,-10 32,0 26,10 C 20,18 6,16 2,6 C -2,-4 6,-16 18,-18"
+        stroke="#FFFDFB"
+        stroke-width="2.5"
+        stroke-linecap="round" />
+      <path
+        d="M -26,-8 C -18,-8 -14,0 -18,6 C -22,12 -30,10 -32,4"
+        stroke="#FFFDFB"
+        stroke-width="2.2"
+        stroke-linecap="round" />
+      <circle cx="-44" cy="-58" r="2.8" fill="#FFFDFB" stroke="none" />
+    </g>
+  </g>
+</svg>
+<svg xmlns="http://w3.org" viewBox="0 0 580 580" width="580" height="580">
+  <defs>
+    <!-- 藏地木刻雕版朱砂重墨滤镜 -->
+    <filter id="ink-tibetan" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.14"
+        numOctaves="5"
+        seed="95"
+        result="edge" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="edge"
+        scale="3.0"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="chipped" />
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.41"
+        numOctaves="3"
+        seed="36"
+        result="grain" />
+      <feComponentTransfer in="grain" result="mask">
+        <feFuncA type="linear" slope="2.3" intercept="-0.69" />
+      </feComponentTransfer>
+      <feComposite in="chipped" in2="mask" operator="out" />
+    </filter>
+
+    <!-- 藏式吉祥如意云纹底纹 -->
+    <pattern id="tibetan-cloud" width="28" height="18" patternUnits="userSpaceOnUse">
+      <path
+        d="M 4,14 C 4,8 10,6 14,10 C 18,6 24,8 24,14"
+        fill="none"
+        stroke="#A31919"
+        stroke-width="1.2"
+        opacity="0.55" />
+    </pattern>
+
+    <!-- 莲花瓣环单元（24瓣莲花座） -->
+    <g id="lotus-petal">
+      <path
+        d="M 290,142 C 299,158 300,174 290,186 C 280,174 281,158 290,142 Z"
+        fill="#FFFDFB"
+        stroke="#A31919"
+        stroke-width="1.8" />
+    </g>
+  </defs>
+
+  <g filter="url(#ink-tibetan)" fill="none" stroke="#A31919" color="#A31919">
+    <!-- 1. 外层藏式木刻重边框与十字金刚杵四角 -->
+    <rect x="22" y="22" width="536" height="536" rx="6" stroke-width="8" />
+    <rect x="36" y="36" width="508" height="508" stroke-width="2" />
+    <rect
+      x="44"
+      y="44"
+      width="492"
+      height="492"
+      fill="url(#tibetan-cloud)"
+      stroke="#A31919"
+      stroke-width="1.5" />
+
+    <!-- 四角四神兽吉祥结印块（象征虎、狮、鹏、龙护佑风马） -->
+    <g fill="#A31919" stroke="none">
+      <!-- 左上：虎（Tiger）万字吉祥符 -->
+      <rect x="52" y="52" width="68" height="68" rx="6" />
+      <!-- 右上：狮（Lion）万字吉祥符 -->
+      <rect x="460" y="52" width="68" height="68" rx="6" />
+      <!-- 左下：鹏（Garuda）万字吉祥符 -->
+      <rect x="52" y="460" width="68" height="68" rx="6" />
+      <!-- 右下：龙（Dragon）万字吉祥符 -->
+      <rect x="460" y="460" width="68" height="68" rx="6" />
+    </g>
+
+    <!-- 四角印块内的阴刻白文盘长结（Endless Knot） -->
+    <g stroke="#FFFDFB" stroke-width="3" fill="none">
+      <rect x="68" y="68" width="36" height="36" />
+      <line x1="86" y1="62" x2="86" y2="110" />
+      <line x1="62" y1="86" x2="110" y2="86" />
+
+      <rect x="476" y="68" width="36" height="36" />
+      <line x1="494" y1="62" x2="494" y2="110" />
+      <line x1="470" y1="86" x2="518" y2="86" />
+
+      <rect x="68" y="476" width="36" height="36" />
+      <line x1="86" y1="470" x2="86" y2="518" />
+      <line x1="62" y1="494" x2="110" y2="494" />
+
+      <rect x="476" y="476" width="36" height="36" />
+      <line x1="494" y1="470" x2="494" y2="518" />
+      <line x1="470" y1="494" x2="518" y2="494" />
+    </g>
+
+    <!-- 四边中点藏文种子字“ཨོཾ / ཧཱུྃ”（金刚杵护法符号） -->
+    <g stroke="#A31919" stroke-width="2.5">
+      <!-- 顶部法轮（Dharmachakra） -->
+      <circle cx="290" cy="84" r="22" fill="#FFFDFB" />
+      <circle cx="290" cy="84" r="8" />
+      <line x1="290" y1="62" x2="290" y2="106" />
+      <line x1="268" y1="84" x2="312" y2="84" />
+      <line x1="274" y1="68" x2="306" y2="100" />
+      <line x1="274" y1="100" x2="306" y2="68" />
+
+      <!-- 底部双鱼/宝瓶吉祥符号 -->
+      <circle cx="290" cy="496" r="22" fill="#FFFDFB" />
+      <path
+        d="M 282,484 C 276,492 276,502 284,508 M 298,484 C 304,492 304,502 296,508"
+        stroke-width="3" />
+    </g>
+
+    <!-- 2. 中央24瓣莲花坛城圆环 -->
+    <circle cx="290" cy="290" r="168" fill="#FFFDFB" stroke="#A31919" stroke-width="3.5" />
+    <g>
+      <use href="#lotus-petal" />
+      <use href="#lotus-petal" transform="rotate(15 290 290)" />
+      <use href="#lotus-petal" transform="rotate(30 290 290)" />
+      <use href="#lotus-petal" transform="rotate(45 290 290)" />
+      <use href="#lotus-petal" transform="rotate(60 290 290)" />
+      <use href="#lotus-petal" transform="rotate(75 290 290)" />
+      <use href="#lotus-petal" transform="rotate(90 290 290)" />
+      <use href="#lotus-petal" transform="rotate(105 290 290)" />
+      <use href="#lotus-petal" transform="rotate(120 290 290)" />
+      <use href="#lotus-petal" transform="rotate(135 290 290)" />
+      <use href="#lotus-petal" transform="rotate(150 290 290)" />
+      <use href="#lotus-petal" transform="rotate(165 290 290)" />
+      <use href="#lotus-petal" transform="rotate(180 290 290)" />
+      <use href="#lotus-petal" transform="rotate(195 290 290)" />
+      <use href="#lotus-petal" transform="rotate(210 290 290)" />
+      <use href="#lotus-petal" transform="rotate(225 290 290)" />
+      <use href="#lotus-petal" transform="rotate(240 290 290)" />
+      <use href="#lotus-petal" transform="rotate(255 290 290)" />
+      <use href="#lotus-petal" transform="rotate(270 290 290)" />
+      <use href="#lotus-petal" transform="rotate(285 290 290)" />
+      <use href="#lotus-petal" transform="rotate(300 290 290)" />
+      <use href="#lotus-petal" transform="rotate(315 290 290)" />
+      <use href="#lotus-petal" transform="rotate(330 290 290)" />
+      <use href="#lotus-petal" transform="rotate(345 290 290)" />
+    </g>
+
+    <!-- 3. 核心圣徽：背负“三宝火焰摩尼宝珠（Norbu）”的疾驰风马 -->
+    <circle cx="290" cy="290" r="118" fill="#FFFDFB" stroke="#A31919" stroke-width="4" />
+
+    <g transform="translate(290, 305)">
+      <!-- 马背上的三宝火焰摩尼宝珠（三颗宝珠 + 升腾的智慧三昧真火） -->
+      <g transform="translate(12, -52)">
+        <!-- 升腾火焰外廓 -->
+        <path
+          d="M 0,-42 C -12,-28 -22,-16 -18,-2 C -26,-8 -28,6 -16,14 L 16,14 C 28,6 26,-8 18,-2 C 22,-16 12,-28 0,-42 Z"
+          fill="#A31919"
+          stroke="none" />
+        <!-- 三颗阴刻摩尼宝珠 -->
+        <circle cx="0" cy="-12" r="5.5" fill="#FFFDFB" stroke="none" />
+        <circle cx="-7" cy="2" r="5.5" fill="#FFFDFB" stroke="none" />
+        <circle cx="7" cy="2" r="5.5" fill="#FFFDFB" stroke="none" />
+      </g>
+
+      <!-- 疾驰风马主体（四蹄凌空踏风、披挂藏式宝鞍与飘带） -->
+      <path
+        d="M -48,-54 L -38,-72 L -28,-54 C -18,-48 -12,-34 -16,-20 C 4,-22 30,-20 50,-8 C 64,2 68,18 60,34 L 84,58 L 74,64 L 50,38 C 40,44 28,44 18,40 L 36,68 L 24,72 L 4,38 C -12,40 -26,36 -38,28 L -62,56 L -84,44 L -78,34 L -58,42 L -44,20 C -52,10 -56,-6 -48,-20 L -78,-10 L -90,-28 L -80,-34 L -70,-22 L -48,-32 C -52,-42 -54,-48 -48,-54 Z"
+        fill="#A31919"
+        stroke="none" />
+
+      <!-- 火焰般飞扬的马尾 -->
+      <path d="M 60,-2 C 80,-20 98,-8 96,14 C 84,4 74,8 64,16 Z" fill="#A31919" stroke="none" />
+
+      <!-- 藏式锦缎马鞍与胸前璎珞（阴刻白线） -->
+      <path
+        d="M -6,-20 L 28,-18 L 22,2 L -12,0 Z"
+        fill="#FFFDFB"
+        stroke="#A31919"
+        stroke-width="1.8" />
+      <path d="M -42,-34 Q -24,-22 -12,-20" stroke="#FFFDFB" stroke-width="2" />
+      <circle cx="-38" cy="-46" r="2.5" fill="#FFFDFB" stroke="none" />
+    </g>
+  </g>
+</svg>
+<svg xmlns="http://w3.org" viewBox="0 0 480 680" width="480" height="680">
+  <defs>
+    <!-- 古典木刻版画朱砂印泥滤镜 -->
+    <filter id="ink-tarot" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.12"
+        numOctaves="5"
+        seed="112"
+        result="edge" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="edge"
+        scale="2.6"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="chipped" />
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.41"
+        numOctaves="3"
+        seed="49"
+        result="grain" />
+      <feComponentTransfer in="grain" result="mask">
+        <feFuncA type="linear" slope="2.2" intercept="-0.68" />
+      </feComponentTransfer>
+      <feComposite in="chipped" in2="mask" operator="out" />
+    </filter>
+
+    <!-- 木刻水平密集阴影线 -->
+    <pattern id="woodcut-lines" width="4" height="4" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="2" x2="4" y2="2" stroke="#9E1919" stroke-width="1.1" opacity="0.7" />
+    </pattern>
+
+    <!-- 细密交叉网格阴影 -->
+    <pattern
+      id="woodcut-cross"
+      width="5"
+      height="5"
+      patternTransform="rotate(45 0 0)"
+      patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="5" stroke="#9E1919" stroke-width="0.9" opacity="0.6" />
+      <line x1="0" y1="0" x2="5" y2="0" stroke="#9E1919" stroke-width="0.9" opacity="0.6" />
+    </pattern>
+  </defs>
+
+  <g filter="url(#ink-tarot)" fill="none" stroke="#9E1919" color="#9E1919">
+    <!-- 1. 塔罗牌三重矩形木刻外框 -->
+    <rect x="20" y="20" width="440" height="640" rx="6" stroke-width="7.5" />
+    <rect x="32" y="32" width="416" height="616" stroke-width="2" />
+    <!-- 锯齿齿状内边框 -->
+    <rect x="39" y="39" width="402" height="602" stroke-width="4" stroke-dasharray="2.5 5" />
+
+    <!-- 2. 顶部牌号栏：VII · CURRUS（战车 / 午马宫） -->
+    <rect
+      x="46"
+      y="46"
+      width="388"
+      height="44"
+      fill="url(#woodcut-lines)"
+      stroke="#9E1919"
+      stroke-width="2" />
+    <rect
+      x="135"
+      y="52"
+      width="210"
+      height="32"
+      fill="#FFFDFB"
+      stroke="#9E1919"
+      stroke-width="1.8" />
+    <text
+      x="240"
+      y="74"
+      fill="#9E1919"
+      stroke="none"
+      font-family="'Times New Roman', Georgia, serif"
+      font-size="18"
+      font-weight="bold"
+      letter-spacing="5"
+      text-anchor="middle">
+      VII · EQUUS
+    </text>
+
+    <!-- 3. 建筑立柱与星空华盖拱门（Canopy of Stars） -->
+    <!-- 左右螺旋纹神殿石柱 -->
+    <rect
+      x="52"
+      y="98"
+      width="24"
+      height="476"
+      fill="url(#woodcut-cross)"
+      stroke="#9E1919"
+      stroke-width="2.2" />
+    <rect
+      x="404"
+      y="98"
+      width="24"
+      height="476"
+      fill="url(#woodcut-cross)"
+      stroke="#9E1919"
+      stroke-width="2.2" />
+    <!-- 立柱螺旋缠绕斜线 -->
+    <path
+      d="M 52,130 L 76,154 M 52,180 L 76,204 M 52,230 L 76,254 M 52,280 L 76,304 M 52,330 L 76,354 M 52,380 L 76,404 M 52,430 L 76,454 M 52,480 L 76,504"
+      stroke-width="2.5" />
+    <path
+      d="M 404,130 L 428,154 M 404,180 L 428,204 M 404,230 L 428,254 M 404,280 L 428,304 M 404,330 L 428,354 M 404,380 L 428,404 M 404,430 L 428,454 M 404,480 L 428,504"
+      stroke-width="2.5" />
+
+    <!-- 顶部星空帷幕（实心朱砂底 + 阴刻八芒星点阵） -->
+    <path
+      d="M 76,98 L 404,98 L 404,185 Q 320,145 240,185 Q 160,145 76,185 Z"
+      fill="#9E1919"
+      stroke="none" />
+    <g fill="#FFFDFB" stroke="none">
+      <circle cx="115" cy="122" r="3" />
+      <circle cx="155" cy="142" r="2.5" />
+      <circle cx="195" cy="118" r="3.5" />
+      <circle cx="240" cy="138" r="4" />
+      <circle cx="285" cy="118" r="3.5" />
+      <circle cx="325" cy="142" r="2.5" />
+      <circle cx="365" cy="122" r="3" />
+      <!-- 帷幕流苏花边 -->
+      <path
+        d="M 76,185 Q 160,145 240,185 Q 320,145 404,185"
+        fill="none"
+        stroke="#FFFDFB"
+        stroke-width="2"
+        stroke-dasharray="3 3" />
+    </g>
+
+    <!-- 4. 中央太阳战车与双翼日轮徽记 -->
+    <g transform="translate(240, 275)">
+      <!-- 放射太阳光轮 -->
+      <circle cx="0" cy="-36" r="32" fill="#FFFDFB" stroke="#9E1919" stroke-width="3" />
+      <circle
+        cx="0"
+        cy="-36"
+        r="22"
+        fill="url(#woodcut-lines)"
+        stroke="#9E1919"
+        stroke-width="1.5" />
+      <!-- 12道太阳光芒射线 -->
+      <g stroke="#9E1919" stroke-width="2">
+        <line x1="0" y1="-72" x2="0" y2="-92" />
+        <line x1="-24" y1="-66" x2="-36" y2="-84" />
+        <line x1="24" y1="-66" x2="36" y2="-84" />
+        <line x1="-42" y1="-48" x2="-60" y2="-58" />
+        <line x1="42" y1="-48" x2="60" y2="-58" />
+      </g>
+
+      <!-- 战车石质前挡板（雕刻埃及翼日轮与午马星符） -->
+      <rect
+        x="-58"
+        y="-8"
+        width="116"
+        height="82"
+        fill="#FFFDFB"
+        stroke="#9E1919"
+        stroke-width="3.5" />
+      <rect
+        x="-50"
+        y="0"
+        width="100"
+        height="66"
+        fill="url(#woodcut-cross)"
+        stroke="#9E1919"
+        stroke-width="1.2" />
+      <!-- 挡板中央实心盾徽 -->
+      <circle cx="0" cy="33" r="24" fill="#9E1919" stroke="#FFFDFB" stroke-width="2" />
+      <text
+        x="0"
+        y="42"
+        fill="#FFFDFB"
+        stroke="none"
+        font-family="'SimSun', serif"
+        font-size="26"
+        font-weight="bold"
+        text-anchor="middle">
+        午
+      </text>
+    </g>
+
+    <!-- 5. 底部拉车的阴阳双骏（左阳白文线描马 + 右阴实心朱砂马，背向奔腾） -->
+    <g transform="translate(240, 465)">
+      <!-- 大地石砖基座 -->
+      <rect
+        x="-156"
+        y="72"
+        width="312"
+        height="18"
+        fill="url(#woodcut-lines)"
+        stroke="#9E1919"
+        stroke-width="2" />
+
+      <!-- 左侧阳马（白底精雕线描骏马，向左昂首） -->
+      <g transform="translate(-76, 0)">
+        <path
+          d="M -28,-66 L -20,-84 L -12,-66 C -2,-60 4,-44 0,-28 C 18,-30 42,-26 58,-12 L 58,34 L 44,68 L 32,68 L 36,34 L 8,34 L -12,68 L -26,68 L -14,28 C -26,18 -32,2 -26,-16 L -54,-4 L -68,-22 L -56,-30 L -46,-18 L -26,-30 C -32,-42 -34,-56 -28,-66 Z"
+          fill="#FFFDFB"
+          stroke="#9E1919"
+          stroke-width="3.2"
+          stroke-linejoin="round" />
+        <!-- 阳马内部木刻排线肌理 -->
+        <path
+          d="M -18,-54 C -10,-42 -10,-26 -16,-14 M 6,-18 L 36,-16 M 4,-4 L 38,-2 M 8,10 L 36,12"
+          stroke="#9E1919"
+          stroke-width="1.6" />
+        <circle cx="-18" cy="-56" r="2.5" fill="#9E1919" stroke="none" />
+      </g>
+
+      <!-- 右侧阴马（实心朱砂阳刻骏马，向右昂首，形成强烈黑白太极对比） -->
+      <g transform="translate(76, 0) scale(-1, 1)">
+        <path
+          d="M -28,-66 L -20,-84 L -12,-66 C -2,-60 4,-44 0,-28 C 18,-30 42,-26 58,-12 L 58,34 L 44,68 L 32,68 L 36,34 L 8,34 L -12,68 L -26,68 L -14,28 C -26,18 -32,2 -26,-16 L -54,-4 L -68,-22 L -56,-30 L -46,-18 L -26,-30 C -32,-42 -34,-56 -28,-66 Z"
+          fill="#9E1919"
+          stroke="none" />
+        <!-- 阴刻白线高光 -->
+        <path
+          d="M -18,-54 C -10,-42 -10,-26 -16,-14 M 6,-18 L 36,-16 M 4,-4 L 38,-2"
+          stroke="#FFFDFB"
+          stroke-width="1.8" />
+        <circle cx="-18" cy="-56" r="2.5" fill="#FFFDFB" stroke="none" />
+      </g>
+    </g>
+
+    <!-- 6. 底部铭文牌：MERIDIES · SOL INVICTUS -->
+    <rect x="46" y="582" width="388" height="44" fill="#9E1919" stroke="none" />
+    <text
+      x="240"
+      y="611"
+      fill="#FFFDFB"
+      stroke="none"
+      font-family="'Times New Roman', Georgia, serif"
+      font-size="17"
+      font-weight="bold"
+      letter-spacing="5"
+      text-anchor="middle">
+      SOL INVICTUS · ANNO EQUI
+    </text>
+  </g>
+</svg>
+<svg xmlns="http://w3.org" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <!-- 敦煌壁画拓片朱砂印泥滤镜 -->
+    <filter id="ink-tang" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.12"
+        numOctaves="5"
+        seed="84"
+        result="edge" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="edge"
+        scale="2.5"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="rough" />
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.39"
+        numOctaves="3"
+        seed="37"
+        result="pores" />
+      <feComponentTransfer in="pores" result="poreMask">
+        <feFuncA type="linear" slope="2.2" intercept="-0.68" />
+      </feComponentTransfer>
+      <feComposite in="rough" in2="poreMask" operator="out" />
+    </filter>
+
+    <!-- 36颗盛唐联珠纹模块（Pearl Roundel） -->
+    <g id="tang-pearl">
+      <circle cx="300" cy="48" r="11" fill="#FFFDFB" stroke="#A31919" stroke-width="2.5" />
+      <circle cx="300" cy="48" r="5" fill="#A31919" stroke="none" />
+    </g>
+
+    <!-- 宝相花花瓣模块（16瓣重瓣莲华） -->
+    <g id="baoxiang-petal">
+      <path
+        d="M 300,72 C 316,86 318,108 300,126 C 282,108 284,86 300,72 Z"
+        fill="#FFFDFB"
+        stroke="#A31919"
+        stroke-width="2" />
+      <path
+        d="M 300,82 C 308,92 308,106 300,116 C 292,106 292,92 300,82 Z"
+        fill="#A31919"
+        stroke="none" />
+    </g>
+  </defs>
+
+  <g filter="url(#ink-tang)" fill="none" stroke="#A31919" color="#A31919">
+    <!-- 1. 外层团窠双环与36颗立体联珠带 -->
+    <circle cx="300" cy="300" r="286" stroke-width="6.5" />
+    <circle cx="300" cy="300" r="276" stroke-width="2" />
+
+    <g>
+      <use href="#tang-pearl" />
+      <use href="#tang-pearl" transform="rotate(10 300 300)" />
+      <use href="#tang-pearl" transform="rotate(20 300 300)" />
+      <use href="#tang-pearl" transform="rotate(30 300 300)" />
+      <use href="#tang-pearl" transform="rotate(40 300 300)" />
+      <use href="#tang-pearl" transform="rotate(50 300 300)" />
+      <use href="#tang-pearl" transform="rotate(60 300 300)" />
+      <use href="#tang-pearl" transform="rotate(70 300 300)" />
+      <use href="#tang-pearl" transform="rotate(80 300 300)" />
+      <use href="#tang-pearl" transform="rotate(90 300 300)" />
+      <use href="#tang-pearl" transform="rotate(100 300 300)" />
+      <use href="#tang-pearl" transform="rotate(110 300 300)" />
+      <use href="#tang-pearl" transform="rotate(120 300 300)" />
+      <use href="#tang-pearl" transform="rotate(130 300 300)" />
+      <use href="#tang-pearl" transform="rotate(140 300 300)" />
+      <use href="#tang-pearl" transform="rotate(150 300 300)" />
+      <use href="#tang-pearl" transform="rotate(160 300 300)" />
+      <use href="#tang-pearl" transform="rotate(170 300 300)" />
+      <use href="#tang-pearl" transform="rotate(180 300 300)" />
+      <use href="#tang-pearl" transform="rotate(190 300 300)" />
+      <use href="#tang-pearl" transform="rotate(200 300 300)" />
+      <use href="#tang-pearl" transform="rotate(210 300 300)" />
+      <use href="#tang-pearl" transform="rotate(220 300 300)" />
+      <use href="#tang-pearl" transform="rotate(230 300 300)" />
+      <use href="#tang-pearl" transform="rotate(240 300 300)" />
+      <use href="#tang-pearl" transform="rotate(250 300 300)" />
+      <use href="#tang-pearl" transform="rotate(260 300 300)" />
+      <use href="#tang-pearl" transform="rotate(270 300 300)" />
+      <use href="#tang-pearl" transform="rotate(280 300 300)" />
+      <use href="#tang-pearl" transform="rotate(290 300 300)" />
+      <use href="#tang-pearl" transform="rotate(300 300 300)" />
+      <use href="#tang-pearl" transform="rotate(310 300 300)" />
+      <use href="#tang-pearl" transform="rotate(320 300 300)" />
+      <use href="#tang-pearl" transform="rotate(330 300 300)" />
+      <use href="#tang-pearl" transform="rotate(340 300 300)" />
+      <use href="#tang-pearl" transform="rotate(350 300 300)" />
+    </g>
+
+    <circle cx="300" cy="300" r="228" stroke-width="3.5" />
+
+    <!-- 2. 16瓣盛唐宝相花瓣内环 -->
+    <g>
+      <use href="#baoxiang-petal" />
+      <use href="#baoxiang-petal" transform="rotate(22.5 300 300)" />
+      <use href="#baoxiang-petal" transform="rotate(45 300 300)" />
+      <use href="#baoxiang-petal" transform="rotate(67.5 300 300)" />
+      <use href="#baoxiang-petal" transform="rotate(90 300 300)" />
+      <use href="#baoxiang-petal" transform="rotate(112.5 300 300)" />
+      <use href="#baoxiang-petal" transform="rotate(135 300 300)" />
+      <use href="#baoxiang-petal" transform="rotate(157.5 300 300)" />
+      <use href="#baoxiang-petal" transform="rotate(180 300 300)" />
+      <use href="#baoxiang-petal" transform="rotate(202.5 300 300)" />
+      <use href="#baoxiang-petal" transform="rotate(225 300 300)" />
+      <use href="#baoxiang-petal" transform="rotate(247.5 300 300)" />
+      <use href="#baoxiang-petal" transform="rotate(270 300 300)" />
+      <use href="#baoxiang-petal" transform="rotate(292.5 300 300)" />
+      <use href="#baoxiang-petal" transform="rotate(315 300 300)" />
+      <use href="#baoxiang-petal" transform="rotate(337.5 300 300)" />
+    </g>
+
+    <!-- 3. 核心团窠圆盘：盛唐口衔瑞草飘带翼马 -->
+    <circle cx="300" cy="300" r="172" fill="#FFFDFB" stroke="#A31919" stroke-width="4.5" />
+    <circle cx="300" cy="300" r="164" stroke-width="1.5" stroke-dasharray="3 3" />
+
+    <g transform="translate(300, 310)">
+      <!-- 底部承托天马的敦煌仰莲座 -->
+      <path d="M -85,112 Q 0,88 85,112 L 68,128 Q 0,112 -68,128 Z" fill="#A31919" stroke="none" />
+      <path
+        d="M -55,114 L -45,102 L -35,114 M -15,112 L 0,98 L 15,112 M 35,114 L 45,102 L 55,114"
+        stroke="#FFFDFB"
+        stroke-width="2" />
+
+      <!-- 盛唐丰腴雄健翼马主体（昭陵六骏骨力 + 粟特翼马华丽飘带） -->
+      <path
+        d="M -46,-76 L -36,-96 L -24,-76 C -10,-70 -2,-52 -6,-34 C 16,-36 46,-32 68,-16 C 84,-4 90,16 82,38 L 106,72 L 92,80 L 66,44 C 54,52 40,52 28,46 L 46,88 L 30,92 L 10,44 C -8,46 -28,42 -44,30 L -72,70 L -100,54 L -92,42 L -68,52 L -50,24 C -60,12 -66,-8 -58,-26 L -94,-12 L -110,-34 L -98,-42 L -84,-26 L -58,-40 C -64,-54 -60,-68 -46,-76 Z"
+        fill="#A31919"
+        stroke="none" />
+
+      <!-- 粟特/盛唐卷草羽翼（双层卷云纹神翼） -->
+      <path
+        d="M -10,-32 C 18,-68 62,-82 94,-68 C 70,-56 50,-48 30,-32 C 58,-48 84,-48 104,-36 C 78,-28 54,-24 32,-14 C 56,-20 76,-16 90,-6 C 58,-4 30,-6 2,-10 Z"
+        fill="#A31919"
+        stroke="#FFFDFB"
+        stroke-width="2.2" />
+
+      <!-- 马颈飞扬的盛唐联珠绶带（Patola 飘带） -->
+      <path
+        d="M -22,-56 C 14,-82 54,-98 88,-90 C 66,-80 46,-74 26,-64"
+        stroke="#A31919"
+        stroke-width="5"
+        stroke-linecap="round" />
+      <circle cx="94" cy="-89" r="5" fill="#A31919" stroke="none" />
+
+      <!-- 马口衔着的“三叶瑞草长寿枝” -->
+      <path
+        d="M -106,-34 C -126,-38 -142,-24 -138,-8 C -130,-16 -120,-18 -110,-16"
+        stroke="#A31919"
+        stroke-width="3" />
+      <circle cx="-138" cy="-8" r="4.5" fill="#A31919" stroke="none" />
+      <circle cx="-132" cy="-26" r="4" fill="#A31919" stroke="none" />
+
+      <!-- 阴刻骏马鞍具与白文“唐午”印记 -->
+      <path
+        d="M -6,-30 L 32,-28 L 24,-2 L -14,-4 Z"
+        fill="#FFFDFB"
+        stroke="#A31919"
+        stroke-width="2" />
+      <circle cx="9" cy="-15" r="5" fill="#A31919" stroke="none" />
+      <circle cx="-48" cy="-62" r="3" fill="#FFFDFB" stroke="none" />
+    </g>
+  </g>
+</svg>
+<svg xmlns="http://w3.org" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <!-- 维京木刻/符文石朱砂印泥滤镜 -->
+    <filter id="ink-viking" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.14"
+        numOctaves="5"
+        seed="58"
+        result="edge" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="edge"
+        scale="3.1"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="chipped" />
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.41"
+        numOctaves="3"
+        seed="22"
+        result="grain" />
+      <feComponentTransfer in="grain" result="mask">
+        <feFuncA type="linear" slope="2.3" intercept="-0.69" />
+      </feComponentTransfer>
+      <feComposite in="chipped" in2="mask" operator="out" />
+    </filter>
+
+    <!-- 卢恩符文单字模块（Ehwaz ᛗ 马符文 + Raidho ᚱ 旅途符文交替） -->
+    <g id="rune-ehwaz">
+      <line x1="292" y1="34" x2="292" y2="62" stroke-width="2.6" />
+      <line x1="308" y1="34" x2="308" y2="62" stroke-width="2.6" />
+      <polyline points="292,38 300,48 308,38" stroke-width="2.4" />
+    </g>
+    <g id="rune-raidho">
+      <line x1="294" y1="34" x2="294" y2="62" stroke-width="2.6" />
+      <polyline points="294,35 307,42 294,49 308,61" stroke-width="2.4" />
+    </g>
+  </defs>
+
+  <g filter="url(#ink-viking)" fill="none" stroke="#9B1818" color="#9B1818">
+    <!-- 1. 外层维京符文石重环 -->
+    <circle cx="300" cy="300" r="286" stroke-width="7" />
+    <circle cx="300" cy="300" r="276" stroke-width="2" />
+    <circle cx="300" cy="300" r="224" stroke-width="4" />
+
+    <!-- 2. 24个古弗萨克卢恩符文环（每15度一个马符文 Ehwaz / 旅途符文 Raidho） -->
+    <g>
+      <use href="#rune-ehwaz" />
+      <use href="#rune-raidho" transform="rotate(15 300 300)" />
+      <use href="#rune-ehwaz" transform="rotate(30 300 300)" />
+      <use href="#rune-raidho" transform="rotate(45 300 300)" />
+      <use href="#rune-ehwaz" transform="rotate(60 300 300)" />
+      <use href="#rune-raidho" transform="rotate(75 300 300)" />
+      <use href="#rune-ehwaz" transform="rotate(90 300 300)" />
+      <use href="#rune-raidho" transform="rotate(105 300 300)" />
+      <use href="#rune-ehwaz" transform="rotate(120 300 300)" />
+      <use href="#rune-raidho" transform="rotate(135 300 300)" />
+      <use href="#rune-ehwaz" transform="rotate(150 300 300)" />
+      <use href="#rune-raidho" transform="rotate(165 300 300)" />
+      <use href="#rune-ehwaz" transform="rotate(180 300 300)" />
+      <use href="#rune-raidho" transform="rotate(195 300 300)" />
+      <use href="#rune-ehwaz" transform="rotate(210 300 300)" />
+      <use href="#rune-raidho" transform="rotate(225 300 300)" />
+      <use href="#rune-ehwaz" transform="rotate(240 300 300)" />
+      <use href="#rune-raidho" transform="rotate(255 300 300)" />
+      <use href="#rune-ehwaz" transform="rotate(270 300 300)" />
+      <use href="#rune-raidho" transform="rotate(285 300 300)" />
+      <use href="#rune-ehwaz" transform="rotate(300 300 300)" />
+      <use href="#rune-raidho" transform="rotate(315 300 300)" />
+      <use href="#rune-ehwaz" transform="rotate(330 300 300)" />
+      <use href="#rune-raidho" transform="rotate(345 300 300)" />
+    </g>
+
+    <!-- 3. 内圈耶灵风格（Jelling Style）龙蛇缠绕花边 -->
+    <circle cx="300" cy="300" r="206" stroke-width="8" stroke-dasharray="12 6" />
+    <circle cx="300" cy="300" r="192" stroke-width="2.5" />
+
+    <!-- 4. 核心图腾：奥丁八足神骏斯莱普尼尔（Sleipnir，八条疾驰神腿 + 瓦尔克努特三角结） -->
+    <g transform="translate(300, 305)">
+      <!-- 顶部奥丁圣符：瓦尔克努特三互锁三角结（Valknut） -->
+      <g transform="translate(0, -118)" stroke="#9B1818" stroke-width="2.5">
+        <polygon points="0,-24 22,12 -22,12" />
+        <polygon points="-12,-14 10,22 -34,22" />
+        <polygon points="12,-14 34,22 -10,22" />
+      </g>
+
+      <!-- 斯莱普尼尔狂野维京木雕身躯（带标志性八条神腿：前四蹄凌空，后四蹄蹬风） -->
+      <path
+        d="M -52,-68 L -42,-90 L -30,-68 C -16,-62 -8,-46 -12,-28 C 12,-30 44,-26 68,-10 C 84,2 90,22 82,42 L 64,46 C 52,52 38,52 24,48 L -34,42 C -46,32 -56,16 -56,-4 L -56,-28 C -62,-42 -62,-58 -52,-68 Z"
+        fill="#9B1818"
+        stroke="none" />
+
+      <!-- 前方四条神腿（错落奔腾姿态） -->
+      <g stroke="#9B1819" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+        <!-- 前腿1 -->
+        <polyline points="-48,4 -86,-16 -108,-38" />
+        <!-- 前腿2 -->
+        <polyline points="-42,16 -84,6 -112,-10" />
+        <!-- 前腿3 -->
+        <polyline points="-34,26 -72,38 -98,24" />
+        <!-- 前腿4 -->
+        <polyline points="-26,34 -58,58 -84,52" />
+
+        <!-- 后方四条神腿（强劲蹬踏姿态） -->
+        <!-- 后腿1 -->
+        <polyline points="56,34 86,58 114,48" />
+        <!-- 后腿2 -->
+        <polyline points="48,40 72,72 100,68" />
+        <!-- 后腿3 -->
+        <polyline points="38,44 54,82 80,86" />
+        <!-- 后腿4 -->
+        <polyline points="26,46 34,88 58,96" />
+      </g>
+
+      <!-- 维京螺旋卷曲长鬃与火焰长尾 -->
+      <path
+        d="M -24,-62 C -4,-74 16,-62 22,-44 M -18,-48 C 2,-56 18,-44 22,-28"
+        stroke="#9B1818"
+        stroke-width="4"
+        stroke-linecap="round" />
+      <path
+        d="M 80,-2 C 106,-24 132,-8 128,20 C 114,6 100,10 86,18 Z"
+        fill="#9B1818"
+        stroke="none" />
+
+      <!-- 阴刻维京木雕兽纹卷草（马身内部白线雕刻） -->
+      <path
+        d="M -24,6 C -8,-6 14,-6 28,8 C 38,18 28,30 16,24 C 8,20 12,10 20,12"
+        stroke="#FFFDFB"
+        stroke-width="2.5"
+        stroke-linecap="round" />
+      <circle cx="-44" cy="-56" r="3" fill="#FFFDFB" stroke="none" />
+    </g>
+  </g>
+</svg>
+<svg xmlns="http://w3.org" viewBox="0 0 580 620" width="580" height="620">
+  <defs>
+    <!-- 凡尔赛铜版雕刻朱砂印泥滤镜 -->
+    <filter id="ink-rococo" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.11" numOctaves="4" seed="126" result="n" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="n"
+        scale="2.1"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="d" />
+      <feTurbulence type="fractalNoise" baseFrequency="0.43" numOctaves="3" seed="33" result="g" />
+      <feComponentTransfer in="g" result="m">
+        <feFuncA type="linear" slope="2.1" intercept="-0.66" />
+      </feComponentTransfer>
+      <feComposite in="d" in2="m" operator="out" />
+    </filter>
+
+    <!-- 洛可可斜向细密铜版刻线 -->
+    <pattern
+      id="rococo-hatch"
+      width="4"
+      height="4"
+      patternTransform="rotate(30 0 0)"
+      patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="4" stroke="#9B1818" stroke-width="0.9" opacity="0.6" />
+    </pattern>
+
+    <!-- 玫瑰花朵微雕单元 -->
+    <g id="rococo-rose">
+      <circle cx="0" cy="0" r="14" fill="#FFFDFB" stroke="#9B1818" stroke-width="2" />
+      <path
+        d="M -8,-4 C -4,-10 6,-10 8,-2 C 10,6 0,10 -6,6 C -10,2 -6,-6 0,-4 C 4,-2 4,4 0,4"
+        stroke="#9B1818"
+        stroke-width="1.8" />
+    </g>
+  </defs>
+
+  <g filter="url(#ink-rococo)" fill="none" stroke="#9B1818" color="#9B1818">
+    <!-- 1. 洛可可繁复涡卷贝壳外框（Rocaille Cartouche） -->
+    <!-- 外围大波浪花边轮廓 -->
+    <path
+      d="M 290,26 C 345,26 385,68 415,96 C 465,112 528,155 528,225 C 528,275 495,305 515,345 C 538,392 505,465 445,492 C 405,510 385,568 290,588 C 195,568 175,510 135,492 C 75,465 42,392 65,345 C 85,305 52,275 52,225 C 52,155 115,112 165,96 C 195,68 235,26 290,26 Z"
+      stroke-width="6" />
+    <path
+      d="M 290,38 C 340,38 378,78 406,104 C 454,120 514,160 514,225 C 514,272 482,302 502,340 C 522,384 492,452 435,478 C 398,496 378,552 290,572 C 202,552 182,496 145,478 C 88,452 58,384 78,340 C 98,302 66,272 66,225 C 66,160 126,120 174,104 C 202,78 240,38 290,38 Z"
+      stroke-width="1.8" />
+
+    <!-- 2. 顶部扇形贝壳冠饰（Coquille Shell Crest） -->
+    <g transform="translate(290, 92)">
+      <path
+        d="M -56,12 C -64,-24 -28,-46 0,-46 C 28,-46 64,-24 56,12 Q 0,-4 -56,12 Z"
+        fill="url(#rococo-hatch)"
+        stroke-width="2.2" />
+      <!-- 贝壳放射肋纹 -->
+      <line x1="0" y1="4" x2="0" y2="-44" stroke-width="1.6" />
+      <line x1="-12" y1="5" x2="-24" y2="-38" stroke-width="1.6" />
+      <line x1="12" y1="5" x2="24" y2="-38" stroke-width="1.6" />
+      <line x1="-24" y1="7" x2="-44" y2="-24" stroke-width="1.6" />
+      <line x1="24" y1="7" x2="44" y2="-24" stroke-width="1.6" />
+    </g>
+
+    <!-- 3. 左右对称S形涡卷卷草与盛开玫瑰花环 -->
+    <g stroke-width="2.2">
+      <!-- 左侧大涡卷 -->
+      <path
+        d="M 165,135 C 110,145 82,195 102,245 C 118,285 82,325 96,375 C 110,425 155,455 205,465"
+        fill="url(#rococo-hatch)" />
+      <!-- 右侧大涡卷 -->
+      <path
+        d="M 415,135 C 470,145 498,195 478,245 C 462,285 498,325 484,375 C 470,425 425,455 375,465"
+        fill="url(#rococo-hatch)" />
+    </g>
+
+    <!-- 六朵立体玫瑰花点缀于花环节点 -->
+    <use href="#rococo-rose" transform="translate(155, 138)" />
+    <use href="#rococo-rose" transform="translate(425, 138)" />
+    <use href="#rococo-rose" transform="translate(96, 305)" />
+    <use href="#rococo-rose" transform="translate(484, 305)" />
+    <use href="#rococo-rose" transform="translate(175, 468)" />
+    <use href="#rococo-rose" transform="translate(405, 468)" />
+
+    <!-- 4. 中央洛可可镜框：盛装舞步皇家骏马（Levade Dressage Horse） -->
+    <ellipse cx="290" cy="308" rx="146" ry="168" fill="#FFFDFB" stroke="#9B1818" stroke-width="4" />
+    <ellipse cx="290" cy="308" rx="138" ry="160" stroke-width="1.5" stroke-dasharray="4 3" />
+
+    <g transform="translate(290, 315)">
+      <!-- 皇家盛装舞步骏马（高贵拱颈、后腿深蹲腾跃、佩戴羽饰笼头与锦缎鞍毯） -->
+      <!-- 头上羽饰（Plume） -->
+      <path
+        d="M -32,-104 C -24,-128 -4,-134 6,-122 C -8,-120 -18,-112 -24,-100 Z"
+        fill="#9B1818"
+        stroke="none" />
+
+      <!-- 骏马主体轮廓 -->
+      <path
+        d="M -38,-96 L -32,-114 L -22,-96 C -6,-90 6,-72 2,-52 C 20,-42 36,-22 38,8 C 40,34 32,60 22,82 L 46,124 L 32,128 L 8,86 C -2,90 -14,88 -22,82 L -42,130 L -56,126 L -34,72 C -38,56 -36,38 -30,22 L -66,36 L -84,14 L -74,6 L -60,22 L -32,4 C -36,-12 -34,-30 -26,-46 L -64,-32 L -84,-56 L -74,-64 L -58,-46 L -30,-62 C -38,-72 -44,-84 -38,-96 Z"
+        fill="#9B1818"
+        stroke="none" />
+
+      <!-- 波浪卷曲的宫廷大马尾 -->
+      <path
+        d="M 38,38 C 72,28 96,58 88,98 C 76,76 62,68 46,72 C 62,88 66,108 54,124 C 44,102 34,88 24,80 Z"
+        fill="#9B1818"
+        stroke="none" />
+
+      <!-- 阴刻宫廷华丽鞍毯与编织马鬃（白线精雕） -->
+      <path d="M -18,-82 C -8,-68 -8,-52 -16,-38" stroke="#FFFDFB" stroke-width="2.2" />
+      <path
+        d="M -14,-18 L 24,-14 L 20,16 L -18,12 Z"
+        fill="#FFFDFB"
+        stroke="#9B1818"
+        stroke-width="1.8" />
+      <circle cx="-30" cy="-84" r="2.5" fill="#FFFDFB" stroke="none" />
+    </g>
+
+    <!-- 5. 底部蝴蝶结丝带与洛可可花体铭文 -->
+    <g transform="translate(290, 526)">
+      <path d="M -85,-14 Q 0,6 85,-14 L 76,18 Q 0,34 -76,18 Z" fill="#FFFDFB" stroke-width="2.5" />
+      <text
+        x="0"
+        y="13"
+        fill="#9B1818"
+        stroke="none"
+        font-family="'Times New Roman', Georgia, serif"
+        font-size="14"
+        font-weight="bold"
+        letter-spacing="4"
+        text-anchor="middle">
+        CHEVAL ROYAL
+      </text>
+    </g>
+  </g>
+</svg>
+<svg xmlns="http://w3.org" viewBox="0 0 640 480" width="640" height="480">
+  <defs>
+    <!-- 战国古玺金石崩边浓朱砂滤镜 -->
+    <filter id="ink-warring-states" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.14"
+        numOctaves="5"
+        seed="201"
+        result="edge" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="edge"
+        scale="3.4"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="chipped" />
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.42"
+        numOctaves="3"
+        seed="88"
+        result="sand" />
+      <feComponentTransfer in="sand" result="mask">
+        <feFuncA type="linear" slope="2.4" intercept="-0.71" />
+      </feComponentTransfer>
+      <feComposite in="chipped" in2="mask" operator="out" />
+    </filter>
+
+    <!-- 战国细密勾连谷纹/云雷纹底纹 -->
+    <pattern id="warring-grain" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="2.2" fill="#9E1919" opacity="0.65" />
+      <path
+        d="M 8,5.8 C 12,5.8 14,9 11,12 C 8,14 4,11 5,8"
+        fill="none"
+        stroke="#9E1919"
+        stroke-width="1.1"
+        opacity="0.6" />
+    </pattern>
+  </defs>
+
+  <g filter="url(#ink-warring-states)" fill="none" stroke="#9E1919" color="#9E1919">
+    <!-- 1. 异形古玺外廓：战国双龙首弧形玉璜底座（Arc-shaped Huang Pendant） -->
+    <path
+      d="M 48,340 C 110,435 210,462 320,462 C 430,462 530,435 592,340 L 545,295 C 495,365 412,388 320,388 C 228,388 145,365 95,295 Z"
+      fill="#FFFDFB"
+      stroke="#9E1919"
+      stroke-width="7"
+      stroke-linejoin="round" />
+    <path
+      d="M 64,336 C 120,420 215,448 320,448 C 425,448 520,420 576,336 L 540,306 C 492,374 410,398 320,398 C 230,398 148,374 100,306 Z"
+      fill="url(#warring-grain)"
+      stroke="#9E1919"
+      stroke-width="2" />
+
+    <!-- 玉璜左右两端的战国夔龙首（回首张口衔珠） -->
+    <g fill="#9E1919" stroke="none">
+      <!-- 左龙首 -->
+      <path d="M 48,340 C 24,315 22,282 44,268 L 62,282 L 48,296 L 74,306 L 95,295 Z" />
+      <circle cx="46" cy="282" r="3.5" fill="#FFFDFB" />
+      <!-- 右龙首 -->
+      <path d="M 592,340 C 616,315 618,282 596,268 L 578,282 L 592,296 L 566,306 L 545,295 Z" />
+      <circle cx="594" cy="282" r="3.5" fill="#FFFDFB" />
+    </g>
+
+    <!-- 玉璜中央白文篆印方章：“午馬之璽” -->
+    <rect
+      x="268"
+      y="394"
+      width="104"
+      height="54"
+      fill="#9E1919"
+      stroke="#FFFDFB"
+      stroke-width="2" />
+    <g
+      fill="#FFFDFB"
+      stroke="none"
+      font-family="'SimSun', 'STKaiti', serif"
+      font-weight="bold"
+      font-size="22"
+      text-anchor="middle">
+      <text x="342" y="418">午</text>
+      <text x="342" y="442">馬</text>
+      <text x="298" y="418">之</text>
+      <text x="298" y="442">璽</text>
+    </g>
+
+    <!-- 2. 玉璜上方立体腾跃的战国错金银双翼神马（主体轮廓与边框融为一体） -->
+    <g transform="translate(320, 215)">
+      <!-- 神马外围护佑祥云光环（镂空玉雕连接桥） -->
+      <path
+        d="M -155,95 C -175,15 -115,-145 0,-168 C 115,-145 175,15 155,95"
+        stroke="#9E1919"
+        stroke-width="6"
+        stroke-dasharray="16 6" />
+      <path
+        d="M -144,92 C -162,20 -106,-132 0,-154 C 106,-132 162,20 144,92"
+        stroke="#9E1919"
+        stroke-width="2" />
+
+      <!-- 战国神马刚劲剪影（长颈昂首、前蹄踏云、肩生火焰状卷云翼） -->
+      <path
+        d="M -68,-108 L -56,-132 L -42,-108 C -26,-100 -16,-80 -22,-58 C 6,-62 46,-56 76,-34 C 98,-18 106,12 94,42 L 128,96 L 110,104 L 74,50 C 58,60 40,60 24,52 L 48,118 L 30,124 L 4,50 C -18,52 -42,46 -62,32 L -98,92 L -132,74 L -122,58 L -92,70 L -70,24 C -84,8 -90,-18 -78,-42 L -124,-22 L -144,-52 L -128,-62 L -110,-40 L -78,-58 C -86,-76 -84,-96 -68,-108 Z"
+        fill="#9E1919"
+        stroke="none" />
+
+      <!-- 战国火焰卷云神翼（多层反卷S形羽翼） -->
+      <path
+        d="M -16,-54 C 22,-106 82,-126 124,-104 C 92,-88 64,-76 38,-54 C 76,-76 112,-76 138,-58 C 102,-46 70,-40 40,-26 C 72,-34 100,-28 118,-14 C 76,-12 38,-14 0,-18 Z"
+        fill="#9E1919"
+        stroke="#FFFDFB"
+        stroke-width="2.5" />
+
+      <!-- 飞扬的S形龙尾 -->
+      <path
+        d="M 94,-10 C 128,-42 164,-22 158,16 C 142,-2 124,4 106,16 Z"
+        fill="#9E1919"
+        stroke="none" />
+
+      <!-- 阴刻战国错金银几何卷云肌理（白线精雕马身纹饰） -->
+      <path d="M -32,-92 C -18,-74 -18,-52 -28,-34" stroke="#FFFDFB" stroke-width="2.5" />
+      <path
+        d="M -24,-12 C 0,-26 28,-22 44,-4 C 54,8 42,24 26,18 C 16,14 20,2 30,4"
+        stroke="#FFFDFB"
+        stroke-width="2.5"
+        stroke-linecap="round" />
+      <path d="M -52,-8 C -38,-16 -26,-8 -32,4" stroke="#FFFDFB" stroke-width="2.2" />
+      <circle cx="-62" cy="-90" r="3.5" fill="#FFFDFB" stroke="none" />
+    </g>
+  </g>
+</svg>
+<svg xmlns="http://w3.org" viewBox="0 0 620 560" width="620" height="560">
+  <defs>
+    <!-- 波斯石雕/赤陶朱砂印泥滤镜 -->
+    <filter id="ink-persepolis" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.12"
+        numOctaves="5"
+        seed="155"
+        result="edge" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="edge"
+        scale="2.5"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="rough" />
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.41"
+        numOctaves="3"
+        seed="62"
+        result="pores" />
+      <feComponentTransfer in="pores" result="poreMask">
+        <feFuncA type="linear" slope="2.2" intercept="-0.68" />
+      </feComponentTransfer>
+      <feComposite in="rough" in2="poreMask" operator="out" />
+    </filter>
+
+    <!-- 波斯阿契美尼德十二瓣莲花纹带 -->
+    <pattern id="persian-lotus-band" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path
+        d="M 12,2 C 18,8 18,16 12,22 C 6,16 6,8 12,2 Z"
+        fill="none"
+        stroke="#9B1818"
+        stroke-width="1.5" />
+      <circle cx="12" cy="12" r="2.2" fill="#9B1818" />
+    </pattern>
+  </defs>
+
+  <g filter="url(#ink-persepolis)" fill="none" stroke="#9B1818" color="#9B1818">
+    <!-- 1. T形建筑神殿轮廓外框（上方宽阔双马柱头框 + 下方收窄立柱铭文框） -->
+    <path
+      d="M 28,28 L 592,28 L 592,315 L 435,315 L 435,532 L 185,532 L 185,315 L 28,315 Z"
+      stroke-width="7.5"
+      stroke-linejoin="miter" />
+    <path
+      d="M 40,40 L 580,40 L 580,303 L 423,303 L 423,520 L 197,520 L 197,303 L 40,303 Z"
+      stroke-width="2" />
+
+    <!-- 上框内沿波斯莲花纹装饰带 -->
+    <rect
+      x="46"
+      y="46"
+      width="528"
+      height="22"
+      fill="url(#persian-lotus-band)"
+      stroke="#9B1818"
+      stroke-width="1.5" />
+
+    <!-- 2. 顶部中央：波斯帝国至高翼日轮（Faravahar Winged Disc） -->
+    <g transform="translate(310, 118)">
+      <circle cx="0" cy="0" r="18" fill="#9B1818" stroke="none" />
+      <circle cx="0" cy="0" r="11" stroke="#FFFDFB" stroke-width="2" />
+      <!-- 三层阶梯羽毛双翼 -->
+      <path d="M -20,-8 L -115,-22 L -104,4 L -20,4 Z" fill="#9B1818" stroke="none" />
+      <path d="M -22,6 L -98,10 L -88,22 L -18,12 Z" fill="#9B1818" stroke="none" />
+      <path d="M 20,-8 L 115,-22 L 104,4 L 20,4 Z" fill="#9B1818" stroke="none" />
+      <path d="M 22,6 L 98,10 L 88,22 L 18,12 Z" fill="#9B1818" stroke="none" />
+      <!-- 阴刻羽毛线 -->
+      <line x1="-45" y1="-12" x2="-45" y2="14" stroke="#FFFDFB" stroke-width="1.6" />
+      <line x1="-70" y1="-15" x2="-70" y2="16" stroke="#FFFDFB" stroke-width="1.6" />
+      <line x1="-92" y1="-18" x2="-92" y2="18" stroke="#FFFDFB" stroke-width="1.6" />
+      <line x1="45" y1="-12" x2="45" y2="14" stroke="#FFFDFB" stroke-width="1.6" />
+      <line x1="70" y1="-15" x2="70" y2="16" stroke="#FFFDFB" stroke-width="1.6" />
+      <line x1="92" y1="-18" x2="92" y2="18" stroke="#FFFDFB" stroke-width="1.6" />
+    </g>
+
+    <!-- 3. 核心浮雕：背向而立的双身神骏柱头（Double-Horse Protome） -->
+    <g transform="translate(310, 215)">
+      <!-- 中央鞍座与波斯皇冠托架 -->
+      <rect x="-36" y="-34" width="72" height="106" fill="#9B1818" stroke="none" />
+      <rect x="-26" y="-24" width="52" height="86" stroke="#FFFDFB" stroke-width="2" />
+      <!-- 托架内波斯圣火祭坛符号 -->
+      <polygon points="0,-14 14,18 -14,18" fill="#FFFDFB" stroke="none" />
+      <polygon points="0,52 14,20 -14,20" fill="#FFFDFB" stroke="none" />
+
+      <!-- 左侧神骏半身像（向左昂首、前腿弯曲跪踞柱头） -->
+      <g transform="translate(-36, 0)">
+        <!-- 马首、竖耳与额前皇冠羽饰 -->
+        <path
+          d="M -42,-92 L -34,-114 L -22,-92 C -6,-88 4,-72 0,-52 L 0,48 L -38,48 L -48,72 L -112,72 L -112,56 L -64,56 L -54,32 L -96,32 L -114,8 L -100,-2 L -84,16 L -52,16 C -64,2 -68,-18 -58,-36 L -96,-20 L -112,-46 L -98,-54 L -84,-38 L -54,-52 C -60,-68 -56,-84 -42,-92 Z"
+          fill="#9B1818"
+          stroke="none" />
+        <!-- 阴刻波斯浮雕螺旋卷毛鬃毛与华丽胸带（白线精雕） -->
+        <path
+          d="M -22,-80 C -12,-70 -12,-56 -20,-46 M -18,-62 C -8,-52 -8,-38 -16,-28"
+          stroke="#FFFDFB"
+          stroke-width="2.2" />
+        <path d="M -52,-38 L -16,-12 L -52,12" stroke="#FFFDFB" stroke-width="2.2" />
+        <circle cx="-54" cy="-76" r="3" fill="#FFFDFB" stroke="none" />
+        <!-- 胸前垂挂的皇家流苏穗饰 -->
+        <circle cx="-64" cy="-2" r="6" fill="#FFFDFB" stroke="#9B1818" stroke-width="1.5" />
+      </g>
+
+      <!-- 右侧神骏半身像（向右昂首，完全镜像对称） -->
+      <g transform="translate(36, 0) scale(-1, 1)">
+        <path
+          d="M -42,-92 L -34,-114 L -22,-92 C -6,-88 4,-72 0,-52 L 0,48 L -38,48 L -48,72 L -112,72 L -112,56 L -64,56 L -54,32 L -96,32 L -114,8 L -100,-2 L -84,16 L -52,16 C -64,2 -68,-18 -58,-36 L -96,-20 L -112,-46 L -98,-54 L -84,-38 L -54,-52 C -60,-68 -56,-84 -42,-92 Z"
+          fill="#9B1818"
+          stroke="none" />
+        <path
+          d="M -22,-80 C -12,-70 -12,-56 -20,-46 M -18,-62 C -8,-52 -8,-38 -16,-28"
+          stroke="#FFFDFB"
+          stroke-width="2.2" />
+        <path d="M -52,-38 L -16,-12 L -52,12" stroke="#FFFDFB" stroke-width="2.2" />
+        <circle cx="-54" cy="-76" r="3" fill="#FFFDFB" stroke="none" />
+        <circle cx="-64" cy="-2" r="6" fill="#FFFDFB" stroke="#9B1818" stroke-width="1.5" />
+      </g>
+    </g>
+
+    <!-- 4. 下方立柱底座：双涡卷柱头（Volutes）与古波斯楔形文字铭文柱 -->
+    <g transform="translate(310, 315)">
+      <!-- 左右两对波斯螺旋涡卷（Ion-Persian Volutes） -->
+      <circle cx="-78" cy="24" r="20" stroke-width="3.5" />
+      <circle cx="-78" cy="24" r="10" stroke-width="2" />
+      <circle cx="78" cy="24" r="20" stroke-width="3.5" />
+      <circle cx="78" cy="24" r="10" stroke-width="2" />
+
+      <circle cx="-78" cy="68" r="20" stroke-width="3.5" />
+      <circle cx="-78" cy="68" r="10" stroke-width="2" />
+      <circle cx="78" cy="68" r="20" stroke-width="3.5" />
+      <circle cx="78" cy="68" r="10" stroke-width="2" />
+
+      <!-- 垂花棕榈叶柱颈 -->
+      <rect
+        x="-52"
+        y="0"
+        width="104"
+        height="92"
+        fill="#FFFDFB"
+        stroke="#9B1818"
+        stroke-width="3" />
+      <path d="M -42,88 C -42,42 -22,18 0,18 C 22,18 42,42 42,88" stroke-width="2" />
+      <path d="M -26,88 C -26,54 -14,36 0,36 C 14,36 26,54 26,88" stroke-width="2" />
+
+      <!-- 底部四道波斯凹槽柱身与楔形文字带 -->
+      <rect x="-98" y="92" width="196" height="106" fill="#9B1818" stroke="none" />
+      <line x1="-58" y1="92" x2="-58" y2="198" stroke="#FFFDFB" stroke-width="2.5" />
+      <line x1="-18" y1="92" x2="-18" y2="198" stroke="#FFFDFB" stroke-width="2.5" />
+      <line x1="22" y1="92" x2="22" y2="198" stroke="#FFFDFB" stroke-width="2.5" />
+      <line x1="62" y1="92" x2="62" y2="198" stroke="#FFFDFB" stroke-width="2.5" />
+
+      <!-- 阴刻古波斯楔形文字“ASPA”（神马） -->
+      <g fill="#FFFDFB" stroke="none">
+        <polygon points="-84,114 -72,118 -84,122" />
+        <polygon points="-84,134 -72,138 -84,142" />
+        <polygon points="-44,120 -32,124 -44,128" />
+        <polygon points="-4,114 8,118 -4,122" />
+        <polygon points="-4,140 8,144 -4,148" />
+        <polygon points="36,124 48,128 36,132" />
+        <polygon points="74,116 86,120 74,124" />
+      </g>
+    </g>
+  </g>
+</svg>
+<svg xmlns="http://w3.org" viewBox="0 0 500 660" width="500" height="660">
+  <defs>
+    <!-- 尼罗河莎草纸/雪花石膏朱砂印泥滤镜 -->
+    <filter id="ink-egypt" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.12" numOctaves="4" seed="173" result="n" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="n"
+        scale="2.2"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="d" />
+      <feTurbulence type="fractalNoise" baseFrequency="0.41" numOctaves="3" seed="54" result="g" />
+      <feComponentTransfer in="g" result="m">
+        <feFuncA type="linear" slope="2.1" intercept="-0.67" />
+      </feComponentTransfer>
+      <feComposite in="d" in2="m" operator="out" />
+    </filter>
+
+    <!-- 埃及纸莎草（Papyrus）与莲花柱饰底纹 -->
+    <pattern id="egypt-lotus" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path
+        d="M 10,2 L 16,14 L 10,18 L 4,14 Z"
+        fill="none"
+        stroke="#A11919"
+        stroke-width="0.9"
+        opacity="0.55" />
+    </pattern>
+  </defs>
+
+  <g filter="url(#ink-egypt)" fill="none" stroke="#A11919" color="#A11919">
+    <!-- 1. 古埃及皇家王名框（Cartouche）双股绞索椭圆外廓 -->
+    <rect x="44" y="24" width="412" height="586" rx="206" stroke-width="7.5" />
+    <rect x="56" y="36" width="388" height="562" rx="194" stroke-width="2" />
+    <!-- 绞索绳结纹理环 -->
+    <rect
+      x="65"
+      y="45"
+      width="370"
+      height="544"
+      rx="185"
+      stroke-width="6"
+      stroke-dasharray="4 6"
+      stroke-linecap="round" />
+    <rect x="74" y="54" width="352" height="526" rx="176" stroke-width="2" />
+
+    <!-- 王名框底部水平神圣绳结横梁（Shen Knot Base） -->
+    <rect x="34" y="610" width="432" height="16" rx="4" fill="#A11919" stroke="none" />
+    <rect x="52" y="628" width="396" height="10" rx="3" fill="#A11919" stroke="none" />
+
+    <!-- 2. 顶部圣甲虫托日轮（Winged Scarab Khepri，象征太阳神拉正午驾马驰骋） -->
+    <g transform="translate(250, 155)">
+      <!-- 圣甲虫前足托举的太阳日轮（Sun Disc） -->
+      <circle cx="0" cy="-64" r="22" fill="#A11919" stroke="none" />
+      <circle cx="0" cy="-64" r="14" stroke="#FFFDFB" stroke-width="2" />
+
+      <!-- 圣甲虫本体 -->
+      <ellipse cx="0" cy="-16" rx="16" ry="22" fill="#A11919" stroke="none" />
+      <line x1="0" y1="-22" x2="0" y2="6" stroke="#FFFDFB" stroke-width="1.8" />
+      <line x1="-15" y1="-22" x2="15" y2="-22" stroke="#FFFDFB" stroke-width="1.8" />
+
+      <!-- 圣甲虫展开的双层神翼 -->
+      <path
+        d="M -18,-26 C -68,-48 -118,-36 -142,-14 C -108,-12 -64,-10 -18,-12 Z"
+        fill="#A11919"
+        stroke="none" />
+      <path
+        d="M -18,-10 C -62,-12 -102,0 -124,18 C -88,12 -52,6 -18,0 Z"
+        fill="#A11919"
+        stroke="none" />
+
+      <path
+        d="M 18,-26 C 68,-48 118,-36 142,-14 C 108,-12 64,-10 18,-12 Z"
+        fill="#A11919"
+        stroke="none" />
+      <path d="M 18,-10 C 62,-12 102,0 124,18 C 88,12 52,6 18,0 Z" fill="#A11919" stroke="none" />
+
+      <!-- 羽翼阴刻羽毛线条 -->
+      <line x1="-48" y1="-34" x2="-48" y2="4" stroke="#FFFDFB" stroke-width="1.5" />
+      <line x1="-78" y1="-34" x2="-78" y2="8" stroke="#FFFDFB" stroke-width="1.5" />
+      <line x1="-108" y1="-30" x2="-108" y2="12" stroke="#FFFDFB" stroke-width="1.5" />
+      <line x1="48" y1="-34" x2="48" y2="4" stroke="#FFFDFB" stroke-width="1.5" />
+      <line x1="78" y1="-34" x2="78" y2="8" stroke="#FFFDFB" stroke-width="1.5" />
+      <line x1="108" y1="-30" x2="108" y2="12" stroke="#FFFDFB" stroke-width="1.5" />
+    </g>
+
+    <!-- 3. 中央圣殿浮雕：头戴双羽冠（Ostrich Plumes）的古埃及皇家战马 -->
+    <g transform="translate(250, 345)">
+      <!-- 水平象形文字分界线 -->
+      <line x1="-155" y1="-125" x2="155" y2="-125" stroke-width="3" />
+      <line x1="-155" y1="115" x2="155" y2="115" stroke-width="3" />
+
+      <!-- 埃及战马头顶标志性的“双鸵鸟羽冠 + 太阳盘”（Royal Plumes） -->
+      <path
+        d="M -52,-86 C -56,-116 -44,-122 -38,-98 C -34,-122 -22,-116 -26,-86 Z"
+        fill="#A11919"
+        stroke="none" />
+      <circle cx="-39" cy="-86" r="6" fill="#FFFDFB" stroke="#A11919" stroke-width="1.8" />
+
+      <!-- 埃及修长优雅战马剪影（高拱天鹅颈、前蹄腾空跃起、佩戴皇家鞍辔） -->
+      <path
+        d="M -56,-82 L -46,-98 L -34,-82 C -16,-76 -6,-56 -10,-36 C 14,-38 46,-34 68,-16 C 84,-4 90,16 82,38 L 106,86 L 92,92 L 66,44 C 54,52 40,52 28,46 L 46,96 L 32,100 L 12,44 C -6,46 -26,42 -42,30 L -72,74 L -102,58 L -94,46 L -68,56 L -48,26 C -60,12 -64,-8 -54,-26 L -92,-12 L -108,-36 L -96,-44 L -82,-26 L -54,-40 C -62,-54 -64,-68 -56,-82 Z"
+        fill="#A11919"
+        stroke="none" />
+
+      <!-- 编织成束的埃及战马长尾 -->
+      <path
+        d="M 82,-4 C 106,-16 118,8 110,42 C 102,24 92,16 80,20 Z"
+        fill="#A11919"
+        stroke="none" />
+
+      <!-- 阴刻埃及皇家锦缎鞍毯与交叉胸带（白线精雕） -->
+      <path
+        d="M -12,-34 L 30,-32 L 24,-2 L -18,-4 Z"
+        fill="#FFFDFB"
+        stroke="#A11919"
+        stroke-width="2" />
+      <path d="M -52,-42 L -14,-16 L -48,10" stroke="#FFFDFB" stroke-width="2.2" />
+      <circle cx="-54" cy="-68" r="2.8" fill="#FFFDFB" stroke="none" />
+    </g>
+
+    <!-- 4. 底部古埃及圣书体象形文字铭文栏（Hieroglyphs: Ankh 生命之符 + Djed 稳定之柱 + 战马象形符） -->
+    <g transform="translate(250, 515)" stroke="#A11919" stroke-width="3">
+      <!-- 左侧：安卡十字生命之符（Ankh ☥） -->
+      <ellipse cx="-68" cy="-16" rx="9" ry="13" />
+      <line x1="-84" y1="-2" x2="-52" y2="-2" />
+      <line x1="-68" y1="-2" x2="-68" y2="28" />
+
+      <!-- 中央：杰德稳定之柱（Djed Pillar） -->
+      <line x1="0" y1="-26" x2="0" y2="28" stroke-width="6" />
+      <line x1="-16" y1="-22" x2="16" y2="-22" stroke-width="3.5" />
+      <line x1="-16" y1="-12" x2="16" y2="-12" stroke-width="3.5" />
+      <line x1="-16" y1="-2" x2="16" y2="-2" stroke-width="3.5" />
+      <line x1="-16" y1="8" x2="16" y2="8" stroke-width="3.5" />
+
+      <!-- 右侧：荷鲁斯之眼简化圣符（Eye of Horus） -->
+      <path d="M 48,-12 Q 68,-26 88,-12 Q 68,2 48,-12 Z" />
+      <circle cx="68" cy="-12" r="4.5" fill="#A11919" stroke="none" />
+      <path d="M 68,-4 L 62,14 L 76,20" fill="none" stroke-width="2.5" />
+    </g>
+  </g>
+</svg>
+<svg xmlns="http://w3.org" viewBox="0 0 640 440" width="640" height="440">
+  <defs>
+    <!-- 草原青铜透雕牌饰朱砂拓印滤镜 -->
+    <filter id="ink-steppe" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.14"
+        numOctaves="5"
+        seed="192"
+        result="edge" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="edge"
+        scale="3.3"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="chipped" />
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.41"
+        numOctaves="3"
+        seed="74"
+        result="sand" />
+      <feComponentTransfer in="sand" result="mask">
+        <feFuncA type="linear" slope="2.4" intercept="-0.71" />
+      </feComponentTransfer>
+      <feComposite in="chipped" in2="mask" operator="out" />
+    </filter>
+
+    <!-- 匈奴青铜牌饰经典锯齿绞索边框模块 -->
+    <pattern id="steppe-rope" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M 0,16 L 16,0 M -4,4 L 4,-4 M 12,20 L 20,12" stroke="#9B1818" stroke-width="3" />
+    </pattern>
+  </defs>
+
+  <g filter="url(#ink-steppe)" fill="none" stroke="#9B1818" color="#9B1818">
+    <!-- 1. 鄂尔多斯长方形青铜牌饰重边框（带四角系带圆孔） -->
+    <rect x="22" y="22" width="596" height="396" rx="18" stroke-width="8" />
+    <!-- 粗犷斜纹绳索边框带 -->
+    <rect
+      x="34"
+      y="34"
+      width="572"
+      height="372"
+      rx="12"
+      stroke-width="14"
+      stroke="url(#steppe-rope)" />
+    <rect x="44" y="44" width="552" height="352" rx="8" stroke-width="4" />
+
+    <!-- 四角青铜系带穿孔（透雕牌饰特征） -->
+    <circle cx="64" cy="64" r="9" fill="#FFFDFB" stroke="#9B1818" stroke-width="3.5" />
+    <circle cx="576" cy="64" r="9" fill="#FFFDFB" stroke="#9B1818" stroke-width="3.5" />
+    <circle cx="64" cy="376" r="9" fill="#FFFDFB" stroke="#9B1818" stroke-width="3.5" />
+    <circle cx="576" cy="376" r="9" fill="#FFFDFB" stroke="#9B1818" stroke-width="3.5" />
+
+    <!-- 2. 中央竖向分隔柱：草原生命之树/鹿角图腾柱 -->
+    <g transform="translate(320, 220)">
+      <line x1="0" y1="-172" x2="0" y2="172" stroke-width="6" />
+      <!-- 对称生长的鹿角/卷草枝杈 -->
+      <path d="M 0,-115 C -24,-135 -42,-125 -38,-102" stroke-width="4" stroke-linecap="round" />
+      <path d="M 0,-115 C 24,-135 42,-125 38,-102" stroke-width="4" stroke-linecap="round" />
+      <path d="M 0,115 C -24,135 -42,125 -38,102" stroke-width="4" stroke-linecap="round" />
+      <path d="M 0,115 C 24,135 42,125 38,102" stroke-width="4" stroke-linecap="round" />
+      <polygon points="0,-16 12,0 0,16 -12,0" fill="#9B1818" stroke="#FFFDFB" stroke-width="2" />
+    </g>
+
+    <!-- 3. 左侧：匈奴回首屈肢野马（斯基泰动物纹经典“回首反顾”张力造型） -->
+    <g transform="translate(185, 225)">
+      <!-- 屈肢跃动的野马身躯（强壮的肩部、反折的四肢与回首咬背的马头） -->
+      <path
+        d="M -115,-45 C -115,-85 -75,-112 -25,-105 C 25,-98 78,-72 95,-25 C 108,12 96,55 68,78 L 98,118 L 76,128 L 44,82 C 26,88 6,88 -12,82 L 16,128 L -6,134 L -36,78 C -56,70 -72,56 -82,36 L -116,84 L -134,70 L -98,14 C -112,-6 -118,-26 -115,-45 Z"
+        fill="#9B1818"
+        stroke="none" />
+
+      <!-- 回首向后昂起的野马头部（Neck Turned Backwards） -->
+      <path
+        d="M -85,-72 C -75,-118 -38,-146 6,-142 L 26,-158 L 28,-132 C 44,-124 52,-106 42,-92 L 66,-76 L 52,-58 L 24,-74 C 10,-68 -8,-72 -18,-84 L -48,-62 Z"
+        fill="#9B1818"
+        stroke="#FFFDFB"
+        stroke-width="2.5" />
+
+      <!-- 斯基泰/匈奴风格阴刻白线装饰（肩部与臀部的螺旋圆涡与倒三角纹） -->
+      <circle cx="-68" cy="-16" r="18" stroke="#FFFDFB" stroke-width="3" />
+      <circle cx="-68" cy="-16" r="7" fill="#FFFDFB" stroke="none" />
+
+      <circle cx="46" cy="14" r="20" stroke="#FFFDFB" stroke-width="3" />
+      <circle cx="46" cy="14" r="8" fill="#FFFDFB" stroke="none" />
+
+      <!-- 锯齿状野生马鬃与马眼 -->
+      <path
+        d="M -52,-98 L -42,-112 L -32,-102 L -20,-116 L -10,-104"
+        stroke="#FFFDFB"
+        stroke-width="2.5" />
+      <circle cx="24" cy="-114" r="3.5" fill="#FFFDFB" stroke="none" />
+    </g>
+
+    <!-- 4. 右侧：镜像对称的另一匹草原回首野马（与左侧形成双马护鼎构图） -->
+    <g transform="translate(455, 225) scale(-1, 1)">
+      <path
+        d="M -115,-45 C -115,-85 -75,-112 -25,-105 C 25,-98 78,-72 95,-25 C 108,12 96,55 68,78 L 98,118 L 76,128 L 44,82 C 26,88 6,88 -12,82 L 16,128 L -6,134 L -36,78 C -56,70 -72,56 -82,36 L -116,84 L -134,70 L -98,14 C -112,-6 -118,-26 -115,-45 Z"
+        fill="#9B1818"
+        stroke="none" />
+
+      <path
+        d="M -85,-72 C -75,-118 -38,-146 6,-142 L 26,-158 L 28,-132 C 44,-124 52,-106 42,-92 L 66,-76 L 52,-58 L 24,-74 C 10,-68 -8,-72 -18,-84 L -48,-62 Z"
+        fill="#9B1818"
+        stroke="#FFFDFB"
+        stroke-width="2.5" />
+
+      <circle cx="-68" cy="-16" r="18" stroke="#FFFDFB" stroke-width="3" />
+      <circle cx="-68" cy="-16" r="7" fill="#FFFDFB" stroke="none" />
+
+      <circle cx="46" cy="14" r="20" stroke="#FFFDFB" stroke-width="3" />
+      <circle cx="46" cy="14" r="8" fill="#FFFDFB" stroke="none" />
+
+      <path
+        d="M -52,-98 L -42,-112 L -32,-102 L -20,-116 L -10,-104"
+        stroke="#FFFDFB"
+        stroke-width="2.5" />
+      <circle cx="24" cy="-114" r="3.5" fill="#FFFDFB" stroke="none" />
+    </g>
+  </g>
+</svg>
