@@ -19,12 +19,13 @@ description: 执行构建静态页面脚本或者运行调试模板服务时触�
 
 ### 自定义模板参数描述
 
-| 参数名称 | 默认值 | 描述 |
-| :--- | :---: |
-| template | journal | 指定处理此 md 文件时所使用的模板文件 |
-| show | true | 确定是否生成或加载此 md 文件的静态网页 |
-| mtime | 年月日 | 指定此 md 文件的日期 |
-| datetime | | 指定此 md 文件想要展示的日期 |
+| 参数名称  |        默认值         |                                             描述 |
+| :-------- | :-------------------: | -----------------------------------------------: |
+| template  |        journal        |             指定处理此 md 文件时所使用的模板文件 |
+| show      |         true          |           确定是否生成或加载此 md 文件的静态网页 |
+| mtime     |        年月日         |                             指定此 md 文件的日期 |
+| datetime  |                       |                     指定此 md 文件想要展示的日期 |
+| interhtml | `<!-- inter html -->` | 指定插入此 md 文件转换的 html 文件的html标签内容 |
 
 ### 自定义模板参数示例
 
@@ -96,6 +97,40 @@ description: 执行构建静态页面脚本或者运行调试模板服务时触�
    ```
 
    6. 参数 **datetime** 的值转化的 **currentYear**、**currentShortMonth**、**currentOrdinalDay** 属性值输出到转换的 html 文件中。
+
+5. interhtml
+   ```
+   <!-- kk-interhtml
+   ```
+
+<div>这是一个 html 标签</div>
+<style>
+   body { margin: 0; background-color: #f8fafc; }
+   .card { padding: 16px; border: 1px solid #cbd5e1; }
+</style>
+<script>
+document.write("Hello World!")
+</script>
+   kk-interhtml stop -->
+   ```
+   1. 提取 **kk-interhtml** 与 **kk-interhtml stop** 可以确定参数名称为 **interhtml**。
+   2. 提取 **kk-interhtml** 与 **kk-interhtml stop** 中间的内容 **interhtml**的值。
+   3. 当没有设置 **interhtml** 参数时，**interhtml**的值为空。
+   4. 当 **interhtml** 参数存在值时使用 **html-validate**工具检查 **interhtml** 值的合法性，示例如下：
+   ```
+   import { HtmlValidate } from "html-validate";
+   const htmlvalidate = new HtmlValidate();
+   const report = await htmlvalidate.validateString("<p><div>非法嵌套</div></p>");
+   ```
+   5. 如果 **interhtml** 参数的值不合法，设置 currentInterHtml 为空
+   ```
+   const currentInterHtml = '<!-- inter html -->'
+   ```
+   6. 如果 **interhtml** 参数的值合法，设置 currentInterHtml 为
+   ```
+   const currentInterHtml = <interhtml参数的值>
+   ```
+   7. 将 **currentInterHtml** 插入生成或渲染的 html 文件的 body 标签里，在 body 标签内最顶部。
 
 ## 执行步骤
 
