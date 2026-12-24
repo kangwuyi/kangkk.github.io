@@ -1,435 +1,222 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>GY/T 413-2024 超高清晰度电视综合测试图</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404 - Page Not Found</title>
     <style>
       * {
+        box-sizing: border-box;
         margin: 0;
         padding: 0;
-        box-sizing: border-box;
       }
+
       html,
       body {
         width: 100%;
         height: 100%;
-        background: #000;
         overflow: hidden;
+        /* 100% 铺满屏幕的灰白透明方格背景，对齐原图网格密度与灰度 */
+        background-color: #ffffff;
+        background-image: conic-gradient(
+          #cccccc 90deg,
+          #ffffff 90deg 180deg,
+          #cccccc 180deg 270deg,
+          #ffffff 270deg
+        );
+        background-size: 16px 16px;
         display: flex;
+        align-items: center;
         justify-content: center;
-        align-items: center;
-        font-family: "SimHei", "Microsoft YaHei", sans-serif;
       }
-      canvas {
-        width: 100vw;
-        height: 100vh;
-        object-fit: contain;
-        display: block;
-      }
-      .hud {
-        position: fixed;
-        bottom: 16px;
-        left: 50%;
-        transform: translateX(-50%);
-        background: rgba(15, 15, 18, 0.88);
-        border: 1px solid rgba(255, 255, 255, 0.25);
-        padding: 8px 14px;
-        border-radius: 6px;
+
+      .wrapper {
+        width: min(88vw, 720px);
         display: flex;
-        gap: 8px;
         align-items: center;
-        z-index: 100;
-        transition: opacity 0.2s;
+        justify-content: center;
+        user-select: none;
       }
-      .hud.hidden {
-        opacity: 0;
-        pointer-events: none;
-      }
-      button {
-        background: #26262b;
-        color: #f0f0f0;
-        border: 1px solid #4a4a52;
-        padding: 5px 10px;
-        border-radius: 4px;
-        font-size: 13px;
-        cursor: pointer;
-      }
-      button:hover {
-        background: #3a3a42;
-      }
-      button.active {
-        background: #0066cc;
-        border-color: #3399ff;
-        color: #fff;
-      }
-      .hint {
-        font-size: 12px;
-        color: #999;
+
+      svg {
+        width: 100%;
+        height: auto;
+        display: block;
+        overflow: visible;
       }
     </style>
   </head>
   <body>
-    <canvas id="c" width="3840" height="2160"></canvas>
-    <div class="hud" id="hud">
-      <button id="b4" class="active" onclick="setRes(3840, 2160)">
-        4K (3840×2160)
-      </button>
-      <button id="b8" onclick="setRes(7680, 4320)">8K (7680×4320)</button>
-      <button id="bp" class="active" onclick="togglePlay()">动态: 开</button>
-      <button id="ba" onclick="toggleAudio()">同步音: 关</button>
-      <button onclick="savePNG()">导出 PNG</button>
-      <span class="hint">按 H 隐藏</span>
-    </div>
-    <script>
-      const c = document.getElementById("c"),
-        ctx = c.getContext("2d", { colorSpace: "display-p3" });
-      let run = true,
-        aud = false,
-        actx = null,
-        frm = 0,
-        lastSec = -1;
+    <main
+      class="wrapper"
+      role="main"
+      aria-label="oops... the page you're looking for doesn't exist o_O">
+      <svg viewBox="0 0 680 340" xmlns="http://w3.org">
+        <!-- 第一行：oops...（粗圆手写笔触） -->
+        <g
+          fill="none"
+          stroke="#0b0b0b"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="11.5">
+          <!-- o -->
+          <path
+            d="M 244,58 C 231,58 226,77 228,94 C 230,108 242,110 250,99 C 258,87 256,59 244,58 Z" />
+          <!-- o -->
+          <path
+            d="M 278,58 C 265,58 261,78 263,94 C 265,108 277,109 285,98 C 293,86 291,59 278,58 Z" />
+          <!-- p -->
+          <path d="M 303,58 C 304,84 303,116 301,142" />
+          <path d="M 304,64 C 316,55 332,62 332,81 C 332,99 316,108 303,103" />
+          <!-- s -->
+          <path
+            d="M 366,64 C 355,55 339,60 340,71 C 341,82 366,82 367,95 C 368,107 350,111 338,103" />
+        </g>
+        <!-- 三个椭圆圆点 ... -->
+        <g fill="#0b0b0b">
+          <ellipse cx="385" cy="100" rx="5.2" ry="5.6" />
+          <ellipse cx="406" cy="100" rx="5.2" ry="5.6" />
+          <ellipse cx="427" cy="100" rx="5.2" ry="5.6" />
+        </g>
 
-      function setRes(w, h) {
-        c.width = w;
-        c.height = h;
-        document.getElementById("b4").classList.toggle("active", w === 3840);
-        document.getElementById("b8").classList.toggle("active", w === 7680);
-        render(performance.now());
-      }
-      function togglePlay() {
-        run = !run;
-        const b = document.getElementById("bp");
-        b.textContent = run ? "动态: 开" : "动态: 关";
-        b.classList.toggle("active", run);
-        if (run) requestAnimationFrame(loop);
-      }
-      function toggleAudio() {
-        aud = !aud;
-        if (aud && !actx)
-          actx = new (window.AudioContext || window.webkitAudioContext)();
-        if (actx && actx.state === "suspended") actx.resume();
-        const b = document.getElementById("ba");
-        b.textContent = aud ? "同步音: 开" : "同步音: 关";
-        b.classList.toggle("active", aud);
-      }
-      function beep() {
-        if (!aud || !actx) return;
-        const o = actx.createOscillator(),
-          g = actx.createGain();
-        o.frequency.value = 1000;
-        g.gain.setValueAtTime(0.15, actx.currentTime);
-        g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + 0.06);
-        o.connect(g);
-        g.connect(actx.destination);
-        o.start();
-        o.stop(actx.currentTime + 0.06);
-      }
-      function savePNG() {
-        const a = document.createElement("a");
-        a.download = `GYT413-2024_${c.width}x${c.height}.png`;
-        a.href = c.toDataURL("image/png");
-        a.click();
-      }
-      window.addEventListener("keydown", (e) => {
-        if (e.key.toLowerCase() === "h")
-          document.getElementById("hud").classList.toggle("hidden");
-      });
+        <!-- 第二行：the page you're looking for（窄高纤细手写笔触） -->
+        <g
+          fill="none"
+          stroke="#0b0b0b"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="4.2">
+          <!-- t -->
+          <path d="M 118,132 L 118,186" />
+          <path d="M 111,152 L 126,151" />
+          <!-- h -->
+          <path d="M 133,131 L 133,186" />
+          <path d="M 133,161 C 138,150 148,151 149,163 L 149,186" />
+          <!-- e -->
+          <path
+            d="M 157,168 L 172,166 C 172,153 160,150 157,162 C 154,176 162,188 173,182" />
 
-      function ramp(x, y, w, h, r1, g1, b1, r2, g2, b2) {
-        const g = ctx.createLinearGradient(x, y, x + w, y);
-        g.addColorStop(0, `rgb(${r1},${g1},${b1})`);
-        g.addColorStop(1, `rgb(${r2},${g2},${b2})`);
-        ctx.fillStyle = g;
-        ctx.fillRect(x, y, w, h);
-      }
+          <!-- p -->
+          <path d="M 196,154 L 196,212" />
+          <path
+            d="M 196,159 C 204,150 215,155 215,169 C 215,182 204,187 196,182" />
+          <!-- a -->
+          <path
+            d="M 237,161 C 229,151 221,158 221,170 C 221,182 230,186 237,177" />
+          <path d="M 237,155 L 238,185" />
+          <!-- g -->
+          <path
+            d="M 260,160 C 252,151 244,158 244,170 C 244,182 253,185 260,176" />
+          <path d="M 260,155 L 260,200 C 260,210 250,213 244,207" />
+          <!-- e -->
+          <path
+            d="M 269,168 L 284,166 C 284,153 272,150 269,162 C 266,176 274,188 285,182" />
 
-      function burst(x, y, w, h, f, cm) {
-        ctx.fillStyle = "#808080";
-        ctx.fillRect(x, y, w, h);
-        const cw = w / f.length,
-          pal = [
-            ["#fff", "#000"],
-            ["#ff0", "#00f"],
-            ["#0ff", "#f00"],
-            ["#0f0", "#f0f"],
-            ["#f00", "#0ff"],
-            ["#00f", "#ff0"],
-          ];
-        f.forEach((p, i) => {
-          const bx = x + i * cw,
-            [c1, c2] = cm ? pal[i % 6] : ["#ebebe6", "#101010"],
-            st = Math.max(1, p);
-          for (let px = 0; px < cw; px += st) {
-            ctx.fillStyle = Math.floor(px / st) % 2 === 0 ? c1 : c2;
-            ctx.fillRect(bx + px, y, Math.min(st, cw - px), h);
-          }
-        });
-      }
+          <!-- y -->
+          <path d="M 307,155 L 316,182" />
+          <path d="M 325,154 L 311,209" />
+          <!-- o -->
+          <path
+            d="M 338,154 C 330,155 329,184 338,185 C 347,185 347,154 338,154 Z" />
+          <!-- u -->
+          <path d="M 353,155 L 353,177 C 353,186 364,186 366,176" />
+          <path d="M 366,155 L 367,185" />
+          <!-- ' -->
+          <path d="M 375,137 L 374,149" />
+          <!-- r -->
+          <path d="M 382,155 L 382,185" />
+          <path d="M 382,163 C 385,155 391,153 395,156" />
+          <!-- e -->
+          <path
+            d="M 400,168 L 415,166 C 415,153 403,150 400,162 C 397,176 405,188 416,182" />
 
-      function wedge(x, y, w, h, vert) {
-        ctx.fillStyle = "#dcdcdc";
-        ctx.fillRect(x, y, w, h);
-        ctx.fillStyle = "#101010";
-        const n = 21;
-        for (let i = 0; i < n; i += 2) {
-          const t0 = i / n,
-            t1 = (i + 1) / n;
-          ctx.beginPath();
-          if (vert) {
-            const m1 = w * 0.25,
-              m2 = w * 0.04;
-            ctx.moveTo(x + w / 2 - m1 + t0 * m1 * 2, y);
-            ctx.lineTo(x + w / 2 - m1 + t1 * m1 * 2, y);
-            ctx.lineTo(x + w / 2 - m2 + t1 * m2 * 2, y + h);
-            ctx.lineTo(x + w / 2 - m2 + t0 * m2 * 2, y + h);
-          } else {
-            const m1 = h * 0.25,
-              m2 = h * 0.04;
-            ctx.moveTo(x, y + h / 2 - m1 + t0 * m1 * 2);
-            ctx.lineTo(x + w, y + h / 2 - m2 + t0 * m2 * 2);
-            ctx.lineTo(x + w, y + h / 2 - m2 + t1 * m2 * 2);
-            ctx.lineTo(x, y + h / 2 - m1 + t1 * m1 * 2);
-          }
-          ctx.closePath();
-          ctx.fill();
-        }
-      }
+          <!-- l -->
+          <path d="M 439,130 L 439,185" />
+          <!-- o -->
+          <path
+            d="M 454,154 C 446,155 445,184 454,185 C 463,185 463,154 454,154 Z" />
+          <!-- o -->
+          <path
+            d="M 476,154 C 468,155 467,184 476,185 C 485,185 485,154 476,154 Z" />
+          <!-- k -->
+          <path d="M 492,130 L 492,185" />
+          <path d="M 505,154 L 493,169 L 507,185" />
+          <!-- i -->
+          <path d="M 514,156 L 514,185" />
+          <circle cx="514" cy="144" r="1.4" fill="#0b0b0b" />
+          <!-- n -->
+          <path d="M 523,155 L 523,185" />
+          <path d="M 523,162 C 527,152 537,152 538,163 L 538,185" />
+          <!-- g -->
+          <path
+            d="M 561,160 C 553,151 545,158 545,170 C 545,182 554,185 561,176" />
+          <path d="M 561,155 L 561,200 C 561,210 551,213 545,207" />
 
-      function mark(x, y, w, h, d) {
-        ctx.fillStyle = "#000";
-        ctx.fillRect(x, y, w, h);
-        ctx.fillStyle = "#fff";
-        for (let i = 0; i < 4; i++) {
-          ctx.beginPath();
-          if (d === "t" || d === "b") {
-            const tw = w / 4,
-              yy = d === "t" ? y : y + h,
-              yt = d === "t" ? y + h : y;
-            ctx.moveTo(x + i * tw, yy);
-            ctx.lineTo(x + (i + 1) * tw, yy);
-            ctx.lineTo(x + (i + 0.5) * tw, yt);
-          } else {
-            const th = h / 4,
-              xx = d === "l" ? x : x + w,
-              xt = d === "l" ? x + w : x;
-            ctx.moveTo(xx, y + i * th);
-            ctx.lineTo(xx, y + (i + 1) * th);
-            ctx.lineTo(xt, y + (i + 0.5) * th);
-          }
-          ctx.closePath();
-          ctx.fill();
-        }
-      }
+          <!-- f -->
+          <path d="M 597,136 C 591,129 585,134 585,146 L 585,185" />
+          <path d="M 579,155 L 594,154" />
+          <!-- o -->
+          <path
+            d="M 606,154 C 598,155 597,184 606,185 C 615,185 615,154 606,154 Z" />
+          <!-- r -->
+          <path d="M 622,155 L 622,185" />
+          <path d="M 622,163 C 625,155 631,153 635,156" />
+        </g>
 
-      function render(now) {
-        const W = c.width,
-          H = c.height;
-        ctx.save();
-        ctx.scale(W / 3840, H / 2160);
-        // 1. 灰色网格背景
-        ctx.fillStyle = "#737373";
-        ctx.fillRect(0, 0, 3840, 2160);
-        ctx.strokeStyle = "#fff";
-        ctx.lineWidth = 2;
-        for (let x = 0; x <= 3840; x += 60) {
-          ctx.beginPath();
-          ctx.moveTo(x, 0);
-          ctx.lineTo(x, 2160);
-          ctx.stroke();
-        }
-        for (let y = 0; y <= 2160; y += 60) {
-          ctx.beginPath();
-          ctx.moveTo(0, y);
-          ctx.lineTo(3840, y);
-          ctx.stroke();
-        }
-        // 2. 四角标靶圆
-        [
-          [360, 360],
-          [3480, 360],
-          [360, 1800],
-          [3480, 1800],
-        ].forEach(([x, y]) => {
-          ctx.lineWidth = 3;
-          ctx.beginPath();
-          ctx.arc(x, y, 240, 0, Math.PI * 2);
-          ctx.stroke();
-        });
-        // 3. 顶部斜波与多波群
-        ramp(0, 0, 1200, 240, 0, 0, 0, 255, 0, 0);
-        ramp(2640, 0, 1200, 240, 0, 0, 0, 0, 255, 0);
-        burst(0, 240, 960, 240, [16, 12, 8, 6, 4, 2], 0);
-        burst(1200, 240, 480, 240, [12, 8, 6, 4, 2], 0);
-        burst(2160, 240, 480, 240, [12, 8, 6, 4, 2], 0);
-        for (let i = 0; i < 5; i++) wedge(2640 + i * 240, 240, 240, 240, 1);
-        // 4. 左侧信号区（彩群/肤色/BT2020与BT709对比块/75%白）
-        burst(0, 480, 240, 1200, [16, 12, 8, 6, 4, 2], 1);
-        ctx.fillStyle = "#d99e82";
-        ctx.fillRect(240, 480, 240, 240);
-        ctx.fillStyle = "#c68668";
-        ctx.fillRect(480, 480, 240, 240);
-        [
-          [720, "#bfbf00", "#b4b418"],
-          [960, "#00bf00", "#22b222"],
-          [1200, "#bf0000", "#b22222"],
-        ].forEach(([y, a, b]) => {
-          ctx.fillStyle = a;
-          ctx.fillRect(240, y, 240, 240);
-          ctx.fillStyle = b;
-          ctx.fillRect(480, y, 240, 240);
-        });
-        ctx.fillStyle = "#bfbfbf";
-        ctx.fillRect(240, 1440, 480, 240);
-        // 5. 右侧信号区（水平楔形/线序/BT2020与BT709对比块/3黑块）
-        for (let i = 0; i < 5; i++) wedge(2880, 480 + i * 240, 480, 240, 0);
-        for (let ly = 0; ly < 240; ly += 4) {
-          ctx.fillStyle = ly % 8 === 0 ? "#f00" : "#00f";
-          ctx.fillRect(3360, 480 + ly, 240, 2);
-          ctx.fillStyle = "#0f0";
-          ctx.fillRect(3360, 482 + ly, 240, 2);
-        }
-        ctx.fillStyle = "#737373";
-        ctx.fillRect(3600, 480, 240, 240);
-        [
-          [720, "#00bfbf", "#22b2b2"],
-          [960, "#bf00bf", "#b222b2"],
-          [1200, "#0000bf", "#2222b2"],
-        ].forEach(([y, a, b]) => {
-          ctx.fillStyle = a;
-          ctx.fillRect(3360, y, 240, 240);
-          ctx.fillStyle = b;
-          ctx.fillRect(3600, y, 240, 240);
-        });
-        ["#000", "#080808", "#121212"].forEach((col, i) => {
-          ctx.fillStyle = col;
-          ctx.fillRect(3360 + i * 160, 1440, 160, 240);
-        });
-        // 6. 中央主几何圆与铭牌
-        ctx.strokeStyle = "#fff";
-        ctx.lineWidth = 5;
-        ctx.beginPath();
-        ctx.arc(1920, 1080, 1080, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.fillStyle = "#0d0d0d";
-        ctx.fillRect(1440, 120, 960, 120);
-        ctx.fillRect(1680, 240, 480, 240);
-        ctx.lineWidth = 3;
-        ctx.strokeRect(1440, 120, 960, 120);
-        ctx.strokeRect(1680, 240, 480, 240);
-        ctx.fillStyle = "#fff";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.font = 'bold 48px "SimHei",sans-serif';
-        ctx.fillText("GY/T 413—2024 超高清晰度电视综合测试图", 1920, 180);
-        ctx.font = "bold 54px monospace";
-        ctx.fillText(W === 3840 ? "4K UHDTV" : "8K UHDTV", 1920, 320);
-        ctx.font = "32px monospace";
-        ctx.fillText(`${W} × ${H}  BT.2020 / HLG`, 1920, 405);
-        // 7. 中央声道电平与动态测试序列
-        ctx.fillStyle = "#141418";
-        ctx.fillRect(960, 480, 1920, 1200);
-        ctx.strokeRect(960, 480, 1920, 1200);
-        ["L", "R", "C", "LFE", "Ls", "Rs", "Lrs", "Rrs"].forEach((ch, i) => {
-          const bx = 1000 + i * 66,
-            by = 530,
-            mh = 1020,
-            lv = 0.45 + 0.45 * Math.abs(Math.sin(now * 0.004 + i * 0.8)),
-            ah = mh * lv;
-          ctx.fillStyle = "#26262e";
-          ctx.fillRect(bx, by, 48, mh);
-          const g = ctx.createLinearGradient(0, by + mh, 0, by);
-          g.addColorStop(0, "#0c6");
-          g.addColorStop(0.75, "#fc0");
-          g.addColorStop(1, "#f33");
-          ctx.fillStyle = g;
-          ctx.fillRect(bx, by + mh - ah, 48, ah);
-          ctx.fillStyle = "#fff";
-          ctx.font = "bold 20px monospace";
-          ctx.fillText(ch, bx + 24, by + mh + 32);
-        });
-        ctx.fillStyle = "#1d1f26";
-        ctx.fillRect(1580, 530, 1260, 1100);
-        ctx.strokeStyle = "#444857";
-        ctx.strokeRect(1580, 530, 1260, 1100);
-        ctx.save();
-        ctx.translate(2210, 1040);
-        ctx.rotate((now * 0.0018) % (Math.PI * 2));
-        for (let s = 0; s < 24; s++) {
-          ctx.beginPath();
-          ctx.moveTo(0, 0);
-          ctx.arc(0, 0, 380, (s * Math.PI) / 12, ((s + 0.5) * Math.PI) / 12);
-          ctx.closePath();
-          ctx.fillStyle = s % 2 === 0 ? "#fff" : "#00a8ff";
-          ctx.fill();
-        }
-        ctx.restore();
-        ctx.fillStyle = "#000";
-        ctx.fillRect(1950, 985, 520, 110);
-        ctx.strokeStyle = "#fff";
-        ctx.strokeRect(1950, 985, 520, 110);
-        const ts = Math.floor(now / 1000),
-          hh = String(Math.floor(ts / 3600) % 24).padStart(2, "0"),
-          mm = String(Math.floor(ts / 60) % 60).padStart(2, "0"),
-          ss = String(ts % 60).padStart(2, "0"),
-          ff = String(frm % 50).padStart(2, "0");
-        ctx.fillStyle = "#0f8";
-        ctx.font = "bold 48px monospace";
-        ctx.fillText(`${hh}:${mm}:${ss}:${ff}`, 2210, 1040);
-        ctx.fillStyle = "#ff3b30";
-        ctx.fillRect(1640 + ((frm * 12) % 1060), 1500, 80, 80);
-        // 8. 底部100% HLG彩条、14级灰阶、蓝/亮斜波与音像同步游标
-        const hlg = [
-          "#fff",
-          "#ff0",
-          "#0ff",
-          "#0f0",
-          "#f0f",
-          "#f00",
-          "#00f",
-          "#000",
-        ];
-        hlg.forEach((col, i) => {
-          ctx.fillStyle = col;
-          ctx.fillRect(i * 480, 1680, 480, 120);
-        });
-        for (let i = 0; i < 14; i++) {
-          const g = Math.round((i / 13) * 255);
-          ctx.fillStyle = `rgb(${g},${g},${g})`;
-          ctx.fillRect(240 + i * 240, 1800, 240, 120);
-        }
-        ramp(0, 1920, 1200, 240, 0, 0, 0, 0, 0, 255);
-        ramp(2640, 1920, 1200, 240, 0, 0, 0, 255, 255, 255);
-        ctx.fillStyle = "#0a0a0a";
-        ctx.fillRect(1200, 1920, 1440, 120);
-        ctx.strokeStyle = "#fff";
-        ctx.strokeRect(1200, 1920, 1440, 120);
-        ctx.fillStyle = "#ff2a2a";
-        ctx.fillRect(1916, 1920, 8, 120);
-        const sw = Math.sin(((now % 1000) / 1000) * Math.PI * 2);
-        ctx.fillStyle = Math.abs(sw) < 0.08 ? "#0f6" : "#fff";
-        ctx.fillRect(1920 + sw * 640 - 18, 1928, 36, 104);
-        if (Math.abs(sw) < 0.06 && ts !== lastSec) {
-          lastSec = ts;
-          beep();
-        }
-        // 9. 8处有效图像边框识别锯齿
-        mark(720, 0, 240, 60, "t");
-        mark(2880, 0, 240, 60, "t");
-        mark(720, 2100, 240, 60, "b");
-        mark(2880, 2100, 240, 60, "b");
-        mark(0, 480, 60, 240, "l");
-        mark(0, 1440, 60, 240, "l");
-        mark(3780, 480, 60, 240, "r");
-        mark(3780, 1440, 60, 240, "r");
-        ctx.restore();
-      }
-      function loop(now) {
-        if (!run) return;
-        frm++;
-        render(now);
-        requestAnimationFrame(loop);
-      }
-      requestAnimationFrame(loop);
-    </script>
+        <!-- 第三行：doesn't exist o_O -->
+        <g
+          fill="none"
+          stroke="#0b0b0b"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="4.2">
+          <!-- d -->
+          <path
+            d="M 204,228 C 195,224 189,232 189,243 C 189,254 197,258 204,250" />
+          <path d="M 204,203 L 204,256" />
+          <!-- o -->
+          <path
+            d="M 220,226 C 212,227 211,255 220,256 C 229,256 229,226 220,226 Z" />
+          <!-- e -->
+          <path
+            d="M 236,239 L 251,237 C 251,225 239,222 236,234 C 233,248 241,259 252,253" />
+          <!-- s -->
+          <path
+            d="M 271,229 C 265,223 257,226 258,233 C 259,240 271,240 272,248 C 273,255 263,258 257,252" />
+          <!-- n -->
+          <path d="M 280,227 L 280,256" />
+          <path d="M 280,234 C 284,224 294,224 295,235 L 295,256" />
+          <!-- ' -->
+          <path d="M 303,209 L 302,221" />
+          <!-- t -->
+          <path d="M 314,205 L 314,256" />
+          <path d="M 307,224 L 322,223" />
+
+          <!-- e -->
+          <path
+            d="M 346,239 L 361,237 C 361,225 349,222 346,234 C 343,248 351,259 362,253" />
+          <!-- x -->
+          <path d="M 368,227 L 383,256" />
+          <path d="M 383,227 L 368,256" />
+          <!-- i -->
+          <path d="M 391,228 L 391,256" />
+          <circle cx="391" cy="216" r="1.4" fill="#0b0b0b" />
+          <!-- s -->
+          <path
+            d="M 412,229 C 406,223 398,226 399,233 C 400,240 412,240 413,248 C 414,255 404,258 398,252" />
+          <!-- t -->
+          <path d="M 425,205 L 425,256" />
+          <path d="M 418,224 L 433,223" />
+
+          <!-- o_O 颜文字（左小椭圆、中间粗下划线、右大歪圆） -->
+          <path
+            d="M 461,228 C 452,229 451,254 461,255 C 471,255 471,228 461,228 Z" />
+          <path d="M 474,256 L 491,256" stroke-width="4.6" />
+          <path
+            d="M 512,211 C 493,212 491,255 512,256 C 533,256 533,211 512,211 Z"
+            stroke-width="4.4" />
+        </g>
+      </svg>
+    </main>
   </body>
 </html>
