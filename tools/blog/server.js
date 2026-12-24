@@ -77,7 +77,7 @@ function renderArchive(url) {
         .filter(
           (post) =>
             post.category === selectedCategory.slug &&
-            isJournalVisible(post.contentFormat === 'markdown' ? post.content : '')
+            isJournalVisible(post.content)
         )
         .map((post) => ({
           title: post.title,
@@ -107,21 +107,18 @@ async function renderJournal(url) {
 
   const post = example.posts.find((item) => item.slug === url.searchParams.get('id'));
   if (!post) return null;
-  const markdown = post.contentFormat === 'markdown' ? post.content : '';
-  if (!isJournalVisible(markdown)) return null;
-  const currentInterHtml = await getCurrentInterHtml(markdown);
-  const journalTemplate = loadJournalTemplate(templatesDirectory, markdown);
+  if (!isJournalVisible(post.content)) return null;
+  const currentInterHtml = await getCurrentInterHtml(post.content);
+  const journalTemplate = loadJournalTemplate(templatesDirectory, post.content);
+  const content = removeParameter(post.content, 'interhtml');
   return insertCurrentInterHtml(
     ejs.render(journalTemplate, {
-      ...getJournalDateValues(markdown),
+      ...getJournalDateValues(post.content),
       journal: {
         assetPrefix: '',
         archiveUrl: '/',
         title: post.title,
-        content:
-          post.contentFormat === 'markdown'
-            ? marked.parse(removeParameter(markdown, 'interhtml'))
-            : post.content
+        content: post.contentFormat === 'markdown' ? marked.parse(content) : content
       }
     }),
     currentInterHtml
