@@ -76,7 +76,7 @@ body {
 }
 .hero-kangkang {
   position: absolute;
-  top: 80px;
+  top: 60px;
   right: 25px;
   width: 20px;
   height: auto;
@@ -185,76 +185,4 @@ body {
 
 .markdown-body {
   background-color: transparent !important;
-}
-
-@media (max-width: 800px) {
-  .wrap {
-    padding: 32px 28px 72px;
-  }
-
-  .journal-layout {
-    grid-template-columns: minmax(120px, 0.55fr) minmax(0, 2fr);
-    gap: clamp(28px, 6vw, 64px);
-  }
-}
-
-@media (max-width: 600px) {
-  .wrap {
-    padding: 24px 20px 56px;
-  }
-
-  .wrap::before {
-    left: 12px;
-  }
-
-  .wrap::after {
-    top: 96px;
-  }
-
-  .wrap-dot {
-    top: 18px;
-    left: 12px;
-    width: 8px;
-    height: 8px;
-  }
-
-  .journal-topbar {
-    gap: 12px;
-  }
-
-  .journal-back {
-    gap: 7px;
-    font-size: 12px;
-  }
-
-  .journal-wordmark {
-    font-size: 9px;
-  }
-
-  .journal-wordmark span {
-    font-size: 13px;
-  }
-
-  .journal-layout {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 36px;
-    margin-top: 76px;
-  }
-
-  .journal-aside {
-    position: static;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 0;
-  }
-
-  .journal-entry-header {
-    padding-bottom: 26px;
-  }
-
-  .md-title {
-    margin-top: 16px;
-    font-size: clamp(36px, 10vw, 54px);
-  }
 }
