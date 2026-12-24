@@ -3,7 +3,11 @@ const fs = require('node:fs');
 const path = require('node:path');
 const ejs = require('ejs');
 const { marked } = require('marked');
-const { loadJournalTemplate } = require('./journal-template');
+const {
+  getJournalDateValues,
+  isJournalVisible,
+  loadJournalTemplate
+} = require('./journal-template');
 
 const markdownDirectory = path.join(__dirname, 'markdown');
 const outputDirectory = path.join(__dirname, 'dist');
@@ -107,11 +111,15 @@ function buildSite() {
     const categoryName = categoryDirectory.name;
     const markdownEntries = listMarkdownFiles(
       path.join(markdownDirectory, categoryName)
-    ).map((sourceFile) => {
+    ).flatMap((sourceFile) => {
+      const markdown = fs.readFileSync(sourceFile, 'utf8');
+      if (!isJournalVisible(markdown)) return [];
+
       const title = path.basename(sourceFile, path.extname(sourceFile));
       const outputPath = createHashedPageName(`${categoryName}${title}`);
       const entry = {
         sourceFile,
+        markdown,
         title,
         outputPath,
         url: encodeUrlPath(outputPath)
@@ -119,7 +127,7 @@ function buildSite() {
 
       markdownOutputPaths.set(path.resolve(sourceFile), outputPath);
       allPosts.push(entry);
-      return entry;
+      return [entry];
     });
     markdownEntriesByCategory.set(categoryName, markdownEntries);
   }
@@ -128,7 +136,7 @@ function buildSite() {
     const categoryPosts = markdownEntriesByCategory.get(category.name);
 
     for (const post of categoryPosts) {
-      const markdown = fs.readFileSync(post.sourceFile, 'utf8');
+      const { markdown } = post;
       const content = rewriteMarkdownReferences(
         marked.parse(markdown),
         post.sourceFile,
@@ -140,6 +148,7 @@ function buildSite() {
       pages.push({
         outputPath: post.outputPath,
         content: ejs.render(journalTemplate, {
+          ...getJournalDateValues(markdown),
           journal: {
             assetPrefix: '../',
             archiveUrl: 'index.html',

@@ -131,7 +131,9 @@
 
       <header class="journal-topbar">
         <a class="journal-back" href="<%= journal.archiveUrl %>">↩</a>
-        <p class="journal-wordmark"><span>日期</span> / 月份</p>
+        <p class="journal-wordmark">
+          <span><%= currentYear %></span> / <%= currentShortMonth %> <%= currentOrdinalDay %>
+        </p>
         <img
           class="hero-kangkang"
           src="https://365.kangwuyi.com/kangkang-black.webp"

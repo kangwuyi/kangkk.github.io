@@ -3,7 +3,11 @@ const fs = require('node:fs');
 const path = require('node:path');
 const ejs = require('ejs');
 const { marked } = require('marked');
-const { loadJournalTemplate } = require('./journal-template');
+const {
+  getJournalDateValues,
+  isJournalVisible,
+  loadJournalTemplate
+} = require('./journal-template');
 
 const templatesDirectory = path.join(__dirname, 'templates');
 const examplePath = path.join(templatesDirectory, 'example.json');
@@ -67,7 +71,11 @@ function renderArchive(url) {
   }));
   const posts = selectedCategory
     ? example.posts
-        .filter((post) => post.category === selectedCategory.slug)
+        .filter(
+          (post) =>
+            post.category === selectedCategory.slug &&
+            isJournalVisible(post.contentFormat === 'markdown' ? post.content : '')
+        )
         .map((post) => ({
           title: post.title,
           url: `/journal.html?id=${encodeURIComponent(post.slug)}`
@@ -96,11 +104,11 @@ function renderJournal(url) {
 
   const post = example.posts.find((item) => item.slug === url.searchParams.get('id'));
   if (!post) return null;
-  const journalTemplate = loadJournalTemplate(
-    templatesDirectory,
-    post.contentFormat === 'markdown' ? post.content : ''
-  );
+  const markdown = post.contentFormat === 'markdown' ? post.content : '';
+  if (!isJournalVisible(markdown)) return null;
+  const journalTemplate = loadJournalTemplate(templatesDirectory, markdown);
   return ejs.render(journalTemplate, {
+    ...getJournalDateValues(markdown),
     journal: {
       assetPrefix: '',
       archiveUrl: '/',
