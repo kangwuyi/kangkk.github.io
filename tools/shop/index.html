@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="MoFA — fine art, made accessible. A local storefront reproduction for development and testing." />
+    <title>MoFA — Museum of Fine Art</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./pages.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body data-site-root="./">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="announcement" aria-label="Free shipping on all orders">
+      <div class="announcement-track" aria-hidden="true">
+        <span>Free Shipping on all orders</span
+        ><span>Free Shipping on all orders</span>
+        <span>Free Shipping on all orders</span
+        ><span>Free Shipping on all orders</span>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="MoFA home">
+        <img src="./assets/images/mofa-logo.svg" alt="" />
+      </a>
+      <nav class="header-actions" aria-label="Main navigation">
+        <a href="#new-additions">The Collection</a>
+        <a href="./collections/books/">Bookshop</a>
+        <a href="./blogs/news/">Editorials</a>
+        <a href="./pages/about-us/">About</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="masthead" id="top" aria-label="Museum of Fine Art">
+        <h1>
+          <img
+            class="masthead-logo"
+            src="./assets/images/mofa-logo.svg"
+            alt="MoFA" />
+        </h1>
+      </section>
+
+      <nav class="artist-nav" aria-label="Shop by artist">
+        <a href="#new-additions" data-artist="all">Shop all</a>
+        <span aria-hidden="true">-</span>
+        <a href="#new-additions" data-artist="Henri-Edmond Cross"
+          >Henri-Edmond Cross</a
+        >
+        <span aria-hidden="true">-</span>
+        <a href="#new-additions" data-artist="Vincent Van Gogh"
+          >Vincent Van Gogh</a
+        >
+        <span aria-hidden="true">-</span>
+        <a href="#new-additions" data-artist="Julie de Graag">Julie de Graag</a>
+        <span aria-hidden="true">-</span>
+        <a href="#new-additions" data-artist="Utagawa Hiroshige"
+          >Utagawa Hiroshige</a
+        >
+        <span aria-hidden="true">-</span>
+        <a href="#new-additions" data-artist="Katsushika Hokusai"
+          >Katsushika Hokusai</a
+        >
+        <span aria-hidden="true">-</span>
+        <a href="#new-additions" data-artist="Vasily Kandinsky"
+          >Vasily Kandinsky</a
+        >
+        <span aria-hidden="true">-</span>
+        <a href="#new-additions" data-artist="Piet Mondrian">Piet Mondrian</a>
+        <span aria-hidden="true">-</span>
+        <a href="#new-additions" data-artist="Edvard Munch">Edvard Munch</a>
+        <span aria-hidden="true">-</span>
+        <a href="#new-additions" data-artist="Watanabe Seitei"
+          >Watanabe Seitei</a
+        >
+        <span aria-hidden="true">-</span>
+        <a href="#new-additions" data-artist="Takahashi Shōtei"
+          >Takahashi Shōtei</a
+        >
+      </nav>
+
+      <div
+        class="ticker"
+        aria-label="Fine art, made accessible. The world's greatest modern artists, all in one place.">
+        <div class="ticker-track" aria-hidden="true">
+          <span
+            >Fine art, made accessible. The world's greatest modern artists, all
+            in one place —
+          </span>
+          <span
+            >Fine art, made accessible. The world's greatest modern artists, all
+            in one place —
+          </span>
+        </div>
+      </div>
+
+      <section class="intro section-wrap" id="about">
+        <p>
+          We are a digital arthouse based across New York City [USA] and Tokyo
+          [JP]. Read our story <a href="./pages/about-us/">here</a>. Or buy some
+          of our <a href="#new-additions">art</a>.
+        </p>
+        <a class="arrow-link" href="./pages/about-us/"
+          >Our story <span aria-hidden="true">→</span></a
+        >
+      </section>
+
+      <section class="section-wrap product-section" id="new-additions">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Fresh from the gallery</p>
+            <h2>New Additions</h2>
+          </div>
+          <a class="arrow-link" href="#new-additions"
+            >View all <span aria-hidden="true">→</span></a
+          >
+        </div>
+        <p class="filter-note" data-filter-note hidden></p>
+        <div class="product-grid" data-product-grid aria-live="polite"></div>
+      </section>
+
+      <section class="release-banner">
+        <img
+          src="./assets/images/paint-box-news.jpg"
+          alt="Edouard Vuillard's The Artist's Paint Box and Moss Roses" />
+        <div class="release-copy">
+          <p class="eyebrow">A new release</p>
+          <h2>Edouard Vuillard's The Artist's Paint Box and Moss Roses</h2>
+          <a class="arrow-link" href="#newsletter"
+            >Sign up for updates <span aria-hidden="true">→</span></a
+          >
+        </div>
+      </section>
+
+      <section
+        class="artist-feature section-wrap"
+        aria-label="Featured artists">
+        <a
+          class="artist-tile"
+          href="#new-additions"
+          data-artist="Piet Mondrian">
+          <img
+            src="./assets/images/mondrian-collection.jpg"
+            alt="Artwork from Piet Mondrian" />
+          <span>Piet Mondrian <span aria-hidden="true">↗</span></span>
+        </a>
+        <a
+          class="artist-tile"
+          href="#new-additions"
+          data-artist="Takahashi Shōtei">
+          <img
+            src="./assets/images/shotei-collection.jpg"
+            alt="Artwork from Takahashi Shōtei" />
+          <span>Takahashi Shōtei <span aria-hidden="true">↗</span></span>
+        </a>
+      </section>
+
+      <section class="japan-feature">
+        <div class="japan-image">
+          <img
+            src="./assets/images/mount-fuji.jpg"
+            alt="Mount Fuji from Lake Yamanaka" />
+        </div>
+        <div class="japan-copy">
+          <p class="eyebrow">A world of its own</p>
+          <h2>The Japan Collection</h2>
+          <p>
+            We are very fortunate to have a great collection of Japanese art
+            available.
+          </p>
+          <a
+            class="arrow-link"
+            href="#new-additions"
+            data-artist="Takahashi Shōtei">
+            Shop now <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="section-wrap popular-section" id="popular">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Collected by you</p>
+            <h2>Popular Works</h2>
+          </div>
+          <a class="arrow-link" href="#popular"
+            >View all <span aria-hidden="true">→</span></a
+          >
+        </div>
+        <div class="work-table" data-work-table>
+          <div class="work-row work-head">
+            <button type="button" data-sort="title">
+              Title <span aria-hidden="true">↕</span>
+            </button>
+            <button type="button" data-sort="artist">
+              Artist <span aria-hidden="true">↕</span>
+            </button>
+            <button type="button" data-sort="price">
+              Price <span aria-hidden="true">↕</span>
+            </button>
+          </div>
+          <div data-work-list></div>
+        </div>
+      </section>
+
+      <section class="studio-section section-wrap">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Thoughtfully made, carefully delivered</p>
+            <h2>From Our Studio to Your Home</h2>
+          </div>
+        </div>
+        <div class="studio-grid">
+          <article>
+            <img
+              src="./assets/images/atelier-printing.jpg"
+              alt="Printmaking in the studio" />
+            <h3>Printed in-house</h3>
+            <p>
+              We print every order in-house using archival inks and premium
+              paper stock.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="shop-note">
+        <p class="eyebrow">A little something extra</p>
+        <h2>Exit through the Book Shop</h2>
+        <div class="book-list">
+          <a href="./collections/books/">Japanese Art History <b>€40,00</b></a>
+        </div>
+      </section>
+
+      <section class="journal section-wrap" id="journal">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Notes from the gallery</p>
+            <h2>From the Blog</h2>
+          </div>
+          <a class="arrow-link" href="./blogs/news/"
+            >More editorials <span aria-hidden="true">→</span></a
+          >
+        </div>
+        <div class="journal-grid">
+          <article>
+            <a
+              class="journal-card-link"
+              href="./blogs/news/article.html?post=the-artists-manifesto">
+              <img
+                src="./assets/images/blog-artists-manifesto.jpg"
+                alt="A quiet gallery interior"
+                loading="lazy" />
+              <p class="eyebrow">May 08, 2025</p>
+              <h3>The Artist's Manifesto</h3>
+              <p>
+                I’m rambling – this is a long piece. If you want to listen to
+                the interview, it’s embedded here.
+              </p>
+            </a>
+            <a
+              class="arrow-link"
+              href="./blogs/news/article.html?post=the-artists-manifesto"
+              >Read more <span aria-hidden="true">→</span></a
+            >
+          </article>
+        </div>
+      </section>
+
+      <section class="global-newsletter" id="newsletter">
+        <p>Receive special offers and first look at new products.</p>
+        <form data-newsletter-form>
+          <label class="sr-only" for="newsletter-email">Email address</label>
+          <input
+            id="newsletter-email"
+            name="email"
+            type="email"
+            placeholder="Email address"
+            required />
+          <button type="submit">
+            Subscribe <span aria-hidden="true">→</span>
+          </button>
+          <p class="form-message" data-form-message aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="global-footer">
+      <div class="footer-columns">
+        <a class="footer-brand" href="./" aria-label="MoFA home">
+          <img src="./assets/images/mofa-logo.svg" alt="" />
+        </a>
+        <p>
+          This is a demo store. All artwork on this site is in the public
+          domain. All books are mockups made by
+          <a href="https://www.switchthemes.co">Switch</a>. MoFA stands for the
+          Museum of Free Art.
+        </p>
+        <nav aria-label="Explore">
+          <a href="#new-additions">The Collection</a>
+          <a href="#new-additions">Artists</a>
+          <a href="./collections/books/">Bookshop</a>
+          <a href="./blogs/news/">Editorials</a>
+          <a href="./pages/about-us/">About</a>
+        </nav>
+        <nav aria-label="Information">
+          <a href="./pages/about-us/">Contact Us</a>
+          <a href="./pages/about-us/">Returns</a>
+          <a href="./pages/about-us/">Shipping</a>
+        </nav>
+        <nav class="social-links" aria-label="Social media">
+          <a href="https://www.facebook.com/shopify">Facebook</a>
+          <a href="https://instagram.com/shopify">Instagram</a>
+          <a href="https://www.tiktok.com/@shopify">TikTok</a>
+          <a href="https://www.youtube.com/user/shopif">YouTube</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026, <a href="./">MoFA</a>.</span>
+        <span>Powered by Shopify</span>
+        <label
+          >Country/region
+          <select aria-label="Country/region">
+            <option>Hong Kong SAR (EUR €)</option>
+          </select></label
+        >
+      </div>
+    </footer>
+
+    <div class="drawer-backdrop" data-close-drawer hidden></div>
+    <aside
+      class="drawer"
+      data-drawer
+      aria-hidden="true"
+      aria-label="Store panel">
+      <div class="drawer-header">
+        <h2 data-drawer-title></h2>
+        <button
+          class="close-button"
+          type="button"
+          data-close-drawer
+          aria-label="Close panel">
+          ×
+        </button>
+      </div>
+      <div class="drawer-content" data-drawer-content></div>
+    </aside>
+  </body>
+</html>

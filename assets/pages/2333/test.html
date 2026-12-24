@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lives of Raft — Rob Schlegel</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        min-height: 100vh;
+        background-color: #2b2927;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 28px 16px;
+        font-family:
+          "Baskerville", "Palatino Linotype", "Book Antiqua", "Times New Roman",
+          Georgia, serif;
+      }
+
+      /* 暖米灰棉纸画布，模拟 10x14 英寸凸版印刷单页比例 */
+      .broadside {
+        position: relative;
+        width: min(94vw, 680px);
+        aspect-ratio: 680 / 920;
+        background-color: #dfd9cc;
+        background-image:
+          radial-gradient(
+            ellipse at 50% 45%,
+            rgba(255, 252, 245, 0.35) 0%,
+            rgba(168, 159, 142, 0.25) 100%
+          ),
+          repeating-linear-gradient(
+            0deg,
+            rgba(0, 0, 0, 0.012) 0px,
+            rgba(0, 0, 0, 0.012) 1px,
+            transparent 1px,
+            transparent 3px
+          ),
+          repeating-linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.01) 0px,
+            rgba(0, 0, 0, 0.01) 1px,
+            transparent 1px,
+            transparent 3px
+          );
+        box-shadow:
+          0 20px 50px rgba(0, 0, 0, 0.45),
+          inset 0 0 40px rgba(135, 126, 110, 0.22);
+        padding: 8.5% 11% 5.5% 13.5%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        color: #22201e;
+      }
+
+      /* 顶部区域：左侧标题信息 + 右侧轮船版画 */
+      .top-section {
+        position: relative;
+        display: grid;
+        grid-template-columns: 38% 62%;
+        align-items: start;
+        min-height: 36%;
+      }
+
+      .header-meta {
+        padding-top: 8%;
+        z-index: 2;
+      }
+
+      .poem-title {
+        font-size: clamp(19px, 3.2vw, 29px);
+        font-weight: 400;
+        letter-spacing: 0.14em;
+        line-height: 1.2;
+        white-space: nowrap;
+        color: #1f1d1b;
+        text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+        margin-bottom: 10px;
+      }
+
+      .author-name {
+        font-size: clamp(12px, 1.75vw, 15.5px);
+        font-weight: 400;
+        letter-spacing: 0.02em;
+        color: #282522;
+        margin-bottom: 4px;
+      }
+
+      /* 作者手写铅笔签名装饰 */
+      .pencil-sign-top {
+        width: 95px;
+        height: 34px;
+        opacity: 0.55;
+      }
+
+      /* 右上砖红色轮船与水面倒影木刻版画 */
+      .ship-woodcut {
+        width: 112%;
+        margin-left: -10%;
+        margin-top: -2%;
+        color: #933625;
+        filter: drop-shadow(0 0.6px 0 rgba(255, 255, 255, 0.35));
+      }
+
+      /* 中下部主体：左侧竖长码头版画 + 右侧六节双行诗 */
+      .main-section {
+        display: grid;
+        grid-template-columns: 33% 67%;
+        column-gap: 4.5%;
+        align-items: end;
+        margin-top: -8.5%;
+        flex: 1;
+      }
+
+      /* 左侧矩形木栈道版画 */
+      .pier-woodcut {
+        width: 100%;
+        height: 82%;
+        background-color: #933625;
+        box-shadow: inset 0 0 0 1px rgba(110, 35, 22, 0.3);
+        overflow: hidden;
+      }
+
+      .pier-woodcut svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      /* 右侧诗歌正文 */
+      .poem-body {
+        padding-bottom: 1%;
+        font-size: clamp(11.5px, 1.65vw, 15px);
+        line-height: 1.46;
+        letter-spacing: 0.012em;
+        color: #211f1d;
+        text-shadow: 0 0.6px 0 rgba(255, 255, 255, 0.4);
+      }
+
+      .stanza {
+        margin-bottom: 1.05em;
+      }
+
+      .stanza:last-child {
+        margin-bottom: 0;
+      }
+
+      .stanza p {
+        white-space: nowrap;
+      }
+
+      /* 底部版次编号、工作室印章与艺术家铅笔签名 */
+      .colophon-footer {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        padding-top: 4%;
+        padding-left: 2%;
+        opacity: 0.58;
+        color: #5c5750;
+        font-size: clamp(9px, 1.2vw, 11px);
+      }
+
+      .edition-num {
+        font-family: cursive, serif;
+        font-style: italic;
+        letter-spacing: 0.05em;
+      }
+
+      .press-mark {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        line-height: 1;
+        font-size: 6px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .pencil-sign-bottom {
+        width: 150px;
+        height: 22px;
+        margin-left: 6px;
+      }
+
+      @media (max-width: 520px) {
+        .broadside {
+          aspect-ratio: auto;
+          padding: 36px 24px 28px;
+        }
+        .top-section {
+          grid-template-columns: 1fr;
+        }
+        .ship-woodcut {
+          width: 100%;
+          margin-left: 0;
+          margin-top: 8px;
+        }
+        .main-section {
+          grid-template-columns: 1fr;
+          margin-top: 16px;
+          row-gap: 24px;
+        }
+        .pier-woodcut {
+          height: 220px;
+        }
+        .stanza p {
+          white-space: normal;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <article class="broadside" aria-label="Lives of Raft by Rob Schlegel">
+      <!-- 顶部标题与轮船版画 -->
+      <header class="top-section">
+        <div class="header-meta">
+          <h1 class="poem-title">Lives of Raft</h1>
+          <p class="author-name">Rob Schlegel</p>
+          <svg
+            class="pencil-sign-top"
+            viewBox="0 0 110 40"
+            fill="none"
+            stroke="#6f6a61"
+            stroke-width="1">
+            <path
+              d="M8,14 C14,6 18,16 12,18 C22,12 28,17 35,14 C42,11 52,16 78,13" />
+            <path
+              d="M12,24 L10,33 M17,25 L14,34 M20,28 C25,24 27,31 23,33 M31,24 L28,35 M36,28 C41,25 46,29 58,27" />
+          </svg>
+        </div>
+
+        <!-- 砖红色轮船剪影与水面波纹 -->
+        <div class="ship-woodcut" aria-hidden="true">
+          <svg viewBox="0 0 340 240" fill="currentColor">
+            <!-- 桅杆与烟囱 -->
+            <rect x="172" y="8" width="3.5" height="92" />
+            <rect x="98" y="34" width="3" height="68" />
+            <rect x="195" y="54" width="2.5" height="44" />
+            <rect x="215" y="48" width="3" height="50" />
+            <rect x="242" y="52" width="3.5" height="46" />
+            <!-- 烟囱 -->
+            <path d="M116,66 L128,66 L126,95 L114,95 Z" />
+            <path d="M132,64 L144,64 L143,95 L131,95 Z" />
+            <!-- 船体上层建筑 -->
+            <path d="M82,98 L248,104 L248,112 L80,108 Z" />
+            <path d="M72,112 L254,115 L252,124 L70,122 Z" />
+            <!-- 船舷窗口镂空 -->
+            <rect x="88" y="101" width="6" height="4" fill="#dfd9cc" />
+            <rect x="98" y="101" width="6" height="4" fill="#dfd9cc" />
+            <rect x="108" y="101" width="6" height="4" fill="#dfd9cc" />
+            <rect x="118" y="101" width="6" height="4" fill="#dfd9cc" />
+            <rect x="155" y="102" width="8" height="4" fill="#dfd9cc" />
+            <rect x="185" y="103" width="12" height="4" fill="#dfd9cc" />
+            <!-- 主船身 -->
+            <path
+              d="M60,124 L256,125 C258,142 252,158 242,166 L298,169 L298,174 L66,172 C64,154 61,138 60,124 Z" />
+            <!-- 船体高光刻痕 -->
+            <path d="M74,132 L160,130 L160,134 L74,136 Z" fill="#dfd9cc" />
+            <circle cx="232" cy="133" r="2" fill="#dfd9cc" />
+            <circle cx="239" cy="133" r="2" fill="#dfd9cc" />
+            <circle cx="246" cy="133" r="2" fill="#dfd9cc" />
+            <circle cx="253" cy="133" r="2" fill="#dfd9cc" />
+            <!-- 水面波纹倒影 -->
+            <g opacity="0.92">
+              <rect x="64" y="176" width="192" height="5" rx="2" />
+              <rect x="78" y="184" width="176" height="4.5" rx="2" />
+              <rect x="68" y="191" width="182" height="4" rx="2" />
+              <rect x="92" y="198" width="152" height="4.5" rx="2" />
+              <rect x="74" y="205" width="144" height="3.5" rx="1.5" />
+              <rect x="104" y="212" width="118" height="4" rx="2" />
+              <rect x="86" y="219" width="96" height="3.5" rx="1.5" />
+              <rect x="118" y="226" width="78" height="3" rx="1.5" />
+              <rect x="135" y="233" width="52" height="2.5" rx="1" />
+              <!-- 水波横向刀刻留白 -->
+              <rect x="112" y="184" width="24" height="3" fill="#dfd9cc" />
+              <rect x="165" y="191" width="32" height="3" fill="#dfd9cc" />
+              <rect x="96" y="198" width="28" height="3" fill="#dfd9cc" />
+              <rect x="148" y="205" width="36" height="3" fill="#dfd9cc" />
+              <rect x="114" y="212" width="22" height="3" fill="#dfd9cc" />
+            </g>
+          </svg>
+        </div>
+      </header>
+
+      <!-- 中下部：左侧木栈道版画 + 右侧诗歌正文 -->
+      <main class="main-section">
+        <div class="pier-woodcut" aria-hidden="true">
+          <svg viewBox="0 0 180 420" preserveAspectRatio="none">
+            <!-- 米色刀刻高光块面与斜向木板纹理 -->
+            <g fill="#dfd9cc">
+              <!-- 上方远处水波留白 -->
+              <path d="M0,18 L24,18 L20,28 L0,28 Z" />
+              <path d="M42,26 L98,25 L92,34 L48,34 Z" />
+              <path d="M118,32 L172,31 L168,39 L114,39 Z" />
+              <path d="M12,46 L68,44 L74,56 L18,58 Z" />
+              <path d="M96,58 L164,56 L160,66 L92,68 Z" />
+              <path d="M24,78 L112,76 L118,92 L32,96 Z" />
+              <path d="M128,94 L180,92 L180,108 L134,110 Z" />
+              <!-- 栈道木桩与斜向木板透视线 -->
+              <path d="M0,115 L18,118 L52,420 L34,420 Z" />
+              <path d="M28,155 L46,162 L96,420 L76,420 Z" />
+              <path d="M68,185 L88,195 L146,420 L124,420 Z" />
+              <path d="M116,225 L138,242 L180,385 L180,420 L166,420 Z" />
+              <!-- 木纹碎裂刀痕 -->
+              <path d="M16,230 L26,235 L48,370 L38,368 Z" />
+              <path d="M58,275 L70,280 L102,405 L90,402 Z" />
+              <path d="M104,310 L118,318 L148,415 L134,412 Z" />
+            </g>
+          </svg>
+        </div>
+
+        <section class="poem-body">
+          <div class="stanza">
+            <p>Seeding the shore, pale shells</p>
+            <p>Wash up the beach</p>
+          </div>
+
+          <div class="stanza">
+            <p>And the dead open their eyes</p>
+            <p>Stealing sight from birds.</p>
+          </div>
+
+          <div class="stanza">
+            <p>When the ships go out to sea</p>
+            <p>Their bellows kill the coastal air.</p>
+          </div>
+
+          <div class="stanza">
+            <p>I touch my face with salt</p>
+            <p>And warm flowers.</p>
+          </div>
+
+          <div class="stanza">
+            <p>On Grief’s pier,</p>
+            <p>I brew tea beneath winter’s robe.</p>
+          </div>
+
+          <div class="stanza">
+            <p>With dried wood, I build a raft</p>
+            <p>To capsize alone in the harbor.</p>
+          </div>
+        </section>
+      </main>
+    </article>
+  </body>
+</html>

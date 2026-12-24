@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Editorials — MoFA</title>
+    <link rel="stylesheet" href="../../styles.css" />
+    <link rel="stylesheet" href="../../pages.css" />
+    <script src="../../app.js" defer></script>
+  </head>
+  <body data-site-root="../../">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="internal-header">
+      <a class="internal-brand" href="../../" aria-label="MoFA home">
+        <img src="../../assets/images/mofa-logo.svg" alt="MoFA" />
+      </a>
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="../../#new-additions">The Collection</a>
+        <a href="../../#new-additions"
+          >Artists <span aria-hidden="true">+</span></a
+        >
+        <a href="../../collections/books/">Bookshop</a>
+        <a aria-current="page" href="./">Editorials</a>
+        <a href="../../pages/about-us/">About</a>
+      </nav>
+      <nav class="internal-actions" aria-label="Store">
+        <button type="button" class="mobile-menu" data-open-drawer="menu">
+          Menu
+        </button>
+      </nav>
+    </header>
+    <main id="main" class="editorials-page">
+      <h1>Editorials</h1>
+      <div class="editorial-list">
+        <article class="editorial-card">
+          <div class="editorial-copy">
+            <h2>The Artist's Manifesto</h2>
+            <p class="editorial-author">by Andreea Nemes</p>
+            <time datetime="2025-05-08">May 08, 2025</time>
+            <p class="editorial-excerpt">
+              A long reflection on how artists think about meaning, perception,
+              and what makes art valuable.
+            </p>
+            <a
+              class="editorial-read"
+              href="./article.html?post=the-artists-manifesto"
+              >Read more <span aria-hidden="true">→</span></a
+            >
+          </div>
+          <a
+            class="editorial-image"
+            href="./article.html?post=the-artists-manifesto"
+            aria-label="Read The Artist's Manifesto">
+            <img
+              src="../../assets/images/blog-artists-manifesto.jpg"
+              alt="The Artist's Manifesto" />
+          </a>
+        </article>
+      </div>
+    </main>
+    <section class="global-newsletter">
+      <p>Receive special offers and first look at new products.</p>
+      <form data-newsletter-form>
+        <label class="sr-only" for="newsletter-email">Email address</label>
+        <input
+          id="newsletter-email"
+          name="email"
+          type="email"
+          placeholder="Email address"
+          required />
+        <button type="submit">
+          Subscribe <span aria-hidden="true">→</span>
+        </button>
+        <p class="form-message" data-form-message aria-live="polite"></p>
+      </form>
+    </section>
+    <footer class="global-footer">
+      <div class="footer-columns">
+        <a class="footer-brand" href="../../" aria-label="MoFA home">
+          <img src="../../assets/images/mofa-logo.svg" alt="" />
+        </a>
+        <p>
+          This is a demo store. All artwork on this site is in the public
+          domain. All books are mockups made by
+          <a href="https://www.switchthemes.co">Switch</a>. MoFA stands for the
+          Museum of Free Art.
+        </p>
+        <nav aria-label="Explore">
+          <a href="../../#new-additions">The Collection</a>
+          <a href="../../#new-additions">Artists</a>
+          <a href="../../collections/books/">Bookshop</a>
+          <a href="./">Editorials</a>
+          <a href="../../pages/about-us/">About</a>
+        </nav>
+        <nav aria-label="Information">
+          <a href="../../pages/about-us/">Contact Us</a>
+          <a href="../../pages/about-us/">Returns</a>
+          <a href="../../pages/about-us/">Shipping</a>
+        </nav>
+        <nav class="social-links" aria-label="Social media">
+          <a href="https://www.facebook.com/shopify">Facebook</a>
+          <a href="https://instagram.com/shopify">Instagram</a>
+          <a href="https://www.tiktok.com/@shopify">TikTok</a>
+          <a href="https://www.youtube.com/user/shopif">YouTube</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026, <a href="../../">MoFA</a>.</span>
+        <span>Powered by Shopify</span>
+        <label
+          >Country/region
+          <select aria-label="Country/region">
+            <option>Hong Kong SAR (EUR €)</option>
+          </select></label
+        >
+      </div>
+    </footer>
+    <div class="drawer-backdrop" data-close-drawer hidden></div>
+    <aside
+      class="drawer"
+      data-drawer
+      aria-hidden="true"
+      aria-label="Store panel">
+      <div class="drawer-header">
+        <h2 data-drawer-title></h2>
+        <button
+          class="close-button"
+          type="button"
+          data-close-drawer
+          aria-label="Close panel">
+          ×
+        </button>
+      </div>
+      <div class="drawer-content" data-drawer-content></div>
+    </aside>
+  </body>
+</html>
