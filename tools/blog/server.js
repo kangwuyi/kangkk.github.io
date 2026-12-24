@@ -109,18 +109,22 @@ async function renderJournal(url) {
   if (!post) return null;
   if (!isJournalVisible(post.content)) return null;
   const currentInterHtml = await getCurrentInterHtml(post.content);
-  const journalTemplate = loadJournalTemplate(templatesDirectory, post.content);
+  const { filename, source } = loadJournalTemplate(templatesDirectory, post.content);
   const content = removeParameter(post.content, 'interhtml');
   return insertCurrentInterHtml(
-    ejs.render(journalTemplate, {
-      ...getJournalDateValues(post.content),
-      journal: {
-        assetPrefix: '',
-        archiveUrl: '/',
-        title: post.title,
-        content: post.contentFormat === 'markdown' ? marked.parse(content) : content
-      }
-    }),
+    ejs.render(
+      source,
+      {
+        ...getJournalDateValues(post.content),
+        journal: {
+          assetPrefix: '',
+          archiveUrl: '/',
+          title: post.title,
+          content: post.contentFormat === 'markdown' ? marked.parse(content) : content
+        }
+      },
+      { filename }
+    ),
     currentInterHtml
   );
 }

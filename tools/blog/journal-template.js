@@ -73,19 +73,23 @@ function insertCurrentInterHtml(html, currentInterHtml) {
 
 function loadJournalTemplate(templatesDirectory, markdown) {
   const templateName = getParameterValue(markdown, 'template') ?? '';
+  let templatePath = path.join(templatesDirectory, 'journal.ejs');
 
   if (templateName) {
-    const templatePath = path.resolve(templatesDirectory, `${templateName}.ejs`);
+    const requestedTemplatePath = path.resolve(templatesDirectory, `${templateName}.ejs`);
     if (
-      isWithinDirectory(templatesDirectory, templatePath) &&
-      fs.existsSync(templatePath) &&
-      fs.statSync(templatePath).isFile()
+      isWithinDirectory(templatesDirectory, requestedTemplatePath) &&
+      fs.existsSync(requestedTemplatePath) &&
+      fs.statSync(requestedTemplatePath).isFile()
     ) {
-      return fs.readFileSync(templatePath, 'utf8');
+      templatePath = requestedTemplatePath;
     }
   }
 
-  return fs.readFileSync(path.join(templatesDirectory, 'journal.ejs'), 'utf8');
+  return {
+    filename: templatePath,
+    source: fs.readFileSync(templatePath, 'utf8')
+  };
 }
 
 function getJournalDateValues(markdown) {

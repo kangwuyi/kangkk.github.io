@@ -147,20 +147,24 @@ async function buildSite() {
         post.outputPath,
         markdownOutputPaths
       );
-      const journalTemplate = loadJournalTemplate(templatesDirectory, markdown);
+      const { filename, source } = loadJournalTemplate(templatesDirectory, markdown);
 
       pages.push({
         outputPath: post.outputPath,
         content: insertCurrentInterHtml(
-          ejs.render(journalTemplate, {
-            ...getJournalDateValues(markdown),
-            journal: {
-              assetPrefix: '../',
-              archiveUrl: 'index.html',
-              title: post.title,
-              content
-            }
-          }),
+          ejs.render(
+            source,
+            {
+              ...getJournalDateValues(markdown),
+              journal: {
+                assetPrefix: '../',
+                archiveUrl: 'index.html',
+                title: post.title,
+                content
+              }
+            },
+            { filename }
+          ),
           currentInterHtml
         )
       });
