@@ -3,10 +3,13 @@ const path = require('node:path');
 const dayjs = require('dayjs');
 const advancedFormat = require('dayjs/plugin/advancedFormat');
 const customParseFormat = require('dayjs/plugin/customParseFormat');
+const { HtmlValidate } = require('html-validate');
 
 dayjs.extend(advancedFormat);
 dayjs.extend(customParseFormat);
 
+const htmlvalidate = new HtmlValidate();
+const defaultInterHtml = '<!-- inter html -->';
 const defaultJournalDate = {
   currentYear: '年',
   currentMonth: '月',
@@ -38,9 +41,34 @@ function getParameterValue(markdown, parameterName) {
   return match ? match[1].trim() : null;
 }
 
+function removeParameter(markdown, parameterName) {
+  const marker = `kk-${parameterName}`;
+  const pattern = new RegExp(
+    `<!--\\s*${marker}\\b[\\s\\S]*?\\b${marker}\\s+stop\\s*-->`,
+    'g'
+  );
+  return markdown.replace(pattern, '');
+}
+
 function isJournalVisible(markdown) {
   const value = getParameterValue(markdown, 'show');
   return value === null || value.toLowerCase() === 'true';
+}
+
+async function getCurrentInterHtml(markdown) {
+  const value = getParameterValue(markdown, 'interhtml');
+  if (!value) return defaultInterHtml;
+
+  const report = await htmlvalidate.validateString(value);
+  return report.valid ? value : defaultInterHtml;
+}
+
+function insertCurrentInterHtml(html, currentInterHtml) {
+  const bodyTag = /<body\b[^>]*>/i;
+  if (!bodyTag.test(html)) {
+    throw new Error('Journal template must define a body element for interhtml insertion');
+  }
+  return html.replace(bodyTag, (openingTag) => `${openingTag}\n${currentInterHtml}`);
 }
 
 function loadJournalTemplate(templatesDirectory, markdown) {
@@ -85,4 +113,11 @@ function getJournalDateValues(markdown) {
   };
 }
 
-module.exports = { getJournalDateValues, isJournalVisible, loadJournalTemplate };
+module.exports = {
+  getCurrentInterHtml,
+  getJournalDateValues,
+  insertCurrentInterHtml,
+  isJournalVisible,
+  loadJournalTemplate,
+  removeParameter
+};

@@ -4,9 +4,12 @@ const path = require('node:path');
 const ejs = require('ejs');
 const { marked } = require('marked');
 const {
+  getCurrentInterHtml,
   getJournalDateValues,
+  insertCurrentInterHtml,
   isJournalVisible,
-  loadJournalTemplate
+  loadJournalTemplate,
+  removeParameter
 } = require('./journal-template');
 
 const templatesDirectory = path.join(__dirname, 'templates');
@@ -96,7 +99,7 @@ function renderArchive(url) {
   });
 }
 
-function renderJournal(url) {
+async function renderJournal(url) {
   const example = JSON.parse(fs.readFileSync(examplePath, 'utf8'));
   if (!Array.isArray(example.posts)) {
     throw new Error('example.json must define a posts array');
@@ -106,19 +109,23 @@ function renderJournal(url) {
   if (!post) return null;
   const markdown = post.contentFormat === 'markdown' ? post.content : '';
   if (!isJournalVisible(markdown)) return null;
+  const currentInterHtml = await getCurrentInterHtml(markdown);
   const journalTemplate = loadJournalTemplate(templatesDirectory, markdown);
-  return ejs.render(journalTemplate, {
-    ...getJournalDateValues(markdown),
-    journal: {
-      assetPrefix: '',
-      archiveUrl: '/',
-      title: post.title,
-      content:
-        post.contentFormat === 'markdown'
-          ? marked.parse(post.content)
-          : post.content
-    }
-  });
+  return insertCurrentInterHtml(
+    ejs.render(journalTemplate, {
+      ...getJournalDateValues(markdown),
+      journal: {
+        assetPrefix: '',
+        archiveUrl: '/',
+        title: post.title,
+        content:
+          post.contentFormat === 'markdown'
+            ? marked.parse(removeParameter(markdown, 'interhtml'))
+            : post.content
+      }
+    }),
+    currentInterHtml
+  );
 }
 
 function send(res, status, contentType, content) {
@@ -129,7 +136,7 @@ function send(res, status, contentType, content) {
   res.end(content);
 }
 
-http.createServer((req, res) => {
+http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost:3333');
   try {
     if (url.pathname === '/' || url.pathname === '/archive.html') {
@@ -137,7 +144,7 @@ http.createServer((req, res) => {
     }
 
     if (url.pathname === '/journal.html') {
-      const journal = renderJournal(url);
+      const journal = await renderJournal(url);
       if (journal === null) return send(res, 404, 'text/plain; charset=utf-8', 'Example entry not found');
       return send(res, 200, 'text/html; charset=utf-8', journal);
     }

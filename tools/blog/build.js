@@ -4,9 +4,12 @@ const path = require('node:path');
 const ejs = require('ejs');
 const { marked } = require('marked');
 const {
+  getCurrentInterHtml,
   getJournalDateValues,
+  insertCurrentInterHtml,
   isJournalVisible,
-  loadJournalTemplate
+  loadJournalTemplate,
+  removeParameter
 } = require('./journal-template');
 
 const markdownDirectory = path.join(__dirname, 'markdown');
@@ -91,7 +94,7 @@ function clearOutputDirectory() {
   fs.mkdirSync(outputDirectory);
 }
 
-function buildSite() {
+async function buildSite() {
   const archiveTemplate = fs.readFileSync(archiveTemplatePath, 'utf8');
   const categoryDirectories = fs
     .readdirSync(markdownDirectory, { withFileTypes: true })
@@ -137,8 +140,9 @@ function buildSite() {
 
     for (const post of categoryPosts) {
       const { markdown } = post;
+      const currentInterHtml = await getCurrentInterHtml(markdown);
       const content = rewriteMarkdownReferences(
-        marked.parse(markdown),
+        marked.parse(removeParameter(markdown, 'interhtml')),
         post.sourceFile,
         post.outputPath,
         markdownOutputPaths
@@ -147,15 +151,18 @@ function buildSite() {
 
       pages.push({
         outputPath: post.outputPath,
-        content: ejs.render(journalTemplate, {
-          ...getJournalDateValues(markdown),
-          journal: {
-            assetPrefix: '../',
-            archiveUrl: 'index.html',
-            title: post.title,
-            content
-          }
-        })
+        content: insertCurrentInterHtml(
+          ejs.render(journalTemplate, {
+            ...getJournalDateValues(markdown),
+            journal: {
+              assetPrefix: '../',
+              archiveUrl: 'index.html',
+              title: post.title,
+              content
+            }
+          }),
+          currentInterHtml
+        )
       });
     }
 
@@ -217,7 +224,13 @@ function buildSite() {
   return { categories: categories.length, posts: allPosts.length, pages: pages.length };
 }
 
-const result = buildSite();
-console.log(
-  `Generated ${result.pages} HTML pages for ${result.categories} categories and ${result.posts} entries in dist`
-);
+buildSite()
+  .then((result) => {
+    console.log(
+      `Generated ${result.pages} HTML pages for ${result.categories} categories and ${result.posts} entries in dist`
+    );
+  })
+  .catch((error) => {
+    console.error('Unable to build static pages:', error);
+    process.exitCode = 1;
+  });

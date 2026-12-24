@@ -1,7 +1,7 @@
 /** @type {import("prettier").Config} */
 export default {
   // 1. 插件声明（需已通过 npm i -D prettier-plugin-ejs 安装在当前目录）
-  plugins: ["prettier-plugin-ejs"],
+  plugins: ["prettier-plugin-ejs", "prettier-plugin-zh"],
 
   // 2. 基础排版
   printWidth: 100, // 单行最大字符数，超过自动折行（默认 80，前端/模板常用 100 或 120）
@@ -25,7 +25,8 @@ export default {
 
   // 5. Markdown / 注释
   proseWrap: "preserve", // Markdown 文本保持原有折行（"always" | "never" | "preserve"）
-
+  // 关闭嵌入代码的自动格式化
+  // embeddedLanguageFormatting: "off",
   // 6. 针对特定文件类型的差异化覆盖
   overrides: [
     {

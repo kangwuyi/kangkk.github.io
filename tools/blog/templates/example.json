@@ -26,7 +26,7 @@
       "slug": "sample-tech-diary",
       "title": "Sample Tech Diary",
       "category": "tech",
-      "content": "<h1>Sample Tech Diary</h1><p>This example entry is rendered by <code>journal.ejs</code> for template debugging.</p>"
+      "content": "<!-- kk-interhtml <div>这是一个 html 标签</div><style>   body { margin: 0; background-color: #f8fafc; }   .card { padding: 16px; border: 1px solid #cbd5e1; }</style><script>  kk-interhtml stop --><h1>Sample Tech Diary</h1><p>This example entry is rendered by <code>journal.ejs</code> for template debugging.</p>"
     },
     {
       "slug": "sample-life-diary",
