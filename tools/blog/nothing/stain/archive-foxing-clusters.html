@@ -1,0 +1,128 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>岁月氧化黄斑与微墨点 · 档案报纸污渍独立展示</title><style>
+  :root {
+    --bg-desk: #E6E0D4;
+    --paper-base: #FAF7F0;
+    --paper-card: #FCF9F2;
+    --ink-black: #1E1C1A;
+    --ink-gray: #57524B;
+    --cinnabar: #B83124;      /* 朱砂红 */
+    --cinnabar-dark: #8E2116;
+    --indigo: #233B55;        /* 靛青 */
+    --pine-soot: #353330;     /* 松烟墨 */
+    --wax-burgundy: #7A1C1C;  /* 火漆暗红 */
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: var(--bg-desk);
+    background-image: 
+      radial-gradient(circle at 20% 20%, rgba(160, 145, 120, 0.25) 0%, transparent 50%),
+      radial-gradient(circle at 80% 75%, rgba(140, 125, 100, 0.2) 0%, transparent 55%);
+    color: var(--ink-black);
+    font-family: "Songti SC", "SimSun", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, "Times New Roman", serif;
+    line-height: 1.65;
+    padding: 36px 20px 64px;
+    min-height: 100vh;
+  }
+
+
+  .stain-preview { position:relative; width:min(100%,1180px); height:1500px; margin:0 auto; background-color:var(--paper-base); border:1px solid rgba(90,78,62,.22); box-shadow:0 18px 45px rgba(30,25,18,.18),0 2px 6px rgba(30,25,18,.08); overflow:hidden; }
+  /* ==================== Figma 级自然水渍与污渍层 ==================== */
+  .stains-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    overflow: hidden;
+  }
+
+  /* 1. 右上角咖啡/茶杯干燥水渍环 (外深内浅 + 边缘湍流扰动) */
+  .water-ring-1 {
+    position: absolute;
+    top: -32px;
+    right: 68px;
+    width: 210px;
+    height: 210px;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      rgba(165, 125, 72, 0.03) 0%,
+      rgba(165, 125, 72, 0.05) 56%,
+      rgba(148, 104, 52, 0.22) 64%,
+      rgba(128, 86, 38, 0.34) 67.5%,
+      rgba(160, 118, 66, 0.12) 70%,
+      transparent 74%
+    );
+    filter: url(#stain-distort);
+    mix-blend-mode: multiply;
+    transform: rotate(18deg) scaleX(1.06);
+  }
+
+  /* 2. 左侧边缘半月形旧水痕浸润 */
+  .water-stain-2 {
+    position: absolute;
+    top: 340px;
+    left: -55px;
+    width: 185px;
+    height: 260px;
+    border-radius: 48% 52% 60% 40% / 55% 45% 55% 45%;
+    background: radial-gradient(
+      ellipse at center,
+      rgba(172, 134, 82, 0.06) 0%,
+      rgba(162, 120, 68, 0.14) 62%,
+      rgba(138, 96, 48, 0.26) 76%,
+      transparent 84%
+    );
+    filter: url(#stain-distort);
+    mix-blend-mode: multiply;
+  }
+
+  /* 3. 右下角水渍环 */
+  .water-ring-3 {
+    position: absolute;
+    bottom: 85px;
+    right: 140px;
+    width: 155px;
+    height: 155px;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      transparent 52%,
+      rgba(155, 112, 60, 0.18) 63%,
+      rgba(132, 90, 42, 0.28) 66%,
+      transparent 71%
+    );
+    filter: url(#stain-distort);
+    mix-blend-mode: multiply;
+  }
+
+  /* 4. 岁月氧化黄斑 (Foxing Spots) 与微墨点 */
+  .foxing-clusters {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 12% 14%, rgba(156, 110, 56, 0.22) 0px, rgba(156, 110, 56, 0.08) 4px, transparent 8px),
+      radial-gradient(circle at 14.5% 16%, rgba(140, 95, 45, 0.28) 0px, transparent 3.5px),
+      radial-gradient(circle at 11% 18%, rgba(165, 120, 65, 0.18) 0px, transparent 6px),
+      radial-gradient(circle at 88% 42%, rgba(150, 105, 52, 0.24) 0px, transparent 5px),
+      radial-gradient(circle at 90% 44.5%, rgba(135, 88, 40, 0.3) 0px, transparent 2.5px),
+      radial-gradient(circle at 46% 8%, rgba(160, 116, 62, 0.2) 0px, transparent 7px),
+      radial-gradient(circle at 28% 92%, rgba(145, 100, 48, 0.25) 0px, transparent 6px),
+      radial-gradient(circle at 30.2% 90.5%, rgba(130, 85, 38, 0.32) 0px, transparent 3px),
+      radial-gradient(circle at 74% 78%, rgba(162, 118, 64, 0.19) 0px, transparent 9px),
+      radial-gradient(circle at 64% 26%, rgba(35, 32, 28, 0.35) 0px, transparent 1.8px),
+      radial-gradient(circle at 64.6% 26.8%, rgba(35, 32, 28, 0.25) 0px, transparent 1.2px),
+      radial-gradient(circle at 21% 63%, rgba(35, 32, 28, 0.3) 0px, transparent 1.6px);
+    mix-blend-mode: multiply;
+  }
+
+
+</style></head><body><svg class="svg-defs" aria-hidden="true"><defs><filter id="stain-distort" x="-20%" y="-20%" width="140%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.038" numOctaves="4" seed="7" result="turb"/>
+        <feDisplacementMap in="SourceGraphic" in2="turb" scale="16" xChannelSelector="R" yChannelSelector="G"/>
+      </filter></defs></svg><main class="stain-preview"><div class="stains-layer" aria-hidden="true"><div class="foxing-clusters"></div></div></main></body></html>

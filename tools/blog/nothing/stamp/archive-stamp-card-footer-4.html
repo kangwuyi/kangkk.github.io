@@ -1,0 +1,139 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>底部红边零位移锁定与丝滑悬浮层级校勘 · 档案报纸印章独立展示</title><style>
+  :root {
+    --bg-desk: #E6E0D4;
+    --paper-base: #FAF7F0;
+    --paper-card: #FCF9F2;
+    --ink-black: #1E1C1A;
+    --ink-gray: #57524B;
+    --cinnabar: #B83124;      /* 朱砂红 */
+    --cinnabar-dark: #8E2116;
+    --indigo: #233B55;        /* 靛青 */
+    --pine-soot: #353330;     /* 松烟墨 */
+    --wax-burgundy: #7A1C1C;  /* 火漆暗红 */
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: var(--bg-desk);
+    background-image: 
+      radial-gradient(circle at 20% 20%, rgba(160, 145, 120, 0.25) 0%, transparent 50%),
+      radial-gradient(circle at 80% 75%, rgba(140, 125, 100, 0.2) 0%, transparent 55%);
+    color: var(--ink-black);
+    font-family: "Songti SC", "SimSun", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, "Times New Roman", serif;
+    line-height: 1.65;
+    padding: 36px 20px 64px;
+    min-height: 100vh;
+  }
+
+  .card-footer-stamp {
+    margin-top: 12px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* ==================== 中西古典印章样式系统 ==================== */
+  .seal-svg {
+    filter: url(#seal-erosion);
+    mix-blend-mode: multiply;
+    flex-shrink: 0;
+  }
+
+  .seal-wax {
+    filter: drop-shadow(1px 2px 2px rgba(45, 10, 10, 0.35));
+    flex-shrink: 0;
+  }
+
+  .seal-gallery-box {
+    background: rgba(252, 249, 242, 0.85);
+    border: 1px solid rgba(45, 40, 34, 0.3);
+    padding: 18px 16px;
+  }
+
+  .seal-gallery-intro {
+    font-size: 13px;
+    color: var(--ink-gray);
+    margin-bottom: 14px;
+    line-height: 1.55;
+  }
+
+  .seal-subcat-title {
+    font-family: "Courier New", Courier, "Songti SC", monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--cinnabar);
+    border-bottom: 1px dashed rgba(184, 49, 36, 0.35);
+    padding-bottom: 4px;
+    margin: 14px 0 12px;
+    letter-spacing: 0.06em;
+  }
+
+  .seals-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px 10px;
+  }
+
+  .seal-specimen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 10px 6px;
+    background: rgba(255, 255, 255, 0.45);
+    border: 1px solid rgba(90, 78, 62, 0.14);
+  }
+
+  .seal-caption {
+    margin-top: 7px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink-black);
+    line-height: 1.3;
+  }
+
+  .seal-caption span {
+    display: block;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 9.5px;
+    font-weight: 400;
+    color: var(--ink-gray);
+    margin-top: 2px;
+  }
+
+  .pinned-seals-cluster {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .stamp-preview { position:relative; width:250px; min-height:125px; display:flex; align-items:center; justify-content:center; padding:16px; background-color:var(--paper-card); border:1px solid rgba(45,40,34,.35); }
+  .stamp-preview { width:230px; min-height:120px; }
+</style></head><body><svg class="svg-defs" aria-hidden="true"><defs><filter id="seal-erosion" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.14" numOctaves="3" seed="21" result="grunge"/>
+        <feDisplacementMap in="SourceGraphic" in2="grunge" scale="2.2" xChannelSelector="R" yChannelSelector="G" result="displaced"/>
+        <feComponentTransfer in="grunge" result="mask">
+          <feFuncA type="linear" slope="2.8" intercept="-0.65"/>
+        </feComponentTransfer>
+        <feComposite in="displaced" in2="mask" operator="out"/>
+      </filter><radialGradient id="wax-grad" cx="38%" cy="32%" r="65%">
+        <stop offset="0%" stop-color="#A82A2A"/>
+        <stop offset="55%" stop-color="#7E1919"/>
+        <stop offset="88%" stop-color="#560E0E"/>
+        <stop offset="100%" stop-color="#3E0808"/>
+      </radialGradient></defs></svg><main class="stamp-preview"><div class="card-footer-stamp">
+                <svg class="seal-svg" width="44" height="44" viewBox="0 0 56 56">
+                  <circle cx="28" cy="28" r="24" fill="none" stroke="#B83124" stroke-width="2.4"/>
+                  <circle cx="28" cy="28" r="20" fill="none" stroke="#B83124" stroke-width="0.9"/>
+                  <text x="28" y="25" text-anchor="middle" fill="#B83124" font-size="11" font-weight="900">归档</text>
+                  <text x="28" y="39" text-anchor="middle" fill="#B83124" font-size="11" font-weight="900">无误</text>
+                </svg>
+              </div></main></body></html>
