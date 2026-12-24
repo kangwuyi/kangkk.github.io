@@ -342,7 +342,10 @@
       </main>
 
       <div class="footer-iframe">
-        <iframe src="./footer.html" frameborder="0"></iframe>
+        <iframe
+          src="./footer.html"
+          title="网站页脚"
+          frameborder="0"></iframe>
       </div>
     </div>
     <script>
@@ -406,6 +409,21 @@
           image.addEventListener("pointerup", stop);
           image.addEventListener("pointercancel", stop);
         });
+      });
+    </script>
+    <script>
+      const footerFrame = document.querySelector(".footer-iframe iframe");
+
+      footerFrame.addEventListener("load", () => {
+        const footer = footerFrame.contentDocument?.querySelector(".site-footer");
+        if (!footer) return;
+
+        const resizeFooterFrame = () => {
+          footerFrame.style.height = `${Math.ceil(footer.getBoundingClientRect().height)}px`;
+        };
+
+        resizeFooterFrame();
+        new ResizeObserver(resizeFooterFrame).observe(footer);
       });
     </script>
   </body>
