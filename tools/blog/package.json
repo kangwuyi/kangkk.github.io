@@ -17,9 +17,12 @@
     "prettier-plugin-ejs": "^1.0.4"
   },
   "dependencies": {
+    "chrono-node": "^2.10.3",
+    "dayjs": "^1.11.23",
     "ejs": "^7.0.2",
     "gray-matter": "^4.0.3",
     "highlight.js": "^11.13.0",
+    "luxon": "^3.7.2",
     "marked": "^18.4.4",
     "marked-toc": "^0.3.0",
     "mkdirp": "^3.0.1",
