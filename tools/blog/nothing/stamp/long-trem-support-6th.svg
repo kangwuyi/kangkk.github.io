@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260" width="260" height="260">
+  <defs>
+    <!-- 复古油墨做旧滤镜 -->
+    <filter id="notary-distress" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.15" numOctaves="4" seed="5" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.6" xChannelSelector="R" yChannelSelector="G" result="disp"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1.35 -0.22" in="noise" result="mask"/>
+      <feComposite in="disp" in2="mask" operator="out"/>
+    </filter>
+    <!-- 环形文字路径 -->
+    <path id="notary-top" d="M 48,130 A 82,82 0 1,1 212,130" fill="none"/>
+    <path id="notary-bottom" d="M 212,130 A 82,82 0 1,1 48,130" fill="none"/>
+    <!-- 放射防伪网纹裁剪 -->
+    <clipPath id="core-clip">
+      <circle cx="130" cy="130" r="64"/>
+    </clipPath>
+  </defs>
+
+  <g transform="rotate(-7 130 130)" filter="url(#notary-distress)" fill="none" stroke="#8c2d23">
+    <!-- 最外层齿轮锯齿虚线环 -->
+    <circle cx="130" cy="130" r="114" stroke-width="6" stroke-dasharray="3.5 3.5"/>
+    <!-- 多重同心圆环 -->
+    <circle cx="130" cy="130" r="107" stroke-width="2.5"/>
+    <circle cx="130" cy="130" r="102" stroke-width="1"/>
+    <circle cx="130" cy="130" r="70" stroke-width="2.5"/>
+    <circle cx="130" cy="130" r="65" stroke-width="1"/>
+
+    <!-- 内芯放射状防伪细线 -->
+    <g clip-path="url(#core-clip)" stroke-width="0.6" opacity="0.45">
+      <line x1="130" y1="60" x2="130" y2="200"/>
+      <line x1="60" y1="130" x2="200" y2="130"/>
+      <line x1="80" y1="80" x2="180" y2="180"/>
+      <line x1="180" y1="80" x2="80" y2="180"/>
+      <line x1="95" y1="68" x2="165" y2="192"/>
+      <line x1="165" y1="68" x2="95" y2="192"/>
+      <line x1="68" y1="95" x2="192" y2="165"/>
+      <line x1="192" y1="95" x2="68" y2="165"/>
+      <circle cx="130" cy="130" r="52" stroke-dasharray="2 2"/>
+      <circle cx="130" cy="130" r="44"/>
+    </g>
+
+    <!-- 环绕铭文 -->
+    <text font-family="'Courier New', monospace" font-size="10.5" font-weight="bold" letter-spacing="3" fill="#8c2d23" stroke="none">
+      <textPath href="#notary-top" startOffset="50%" text-anchor="middle">✦ OFFICIAL LONG-TERM SUPPORT ✦</textPath>
+    </text>
+    <text font-family="'Courier New', monospace" font-size="10.5" font-weight="bold" letter-spacing="3.5" fill="#8c2d23" stroke="none">
+      <textPath href="#notary-bottom" startOffset="50%" text-anchor="middle">CERTIFIED STABLE EDITION</textPath>
+    </text>
+
+    <!-- 中心字母底衬白框以突出文字 -->
+    <rect x="74" y="106" width="112" height="48" fill="#f7f2e7" stroke="#8c2d23" stroke-width="1.5"/>
+    <text x="130" y="143" font-family="'Georgia', 'Times New Roman', serif" font-size="40" font-weight="900" letter-spacing="3" text-anchor="middle" fill="#8c2d23" stroke="none">LTS</text>
+    
+    <!-- 上下装饰小皇冠/菱形 -->
+    <polygon points="130,86 135,93 130,100 125,93" fill="#8c2d23" stroke="none"/>
+    <polygon points="130,160 135,167 130,174 125,167" fill="#8c2d23" stroke="none"/>
+  </g>
+</svg>

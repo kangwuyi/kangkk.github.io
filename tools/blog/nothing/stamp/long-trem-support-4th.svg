@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 170" width="260" height="170">
+  <defs>
+    <filter id="postmark-ink" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.16" numOctaves="3" seed="3" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G" result="disp"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1.3 -0.2" in="noise" result="dots"/>
+      <feComposite in="disp" in2="dots" operator="out"/>
+    </filter>
+    <!-- 上下文字弧形路径 -->
+    <path id="top-arc" d="M 42,85 A 88,46 0 1,1 218,85" fill="none"/>
+    <path id="bottom-arc" d="M 218,85 A 88,46 0 1,1 42,85" fill="none"/>
+  </defs>
+
+  <g transform="rotate(-8 130 85)" filter="url(#postmark-ink)" fill="none" stroke="#2c4356">
+    <!-- 外双椭圆与内椭圆 -->
+    <ellipse cx="130" cy="85" rx="116" ry="68" stroke-width="4"/>
+    <ellipse cx="130" cy="85" rx="109" ry="61" stroke-width="1.2"/>
+    <ellipse cx="130" cy="85" rx="72" ry="34" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+    <!-- 弧形环绕文字 -->
+    <text font-family="'Courier New', monospace" font-size="11" font-weight="bold" letter-spacing="3.5" fill="#2c4356" stroke="none">
+      <textPath href="#top-arc" startOffset="50%" text-anchor="middle">★ LONG-TERM SUPPORT ★</textPath>
+    </text>
+    <text font-family="'Courier New', monospace" font-size="11" font-weight="bold" letter-spacing="3.5" fill="#2c4356" stroke="none">
+      <textPath href="#bottom-arc" startOffset="50%" text-anchor="middle">VERIFIED ARCHIVE</textPath>
+    </text>
+
+    <!-- 中心 LTS -->
+    <text x="130" y="99" font-family="'Georgia', 'Times New Roman', serif" font-size="42" font-weight="900" letter-spacing="4" text-anchor="middle" fill="#2c4356" stroke="none">LTS</text>
+  </g>
+</svg>

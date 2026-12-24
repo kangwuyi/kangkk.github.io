@@ -1,0 +1,4545 @@
+<svg xmlns="http://w3.org" viewBox="0 0 340 160" width="340" height="160">
+  <defs>
+    <filter id="post-cancel" x="-8%" y="-12%" width="116%" height="124%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.17"
+        numOctaves="3"
+        seed="41"
+        result="noise" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="noise"
+        scale="2.8"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="disp" />
+      <feColorMatrix
+        type="matrix"
+        values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1.35 -0.22"
+        in="noise"
+        result="mask" />
+      <feComposite in="disp" in2="mask" operator="out" />
+    </filter>
+    <path id="cancel-arc-top" d="M 32,80 A 64,54 0 1,1 160,80" fill="none" />
+    <path id="cancel-arc-bot" d="M 160,80 A 64,54 0 1,1 32,80" fill="none" />
+  </defs>
+
+  <g transform="rotate(-6 170 80)" filter="url(#post-cancel)" fill="none" stroke="#3b3632">
+    <!-- 左侧双环圆形主戳 -->
+    <circle cx="96" cy="80" r="68" stroke-width="3.5" />
+    <circle cx="96" cy="80" r="62" stroke-width="1.2" />
+    <circle cx="96" cy="80" r="44" stroke-width="1.5" />
+
+    <!-- 环形文字 -->
+    <text
+      font-family="'Courier New', monospace"
+      font-size="9.5"
+      font-weight="bold"
+      letter-spacing="2.2"
+      fill="#3b3632"
+      stroke="none">
+      <textPath href="#cancel-arc-top" startOffset="50%" text-anchor="middle">
+        • LONG-TERM SUPPORT •
+      </textPath>
+    </text>
+    <text
+      font-family="'Courier New', monospace"
+      font-size="9.5"
+      font-weight="bold"
+      letter-spacing="2.2"
+      fill="#3b3632"
+      stroke="none">
+      <textPath href="#cancel-arc-bot" startOffset="50%" text-anchor="middle">
+        ARCHIVE DISPATCH
+      </textPath>
+    </text>
+
+    <!-- 中心三层检录框 -->
+    <line x1="54" y1="62" x2="138" y2="62" stroke-width="1.2" />
+    <line x1="54" y1="98" x2="138" y2="98" stroke-width="1.2" />
+    <text
+      x="96"
+      y="57"
+      font-family="'Courier New', monospace"
+      font-size="8"
+      font-weight="bold"
+      letter-spacing="1.5"
+      text-anchor="middle"
+      fill="#3b3632"
+      stroke="none">
+      RELEASE
+    </text>
+    <text
+      x="96"
+      y="91"
+      font-family="'Georgia', serif"
+      font-size="31"
+      font-weight="900"
+      letter-spacing="2"
+      text-anchor="middle"
+      fill="#3b3632"
+      stroke="none">
+      LTS
+    </text>
+    <text
+      x="96"
+      y="110"
+      font-family="'Courier New', monospace"
+      font-size="8.5"
+      font-weight="bold"
+      letter-spacing="1"
+      text-anchor="middle"
+      fill="#3b3632"
+      stroke="none">
+      DEC 2026
+    </text>
+
+    <!-- 右侧五道波浪邮政销印线 -->
+    <g stroke-width="2.2" stroke-linecap="round">
+      <path d="M 168,48 Q 186,38 204,48 T 240,48 T 276,48 T 312,48" />
+      <path d="M 172,64 Q 190,54 208,64 T 244,64 T 280,64 T 316,64" />
+      <path d="M 174,80 Q 192,70 210,80 T 246,80 T 282,80 T 318,80" />
+      <path d="M 172,96 Q 190,86 208,96 T 244,96 T 280,96 T 316,96" />
+      <path d="M 168,112 Q 186,102 204,112 T 240,112 T 276,112 T 312,112" />
+    </g>
+
+    <!-- 销印线中间的矩形验讫小框 -->
+    <rect
+      x="212"
+      y="66"
+      width="68"
+      height="28"
+      fill="#f7f2e7"
+      stroke="#3b3632"
+      stroke-width="1.8" />
+    <text
+      x="246"
+      y="84"
+      font-family="'Courier New', monospace"
+      font-size="11"
+      font-weight="bold"
+      letter-spacing="2"
+      text-anchor="middle"
+      fill="#3b3632"
+      stroke="none">
+      PASSED
+    </text>
+  </g>
+</svg>
+<svg xmlns="http://w3.org" viewBox="0 0 300 300" width="300" height="300">
+  <defs>
+    <!-- 版画油墨做旧滤镜 -->
+    <filter id="etching-distress" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.16"
+        numOctaves="4"
+        seed="55"
+        result="noise" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="noise"
+        scale="2.5"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="disp" />
+      <feColorMatrix
+        type="matrix"
+        values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1.45 -0.26"
+        in="noise"
+        result="mask" />
+      <feComposite in="disp" in2="mask" operator="out" />
+    </filter>
+    <!-- 环形铭文路径 -->
+    <path id="royal-top" d="M 62,150 A 88,88 0 1,1 238,150" fill="none" />
+    <!-- 麦穗叶片单元 -->
+    <g id="wheat-leaf">
+      <path
+        d="M 0,-128 C 5,-122 5,-114 0,-108 C -5,-114 -5,-122 0,-128 Z"
+        fill="#8b261d"
+        stroke="none" />
+      <circle cx="0" cy="-134" r="1.8" fill="#8b261d" stroke="none" />
+    </g>
+    <clipPath id="inner-globe">
+      <circle cx="150" cy="150" r="68" />
+    </clipPath>
+  </defs>
+
+  <g transform="rotate(-6 150 150)" filter="url(#etching-distress)" fill="none" stroke="#8b261d">
+    <!-- 最外层精密虚线光环 -->
+    <circle cx="150" cy="150" r="140" stroke-width="1" stroke-dasharray="2 3" />
+
+    <!-- 36 枚放射状麦穗花环 -->
+    <g transform="translate(150,150)">
+      <use href="#wheat-leaf" transform="rotate(-75)" />
+      <use href="#wheat-leaf" transform="rotate(-65)" />
+      <use href="#wheat-leaf" transform="rotate(-55)" />
+      <use href="#wheat-leaf" transform="rotate(-45)" />
+      <use href="#wheat-leaf" transform="rotate(-35)" />
+      <use href="#wheat-leaf" transform="rotate(-25)" />
+      <use href="#wheat-leaf" transform="rotate(-15)" />
+      <use href="#wheat-leaf" transform="rotate(-5)" />
+      <use href="#wheat-leaf" transform="rotate(5)" />
+      <use href="#wheat-leaf" transform="rotate(15)" />
+      <use href="#wheat-leaf" transform="rotate(25)" />
+      <use href="#wheat-leaf" transform="rotate(35)" />
+      <use href="#wheat-leaf" transform="rotate(45)" />
+      <use href="#wheat-leaf" transform="rotate(55)" />
+      <use href="#wheat-leaf" transform="rotate(65)" />
+      <use href="#wheat-leaf" transform="rotate(75)" />
+      <!-- 底部对称麦穗 -->
+      <use href="#wheat-leaf" transform="rotate(115)" />
+      <use href="#wheat-leaf" transform="rotate(125)" />
+      <use href="#wheat-leaf" transform="rotate(135)" />
+      <use href="#wheat-leaf" transform="rotate(145)" />
+      <use href="#wheat-leaf" transform="rotate(155)" />
+      <use href="#wheat-leaf" transform="rotate(165)" />
+      <use href="#wheat-leaf" transform="rotate(175)" />
+      <use href="#wheat-leaf" transform="rotate(185)" />
+      <use href="#wheat-leaf" transform="rotate(195)" />
+      <use href="#wheat-leaf" transform="rotate(205)" />
+      <use href="#wheat-leaf" transform="rotate(215)" />
+      <use href="#wheat-leaf" transform="rotate(225)" />
+      <use href="#wheat-leaf" transform="rotate(235)" />
+      <use href="#wheat-leaf" transform="rotate(245)" />
+    </g>
+
+    <!-- 多重同心主框 -->
+    <circle cx="150" cy="150" r="103" stroke-width="3.5" />
+    <circle cx="150" cy="150" r="98" stroke-width="1" />
+    <circle cx="150" cy="150" r="74" stroke-width="2.5" />
+    <circle cx="150" cy="150" r="68" stroke-width="1" />
+
+    <!-- 内芯经纬线网格 -->
+    <g clip-path="url(#inner-globe)" stroke-width="0.7" opacity="0.55">
+      <ellipse cx="150" cy="150" rx="22" ry="68" />
+      <ellipse cx="150" cy="150" rx="46" ry="68" />
+      <ellipse cx="150" cy="150" rx="68" ry="22" />
+      <ellipse cx="150" cy="150" rx="68" ry="46" />
+      <line x1="150" y1="80" x2="150" y2="220" />
+      <line x1="80" y1="150" x2="220" y2="150" />
+    </g>
+
+    <!-- 顶部环绕铭文 -->
+    <text
+      font-family="'Georgia', serif"
+      font-size="11"
+      font-weight="bold"
+      letter-spacing="3.5"
+      fill="#8b261d"
+      stroke="none">
+      <textPath href="#royal-top" startOffset="50%" text-anchor="middle">
+        ✦ IMPERIAL ARCHIVE SEAL ✦
+      </textPath>
+    </text>
+
+    <!-- 中央横贯折叠卷轴绶带 -->
+    <polygon
+      points="32,134 52,134 52,168 32,168 42,151"
+      fill="#f7f2e7"
+      stroke="#8b261d"
+      stroke-width="1.8" />
+    <polygon
+      points="268,134 248,134 248,168 268,168 258,151"
+      fill="#f7f2e7"
+      stroke="#8b261d"
+      stroke-width="1.8" />
+    <rect
+      x="48"
+      y="128"
+      width="204"
+      height="44"
+      rx="2"
+      fill="#f7f2e7"
+      stroke="#8b261d"
+      stroke-width="2.5" />
+    <rect x="53" y="132" width="194" height="36" fill="none" stroke="#8b261d" stroke-width="0.8" />
+
+    <!-- 核心字母 LTS -->
+    <text
+      x="150"
+      y="162"
+      font-family="'Georgia', 'Times New Roman', serif"
+      font-size="38"
+      font-weight="900"
+      letter-spacing="5"
+      text-anchor="middle"
+      fill="#8b261d"
+      stroke="none">
+      LTS
+    </text>
+
+    <!-- 底部微型年份与副标 -->
+    <text
+      x="150"
+      y="194"
+      font-family="'Courier New', monospace"
+      font-size="9.5"
+      font-weight="bold"
+      letter-spacing="2"
+      text-anchor="middle"
+      fill="#8b261d"
+      stroke="none">
+      LONG-TERM
+    </text>
+    <text
+      x="150"
+      y="206"
+      font-family="'Courier New', monospace"
+      font-size="8.5"
+      font-weight="bold"
+      letter-spacing="2"
+      text-anchor="middle"
+      fill="#8b261d"
+      stroke="none">
+      EST. 2026
+    </text>
+  </g>
+</svg>
+<svg xmlns="http://w3.org" viewBox="0 0 280 280" width="280" height="280">
+  <defs>
+    <filter id="guilloche-ink" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.18"
+        numOctaves="3"
+        seed="73"
+        result="noise" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="noise"
+        scale="2.2"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="disp" />
+      <feColorMatrix
+        type="matrix"
+        values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1.4 -0.24"
+        in="noise"
+        result="mask" />
+      <feComposite in="disp" in2="mask" operator="out" />
+    </filter>
+    <path id="bank-arc-top" d="M 58,140 A 82,82 0 1,1 222,140" fill="none" />
+    <path id="bank-arc-bot" d="M 222,140 A 82,82 0 1,1 58,140" fill="none" />
+  </defs>
+
+  <g transform="rotate(5 140 140)" filter="url(#guilloche-ink)" fill="none" stroke="#1e3a4c">
+    <!-- 外围多层交织椭圆形成纽索花边 -->
+    <g transform="translate(140,140)" stroke-width="0.9" opacity="0.85">
+      <ellipse rx="126" ry="96" transform="rotate(0)" />
+      <ellipse rx="126" ry="96" transform="rotate(22.5)" />
+      <ellipse rx="126" ry="96" transform="rotate(45)" />
+      <ellipse rx="126" ry="96" transform="rotate(67.5)" />
+      <ellipse rx="126" ry="96" transform="rotate(90)" />
+      <ellipse rx="126" ry="96" transform="rotate(112.5)" />
+      <ellipse rx="126" ry="96" transform="rotate(135)" />
+      <ellipse rx="126" ry="96" transform="rotate(157.5)" />
+    </g>
+
+    <!-- 隔离白底环与实线边框 -->
+    <circle cx="140" cy="140" r="98" fill="#f7f2e7" stroke="#1e3a4c" stroke-width="3.5" />
+    <circle cx="140" cy="140" r="92" stroke-width="1.2" />
+    <circle cx="140" cy="140" r="68" stroke-width="2.5" />
+    <circle cx="140" cy="140" r="63" stroke-width="0.8" stroke-dasharray="2 2" />
+
+    <!-- 四向罗盘指针装饰 -->
+    <polygon points="140,34 144,44 136,44" fill="#1e3a4c" stroke="none" />
+    <polygon points="140,246 144,236 136,236" fill="#1e3a4c" stroke="none" />
+    <polygon points="34,140 44,136 44,144" fill="#1e3a4c" stroke="none" />
+    <polygon points="246,140 236,136 236,144" fill="#1e3a4c" stroke="none" />
+
+    <!-- 环绕铭文 -->
+    <text
+      font-family="'Courier New', monospace"
+      font-size="10"
+      font-weight="bold"
+      letter-spacing="2.8"
+      fill="#1e3a4c"
+      stroke="none">
+      <textPath href="#bank-arc-top" startOffset="50%" text-anchor="middle">
+        • LONG-TERM SUPPORT •
+      </textPath>
+    </text>
+    <text
+      font-family="'Courier New', monospace"
+      font-size="10"
+      font-weight="bold"
+      letter-spacing="2.8"
+      fill="#1e3a4c"
+      stroke="none">
+      <textPath href="#bank-arc-bot" startOffset="50%" text-anchor="middle">
+        SECURITY &amp; STABILITY
+      </textPath>
+    </text>
+
+    <!-- 内芯斜向密排底纹 -->
+    <g stroke-width="0.6" opacity="0.35">
+      <line x1="88" y1="115" x2="192" y2="115" />
+      <line x1="82" y1="125" x2="198" y2="125" />
+      <line x1="80" y1="135" x2="200" y2="135" />
+      <line x1="80" y1="145" x2="200" y2="145" />
+      <line x1="82" y1="155" x2="198" y2="155" />
+      <line x1="88" y1="165" x2="192" y2="165" />
+    </g>
+
+    <!-- 核心立体双描边 LTS -->
+    <text
+      x="142"
+      y="155"
+      font-family="'Georgia', serif"
+      font-size="44"
+      font-weight="900"
+      letter-spacing="3"
+      text-anchor="middle"
+      fill="none"
+      stroke="#1e3a4c"
+      stroke-width="1">
+      LTS
+    </text>
+    <text
+      x="139"
+      y="152"
+      font-family="'Georgia', serif"
+      font-size="44"
+      font-weight="900"
+      letter-spacing="3"
+      text-anchor="middle"
+      fill="#1e3a4c"
+      stroke="none">
+      LTS
+    </text>
+  </g>
+</svg>
+<svg xmlns="http://w3.org" viewBox="0 0 260 260" width="260" height="260">
+  <defs>
+    <filter id="imperial-jade" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.15"
+        numOctaves="4"
+        seed="88"
+        result="noise" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="noise"
+        scale="3.5"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="disp" />
+      <feColorMatrix
+        type="matrix"
+        values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1.55 -0.3"
+        in="noise"
+        result="mask" />
+      <feComposite in="disp" in2="mask" operator="out" />
+    </filter>
+    <!-- 左侧阴文印章遮罩 -->
+    <mask id="left-yin-mask">
+      <rect x="0" y="0" width="260" height="260" fill="white" />
+      <text
+        x="64"
+        y="88"
+        font-family="'Courier New', monospace"
+        font-size="14"
+        font-weight="bold"
+        text-anchor="middle"
+        fill="black">
+        长
+      </text>
+      <text
+        x="64"
+        y="108"
+        font-family="'Courier New', monospace"
+        font-size="14"
+        font-weight="bold"
+        text-anchor="middle"
+        fill="black">
+        期
+      </text>
+      <text
+        x="64"
+        y="128"
+        font-family="'Courier New', monospace"
+        font-size="14"
+        font-weight="bold"
+        text-anchor="middle"
+        fill="black">
+        支
+      </text>
+      <text
+        x="64"
+        y="148"
+        font-family="'Courier New', monospace"
+        font-size="14"
+        font-weight="bold"
+        text-anchor="middle"
+        fill="black">
+        持
+      </text>
+      <text
+        x="64"
+        y="168"
+        font-family="'Courier New', monospace"
+        font-size="14"
+        font-weight="bold"
+        text-anchor="middle"
+        fill="black">
+        版
+      </text>
+    </mask>
+  </defs>
+
+  <g transform="rotate(-3 130 130)" filter="url(#imperial-jade)" fill="none" stroke="#9e2a22">
+    <!-- 外围三重边框 -->
+    <rect x="16" y="16" width="228" height="228" rx="4" stroke-width="5.5" />
+    <rect x="25" y="25" width="210" height="210" stroke-width="1.5" />
+    <!-- 云雷回纹装饰带 -->
+    <rect x="31" y="31" width="198" height="198" stroke-width="4" stroke-dasharray="12 3 3 3 6 3" />
+    <rect x="38" y="38" width="184" height="184" stroke-width="2" />
+
+    <!-- 内部复杂九宫结构分割线 -->
+    <line x1="86" y1="38" x2="86" y2="184" stroke-width="2.5" />
+    <line x1="184" y1="38" x2="184" y2="184" stroke-width="2.5" />
+    <line x1="38" y1="184" x2="222" y2="184" stroke-width="2.5" />
+    <line x1="86" y1="74" x2="184" y2="74" stroke-width="1.5" />
+    <line x1="86" y1="148" x2="184" y2="148" stroke-width="1.5" />
+
+    <!-- 左栏：实心朱红阴刻竖条 -->
+    <rect
+      x="44"
+      y="44"
+      width="36"
+      height="134"
+      fill="#9e2a22"
+      stroke="none"
+      mask="url(#left-yin-mask)" />
+
+    <!-- 中上栏：小字编号 -->
+    <text
+      x="135"
+      y="61"
+      font-family="'Courier New', monospace"
+      font-size="11"
+      font-weight="bold"
+      letter-spacing="2"
+      text-anchor="middle"
+      fill="#9e2a22"
+      stroke="none">
+      NO. 01-CORE
+    </text>
+
+    <!-- 中央核心：超粗衬线 LTS + 竖向装饰线 -->
+    <text
+      x="135"
+      y="128"
+      font-family="'Georgia', serif"
+      font-size="44"
+      font-weight="900"
+      letter-spacing="1"
+      text-anchor="middle"
+      fill="#9e2a22"
+      stroke="none">
+      LTS
+    </text>
+
+    <!-- 中下栏：状态铭文 -->
+    <text
+      x="135"
+      y="170"
+      font-family="'Courier New', monospace"
+      font-size="11"
+      font-weight="bold"
+      letter-spacing="3"
+      text-anchor="middle"
+      fill="#9e2a22"
+      stroke="none">
+      VERIFIED
+    </text>
+
+    <!-- 右栏：丙午年干支边款与朱砂圆点 -->
+    <circle cx="203" cy="58" r="5" fill="#9e2a22" stroke="none" />
+    <text
+      x="203"
+      y="88"
+      font-family="'Georgia', serif"
+      font-size="13"
+      font-weight="bold"
+      text-anchor="middle"
+      fill="#9e2a22"
+      stroke="none">
+      丙
+    </text>
+    <text
+      x="203"
+      y="110"
+      font-family="'Georgia', serif"
+      font-size="13"
+      font-weight="bold"
+      text-anchor="middle"
+      fill="#9e2a22"
+      stroke="none">
+      午
+    </text>
+    <text
+      x="203"
+      y="132"
+      font-family="'Georgia', serif"
+      font-size="13"
+      font-weight="bold"
+      text-anchor="middle"
+      fill="#9e2a22"
+      stroke="none">
+      岁
+    </text>
+    <text
+      x="203"
+      y="154"
+      font-family="'Georgia', serif"
+      font-size="13"
+      font-weight="bold"
+      text-anchor="middle"
+      fill="#9e2a22"
+      stroke="none">
+      次
+    </text>
+    <rect x="197" y="164" width="12" height="12" stroke-width="1.5" />
+
+    <!-- 底部通栏：防伪序列铭文 -->
+    <text
+      x="130"
+      y="207"
+      font-family="'Courier New', monospace"
+      font-size="11.5"
+      font-weight="bold"
+      letter-spacing="3.5"
+      text-anchor="middle"
+      fill="#9e2a22"
+      stroke="none">
+      ✦ LONG-TERM SUPPORT ✦
+    </text>
+  </g>
+</svg>
+<svg xmlns="http://w3.org" viewBox="0 0 360 210" width="360" height="210">
+  <defs>
+    <filter id="archive-combo" x="-8%" y="-10%" width="116%" height="120%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.16"
+        numOctaves="3"
+        seed="99"
+        result="noise" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="noise"
+        scale="2.8"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="disp" />
+      <feColorMatrix
+        type="matrix"
+        values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1.4 -0.24"
+        in="noise"
+        result="mask" />
+      <feComposite in="disp" in2="mask" operator="out" />
+    </filter>
+    <path id="combo-top" d="M 38,105 A 68,68 0 1,1 174,105" fill="none" />
+    <path id="combo-bot" d="M 174,105 A 68,68 0 1,1 38,105" fill="none" />
+  </defs>
+
+  <g transform="rotate(-4 180 105)" filter="url(#archive-combo)" fill="none" stroke="#2c2926">
+    <!-- 左侧主圆章：三重同心圆 + 刻度齿轮 -->
+    <circle cx="106" cy="105" r="88" stroke-width="4" />
+    <circle cx="106" cy="105" r="81" stroke-width="3" stroke-dasharray="2 4" />
+    <circle cx="106" cy="105" r="75" stroke-width="1.2" />
+    <circle cx="106" cy="105" r="52" stroke-width="2" />
+
+    <!-- 环形文字 -->
+    <text
+      font-family="'Courier New', monospace"
+      font-size="9.5"
+      font-weight="bold"
+      letter-spacing="2.2"
+      fill="#2c2926"
+      stroke="none">
+      <textPath href="#combo-top" startOffset="50%" text-anchor="middle">
+        ★ OFFICIAL LONG-TERM ★
+      </textPath>
+    </text>
+    <text
+      font-family="'Courier New', monospace"
+      font-size="9.5"
+      font-weight="bold"
+      letter-spacing="2.5"
+      fill="#2c2926"
+      stroke="none">
+      <textPath href="#combo-bot" startOffset="50%" text-anchor="middle">RELEASE ARCHIVE</textPath>
+    </text>
+
+    <!-- 中心水平日期拨盘横栏 -->
+    <rect
+      x="24"
+      y="83"
+      width="164"
+      height="44"
+      fill="#f7f2e7"
+      stroke="#2c2926"
+      stroke-width="2.5" />
+    <rect x="28" y="87" width="156" height="36" stroke-width="0.8" />
+    <text
+      x="106"
+      y="118"
+      font-family="'Georgia', serif"
+      font-size="36"
+      font-weight="900"
+      letter-spacing="4"
+      text-anchor="middle"
+      fill="#2c2926"
+      stroke="none">
+      LTS
+    </text>
+
+    <!-- 主圆上下小参数 -->
+    <text
+      x="106"
+      y="72"
+      font-family="'Courier New', monospace"
+      font-size="8.5"
+      font-weight="bold"
+      letter-spacing="1.5"
+      text-anchor="middle"
+      fill="#2c2926"
+      stroke="none">
+      STABLE
+    </text>
+    <text
+      x="106"
+      y="143"
+      font-family="'Courier New', monospace"
+      font-size="8.5"
+      font-weight="bold"
+      letter-spacing="1.5"
+      text-anchor="middle"
+      fill="#2c2926"
+      stroke="none">
+      2026.12
+    </text>
+
+    <!-- 连接桥接与右侧检录批注副章 -->
+    <line x1="194" y1="65" x2="212" y2="65" stroke-width="2" />
+    <line x1="194" y1="145" x2="212" y2="145" stroke-width="2" />
+
+    <rect x="212" y="34" width="132" height="142" rx="3" stroke-width="3.5" />
+    <rect x="218" y="40" width="120" height="130" stroke-width="1" />
+
+    <!-- 右侧副章内部多行表格 -->
+    <line x1="218" y1="68" x2="338" y2="68" stroke-width="1.5" />
+    <line x1="218" y1="96" x2="338" y2="96" stroke-width="1" />
+    <line x1="218" y1="124" x2="338" y2="124" stroke-width="1" />
+    <line x1="268" y1="68" x2="268" y2="170" stroke-width="1" />
+
+    <text
+      x="278"
+      y="58"
+      font-family="'Courier New', monospace"
+      font-size="11"
+      font-weight="bold"
+      letter-spacing="2"
+      text-anchor="middle"
+      fill="#2c2926"
+      stroke="none">
+      INSPECTION
+    </text>
+
+    <text
+      x="243"
+      y="86"
+      font-family="'Courier New', monospace"
+      font-size="9"
+      font-weight="bold"
+      text-anchor="middle"
+      fill="#2c2926"
+      stroke="none">
+      TIER
+    </text>
+    <text
+      x="303"
+      y="86"
+      font-family="'Courier New', monospace"
+      font-size="9.5"
+      font-weight="bold"
+      text-anchor="middle"
+      fill="#2c2926"
+      stroke="none">
+      CORE-LTS
+    </text>
+
+    <text
+      x="243"
+      y="114"
+      font-family="'Courier New', monospace"
+      font-size="9"
+      font-weight="bold"
+      text-anchor="middle"
+      fill="#2c2926"
+      stroke="none">
+      STATUS
+    </text>
+    <text
+      x="303"
+      y="114"
+      font-family="'Courier New', monospace"
+      font-size="9.5"
+      font-weight="bold"
+      text-anchor="middle"
+      fill="#2c2926"
+      stroke="none">
+      VERIFIED
+    </text>
+
+    <text
+      x="243"
+      y="150"
+      font-family="'Courier New', monospace"
+      font-size="9"
+      font-weight="bold"
+      text-anchor="middle"
+      fill="#2c2926"
+      stroke="none">
+      SIGN
+    </text>
+    <!-- 模拟手写签名波浪线 -->
+    <path
+      d="M 276,152 Q 284,136 292,150 T 308,144 T 326,152"
+      stroke-width="1.6"
+      stroke-linecap="round" />
+  </g>
+</svg>
+<svg xmlns="http://w3.org" viewBox="0 0 320 320" width="320" height="320">
+  <defs>
+    <!-- 铜版画油墨做旧滤镜 -->
+    <filter id="banknote-ink" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.18"
+        numOctaves="4"
+        seed="101"
+        result="noise" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="noise"
+        scale="2.1"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="disp" />
+      <feColorMatrix
+        type="matrix"
+        values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1.45 -0.25"
+        in="noise"
+        result="mask" />
+      <feComposite in="disp" in2="mask" operator="out" />
+    </filter>
+    <!-- 透明镂空遮罩：隔离中心区域与外围纽索纹 -->
+    <mask id="rosette-cutout">
+      <rect x="0" y="0" width="320" height="320" fill="white" />
+      <circle cx="160" cy="160" r="108" fill="black" />
+    </mask>
+    <!-- 单个花丝花瓣单元 -->
+    <g id="guilloche-petal">
+      <path d="M 0,-148 C 22,-130 22,-105 0,-92 C -22,-105 -22,-130 0,-148 Z" stroke-width="0.85" />
+      <path d="M 0,-142 C 14,-128 14,-108 0,-98 C -14,-108 -14,-128 0,-142 Z" stroke-width="0.65" />
+      <circle cx="0" cy="-136" r="1.5" fill="#7d2219" stroke="none" />
+    </g>
+    <path id="rosette-top-text" d="M 68,160 A 92,92 0 1,1 252,160" fill="none" />
+    <path id="rosette-bot-text" d="M 252,160 A 92,92 0 1,1 68,160" fill="none" />
+  </defs>
+
+  <g transform="rotate(-5 160 160)" filter="url(#banknote-ink)" fill="none" stroke="#7d2219">
+    <!-- 最外围 32 瓣交织纽索玫瑰花结（使用遮罩保证中心完全透明） -->
+    <g transform="translate(160,160)" mask="url(#rosette-cutout)">
+      <use href="#guilloche-petal" transform="rotate(0)" />
+      <use href="#guilloche-petal" transform="rotate(11.25)" />
+      <use href="#guilloche-petal" transform="rotate(22.5)" />
+      <use href="#guilloche-petal" transform="rotate(33.75)" />
+      <use href="#guilloche-petal" transform="rotate(45)" />
+      <use href="#guilloche-petal" transform="rotate(56.25)" />
+      <use href="#guilloche-petal" transform="rotate(67.5)" />
+      <use href="#guilloche-petal" transform="rotate(78.75)" />
+      <use href="#guilloche-petal" transform="rotate(90)" />
+      <use href="#guilloche-petal" transform="rotate(101.25)" />
+      <use href="#guilloche-petal" transform="rotate(112.5)" />
+      <use href="#guilloche-petal" transform="rotate(123.75)" />
+      <use href="#guilloche-petal" transform="rotate(135)" />
+      <use href="#guilloche-petal" transform="rotate(146.25)" />
+      <use href="#guilloche-petal" transform="rotate(157.5)" />
+      <use href="#guilloche-petal" transform="rotate(168.75)" />
+      <use href="#guilloche-petal" transform="rotate(180)" />
+      <use href="#guilloche-petal" transform="rotate(191.25)" />
+      <use href="#guilloche-petal" transform="rotate(202.5)" />
+      <use href="#guilloche-petal" transform="rotate(213.75)" />
+      <use href="#guilloche-petal" transform="rotate(225)" />
+      <use href="#guilloche-petal" transform="rotate(236.25)" />
+      <use href="#guilloche-petal" transform="rotate(247.5)" />
+      <use href="#guilloche-petal" transform="rotate(258.75)" />
+      <use href="#guilloche-petal" transform="rotate(270)" />
+      <use href="#guilloche-petal" transform="rotate(281.25)" />
+      <use href="#guilloche-petal" transform="rotate(292.5)" />
+      <use href="#guilloche-petal" transform="rotate(303.75)" />
+      <use href="#guilloche-petal" transform="rotate(315)" />
+      <use href="#guilloche-petal" transform="rotate(326.25)" />
+      <use href="#guilloche-petal" transform="rotate(337.5)" />
+      <use href="#guilloche-petal" transform="rotate(348.75)" />
+    </g>
+
+    <!-- 多重精密同心圆框 -->
+    <circle cx="160" cy="160" r="108" stroke-width="3.5" />
+    <circle cx="160" cy="160" r="103" stroke-width="1" />
+    <circle cx="160" cy="160" r="80" stroke-width="2.5" />
+    <circle cx="160" cy="160" r="75" stroke-width="0.8" stroke-dasharray="2 2" />
+    <circle cx="160" cy="160" r="68" stroke-width="1.2" />
+
+    <!-- 环形双层铭文 -->
+    <text
+      font-family="'Courier New', monospace"
+      font-size="9.5"
+      font-weight="bold"
+      letter-spacing="2.8"
+      fill="#7d2219"
+      stroke="none">
+      <textPath href="#rosette-top-text" startOffset="50%" text-anchor="middle">
+        ✦ LONG-TERM SUPPORT ARCHIVE ✦
+      </textPath>
+    </text>
+    <text
+      font-family="'Courier New', monospace"
+      font-size="9.5"
+      font-weight="bold"
+      letter-spacing="3.2"
+      fill="#7d2219"
+      stroke="none">
+      <textPath href="#rosette-bot-text" startOffset="50%" text-anchor="middle">
+        AUTHENTICATED CORE EDITION
+      </textPath>
+    </text>
+
+    <!-- 内芯雕版平行暗影网线 -->
+    <g stroke-width="0.55" opacity="0.4">
+      <line x1="106" y1="126" x2="214" y2="126" />
+      <line x1="100" y1="134" x2="220" y2="134" />
+      <line x1="96" y1="142" x2="224" y2="142" />
+      <line x1="94" y1="150" x2="226" y2="150" />
+      <line x1="94" y1="158" x2="226" y2="158" />
+      <line x1="94" y1="166" x2="226" y2="166" />
+      <line x1="96" y1="174" x2="224" y2="174" />
+      <line x1="100" y1="182" x2="220" y2="182" />
+      <line x1="106" y1="190" x2="214" y2="190" />
+    </g>
+
+    <!-- 上下微型八角星徽 -->
+    <polygon
+      points="160,104 163,111 170,111 164,115 166,122 160,118 154,122 156,115 150,111 157,111"
+      fill="#7d2219"
+      stroke="none" />
+    <polygon
+      points="160,198 163,205 170,205 164,209 166,216 160,212 154,216 156,209 150,205 157,205"
+      fill="#7d2219"
+      stroke="none" />
+
+    <!-- 核心字标：双层立体雕版阴影 LTS -->
+    <text
+      x="163"
+      y="176"
+      font-family="'Georgia', serif"
+      font-size="48"
+      font-weight="900"
+      letter-spacing="3"
+      text-anchor="middle"
+      fill="none"
+      stroke="#7d2219"
+      stroke-width="1.2">
+      LTS
+    </text>
+    <text
+      x="159"
+      y="172"
+      font-family="'Georgia', serif"
+      font-size="48"
+      font-weight="900"
+      letter-spacing="3"
+      text-anchor="middle"
+      fill="#7d2219"
+      stroke="none">
+      LTS
+    </text>
+  </g>
+</svg>
+<svg xmlns="http://w3.org" viewBox="0 0 300 300" width="300" height="300">
+  <defs>
+    <filter id="palace-seal" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.16"
+        numOctaves="4"
+        seed="112"
+        result="noise" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="noise"
+        scale="3.6"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="disp" />
+      <feColorMatrix
+        type="matrix"
+        values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1.55 -0.3"
+        in="noise"
+        result="mask" />
+      <feComposite in="disp" in2="mask" operator="out" />
+    </filter>
+    <!-- 镂空阴文遮罩 -->
+    <mask id="palace-yin-cut">
+      <rect x="0" y="0" width="300" height="300" fill="white" />
+      <!-- 左侧竖条阴文 -->
+      <text
+        x="68"
+        y="88"
+        font-family="'Georgia', serif"
+        font-size="15"
+        font-weight="bold"
+        text-anchor="middle"
+        fill="black">
+        内
+      </text>
+      <text
+        x="68"
+        y="110"
+        font-family="'Georgia', serif"
+        font-size="15"
+        font-weight="bold"
+        text-anchor="middle"
+        fill="black">
+        府
+      </text>
+      <text
+        x="68"
+        y="132"
+        font-family="'Georgia', serif"
+        font-size="15"
+        font-weight="bold"
+        text-anchor="middle"
+        fill="black">
+        永
+      </text>
+      <text
+        x="68"
+        y="154"
+        font-family="'Georgia', serif"
+        font-size="15"
+        font-weight="bold"
+        text-anchor="middle"
+        fill="black">
+        久
+      </text>
+      <text
+        x="68"
+        y="176"
+        font-family="'Georgia', serif"
+        font-size="15"
+        font-weight="bold"
+        text-anchor="middle"
+        fill="black">
+        典
+      </text>
+      <text
+        x="68"
+        y="198"
+        font-family="'Georgia', serif"
+        font-size="15"
+        font-weight="bold"
+        text-anchor="middle"
+        fill="black">
+        藏
+      </text>
+      <!-- 右下小印阴文 -->
+      <text
+        x="224"
+        y="218"
+        font-family="'Courier New', monospace"
+        font-size="12"
+        font-weight="bold"
+        text-anchor="middle"
+        fill="black">
+        保
+      </text>
+      <text
+        x="224"
+        y="236"
+        font-family="'Courier New', monospace"
+        font-size="12"
+        font-weight="bold"
+        text-anchor="middle"
+        fill="black">
+        真
+      </text>
+    </mask>
+  </defs>
+
+  <g transform="rotate(3 150 150)" filter="url(#palace-seal)" fill="none" stroke="#9e261d">
+    <!-- 最外层厚重金石边 -->
+    <rect x="16" y="16" width="268" height="268" rx="6" stroke-width="6" />
+    <!-- 第二层连珠点状装饰框 -->
+    <rect x="25" y="25" width="250" height="250" stroke-width="2" stroke-dasharray="2 4" />
+    <!-- 第三层回纹几何带 -->
+    <rect
+      x="32"
+      y="32"
+      width="236"
+      height="236"
+      stroke-width="4.5"
+      stroke-dasharray="14 3 4 3 8 3" />
+    <!-- 第四层主内框 -->
+    <rect x="40" y="40" width="220" height="220" stroke-width="2.5" />
+
+    <!-- 错落有致的博古分栏结构线 -->
+    <line x1="94" y1="40" x2="94" y2="212" stroke-width="2.5" />
+    <line x1="202" y1="40" x2="202" y2="260" stroke-width="2.5" />
+    <line x1="40" y1="212" x2="202" y2="212" stroke-width="2.5" />
+    <line x1="94" y1="78" x2="202" y2="78" stroke-width="1.8" />
+    <line x1="94" y1="168" x2="202" y2="168" stroke-width="1.8" />
+    <line x1="202" y1="194" x2="260" y2="194" stroke-width="2" />
+
+    <!-- 1. 左柱：实心朱文阴雕 -->
+    <rect
+      x="47"
+      y="47"
+      width="41"
+      height="158"
+      fill="#9e261d"
+      stroke="none"
+      mask="url(#palace-yin-cut)" />
+
+    <!-- 2. 中上格：篆体英文编号 -->
+    <text
+      x="148"
+      y="65"
+      font-family="'Courier New', monospace"
+      font-size="11"
+      font-weight="bold"
+      letter-spacing="2"
+      text-anchor="middle"
+      fill="#9e261d"
+      stroke="none">
+      CORE · NO.01
+    </text>
+
+    <!-- 3. 中央主印区：超粗衬线 LTS + 四角云纹角饰 -->
+    <path
+      d="M 102,94 L 114,94 L 114,86 M 194,94 L 182,94 L 182,86 M 102,152 L 114,152 L 114,160 M 194,152 L 182,152 L 182,160"
+      stroke-width="1.5" />
+    <text
+      x="148"
+      y="140"
+      font-family="'Georgia', serif"
+      font-size="46"
+      font-weight="900"
+      letter-spacing="1"
+      text-anchor="middle"
+      fill="#9e261d"
+      stroke="none">
+      LTS
+    </text>
+
+    <!-- 4. 中下格：双行小字 -->
+    <text
+      x="148"
+      y="186"
+      font-family="'Courier New', monospace"
+      font-size="10.5"
+      font-weight="bold"
+      letter-spacing="2.5"
+      text-anchor="middle"
+      fill="#9e261d"
+      stroke="none">
+      LONG-TERM
+    </text>
+    <text
+      x="148"
+      y="201"
+      font-family="'Courier New', monospace"
+      font-size="10"
+      font-weight="bold"
+      letter-spacing="3"
+      text-anchor="middle"
+      fill="#9e261d"
+      stroke="none">
+      SUPPORT
+    </text>
+
+    <!-- 5. 底部通栏：防伪序列铭文 -->
+    <text
+      x="121"
+      y="233"
+      font-family="'Courier New', monospace"
+      font-size="10.5"
+      font-weight="bold"
+      letter-spacing="2.5"
+      text-anchor="middle"
+      fill="#9e261d"
+      stroke="none">
+      ✦ VERIFIED ARCHIVE ✦
+    </text>
+    <text
+      x="121"
+      y="249"
+      font-family="'Courier New', monospace"
+      font-size="9"
+      font-weight="bold"
+      letter-spacing="3"
+      text-anchor="middle"
+      fill="#9e261d"
+      stroke="none">
+      STABLE RELEASE
+    </text>
+
+    <!-- 6. 右上栏：干支纪年与双圆星纹 -->
+    <circle cx="231" cy="60" r="8" stroke-width="1.5" />
+    <circle cx="231" cy="60" r="3" fill="#9e261d" stroke="none" />
+    <text
+      x="231"
+      y="92"
+      font-family="'Georgia', serif"
+      font-size="14"
+      font-weight="bold"
+      text-anchor="middle"
+      fill="#9e261d"
+      stroke="none">
+      丙
+    </text>
+    <text
+      x="231"
+      y="114"
+      font-family="'Georgia', serif"
+      font-size="14"
+      font-weight="bold"
+      text-anchor="middle"
+      fill="#9e261d"
+      stroke="none">
+      午
+    </text>
+    <text
+      x="231"
+      y="136"
+      font-family="'Georgia', serif"
+      font-size="14"
+      font-weight="bold"
+      text-anchor="middle"
+      fill="#9e261d"
+      stroke="none">
+      年
+    </text>
+    <text
+      x="231"
+      y="158"
+      font-family="'Georgia', serif"
+      font-size="14"
+      font-weight="bold"
+      text-anchor="middle"
+      fill="#9e261d"
+      stroke="none">
+      造
+    </text>
+    <line x1="214" y1="174" x2="248" y2="174" stroke-width="1.5" />
+    <line x1="214" y1="180" x2="248" y2="180" stroke-width="1.5" />
+
+    <!-- 7. 右下印中印：朱红阴文小方印 -->
+    <rect
+      x="209"
+      y="201"
+      width="30"
+      height="44"
+      fill="#9e261d"
+      stroke="none"
+      mask="url(#palace-yin-cut)" />
+  </g>
+</svg>
+<svg xmlns="http://w3.org" viewBox="0 0 320 320" width="320" height="320">
+  <defs>
+    <filter id="astrolabe-ink" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.17"
+        numOctaves="3"
+        seed="128"
+        result="noise" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="noise"
+        scale="2.4"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="disp" />
+      <feColorMatrix
+        type="matrix"
+        values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1.4 -0.24"
+        in="noise"
+        result="mask" />
+      <feComposite in="disp" in2="mask" operator="out" />
+    </filter>
+    <!-- 透明镂空遮罩：保护中心字标不被几何星线穿透 -->
+    <mask id="astrolabe-center-mask">
+      <rect x="0" y="0" width="320" height="320" fill="white" />
+      <rect x="92" y="132" width="136" height="56" rx="4" fill="black" />
+    </mask>
+    <path id="astro-arc-top" d="M 52,160 A 108,108 0 1,1 268,160" fill="none" />
+    <path id="astro-arc-bot" d="M 268,160 A 108,108 0 1,1 52,160" fill="none" />
+  </defs>
+
+  <g transform="rotate(-8 160 160)" filter="url(#astrolabe-ink)" fill="none" stroke="#1e3547">
+    <!-- 最外层双环与 72 格精密方位角刻度 -->
+    <circle cx="160" cy="160" r="146" stroke-width="3.5" />
+    <circle cx="160" cy="160" r="140" stroke-width="1" />
+    <circle cx="160" cy="160" r="133" stroke-width="5" stroke-dasharray="1.5 10.1" />
+    <circle cx="160" cy="160" r="127" stroke-width="2" />
+
+    <!-- 环形天文铭文 -->
+    <text
+      font-family="'Courier New', monospace"
+      font-size="10"
+      font-weight="bold"
+      letter-spacing="3.5"
+      fill="#1e3547"
+      stroke="none">
+      <textPath href="#astro-arc-top" startOffset="50%" text-anchor="middle">
+        ☀ LONG-TERM SUPPORT ☀
+      </textPath>
+    </text>
+    <text
+      font-family="'Courier New', monospace"
+      font-size="10"
+      font-weight="bold"
+      letter-spacing="3.5"
+      fill="#1e3547"
+      stroke="none">
+      <textPath href="#astro-arc-bot" startOffset="50%" text-anchor="middle">
+        ☾ CELESTIAL ARCHIVE ☾
+      </textPath>
+    </text>
+
+    <!-- 内环主框 -->
+    <circle cx="160" cy="160" r="96" stroke-width="2.5" />
+    <circle cx="160" cy="160" r="91" stroke-width="0.8" />
+
+    <!-- 星盘交织正六边形与正十二边形几何阵（带中心透明遮罩） -->
+    <g mask="url(#astrolabe-center-mask)">
+      <!-- 正六芒星 1 -->
+      <polygon points="160,69 239,205 81,205" stroke-width="1.2" />
+      <polygon points="160,251 239,115 81,115" stroke-width="1.2" />
+      <!-- 旋转 30° 正六芒星 2 -->
+      <polygon points="251,160 115,239 115,81" stroke-width="1" opacity="0.75" />
+      <polygon points="69,160 205,239 205,81" stroke-width="1" opacity="0.75" />
+      <!-- 偏心黄道轨道圆 -->
+      <circle cx="160" cy="146" r="64" stroke-width="1" stroke-dasharray="3 2" />
+      <circle cx="160" cy="174" r="64" stroke-width="1" stroke-dasharray="3 2" />
+      <!-- 十字天体子午线 -->
+      <line x1="160" y1="64" x2="160" y2="256" stroke-width="1" />
+      <line x1="64" y1="160" x2="256" y2="160" stroke-width="1" />
+    </g>
+
+    <!-- 四方位罗盘主星标 -->
+    <polygon points="160,18 164,28 156,28" fill="#1e3547" stroke="none" />
+    <polygon points="160,302 164,292 156,292" fill="#1e3547" stroke="none" />
+    <polygon points="18,160 28,156 28,164" fill="#1e3547" stroke="none" />
+    <polygon points="302,160 292,156 292,164" fill="#1e3547" stroke="none" />
+
+    <!-- 中心悬浮铭牌框 -->
+    <rect x="92" y="132" width="136" height="56" rx="4" stroke-width="2.5" />
+    <rect x="96" y="136" width="128" height="48" rx="2" stroke-width="0.8" />
+
+    <!-- 核心字母 LTS -->
+    <text
+      x="160"
+      y="173"
+      font-family="'Georgia', serif"
+      font-size="42"
+      font-weight="900"
+      letter-spacing="4"
+      text-anchor="middle"
+      fill="#1e3547"
+      stroke="none">
+      LTS
+    </text>
+
+    <!-- 上下星象参数 -->
+    <text
+      x="160"
+      y="122"
+      font-family="'Courier New', monospace"
+      font-size="9"
+      font-weight="bold"
+      letter-spacing="2"
+      text-anchor="middle"
+      fill="#1e3547"
+      stroke="none">
+      LAT 22°17′N
+    </text>
+    <text
+      x="160"
+      y="205"
+      font-family="'Courier New', monospace"
+      font-size="9"
+      font-weight="bold"
+      letter-spacing="2"
+      text-anchor="middle"
+      fill="#1e3547"
+      stroke="none">
+      ANNO 2026
+    </text>
+  </g>
+</svg>
+<svg xmlns="http://w3.org" viewBox="0 0 420 210" width="420" height="210">
+  <defs>
+    <filter id="triptych-ink" x="-6%" y="-8%" width="112%" height="116%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.16"
+        numOctaves="3"
+        seed="144"
+        result="noise" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="noise"
+        scale="2.6"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="disp" />
+      <feColorMatrix
+        type="matrix"
+        values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1.42 -0.24"
+        in="noise"
+        result="mask" />
+      <feComposite in="disp" in2="mask" operator="out" />
+    </filter>
+    <!-- 中央圆章透明遮罩 -->
+    <mask id="triptych-center-cut">
+      <rect x="0" y="0" width="420" height="210" fill="white" />
+      <rect x="136" y="83" width="148" height="44" fill="black" />
+    </mask>
+    <path id="trip-arc-top" d="M 146,105 A 64,64 0 1,1 274,105" fill="none" />
+    <path id="trip-arc-bot" d="M 274,105 A 64,64 0 1,1 146,105" fill="none" />
+  </defs>
+
+  <g transform="rotate(-3 210 105)" filter="url(#triptych-ink)" fill="none" stroke="#2d2926">
+    <!-- 外围大票证总框（带邮票齿孔虚线外框） -->
+    <rect x="14" y="18" width="392" height="174" rx="4" stroke-width="2" stroke-dasharray="3 3" />
+    <rect x="20" y="24" width="380" height="162" stroke-width="3.5" />
+    <rect x="25" y="29" width="370" height="152" stroke-width="1" />
+
+    <!-- 三联竖向分割线 -->
+    <line x1="116" y1="29" x2="116" y2="181" stroke-width="2" />
+    <line x1="304" y1="29" x2="304" y2="181" stroke-width="2" />
+
+    <!-- ================= 左联：档案编号与防伪条码 ================= -->
+    <line x1="25" y1="58" x2="116" y2="58" stroke-width="1.5" />
+    <line x1="25" y1="128" x2="116" y2="128" stroke-width="1.5" />
+    <text
+      x="70"
+      y="48"
+      font-family="'Courier New', monospace"
+      font-size="10"
+      font-weight="bold"
+      letter-spacing="1.5"
+      text-anchor="middle"
+      fill="#2d2926"
+      stroke="none">
+      REGISTRY
+    </text>
+
+    <text
+      x="70"
+      y="80"
+      font-family="'Courier New', monospace"
+      font-size="9"
+      font-weight="bold"
+      text-anchor="middle"
+      fill="#2d2926"
+      stroke="none">
+      SERIAL NO.
+    </text>
+    <text
+      x="70"
+      y="98"
+      font-family="'Georgia', serif"
+      font-size="15"
+      font-weight="900"
+      letter-spacing="1"
+      text-anchor="middle"
+      fill="#2d2926"
+      stroke="none">
+      884-2026
+    </text>
+    <text
+      x="70"
+      y="116"
+      font-family="'Courier New', monospace"
+      font-size="8.5"
+      font-weight="bold"
+      text-anchor="middle"
+      fill="#2d2926"
+      stroke="none">
+      CLASS: A1
+    </text>
+
+    <!-- 模拟复古竖向稽核条码 -->
+    <g stroke-width="2">
+      <line x1="36" y1="138" x2="36" y2="164" />
+      <line x1="42" y1="138" x2="42" y2="164" />
+      <line x1="46" y1="138" x2="46" y2="164" stroke-width="3.5" />
+      <line x1="53" y1="138" x2="53" y2="164" />
+      <line x1="59" y1="138" x2="59" y2="164" stroke-width="1" />
+      <line x1="64" y1="138" x2="64" y2="164" stroke-width="3" />
+      <line x1="71" y1="138" x2="71" y2="164" />
+      <line x1="77" y1="138" x2="77" y2="164" stroke-width="2.5" />
+      <line x1="83" y1="138" x2="83" y2="164" stroke-width="1" />
+      <line x1="89" y1="138" x2="89" y2="164" stroke-width="3.5" />
+      <line x1="96" y1="138" x2="96" y2="164" />
+      <line x1="103" y1="138" x2="103" y2="164" stroke-width="2" />
+    </g>
+    <text
+      x="70"
+      y="174"
+      font-family="'Courier New', monospace"
+      font-size="7.5"
+      font-weight="bold"
+      letter-spacing="2"
+      text-anchor="middle"
+      fill="#2d2926"
+      stroke="none">
+      *LTS-CORE*
+    </text>
+
+    <!-- ================= 中联：齿轮双环主戳 ================= -->
+    <g mask="url(#triptych-center-cut)">
+      <circle cx="210" cy="105" r="72" stroke-width="3" />
+      <circle cx="210" cy="105" r="67" stroke-width="3.5" stroke-dasharray="2 3.5" />
+      <circle cx="210" cy="105" r="51" stroke-width="1.5" />
+      <!-- 环形铭文 -->
+      <text
+        font-family="'Courier New', monospace"
+        font-size="9"
+        font-weight="bold"
+        letter-spacing="2"
+        fill="#2d2926"
+        stroke="none">
+        <textPath href="#trip-arc-top" startOffset="50%" text-anchor="middle">
+          ★ OFFICIAL LONG-TERM ★
+        </textPath>
+      </text>
+      <text
+        font-family="'Courier New', monospace"
+        font-size="9"
+        font-weight="bold"
+        letter-spacing="2"
+        fill="#2d2926"
+        stroke="none">
+        <textPath href="#trip-arc-bot" startOffset="50%" text-anchor="middle">
+          SUPPORT AUTHORITY
+        </textPath>
+      </text>
+    </g>
+
+    <!-- 中央横跨双线匾额 -->
+    <rect x="136" y="83" width="148" height="44" stroke-width="2.5" />
+    <rect x="140" y="87" width="140" height="36" stroke-width="0.8" />
+    <text
+      x="210"
+      y="117"
+      font-family="'Georgia', serif"
+      font-size="35"
+      font-weight="900"
+      letter-spacing="4"
+      text-anchor="middle"
+      fill="#2d2926"
+      stroke="none">
+      LTS
+    </text>
+
+    <text
+      x="210"
+      y="75"
+      font-family="'Courier New', monospace"
+      font-size="8"
+      font-weight="bold"
+      letter-spacing="1.5"
+      text-anchor="middle"
+      fill="#2d2926"
+      stroke="none">
+      VERIFIED
+    </text>
+    <text
+      x="210"
+      y="140"
+      font-family="'Courier New', monospace"
+      font-size="8"
+      font-weight="bold"
+      letter-spacing="1.5"
+      text-anchor="middle"
+      fill="#2d2926"
+      stroke="none">
+      2026-DEC
+    </text>
+
+    <!-- ================= 右联：多行稽核批注栏 ================= -->
+    <line x1="304" y1="58" x2="395" y2="58" stroke-width="1.5" />
+    <line x1="304" y1="88" x2="395" y2="88" stroke-width="1" />
+    <line x1="304" y1="118" x2="395" y2="118" stroke-width="1" />
+    <line x1="304" y1="148" x2="395" y2="148" stroke-width="1" />
+
+    <text
+      x="349"
+      y="48"
+      font-family="'Courier New', monospace"
+      font-size="10"
+      font-weight="bold"
+      letter-spacing="1.5"
+      text-anchor="middle"
+      fill="#2d2926"
+      stroke="none">
+      CUSTOMS
+    </text>
+    <text
+      x="349"
+      y="77"
+      font-family="'Courier New', monospace"
+      font-size="9"
+      font-weight="bold"
+      text-anchor="middle"
+      fill="#2d2926"
+      stroke="none">
+      TIER: CORE
+    </text>
+    <text
+      x="349"
+      y="107"
+      font-family="'Courier New', monospace"
+      font-size="9"
+      font-weight="bold"
+      text-anchor="middle"
+      fill="#2d2926"
+      stroke="none">
+      STATUS: OK
+    </text>
+    <text
+      x="349"
+      y="137"
+      font-family="'Courier New', monospace"
+      font-size="9"
+      font-weight="bold"
+      text-anchor="middle"
+      fill="#2d2926"
+      stroke="none">
+      CYCLE: 5YR
+    </text>
+
+    <!-- 底部手写感签发花押 -->
+    <path
+      d="M 318,168 Q 328,154 336,168 T 354,160 T 372,168 T 384,162"
+      stroke-width="1.5"
+      stroke-linecap="round" />
+  </g>
+</svg>
+<svg xmlns="http://w3.org" viewBox="0 0 360 360" width="360" height="360">
+  <defs>
+    <!-- 凹版雕刻油墨做旧滤镜 -->
+    <filter id="intaglio-ink" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.19"
+        numOctaves="4"
+        seed="201"
+        result="noise" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="noise"
+        scale="2.0"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="disp" />
+      <feColorMatrix
+        type="matrix"
+        values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1.48 -0.26"
+        in="noise"
+        result="mask" />
+      <feComposite in="disp" in2="mask" operator="out" />
+    </filter>
+    <!-- 中心区域透明隔离遮罩 -->
+    <mask id="mandala-core-cut">
+      <rect x="0" y="0" width="360" height="360" fill="white" />
+      <circle cx="180" cy="180" r="118" fill="black" />
+    </mask>
+    <!-- 单个双层万花筒尖拱花丝单元 -->
+    <g id="mandala-unit">
+      <path d="M 0,-168 C 28,-146 28,-116 0,-96 C -28,-116 -28,-146 0,-168 Z" stroke-width="0.75" />
+      <path
+        d="M 0,-160 C 18,-142 18,-118 0,-102 C -18,-118 -18,-142 0,-160 Z"
+        stroke-width="0.55" />
+      <path d="M 0,-152 L 6,-132 L 0,-112 L -6,-132 Z" stroke-width="0.5" />
+      <circle cx="0" cy="-163" r="1.4" fill="#6e1d15" stroke="none" />
+    </g>
+    <path id="mandala-arc-top" d="M 76,180 A 104,104 0 1,1 284,180" fill="none" />
+    <path id="mandala-arc-bot" d="M 284,180 A 104,104 0 1,1 76,180" fill="none" />
+  </defs>
+
+  <g transform="rotate(-5 180 180)" filter="url(#intaglio-ink)" fill="none" stroke="#6e1d15">
+    <!-- 外围 36 组双层万花筒纽索网（72 瓣交错） -->
+    <g transform="translate(180,180)" mask="url(#mandala-core-cut)">
+      <use href="#mandala-unit" transform="rotate(0)" />
+      <use href="#mandala-unit" transform="rotate(10)" />
+      <use href="#mandala-unit" transform="rotate(20)" />
+      <use href="#mandala-unit" transform="rotate(30)" />
+      <use href="#mandala-unit" transform="rotate(40)" />
+      <use href="#mandala-unit" transform="rotate(50)" />
+      <use href="#mandala-unit" transform="rotate(60)" />
+      <use href="#mandala-unit" transform="rotate(70)" />
+      <use href="#mandala-unit" transform="rotate(80)" />
+      <use href="#mandala-unit" transform="rotate(90)" />
+      <use href="#mandala-unit" transform="rotate(100)" />
+      <use href="#mandala-unit" transform="rotate(110)" />
+      <use href="#mandala-unit" transform="rotate(120)" />
+      <use href="#mandala-unit" transform="rotate(130)" />
+      <use href="#mandala-unit" transform="rotate(140)" />
+      <use href="#mandala-unit" transform="rotate(150)" />
+      <use href="#mandala-unit" transform="rotate(160)" />
+      <use href="#mandala-unit" transform="rotate(170)" />
+      <use href="#mandala-unit" transform="rotate(180)" />
+      <use href="#mandala-unit" transform="rotate(190)" />
+      <use href="#mandala-unit" transform="rotate(200)" />
+      <use href="#mandala-unit" transform="rotate(210)" />
+      <use href="#mandala-unit" transform="rotate(220)" />
+      <use href="#mandala-unit" transform="rotate(230)" />
+      <use href="#mandala-unit" transform="rotate(240)" />
+      <use href="#mandala-unit" transform="rotate(250)" />
+      <use href="#mandala-unit" transform="rotate(260)" />
+      <use href="#mandala-unit" transform="rotate(270)" />
+      <use href="#mandala-unit" transform="rotate(280)" />
+      <use href="#mandala-unit" transform="rotate(290)" />
+      <use href="#mandala-unit" transform="rotate(300)" />
+      <use href="#mandala-unit" transform="rotate(310)" />
+      <use href="#mandala-unit" transform="rotate(320)" />
+      <use href="#mandala-unit" transform="rotate(330)" />
+      <use href="#mandala-unit" transform="rotate(340)" />
+      <use href="#mandala-unit" transform="rotate(350)" />
+    </g>
+
+    <!-- 四重同心微缩防伪环 -->
+    <circle cx="180" cy="180" r="118" stroke-width="3.5" />
+    <circle cx="180" cy="180" r="113" stroke-width="2" stroke-dasharray="1.5 3" />
+    <circle cx="180" cy="180" r="92" stroke-width="2.5" />
+    <circle cx="180" cy="180" r="87" stroke-width="0.8" />
+    <circle cx="180" cy="180" r="78" stroke-width="1.2" stroke-dasharray="3 2" />
+
+    <!-- 双环铭文带 -->
+    <text
+      font-family="'Courier New', monospace"
+      font-size="9.5"
+      font-weight="bold"
+      letter-spacing="3"
+      fill="#6e1d15"
+      stroke="none">
+      <textPath href="#mandala-arc-top" startOffset="50%" text-anchor="middle">
+        ✦ IMPERIAL LONG-TERM SUPPORT ✦
+      </textPath>
+    </text>
+    <text
+      font-family="'Courier New', monospace"
+      font-size="9.5"
+      font-weight="bold"
+      letter-spacing="3.2"
+      fill="#6e1d15"
+      stroke="none">
+      <textPath href="#mandala-arc-bot" startOffset="50%" text-anchor="middle">
+        CERTIFIED ARCHIVAL EDITION
+      </textPath>
+    </text>
+
+    <!-- 内芯铜版画平行交叉网纹 -->
+    <g stroke-width="0.5" opacity="0.45">
+      <line x1="120" y1="142" x2="240" y2="142" />
+      <line x1="112" y1="150" x2="248" y2="150" />
+      <line x1="108" y1="158" x2="252" y2="158" />
+      <line x1="105" y1="166" x2="255" y2="166" />
+      <line x1="104" y1="174" x2="256" y2="174" />
+      <line x1="104" y1="182" x2="256" y2="182" />
+      <line x1="105" y1="190" x2="255" y2="190" />
+      <line x1="108" y1="198" x2="252" y2="198" />
+      <line x1="112" y1="206" x2="248" y2="206" />
+      <line x1="120" y1="214" x2="240" y2="214" />
+    </g>
+
+    <!-- 上下花丝王冠与八角星徽 -->
+    <polygon
+      points="180,114 184,122 192,122 186,127 188,135 180,130 172,135 174,127 168,122 176,122"
+      fill="#6e1d15"
+      stroke="none" />
+    <polygon
+      points="180,224 184,232 192,232 186,237 188,245 180,240 172,245 174,237 168,232 176,232"
+      fill="#6e1d15"
+      stroke="none" />
+
+    <!-- 三层立体浮雕衬线字标 LTS -->
+    <text
+      x="184"
+      y="198"
+      font-family="'Georgia', serif"
+      font-size="52"
+      font-weight="900"
+      letter-spacing="3"
+      text-anchor="middle"
+      fill="none"
+      stroke="#6e1d15"
+      stroke-width="0.9">
+      LTS
+    </text>
+    <text
+      x="182"
+      y="196"
+      font-family="'Georgia', serif"
+      font-size="52"
+      font-weight="900"
+      letter-spacing="3"
+      text-anchor="middle"
+      fill="none"
+      stroke="#6e1d15"
+      stroke-width="1.2">
+      LTS
+    </text>
+    <text
+      x="179"
+      y="193"
+      font-family="'Georgia', serif"
+      font-size="52"
+      font-weight="900"
+      letter-spacing="3"
+      text-anchor="middle"
+      fill="#6e1d15"
+      stroke="none">
+      LTS
+    </text>
+  </g>
+</svg>
+<svg xmlns="http://w3.org" viewBox="0 0 340 340" width="340" height="340">
+  <defs>
+    <filter id="royal-cinnabar" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.16"
+        numOctaves="4"
+        seed="215"
+        result="noise" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="noise"
+        scale="3.6"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="disp" />
+      <feColorMatrix
+        type="matrix"
+        values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1.55 -0.3"
+        in="noise"
+        result="mask" />
+      <feComposite in="disp" in2="mask" operator="out" />
+    </filter>
+    <!-- 镂空阴文遮罩 -->
+    <mask id="song-yin-cut">
+      <rect x="0" y="0" width="340" height="340" fill="white" />
+      <!-- 左侧阴文长柱 -->
+      <text
+        x="72"
+        y="96"
+        font-family="'Georgia', serif"
+        font-size="16"
+        font-weight="bold"
+        text-anchor="middle"
+        fill="black">
+        御
+      </text>
+      <text
+        x="72"
+        y="120"
+        font-family="'Georgia', serif"
+        font-size="16"
+        font-weight="bold"
+        text-anchor="middle"
+        fill="black">
+        府
+      </text>
+      <text
+        x="72"
+        y="144"
+        font-family="'Georgia', serif"
+        font-size="16"
+        font-weight="bold"
+        text-anchor="middle"
+        fill="black">
+        永
+      </text>
+      <text
+        x="72"
+        y="168"
+        font-family="'Georgia', serif"
+        font-size="16"
+        font-weight="bold"
+        text-anchor="middle"
+        fill="black">
+        久
+      </text>
+      <text
+        x="72"
+        y="192"
+        font-family="'Georgia', serif"
+        font-size="16"
+        font-weight="bold"
+        text-anchor="middle"
+        fill="black">
+        审
+      </text>
+      <text
+        x="72"
+        y="216"
+        font-family="'Georgia', serif"
+        font-size="16"
+        font-weight="bold"
+        text-anchor="middle"
+        fill="black">
+        定
+      </text>
+      <!-- 右下子印阴文 -->
+      <text
+        x="262"
+        y="242"
+        font-family="'Courier New', monospace"
+        font-size="12"
+        font-weight="bold"
+        text-anchor="middle"
+        fill="black">
+        真
+      </text>
+      <text
+        x="262"
+        y="262"
+        font-family="'Courier New', monospace"
+        font-size="12"
+        font-weight="bold"
+        text-anchor="middle"
+        fill="black">
+        迹
+      </text>
+      <!-- 底部左子印阴文 -->
+      <text
+        x="72"
+        y="256"
+        font-family="'Courier New', monospace"
+        font-size="11"
+        font-weight="bold"
+        text-anchor="middle"
+        fill="black">
+        甲等
+      </text>
+    </mask>
+  </defs>
+
+  <g transform="rotate(2.5 170 170)" filter="url(#royal-cinnabar)" fill="none" stroke="#9b221a">
+    <!-- 第一重：外廓厚重金石印边 -->
+    <rect x="16" y="16" width="308" height="308" rx="6" stroke-width="6.5" />
+    <!-- 第二重：连珠锦地细框 -->
+    <rect x="26" y="26" width="288" height="288" stroke-width="2" stroke-dasharray="2 3.5" />
+    <!-- 第三重：粗细交替回纹（万字不到头边饰） -->
+    <rect
+      x="33"
+      y="33"
+      width="274"
+      height="274"
+      stroke-width="5"
+      stroke-dasharray="16 3 4 3 10 3" />
+    <!-- 第四重：内廓双线主框 -->
+    <rect x="42" y="42" width="256" height="256" stroke-width="2.5" />
+    <rect x="46" y="46" width="248" height="248" stroke-width="0.9" />
+
+    <!-- 十四格复杂博古分栏结构线 -->
+    <line x1="100" y1="46" x2="100" y2="294" stroke-width="2.5" />
+    <line x1="234" y1="46" x2="234" y2="294" stroke-width="2.5" />
+    <line x1="46" y1="234" x2="234" y2="234" stroke-width="2.5" />
+    <line x1="100" y1="86" x2="234" y2="86" stroke-width="2" />
+    <line x1="100" y1="184" x2="234" y2="184" stroke-width="2" />
+    <line x1="234" y1="216" x2="294" y2="216" stroke-width="2" />
+    <line x1="100" y1="264" x2="234" y2="264" stroke-width="1.2" />
+
+    <!-- 左上柱：朱红阴雕长条 -->
+    <rect
+      x="52"
+      y="52"
+      width="42"
+      height="176"
+      fill="#9b221a"
+      stroke="none"
+      mask="url(#song-yin-cut)" />
+    <!-- 左下格：朱红阴雕小印 -->
+    <rect
+      x="52"
+      y="240"
+      width="42"
+      height="48"
+      fill="#9b221a"
+      stroke="none"
+      mask="url(#song-yin-cut)" />
+
+    <!-- 中上格：篆韵编码 -->
+    <text
+      x="167"
+      y="71"
+      font-family="'Courier New', monospace"
+      font-size="11.5"
+      font-weight="bold"
+      letter-spacing="2"
+      text-anchor="middle"
+      fill="#9b221a"
+      stroke="none">
+      ARCHIVE · NO.001
+    </text>
+
+    <!-- 中央主印区：仿螭龙云纹四角托架 + 超粗衬线 LTS -->
+    <path
+      d="M 108,102 L 124,102 L 124,94 M 226,102 L 210,102 L 210,94 M 108,168 L 124,168 L 124,176 M 226,168 L 210,168 L 210,176"
+      stroke-width="1.8" />
+    <circle cx="116" cy="110" r="2.5" fill="#9b221a" stroke="none" />
+    <circle cx="218" cy="110" r="2.5" fill="#9b221a" stroke="none" />
+    <circle cx="116" cy="160" r="2.5" fill="#9b221a" stroke="none" />
+    <circle cx="218" cy="160" r="2.5" fill="#9b221a" stroke="none" />
+    <text
+      x="167"
+      y="153"
+      font-family="'Georgia', serif"
+      font-size="52"
+      font-weight="900"
+      letter-spacing="2"
+      text-anchor="middle"
+      fill="#9b221a"
+      stroke="none">
+      LTS
+    </text>
+
+    <!-- 中下格：双行认证铭文 -->
+    <text
+      x="167"
+      y="204"
+      font-family="'Courier New', monospace"
+      font-size="11"
+      font-weight="bold"
+      letter-spacing="3"
+      text-anchor="middle"
+      fill="#9b221a"
+      stroke="none">
+      LONG-TERM
+    </text>
+    <text
+      x="167"
+      y="221"
+      font-family="'Courier New', monospace"
+      font-size="10.5"
+      font-weight="bold"
+      letter-spacing="3.5"
+      text-anchor="middle"
+      fill="#9b221a"
+      stroke="none">
+      SUPPORT
+    </text>
+
+    <!-- 底部中栏：双层铭文带 -->
+    <text
+      x="167"
+      y="254"
+      font-family="'Courier New', monospace"
+      font-size="10.5"
+      font-weight="bold"
+      letter-spacing="2.5"
+      text-anchor="middle"
+      fill="#9b221a"
+      stroke="none">
+      ✦ VERIFIED CORE ✦
+    </text>
+    <text
+      x="167"
+      y="283"
+      font-family="'Courier New', monospace"
+      font-size="9.5"
+      font-weight="bold"
+      letter-spacing="3"
+      text-anchor="middle"
+      fill="#9b221a"
+      stroke="none">
+      STABLE EDITION
+    </text>
+
+    <!-- 右上柱：干支纪年与吉金星象符号 -->
+    <circle cx="264" cy="68" r="10" stroke-width="1.5" />
+    <circle cx="264" cy="68" r="4" fill="#9b221a" stroke="none" />
+    <text
+      x="264"
+      y="104"
+      font-family="'Georgia', serif"
+      font-size="15"
+      font-weight="bold"
+      text-anchor="middle"
+      fill="#9b221a"
+      stroke="none">
+      丙
+    </text>
+    <text
+      x="264"
+      y="128"
+      font-family="'Georgia', serif"
+      font-size="15"
+      font-weight="bold"
+      text-anchor="middle"
+      fill="#9b221a"
+      stroke="none">
+      午
+    </text>
+    <text
+      x="264"
+      y="152"
+      font-family="'Georgia', serif"
+      font-size="15"
+      font-weight="bold"
+      text-anchor="middle"
+      fill="#9b221a"
+      stroke="none">
+      岁
+    </text>
+    <text
+      x="264"
+      y="176"
+      font-family="'Georgia', serif"
+      font-size="15"
+      font-weight="bold"
+      text-anchor="middle"
+      fill="#9b221a"
+      stroke="none">
+      造
+    </text>
+    <line x1="246" y1="194" x2="282" y2="194" stroke-width="1.8" />
+    <line x1="246" y1="201" x2="282" y2="201" stroke-width="1.8" />
+
+    <!-- 右下印中印：子母套印 -->
+    <rect
+      x="242"
+      y="223"
+      width="40"
+      height="65"
+      fill="#9b221a"
+      stroke="none"
+      mask="url(#song-yin-cut)" />
+  </g>
+</svg>
+<svg xmlns="http://w3.org" viewBox="0 0 360 360" width="360" height="360">
+  <defs>
+    <filter id="nautical-ink" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.17"
+        numOctaves="3"
+        seed="233"
+        result="noise" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="noise"
+        scale="2.2"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="disp" />
+      <feColorMatrix
+        type="matrix"
+        values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1.42 -0.24"
+        in="noise"
+        result="mask" />
+      <feComposite in="disp" in2="mask" operator="out" />
+    </filter>
+    <!-- 中心铭牌透明遮罩 -->
+    <mask id="compass-center-cut">
+      <rect x="0" y="0" width="360" height="360" fill="white" />
+      <circle cx="180" cy="180" r="64" fill="black" />
+    </mask>
+    <!-- 罗盘单向锐角尖针（左明右暗雕版效果） -->
+    <g id="compass-needle-major">
+      <polygon points="0,-166 11,-74 0,-86" fill="#172d3e" stroke="none" />
+      <polygon points="0,-166 -11,-74 0,-86" fill="none" stroke="#172d3e" stroke-width="1.2" />
+    </g>
+    <g id="compass-needle-minor">
+      <polygon points="0,-142 7,-74 0,-82" fill="#172d3e" stroke="none" />
+      <polygon points="0,-142 -7,-74 0,-82" fill="none" stroke="#172d3e" stroke-width="1" />
+    </g>
+    <path id="nautical-arc-top" d="M 74,180 A 106,106 0 1,1 286,180" fill="none" />
+    <path id="nautical-arc-bot" d="M 286,180 A 106,106 0 1,1 74,180" fill="none" />
+  </defs>
+
+  <g transform="rotate(-6 180 180)" filter="url(#nautical-ink)" fill="none" stroke="#172d3e">
+    <!-- 最外层航海罗盘分度刻度环（144 格细刻度 + 36 格粗刻度） -->
+    <circle cx="180" cy="180" r="168" stroke-width="3.5" />
+    <circle cx="180" cy="180" r="162" stroke-width="1" />
+    <circle cx="180" cy="180" r="156" stroke-width="5" stroke-dasharray="1 5.8" />
+    <circle cx="180" cy="180" r="149" stroke-width="2" />
+    <circle cx="180" cy="180" r="122" stroke-width="2.5" />
+    <circle cx="180" cy="180" r="117" stroke-width="0.9" />
+
+    <!-- 16 向长短罗盘方位指针（带中心透明遮罩） -->
+    <g transform="translate(180,180)" mask="url(#compass-center-cut)">
+      <!-- 8 道主指针 -->
+      <use href="#compass-needle-major" transform="rotate(0)" />
+      <use href="#compass-needle-major" transform="rotate(45)" />
+      <use href="#compass-needle-major" transform="rotate(90)" />
+      <use href="#compass-needle-major" transform="rotate(135)" />
+      <use href="#compass-needle-major" transform="rotate(180)" />
+      <use href="#compass-needle-major" transform="rotate(225)" />
+      <use href="#compass-needle-major" transform="rotate(270)" />
+      <use href="#compass-needle-major" transform="rotate(315)" />
+      <!-- 8 道次级指针 -->
+      <use href="#compass-needle-minor" transform="rotate(22.5)" />
+      <use href="#compass-needle-minor" transform="rotate(67.5)" />
+      <use href="#compass-needle-minor" transform="rotate(112.5)" />
+      <use href="#compass-needle-minor" transform="rotate(157.5)" />
+      <use href="#compass-needle-minor" transform="rotate(202.5)" />
+      <use href="#compass-needle-minor" transform="rotate(247.5)" />
+      <use href="#compass-needle-minor" transform="rotate(292.5)" />
+      <use href="#compass-needle-minor" transform="rotate(337.5)" />
+    </g>
+
+    <!-- 环形航海铭文 -->
+    <text
+      font-family="'Courier New', monospace"
+      font-size="9.5"
+      font-weight="bold"
+      letter-spacing="3.2"
+      fill="#172d3e"
+      stroke="none">
+      <textPath href="#nautical-arc-top" startOffset="50%" text-anchor="middle">
+        ✦ LONG-TERM SUPPORT ✦
+      </textPath>
+    </text>
+    <text
+      font-family="'Courier New', monospace"
+      font-size="9.5"
+      font-weight="bold"
+      letter-spacing="3.2"
+      fill="#172d3e"
+      stroke="none">
+      <textPath href="#nautical-arc-bot" startOffset="50%" text-anchor="middle">
+        MERIDIAN ARCHIVE CORE
+      </textPath>
+    </text>
+
+    <!-- 内芯双层齿轮罗盘环与中心铭牌 -->
+    <circle cx="180" cy="180" r="64" stroke-width="3" />
+    <circle cx="180" cy="180" r="59" stroke-width="1" />
+    <circle cx="180" cy="180" r="54" stroke-width="2" stroke-dasharray="2 3" />
+
+    <!-- 中心水平分隔线与立体 LTS -->
+    <line x1="124" y1="154" x2="236" y2="154" stroke-width="1.2" />
+    <line x1="124" y1="206" x2="236" y2="206" stroke-width="1.2" />
+
+    <text
+      x="180"
+      y="147"
+      font-family="'Courier New', monospace"
+      font-size="8.5"
+      font-weight="bold"
+      letter-spacing="2"
+      text-anchor="middle"
+      fill="#172d3e"
+      stroke="none">
+      STABLE
+    </text>
+    <text
+      x="180"
+      y="195"
+      font-family="'Georgia', serif"
+      font-size="40"
+      font-weight="900"
+      letter-spacing="3"
+      text-anchor="middle"
+      fill="#172d3e"
+      stroke="none">
+      LTS
+    </text>
+    <text
+      x="180"
+      y="219"
+      font-family="'Courier New', monospace"
+      font-size="8.5"
+      font-weight="bold"
+      letter-spacing="2"
+      text-anchor="middle"
+      fill="#172d3e"
+      stroke="none">
+      2026.12
+    </text>
+  </g>
+</svg>
+<svg xmlns="http://w3.org" viewBox="0 0 440 260" width="440" height="260">
+  <defs>
+    <filter id="charter-ink" x="-6%" y="-8%" width="112%" height="116%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.16"
+        numOctaves="4"
+        seed="256"
+        result="noise" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="noise"
+        scale="2.4"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="disp" />
+      <feColorMatrix
+        type="matrix"
+        values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1.45 -0.25"
+        in="noise"
+        result="mask" />
+      <feComposite in="disp" in2="mask" operator="out" />
+    </filter>
+    <!-- 中心区域透明遮罩（隔离绶带与主圆章交界） -->
+    <mask id="charter-ribbon-cut">
+      <rect x="0" y="0" width="440" height="260" fill="white" />
+      <rect x="116" y="168" width="208" height="44" rx="2" fill="black" />
+    </mask>
+    <path id="charter-arc-top" d="M 142,125 A 78,78 0 1,1 298,125" fill="none" />
+  </defs>
+
+  <g transform="rotate(-3 220 130)" filter="url(#charter-ink)" fill="none" stroke="#282421">
+    <!-- ================= 左侧核准翼章 ================= -->
+    <rect x="22" y="72" width="96" height="96" rx="4" stroke-width="3" />
+    <rect x="27" y="77" width="86" height="86" stroke-width="1" />
+    <line x1="27" y1="102" x2="113" y2="102" stroke-width="1.5" />
+    <line x1="27" y1="138" x2="113" y2="138" stroke-width="1.5" />
+    <text
+      x="70"
+      y="94"
+      font-family="'Courier New', monospace"
+      font-size="9.5"
+      font-weight="bold"
+      letter-spacing="1.5"
+      text-anchor="middle"
+      fill="#282421"
+      stroke="none">
+      REGISTRY
+    </text>
+    <text
+      x="70"
+      y="124"
+      font-family="'Georgia', serif"
+      font-size="14"
+      font-weight="900"
+      letter-spacing="1"
+      text-anchor="middle"
+      fill="#282421"
+      stroke="none">
+      NO. 2026
+    </text>
+    <text
+      x="70"
+      y="154"
+      font-family="'Courier New', monospace"
+      font-size="9"
+      font-weight="bold"
+      letter-spacing="1.5"
+      text-anchor="middle"
+      fill="#282421"
+      stroke="none">
+      TIER · I
+    </text>
+
+    <!-- ================= 右侧核准翼章 ================= -->
+    <rect x="322" y="72" width="96" height="96" rx="4" stroke-width="3" />
+    <rect x="327" y="77" width="86" height="86" stroke-width="1" />
+    <line x1="327" y1="102" x2="413" y2="102" stroke-width="1.5" />
+    <line x1="327" y1="138" x2="413" y2="138" stroke-width="1.5" />
+    <text
+      x="370"
+      y="94"
+      font-family="'Courier New', monospace"
+      font-size="9.5"
+      font-weight="bold"
+      letter-spacing="1.5"
+      text-anchor="middle"
+      fill="#282421"
+      stroke="none">
+      ARCHIVE
+    </text>
+    <text
+      x="370"
+      y="124"
+      font-family="'Georgia', serif"
+      font-size="14"
+      font-weight="900"
+      letter-spacing="1"
+      text-anchor="middle"
+      fill="#282421"
+      stroke="none">
+      VERIFIED
+    </text>
+    <text
+      x="370"
+      y="154"
+      font-family="'Courier New', monospace"
+      font-size="9"
+      font-weight="bold"
+      letter-spacing="1.5"
+      text-anchor="middle"
+      fill="#282421"
+      stroke="none">
+      PASSED
+    </text>
+
+    <!-- ================= 中央齿轮多重同心主徽印（带底部绶带透明遮罩） ================= -->
+    <g mask="url(#charter-ribbon-cut)">
+      <!-- 外围精密锯齿齿轮环 -->
+      <circle cx="220" cy="125" r="102" stroke-width="6" stroke-dasharray="3.5 3.5" />
+      <circle cx="220" cy="125" r="95" stroke-width="3.5" />
+      <circle cx="220" cy="125" r="89" stroke-width="1" />
+      <circle cx="220" cy="125" r="66" stroke-width="2.5" />
+      <circle cx="220" cy="125" r="61" stroke-width="0.9" stroke-dasharray="2 2" />
+
+      <!-- 顶部环绕铭文 -->
+      <text
+        font-family="'Georgia', serif"
+        font-size="10.5"
+        font-weight="bold"
+        letter-spacing="3.5"
+        fill="#282421"
+        stroke="none">
+        <textPath href="#charter-arc-top" startOffset="50%" text-anchor="middle">
+          ★ ROYAL ARCHIVE CHARTER ★
+        </textPath>
+      </text>
+
+      <!-- 内芯雕版平行影线 -->
+      <g stroke-width="0.55" opacity="0.4">
+        <line x1="170" y1="98" x2="270" y2="98" />
+        <line x1="164" y1="106" x2="276" y2="106" />
+        <line x1="162" y1="114" x2="278" y2="114" />
+        <line x1="162" y1="122" x2="278" y2="122" />
+        <line x1="162" y1="130" x2="278" y2="130" />
+        <line x1="164" y1="138" x2="276" y2="138" />
+        <line x1="170" y1="146" x2="270" y2="146" />
+      </g>
+
+      <!-- 顶部皇冠星徽 -->
+      <polygon
+        points="220,70 224,77 231,77 225,81 227,88 220,84 213,88 215,81 209,77 216,77"
+        fill="#282421"
+        stroke="none" />
+
+      <!-- 核心立体字标 LTS -->
+      <text
+        x="223"
+        y="143"
+        font-family="'Georgia', serif"
+        font-size="48"
+        font-weight="900"
+        letter-spacing="3"
+        text-anchor="middle"
+        fill="none"
+        stroke="#282421"
+        stroke-width="1.1">
+        LTS
+      </text>
+      <text
+        x="219"
+        y="139"
+        font-family="'Georgia', serif"
+        font-size="48"
+        font-weight="900"
+        letter-spacing="3"
+        text-anchor="middle"
+        fill="#282421"
+        stroke="none">
+        LTS
+      </text>
+    </g>
+
+    <!-- ================= 底部三折立体燕尾卷轴绶带 ================= -->
+    <!-- 左侧燕尾折角 -->
+    <polygon points="88,176 116,176 116,214 88,214 100,195" stroke-width="2" />
+    <line x1="108" y1="214" x2="116" y2="206" stroke-width="1.5" />
+    <!-- 右侧燕尾折角 -->
+    <polygon points="352,176 324,176 324,214 352,214 340,195" stroke-width="2" />
+    <line x1="332" y1="214" x2="324" y2="206" stroke-width="1.5" />
+    <!-- 中央主绶带匾额 -->
+    <rect x="116" y="168" width="208" height="44" rx="2" stroke-width="2.5" />
+    <rect x="121" y="173" width="198" height="34" stroke-width="0.9" />
+    <text
+      x="220"
+      y="196"
+      font-family="'Courier New', monospace"
+      font-size="13.5"
+      font-weight="bold"
+      letter-spacing="3.5"
+      text-anchor="middle"
+      fill="#282421"
+      stroke="none">
+      LONG-TERM SUPPORT
+    </text>
+  </g>
+</svg>
+<svg xmlns="http://w3.org" viewBox="0 0 420 420" width="420" height="420">
+  <defs>
+    <!-- 凹版雕刻油墨做旧滤镜 -->
+    <filter id="ultimate-banknote-ink" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.21"
+        numOctaves="4"
+        seed="301"
+        result="noise" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="noise"
+        scale="1.9"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="disp" />
+      <feColorMatrix
+        type="matrix"
+        values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1.48 -0.26"
+        in="noise"
+        result="mask" />
+      <feComposite in="disp" in2="mask" operator="out" />
+    </filter>
+    <!-- 中心区域透明隔离遮罩 -->
+    <mask id="ultimate-core-cut">
+      <rect x="0" y="0" width="420" height="420" fill="white" />
+      <circle cx="210" cy="210" r="134" fill="black" />
+    </mask>
+    <!-- 外层双尖拱防伪花丝单元 -->
+    <g id="outer-guilloche-blade">
+      <path d="M 0,-198 C 34,-170 34,-134 0,-110 C -34,-134 -34,-170 0,-198 Z" stroke-width="0.7" />
+      <path d="M 0,-190 C 22,-166 22,-136 0,-116 C -22,-136 -22,-166 0,-190 Z" stroke-width="0.5" />
+      <path d="M 0,-180 L 7,-154 L 0,-128 L -7,-154 Z" stroke-width="0.45" />
+      <circle cx="0" cy="-193" r="1.4" fill="#681811" stroke="none" />
+    </g>
+    <!-- 中层波浪交叉花丝单元 -->
+    <g id="mid-guilloche-wave">
+      <ellipse cx="0" cy="-148" rx="18" ry="34" stroke-width="0.55" />
+    </g>
+    <path id="ult-arc-top" d="M 92,210 A 118,118 0 1,1 328,210" fill="none" />
+    <path id="ult-arc-bot" d="M 328,210 A 118,118 0 1,1 92,210" fill="none" />
+  </defs>
+
+  <g
+    transform="rotate(-4.5 210 210)"
+    filter="url(#ultimate-banknote-ink)"
+    fill="none"
+    stroke="#681811">
+    <!-- 第一层：最外围 144 瓣双重莫尔干涉纽索万花筒 -->
+    <g transform="translate(210,210)" mask="url(#ultimate-core-cut)">
+      <!-- 36 组外尖拱 -->
+      <use href="#outer-guilloche-blade" transform="rotate(0)" />
+      <use href="#outer-guilloche-blade" transform="rotate(10)" />
+      <use href="#outer-guilloche-blade" transform="rotate(20)" />
+      <use href="#outer-guilloche-blade" transform="rotate(30)" />
+      <use href="#outer-guilloche-blade" transform="rotate(40)" />
+      <use href="#outer-guilloche-blade" transform="rotate(50)" />
+      <use href="#outer-guilloche-blade" transform="rotate(60)" />
+      <use href="#outer-guilloche-blade" transform="rotate(70)" />
+      <use href="#outer-guilloche-blade" transform="rotate(80)" />
+      <use href="#outer-guilloche-blade" transform="rotate(90)" />
+      <use href="#outer-guilloche-blade" transform="rotate(100)" />
+      <use href="#outer-guilloche-blade" transform="rotate(110)" />
+      <use href="#outer-guilloche-blade" transform="rotate(120)" />
+      <use href="#outer-guilloche-blade" transform="rotate(130)" />
+      <use href="#outer-guilloche-blade" transform="rotate(140)" />
+      <use href="#outer-guilloche-blade" transform="rotate(150)" />
+      <use href="#outer-guilloche-blade" transform="rotate(160)" />
+      <use href="#outer-guilloche-blade" transform="rotate(170)" />
+      <use href="#outer-guilloche-blade" transform="rotate(180)" />
+      <use href="#outer-guilloche-blade" transform="rotate(190)" />
+      <use href="#outer-guilloche-blade" transform="rotate(200)" />
+      <use href="#outer-guilloche-blade" transform="rotate(210)" />
+      <use href="#outer-guilloche-blade" transform="rotate(220)" />
+      <use href="#outer-guilloche-blade" transform="rotate(230)" />
+      <use href="#outer-guilloche-blade" transform="rotate(240)" />
+      <use href="#outer-guilloche-blade" transform="rotate(250)" />
+      <use href="#outer-guilloche-blade" transform="rotate(260)" />
+      <use href="#outer-guilloche-blade" transform="rotate(270)" />
+      <use href="#outer-guilloche-blade" transform="rotate(280)" />
+      <use href="#outer-guilloche-blade" transform="rotate(290)" />
+      <use href="#outer-guilloche-blade" transform="rotate(300)" />
+      <use href="#outer-guilloche-blade" transform="rotate(310)" />
+      <use href="#outer-guilloche-blade" transform="rotate(320)" />
+      <use href="#outer-guilloche-blade" transform="rotate(330)" />
+      <use href="#outer-guilloche-blade" transform="rotate(340)" />
+      <use href="#outer-guilloche-blade" transform="rotate(350)" />
+      <!-- 36 组内交错椭圆产生莫尔波纹 -->
+      <use href="#mid-guilloche-wave" transform="rotate(5)" />
+      <use href="#mid-guilloche-wave" transform="rotate(15)" />
+      <use href="#mid-guilloche-wave" transform="rotate(25)" />
+      <use href="#mid-guilloche-wave" transform="rotate(35)" />
+      <use href="#mid-guilloche-wave" transform="rotate(45)" />
+      <use href="#mid-guilloche-wave" transform="rotate(55)" />
+      <use href="#mid-guilloche-wave" transform="rotate(65)" />
+      <use href="#mid-guilloche-wave" transform="rotate(75)" />
+      <use href="#mid-guilloche-wave" transform="rotate(85)" />
+      <use href="#mid-guilloche-wave" transform="rotate(95)" />
+      <use href="#mid-guilloche-wave" transform="rotate(105)" />
+      <use href="#mid-guilloche-wave" transform="rotate(115)" />
+      <use href="#mid-guilloche-wave" transform="rotate(125)" />
+      <use href="#mid-guilloche-wave" transform="rotate(135)" />
+      <use href="#mid-guilloche-wave" transform="rotate(145)" />
+      <use href="#mid-guilloche-wave" transform="rotate(155)" />
+      <use href="#mid-guilloche-wave" transform="rotate(165)" />
+      <use href="#mid-guilloche-wave" transform="rotate(175)" />
+      <use href="#mid-guilloche-wave" transform="rotate(185)" />
+      <use href="#mid-guilloche-wave" transform="rotate(195)" />
+      <use href="#mid-guilloche-wave" transform="rotate(205)" />
+      <use href="#mid-guilloche-wave" transform="rotate(215)" />
+      <use href="#mid-guilloche-wave" transform="rotate(225)" />
+      <use href="#mid-guilloche-wave" transform="rotate(235)" />
+      <use href="#mid-guilloche-wave" transform="rotate(245)" />
+      <use href="#mid-guilloche-wave" transform="rotate(255)" />
+      <use href="#mid-guilloche-wave" transform="rotate(265)" />
+      <use href="#mid-guilloche-wave" transform="rotate(275)" />
+      <use href="#mid-guilloche-wave" transform="rotate(285)" />
+      <use href="#mid-guilloche-wave" transform="rotate(295)" />
+      <use href="#mid-guilloche-wave" transform="rotate(305)" />
+      <use href="#mid-guilloche-wave" transform="rotate(315)" />
+      <use href="#mid-guilloche-wave" transform="rotate(325)" />
+      <use href="#mid-guilloche-wave" transform="rotate(335)" />
+      <use href="#mid-guilloche-wave" transform="rotate(345)" />
+      <use href="#mid-guilloche-wave" transform="rotate(355)" />
+    </g>
+
+    <!-- 第二层：五重同心微缩防伪刻度环 -->
+    <circle cx="210" cy="210" r="134" stroke-width="4" />
+    <circle cx="210" cy="210" r="128" stroke-width="2.5" stroke-dasharray="1.2 3.2" />
+    <circle cx="210" cy="210" r="106" stroke-width="2.5" />
+    <circle cx="210" cy="210" r="101" stroke-width="0.8" />
+    <circle cx="210" cy="210" r="94" stroke-width="1.5" stroke-dasharray="3 2" />
+    <circle cx="210" cy="210" r="88" stroke-width="1" />
+
+    <!-- 双环铭文带 -->
+    <text
+      font-family="'Courier New', monospace"
+      font-size="10"
+      font-weight="bold"
+      letter-spacing="3.5"
+      fill="#681811"
+      stroke="none">
+      <textPath href="#ult-arc-top" startOffset="50%" text-anchor="middle">
+        ✦ SOVEREIGN LONG-TERM SUPPORT ✦
+      </textPath>
+    </text>
+    <text
+      font-family="'Courier New', monospace"
+      font-size="10"
+      font-weight="bold"
+      letter-spacing="3.5"
+      fill="#681811"
+      stroke="none">
+      <textPath href="#ult-arc-bot" startOffset="50%" text-anchor="middle">
+        AUTHENTICATED ARCHIVAL CORE
+      </textPath>
+    </text>
+
+    <!-- 第三层：内芯天球经纬线网格 + 平行雕刻暗影线 -->
+    <g stroke-width="0.55" opacity="0.45">
+      <ellipse cx="210" cy="210" rx="28" ry="88" />
+      <ellipse cx="210" cy="210" rx="58" ry="88" />
+      <ellipse cx="210" cy="210" rx="88" ry="28" />
+      <ellipse cx="210" cy="210" rx="88" ry="58" />
+      <line x1="142" y1="168" x2="278" y2="168" />
+      <line x1="132" y1="178" x2="288" y2="178" />
+      <line x1="126" y1="188" x2="294" y2="188" />
+      <line x1="124" y1="198" x2="296" y2="198" />
+      <line x1="122" y1="208" x2="298" y2="208" />
+      <line x1="122" y1="218" x2="298" y2="218" />
+      <line x1="124" y1="228" x2="296" y2="228" />
+      <line x1="126" y1="238" x2="294" y2="238" />
+      <line x1="132" y1="248" x2="288" y2="248" />
+      <line x1="142" y1="258" x2="278" y2="258" />
+    </g>
+
+    <!-- 四向皇冠八角星徽 -->
+    <polygon
+      points="210,132 214,141 224,141 216,147 219,156 210,150 201,156 204,147 196,141 206,141"
+      fill="#681811"
+      stroke="none" />
+    <polygon
+      points="210,264 214,273 224,273 216,279 219,288 210,282 201,288 204,279 196,273 206,273"
+      fill="#681811"
+      stroke="none" />
+    <circle cx="136" cy="210" r="4" fill="#681811" stroke="none" />
+    <circle cx="284" cy="210" r="4" fill="#681811" stroke="none" />
+
+    <!-- 第四层：四重立体浮雕衬线字标 LTS -->
+    <text
+      x="215"
+      y="232"
+      font-family="'Georgia', serif"
+      font-size="60"
+      font-weight="900"
+      letter-spacing="4"
+      text-anchor="middle"
+      fill="none"
+      stroke="#681811"
+      stroke-width="0.7">
+      LTS
+    </text>
+    <text
+      x="213"
+      y="230"
+      font-family="'Georgia', serif"
+      font-size="60"
+      font-weight="900"
+      letter-spacing="4"
+      text-anchor="middle"
+      fill="none"
+      stroke="#681811"
+      stroke-width="1">
+      LTS
+    </text>
+    <text
+      x="211"
+      y="228"
+      font-family="'Georgia', serif"
+      font-size="60"
+      font-weight="900"
+      letter-spacing="4"
+      text-anchor="middle"
+      fill="none"
+      stroke="#681811"
+      stroke-width="1.3">
+      LTS
+    </text>
+    <text
+      x="208"
+      y="225"
+      font-family="'Georgia', serif"
+      font-size="60"
+      font-weight="900"
+      letter-spacing="4"
+      text-anchor="middle"
+      fill="#681811"
+      stroke="none">
+      LTS
+    </text>
+  </g>
+</svg>
+<svg xmlns="http://w3.org" viewBox="0 0 380 380" width="380" height="380">
+  <defs>
+    <filter id="palace-master-seal" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.17"
+        numOctaves="4"
+        seed="318"
+        result="noise" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="noise"
+        scale="3.4"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="disp" />
+      <feColorMatrix
+        type="matrix"
+        values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1.55 -0.3"
+        in="noise"
+        result="mask" />
+      <feComposite in="disp" in2="mask" operator="out" />
+    </filter>
+    <!-- 多重镂空阴文遮罩 -->
+    <mask id="master-yin-cut">
+      <rect x="0" y="0" width="380" height="380" fill="white" />
+      <!-- 左侧长柱阴文 -->
+      <text
+        x="80"
+        y="106"
+        font-family="'Georgia', serif"
+        font-size="16"
+        font-weight="bold"
+        text-anchor="middle"
+        fill="black">
+        内
+      </text>
+      <text
+        x="80"
+        y="128"
+        font-family="'Georgia', serif"
+        font-size="16"
+        font-weight="bold"
+        text-anchor="middle"
+        fill="black">
+        府
+      </text>
+      <text
+        x="80"
+        y="150"
+        font-family="'Georgia', serif"
+        font-size="16"
+        font-weight="bold"
+        text-anchor="middle"
+        fill="black">
+        永
+      </text>
+      <text
+        x="80"
+        y="172"
+        font-family="'Georgia', serif"
+        font-size="16"
+        font-weight="bold"
+        text-anchor="middle"
+        fill="black">
+        久
+      </text>
+      <text
+        x="80"
+        y="194"
+        font-family="'Georgia', serif"
+        font-size="16"
+        font-weight="bold"
+        text-anchor="middle"
+        fill="black">
+        典
+      </text>
+      <text
+        x="80"
+        y="216"
+        font-family="'Georgia', serif"
+        font-size="16"
+        font-weight="bold"
+        text-anchor="middle"
+        fill="black">
+        藏
+      </text>
+      <text
+        x="80"
+        y="238"
+        font-family="'Georgia', serif"
+        font-size="16"
+        font-weight="bold"
+        text-anchor="middle"
+        fill="black">
+        玺
+      </text>
+      <!-- 左下子印阴文 -->
+      <text
+        x="80"
+        y="282"
+        font-family="'Courier New', monospace"
+        font-size="11"
+        font-weight="bold"
+        text-anchor="middle"
+        fill="black">
+        甲等
+      </text>
+      <text
+        x="80"
+        y="302"
+        font-family="'Courier New', monospace"
+        font-size="11"
+        font-weight="bold"
+        text-anchor="middle"
+        fill="black">
+        首版
+      </text>
+      <!-- 右下双子印阴文 -->
+      <text
+        x="294"
+        y="266"
+        font-family="'Courier New', monospace"
+        font-size="12"
+        font-weight="bold"
+        text-anchor="middle"
+        fill="black">
+        审
+      </text>
+      <text
+        x="294"
+        y="284"
+        font-family="'Courier New', monospace"
+        font-size="12"
+        font-weight="bold"
+        text-anchor="middle"
+        fill="black">
+        定
+      </text>
+      <text
+        x="294"
+        y="302"
+        font-family="'Courier New', monospace"
+        font-size="12"
+        font-weight="bold"
+        text-anchor="middle"
+        fill="black">
+        真
+      </text>
+      <text
+        x="294"
+        y="318"
+        font-family="'Courier New', monospace"
+        font-size="12"
+        font-weight="bold"
+        text-anchor="middle"
+        fill="black">
+        迹
+      </text>
+    </mask>
+  </defs>
+
+  <g transform="rotate(2 190 190)" filter="url(#palace-master-seal)" fill="none" stroke="#961e16">
+    <!-- 第一重：外廓厚重金石边 -->
+    <rect x="16" y="16" width="348" height="348" rx="6" stroke-width="7" />
+    <!-- 第二重：连珠锦地细框 -->
+    <rect x="27" y="27" width="326" height="326" stroke-width="2" stroke-dasharray="2 3.5" />
+    <!-- 第三重：粗细交替云雷回纹带 -->
+    <rect
+      x="34"
+      y="34"
+      width="312"
+      height="312"
+      stroke-width="5.5"
+      stroke-dasharray="16 3 4 3 10 3" />
+    <!-- 第四重：龟背几何点阵装饰环 -->
+    <rect x="43" y="43" width="294" height="294" stroke-width="2.5" stroke-dasharray="6 2 2 2" />
+    <!-- 第五重：内廓双线主框 -->
+    <rect x="50" y="50" width="280" height="280" stroke-width="2.5" />
+    <rect x="54" y="54" width="272" height="272" stroke-width="0.9" />
+
+    <!-- 二十四格复杂博古分栏结构线 -->
+    <line x1="108" y1="54" x2="108" y2="326" stroke-width="2.5" />
+    <line x1="264" y1="54" x2="264" y2="326" stroke-width="2.5" />
+    <line x1="54" y1="254" x2="264" y2="254" stroke-width="2.5" />
+    <line x1="108" y1="94" x2="264" y2="94" stroke-width="2" />
+    <line x1="108" y1="202" x2="264" y2="202" stroke-width="2" />
+    <line x1="264" y1="238" x2="326" y2="238" stroke-width="2" />
+    <line x1="108" y1="288" x2="264" y2="288" stroke-width="1.5" />
+    <line x1="186" y1="254" x2="186" y2="288" stroke-width="1.5" />
+
+    <!-- 左上柱：朱红阴雕七字长柱 -->
+    <rect
+      x="60"
+      y="60"
+      width="42"
+      height="188"
+      fill="#961e16"
+      stroke="none"
+      mask="url(#master-yin-cut)" />
+    <!-- 左下格：朱红阴雕子印 -->
+    <rect
+      x="60"
+      y="260"
+      width="42"
+      height="60"
+      fill="#961e16"
+      stroke="none"
+      mask="url(#master-yin-cut)" />
+
+    <!-- 中上格：篆韵编码 -->
+    <text
+      x="186"
+      y="79"
+      font-family="'Courier New', monospace"
+      font-size="11.5"
+      font-weight="bold"
+      letter-spacing="2"
+      text-anchor="middle"
+      fill="#961e16"
+      stroke="none">
+      IMPERIAL · NO.001
+    </text>
+
+    <!-- 中央主印区：螭龙云纹四角托架 + 双层花框 + 超粗衬线 LTS -->
+    <path
+      d="M 116,108 L 136,108 L 136,100 M 256,108 L 236,108 L 236,100 M 116,188 L 136,188 L 136,196 M 256,188 L 236,188 L 236,196"
+      stroke-width="2" />
+    <rect x="122" y="114" width="128" height="68" stroke-width="0.8" stroke-dasharray="3 2" />
+    <circle cx="126" cy="118" r="2.5" fill="#961e16" stroke="none" />
+    <circle cx="246" cy="118" r="2.5" fill="#961e16" stroke="none" />
+    <circle cx="126" cy="178" r="2.5" fill="#961e16" stroke="none" />
+    <circle cx="246" cy="178" r="2.5" fill="#961e16" stroke="none" />
+    <text
+      x="186"
+      y="168"
+      font-family="'Georgia', serif"
+      font-size="58"
+      font-weight="900"
+      letter-spacing="2"
+      text-anchor="middle"
+      fill="#961e16"
+      stroke="none">
+      LTS
+    </text>
+
+    <!-- 中下格：双行认证铭文 -->
+    <text
+      x="186"
+      y="223"
+      font-family="'Courier New', monospace"
+      font-size="11.5"
+      font-weight="bold"
+      letter-spacing="3"
+      text-anchor="middle"
+      fill="#961e16"
+      stroke="none">
+      LONG-TERM
+    </text>
+    <text
+      x="186"
+      y="241"
+      font-family="'Courier New', monospace"
+      font-size="11"
+      font-weight="bold"
+      letter-spacing="4"
+      text-anchor="middle"
+      fill="#961e16"
+      stroke="none">
+      SUPPORT
+    </text>
+
+    <!-- 底部中双格：左右对仗参数 -->
+    <text
+      x="147"
+      y="275"
+      font-family="'Courier New', monospace"
+      font-size="10"
+      font-weight="bold"
+      letter-spacing="1.5"
+      text-anchor="middle"
+      fill="#961e16"
+      stroke="none">
+      TIER: CORE
+    </text>
+    <text
+      x="225"
+      y="275"
+      font-family="'Courier New', monospace"
+      font-size="10"
+      font-weight="bold"
+      letter-spacing="1.5"
+      text-anchor="middle"
+      fill="#961e16"
+      stroke="none">
+      CYCLE: 5YR
+    </text>
+
+    <!-- 底部通栏：防伪序列铭文 -->
+    <text
+      x="186"
+      y="311"
+      font-family="'Courier New', monospace"
+      font-size="10.5"
+      font-weight="bold"
+      letter-spacing="3"
+      text-anchor="middle"
+      fill="#961e16"
+      stroke="none">
+      ✦ VERIFIED ARCHIVE ✦
+    </text>
+
+    <!-- 右上柱：干支纪年与吉金星象 -->
+    <circle cx="295" cy="76" r="11" stroke-width="1.5" />
+    <circle cx="295" cy="76" r="4.5" fill="#961e16" stroke="none" />
+    <text
+      x="295"
+      y="114"
+      font-family="'Georgia', serif"
+      font-size="16"
+      font-weight="bold"
+      text-anchor="middle"
+      fill="#961e16"
+      stroke="none">
+      丙
+    </text>
+    <text
+      x="295"
+      y="138"
+      font-family="'Georgia', serif"
+      font-size="16"
+      font-weight="bold"
+      text-anchor="middle"
+      fill="#961e16"
+      stroke="none">
+      午
+    </text>
+    <text
+      x="295"
+      y="162"
+      font-family="'Georgia', serif"
+      font-size="16"
+      font-weight="bold"
+      text-anchor="middle"
+      fill="#961e16"
+      stroke="none">
+      岁
+    </text>
+    <text
+      x="295"
+      y="186"
+      font-family="'Georgia', serif"
+      font-size="16"
+      font-weight="bold"
+      text-anchor="middle"
+      fill="#961e16"
+      stroke="none">
+      造
+    </text>
+    <line x1="276" y1="208" x2="314" y2="208" stroke-width="2" />
+    <line x1="276" y1="216" x2="314" y2="216" stroke-width="2" />
+    <circle cx="295" cy="227" r="3" fill="#961e16" stroke="none" />
+
+    <!-- 右下印中印：四字朱文阴雕 -->
+    <rect
+      x="272"
+      y="245"
+      width="44"
+      height="75"
+      fill="#961e16"
+      stroke="none"
+      mask="url(#master-yin-cut)" />
+  </g>
+</svg>
+<svg xmlns="http://w3.org" viewBox="0 0 420 420" width="420" height="420">
+  <defs>
+    <filter id="armillary-ink" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.18"
+        numOctaves="3"
+        seed="344"
+        result="noise" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="noise"
+        scale="2.1"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="disp" />
+      <feColorMatrix
+        type="matrix"
+        values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1.44 -0.24"
+        in="noise"
+        result="mask" />
+      <feComposite in="disp" in2="mask" operator="out" />
+    </filter>
+    <!-- 中心铭牌透明遮罩 -->
+    <mask id="armillary-center-cut">
+      <rect x="0" y="0" width="420" height="420" fill="white" />
+      <circle cx="210" cy="210" r="76" fill="black" />
+    </mask>
+    <!-- 32 向罗盘长短雕版指针 -->
+    <g id="needle-primary">
+      <polygon points="0,-196 12,-86 0,-98" fill="#14293a" stroke="none" />
+      <polygon points="0,-196 -12,-86 0,-98" fill="none" stroke="#14293a" stroke-width="1.2" />
+    </g>
+    <g id="needle-secondary">
+      <polygon points="0,-172 8,-86 0,-94" fill="#14293a" stroke="none" />
+      <polygon points="0,-172 -8,-86 0,-94" fill="none" stroke="#14293a" stroke-width="1" />
+    </g>
+    <g id="needle-tertiary">
+      <line x1="0" y1="-86" x2="0" y2="-152" stroke="#14293a" stroke-width="1.1" />
+      <circle cx="0" cy="-155" r="2" fill="#14293a" stroke="none" />
+    </g>
+    <path id="arm-arc-top" d="M 86,210 A 124,124 0 1,1 334,210" fill="none" />
+    <path id="arm-arc-bot" d="M 334,210 A 124,124 0 1,1 86,210" fill="none" />
+  </defs>
+
+  <g transform="rotate(-5 210 210)" filter="url(#armillary-ink)" fill="none" stroke="#14293a">
+    <!-- 最外层双重天文分度刻度环（360° 粗细刻度） -->
+    <circle cx="210" cy="210" r="198" stroke-width="4" />
+    <circle cx="210" cy="210" r="191" stroke-width="1" />
+    <circle cx="210" cy="210" r="184" stroke-width="6" stroke-dasharray="1.2 5.2" />
+    <circle cx="210" cy="210" r="176" stroke-width="2.5" />
+    <circle cx="210" cy="210" r="142" stroke-width="2.5" />
+    <circle cx="210" cy="210" r="137" stroke-width="0.9" />
+
+    <!-- 偏心浑天黄道双轨道 -->
+    <ellipse
+      cx="210"
+      cy="210"
+      rx="164"
+      ry="118"
+      transform="rotate(24 210 210)"
+      stroke-width="1"
+      stroke-dasharray="4 3" />
+    <ellipse
+      cx="210"
+      cy="210"
+      rx="164"
+      ry="118"
+      transform="rotate(-24 210 210)"
+      stroke-width="1"
+      stroke-dasharray="4 3" />
+
+    <!-- 32 向罗盘指针与正十二边形星阵（带中心透明遮罩） -->
+    <g transform="translate(210,210)" mask="url(#armillary-center-cut)">
+      <!-- 8 道主指针 -->
+      <use href="#needle-primary" transform="rotate(0)" />
+      <use href="#needle-primary" transform="rotate(45)" />
+      <use href="#needle-primary" transform="rotate(90)" />
+      <use href="#needle-primary" transform="rotate(135)" />
+      <use href="#needle-primary" transform="rotate(180)" />
+      <use href="#needle-primary" transform="rotate(225)" />
+      <use href="#needle-primary" transform="rotate(270)" />
+      <use href="#needle-primary" transform="rotate(315)" />
+      <!-- 8 道次级指针 -->
+      <use href="#needle-secondary" transform="rotate(22.5)" />
+      <use href="#needle-secondary" transform="rotate(67.5)" />
+      <use href="#needle-secondary" transform="rotate(112.5)" />
+      <use href="#needle-secondary" transform="rotate(157.5)" />
+      <use href="#needle-secondary" transform="rotate(202.5)" />
+      <use href="#needle-secondary" transform="rotate(247.5)" />
+      <use href="#needle-secondary" transform="rotate(292.5)" />
+      <use href="#needle-secondary" transform="rotate(337.5)" />
+      <!-- 16 道三级方位刻度针 -->
+      <use href="#needle-tertiary" transform="rotate(11.25)" />
+      <use href="#needle-tertiary" transform="rotate(33.75)" />
+      <use href="#needle-tertiary" transform="rotate(56.25)" />
+      <use href="#needle-tertiary" transform="rotate(78.75)" />
+      <use href="#needle-tertiary" transform="rotate(101.25)" />
+      <use href="#needle-tertiary" transform="rotate(123.75)" />
+      <use href="#needle-tertiary" transform="rotate(146.25)" />
+      <use href="#needle-tertiary" transform="rotate(168.75)" />
+      <use href="#needle-tertiary" transform="rotate(191.25)" />
+      <use href="#needle-tertiary" transform="rotate(213.75)" />
+      <use href="#needle-tertiary" transform="rotate(236.25)" />
+      <use href="#needle-tertiary" transform="rotate(258.75)" />
+      <use href="#needle-tertiary" transform="rotate(281.25)" />
+      <use href="#needle-tertiary" transform="rotate(303.75)" />
+      <use href="#needle-tertiary" transform="rotate(326.25)" />
+      <use href="#needle-tertiary" transform="rotate(348.75)" />
+    </g>
+
+    <!-- 环形航海天文铭文 -->
+    <text
+      font-family="'Courier New', monospace"
+      font-size="10"
+      font-weight="bold"
+      letter-spacing="3.5"
+      fill="#14293a"
+      stroke="none">
+      <textPath href="#arm-arc-top" startOffset="50%" text-anchor="middle">
+        ☀ LONG-TERM SUPPORT ☀
+      </textPath>
+    </text>
+    <text
+      font-family="'Courier New', monospace"
+      font-size="10"
+      font-weight="bold"
+      letter-spacing="3.5"
+      fill="#14293a"
+      stroke="none">
+      <textPath href="#arm-arc-bot" startOffset="50%" text-anchor="middle">
+        ☾ CELESTIAL MERIDIAN ☾
+      </textPath>
+    </text>
+
+    <!-- 内芯三重罗盘齿轮环 -->
+    <circle cx="210" cy="210" r="76" stroke-width="3.5" />
+    <circle cx="210" cy="210" r="70" stroke-width="1" />
+    <circle cx="210" cy="210" r="65" stroke-width="2.5" stroke-dasharray="2 3.2" />
+
+    <!-- 中心三重检录铭牌框与立体 LTS -->
+    <line x1="142" y1="180" x2="278" y2="180" stroke-width="1.5" />
+    <line x1="142" y1="240" x2="278" y2="240" stroke-width="1.5" />
+
+    <text
+      x="210"
+      y="172"
+      font-family="'Courier New', monospace"
+      font-size="9"
+      font-weight="bold"
+      letter-spacing="2.5"
+      text-anchor="middle"
+      fill="#14293a"
+      stroke="none">
+      STABLE · CORE
+    </text>
+    <text
+      x="213"
+      y="229"
+      font-family="'Georgia', serif"
+      font-size="46"
+      font-weight="900"
+      letter-spacing="3"
+      text-anchor="middle"
+      fill="none"
+      stroke="#14293a"
+      stroke-width="1.1">
+      LTS
+    </text>
+    <text
+      x="209"
+      y="225"
+      font-family="'Georgia', serif"
+      font-size="46"
+      font-weight="900"
+      letter-spacing="3"
+      text-anchor="middle"
+      fill="#14293a"
+      stroke="none">
+      LTS
+    </text>
+    <text
+      x="210"
+      y="255"
+      font-family="'Courier New', monospace"
+      font-size="9"
+      font-weight="bold"
+      letter-spacing="2.5"
+      text-anchor="middle"
+      fill="#14293a"
+      stroke="none">
+      ANNO 2026
+    </text>
+  </g>
+</svg>
+<svg xmlns="http://w3.org" viewBox="0 0 480 480" width="480" height="480">
+  <defs>
+    <!-- 凹版雕刻油墨做旧滤镜 -->
+    <filter id="hyper-banknote-ink" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.22"
+        numOctaves="4"
+        seed="404"
+        result="noise" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="noise"
+        scale="1.8"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="disp" />
+      <feColorMatrix
+        type="matrix"
+        values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1.48 -0.26"
+        in="noise"
+        result="mask" />
+      <feComposite in="disp" in2="mask" operator="out" />
+    </filter>
+    <!-- 中心区域透明隔离遮罩 -->
+    <mask id="hyper-core-cut">
+      <rect x="0" y="0" width="480" height="480" fill="white" />
+      <circle cx="240" cy="240" r="154" fill="black" />
+    </mask>
+    <!-- 第一重：外层三重尖拱防伪花丝单元（72瓣） -->
+    <g id="hyper-blade-outer">
+      <path
+        d="M 0,-228 C 38,-196 38,-154 0,-126 C -38,-154 -38,-196 0,-228 Z"
+        stroke-width="0.65" />
+      <path d="M 0,-220 C 26,-192 26,-156 0,-132 C -26,-156 -26,-192 0,-220 Z" stroke-width="0.5" />
+      <path d="M 0,-212 C 15,-188 15,-158 0,-138 C -15,-188 -15,-158 0,-212 Z" stroke-width="0.4" />
+      <path d="M 0,-206 L 7,-178 L 0,-150 L -7,-178 Z" stroke-width="0.4" />
+      <circle cx="0" cy="-223" r="1.4" fill="#63150e" stroke="none" />
+    </g>
+    <!-- 第二重：中层旋涡波浪椭圆花丝（72瓣） -->
+    <g id="hyper-wave-mid">
+      <ellipse cx="0" cy="-174" rx="22" ry="42" stroke-width="0.5" />
+      <ellipse cx="0" cy="-174" rx="11" ry="38" stroke-width="0.4" />
+    </g>
+    <!-- 双层上下环形铭文路径 -->
+    <path id="hyper-arc-top-1" d="M 102,240 A 138,138 0 1,1 378,240" fill="none" />
+    <path id="hyper-arc-bot-1" d="M 378,240 A 138,138 0 1,1 102,240" fill="none" />
+    <path id="hyper-arc-top-2" d="M 122,240 A 118,118 0 1,1 358,240" fill="none" />
+    <path id="hyper-arc-bot-2" d="M 358,240 A 118,118 0 1,1 122,240" fill="none" />
+  </defs>
+
+  <g transform="rotate(-4 240 240)" filter="url(#hyper-banknote-ink)" fill="none" stroke="#63150e">
+    <!-- ================= 288 瓣四重莫尔干涉防伪万花筒 ================= -->
+    <g transform="translate(240,240)" mask="url(#hyper-core-cut)">
+      <!-- 72 组外层三重尖拱（每5度一组） -->
+      <g>
+        <use href="#hyper-blade-outer" transform="rotate(0)" />
+        <use href="#hyper-blade-outer" transform="rotate(5)" />
+        <use href="#hyper-blade-outer" transform="rotate(10)" />
+        <use href="#hyper-blade-outer" transform="rotate(15)" />
+        <use href="#hyper-blade-outer" transform="rotate(20)" />
+        <use href="#hyper-blade-outer" transform="rotate(25)" />
+        <use href="#hyper-blade-outer" transform="rotate(30)" />
+        <use href="#hyper-blade-outer" transform="rotate(35)" />
+        <use href="#hyper-blade-outer" transform="rotate(40)" />
+        <use href="#hyper-blade-outer" transform="rotate(45)" />
+        <use href="#hyper-blade-outer" transform="rotate(50)" />
+        <use href="#hyper-blade-outer" transform="rotate(55)" />
+        <use href="#hyper-blade-outer" transform="rotate(60)" />
+        <use href="#hyper-blade-outer" transform="rotate(65)" />
+        <use href="#hyper-blade-outer" transform="rotate(70)" />
+        <use href="#hyper-blade-outer" transform="rotate(75)" />
+        <use href="#hyper-blade-outer" transform="rotate(80)" />
+        <use href="#hyper-blade-outer" transform="rotate(85)" />
+        <use href="#hyper-blade-outer" transform="rotate(90)" />
+        <use href="#hyper-blade-outer" transform="rotate(95)" />
+        <use href="#hyper-blade-outer" transform="rotate(100)" />
+        <use href="#hyper-blade-outer" transform="rotate(105)" />
+        <use href="#hyper-blade-outer" transform="rotate(110)" />
+        <use href="#hyper-blade-outer" transform="rotate(115)" />
+        <use href="#hyper-blade-outer" transform="rotate(120)" />
+        <use href="#hyper-blade-outer" transform="rotate(125)" />
+        <use href="#hyper-blade-outer" transform="rotate(130)" />
+        <use href="#hyper-blade-outer" transform="rotate(135)" />
+        <use href="#hyper-blade-outer" transform="rotate(140)" />
+        <use href="#hyper-blade-outer" transform="rotate(145)" />
+        <use href="#hyper-blade-outer" transform="rotate(150)" />
+        <use href="#hyper-blade-outer" transform="rotate(155)" />
+        <use href="#hyper-blade-outer" transform="rotate(160)" />
+        <use href="#hyper-blade-outer" transform="rotate(165)" />
+        <use href="#hyper-blade-outer" transform="rotate(170)" />
+        <use href="#hyper-blade-outer" transform="rotate(175)" />
+        <use href="#hyper-blade-outer" transform="rotate(180)" />
+        <use href="#hyper-blade-outer" transform="rotate(185)" />
+        <use href="#hyper-blade-outer" transform="rotate(190)" />
+        <use href="#hyper-blade-outer" transform="rotate(195)" />
+        <use href="#hyper-blade-outer" transform="rotate(200)" />
+        <use href="#hyper-blade-outer" transform="rotate(205)" />
+        <use href="#hyper-blade-outer" transform="rotate(210)" />
+        <use href="#hyper-blade-outer" transform="rotate(215)" />
+        <use href="#hyper-blade-outer" transform="rotate(220)" />
+        <use href="#hyper-blade-outer" transform="rotate(225)" />
+        <use href="#hyper-blade-outer" transform="rotate(230)" />
+        <use href="#hyper-blade-outer" transform="rotate(235)" />
+        <use href="#hyper-blade-outer" transform="rotate(240)" />
+        <use href="#hyper-blade-outer" transform="rotate(245)" />
+        <use href="#hyper-blade-outer" transform="rotate(250)" />
+        <use href="#hyper-blade-outer" transform="rotate(255)" />
+        <use href="#hyper-blade-outer" transform="rotate(260)" />
+        <use href="#hyper-blade-outer" transform="rotate(265)" />
+        <use href="#hyper-blade-outer" transform="rotate(270)" />
+        <use href="#hyper-blade-outer" transform="rotate(275)" />
+        <use href="#hyper-blade-outer" transform="rotate(280)" />
+        <use href="#hyper-blade-outer" transform="rotate(285)" />
+        <use href="#hyper-blade-outer" transform="rotate(290)" />
+        <use href="#hyper-blade-outer" transform="rotate(295)" />
+        <use href="#hyper-blade-outer" transform="rotate(300)" />
+        <use href="#hyper-blade-outer" transform="rotate(305)" />
+        <use href="#hyper-blade-outer" transform="rotate(310)" />
+        <use href="#hyper-blade-outer" transform="rotate(315)" />
+        <use href="#hyper-blade-outer" transform="rotate(320)" />
+        <use href="#hyper-blade-outer" transform="rotate(325)" />
+        <use href="#hyper-blade-outer" transform="rotate(330)" />
+        <use href="#hyper-blade-outer" transform="rotate(335)" />
+        <use href="#hyper-blade-outer" transform="rotate(340)" />
+        <use href="#hyper-blade-outer" transform="rotate(345)" />
+        <use href="#hyper-blade-outer" transform="rotate(350)" />
+        <use href="#hyper-blade-outer" transform="rotate(355)" />
+      </g>
+      <!-- 36 组双椭圆交叉旋涡（错开2.5度产生极致莫尔波纹） -->
+      <g>
+        <use href="#hyper-wave-mid" transform="rotate(2.5)" />
+        <use href="#hyper-wave-mid" transform="rotate(12.5)" />
+        <use href="#hyper-wave-mid" transform="rotate(22.5)" />
+        <use href="#hyper-wave-mid" transform="rotate(32.5)" />
+        <use href="#hyper-wave-mid" transform="rotate(42.5)" />
+        <use href="#hyper-wave-mid" transform="rotate(52.5)" />
+        <use href="#hyper-wave-mid" transform="rotate(62.5)" />
+        <use href="#hyper-wave-mid" transform="rotate(72.5)" />
+        <use href="#hyper-wave-mid" transform="rotate(82.5)" />
+        <use href="#hyper-wave-mid" transform="rotate(92.5)" />
+        <use href="#hyper-wave-mid" transform="rotate(102.5)" />
+        <use href="#hyper-wave-mid" transform="rotate(112.5)" />
+        <use href="#hyper-wave-mid" transform="rotate(122.5)" />
+        <use href="#hyper-wave-mid" transform="rotate(132.5)" />
+        <use href="#hyper-wave-mid" transform="rotate(142.5)" />
+        <use href="#hyper-wave-mid" transform="rotate(152.5)" />
+        <use href="#hyper-wave-mid" transform="rotate(162.5)" />
+        <use href="#hyper-wave-mid" transform="rotate(172.5)" />
+        <use href="#hyper-wave-mid" transform="rotate(182.5)" />
+        <use href="#hyper-wave-mid" transform="rotate(192.5)" />
+        <use href="#hyper-wave-mid" transform="rotate(202.5)" />
+        <use href="#hyper-wave-mid" transform="rotate(212.5)" />
+        <use href="#hyper-wave-mid" transform="rotate(222.5)" />
+        <use href="#hyper-wave-mid" transform="rotate(232.5)" />
+        <use href="#hyper-wave-mid" transform="rotate(242.5)" />
+        <use href="#hyper-wave-mid" transform="rotate(252.5)" />
+        <use href="#hyper-wave-mid" transform="rotate(262.5)" />
+        <use href="#hyper-wave-mid" transform="rotate(272.5)" />
+        <use href="#hyper-wave-mid" transform="rotate(282.5)" />
+        <use href="#hyper-wave-mid" transform="rotate(292.5)" />
+        <use href="#hyper-wave-mid" transform="rotate(302.5)" />
+        <use href="#hyper-wave-mid" transform="rotate(312.5)" />
+        <use href="#hyper-wave-mid" transform="rotate(322.5)" />
+        <use href="#hyper-wave-mid" transform="rotate(332.5)" />
+        <use href="#hyper-wave-mid" transform="rotate(342.5)" />
+        <use href="#hyper-wave-mid" transform="rotate(352.5)" />
+      </g>
+    </g>
+
+    <!-- ================= 七重同心微缩游标刻度环 ================= -->
+    <circle cx="240" cy="240" r="154" stroke-width="4" />
+    <circle cx="240" cy="240" r="148" stroke-width="2.5" stroke-dasharray="1 3.2" />
+    <circle cx="240" cy="240" r="130" stroke-width="2.2" />
+    <circle cx="240" cy="240" r="126" stroke-width="0.7" />
+    <circle cx="240" cy="240" r="110" stroke-width="2" />
+    <circle cx="240" cy="240" r="105" stroke-width="3" stroke-dasharray="1.5 4.8" />
+    <circle cx="240" cy="240" r="98" stroke-width="1.2" />
+
+    <!-- 双层环形铭文带 -->
+    <text
+      font-family="'Courier New', monospace"
+      font-size="9.5"
+      font-weight="bold"
+      letter-spacing="3.2"
+      fill="#63150e"
+      stroke="none">
+      <textPath href="#hyper-arc-top-1" startOffset="50%" text-anchor="middle">
+        ✦ IMPERIAL LONG-TERM SUPPORT ARCHIVE ✦
+      </textPath>
+    </text>
+    <text
+      font-family="'Courier New', monospace"
+      font-size="9.5"
+      font-weight="bold"
+      letter-spacing="3.5"
+      fill="#63150e"
+      stroke="none">
+      <textPath href="#hyper-arc-bot-1" startOffset="50%" text-anchor="middle">
+        SOVEREIGN AUTHENTICATED EDITION
+      </textPath>
+    </text>
+    <text
+      font-family="'Georgia', serif"
+      font-size="8"
+      font-weight="bold"
+      letter-spacing="4"
+      fill="#63150e"
+      stroke="none"></text>
+  </g>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 440" width="440" height="440">
+  <defs>
+    <filter id="imperial-treasure-seal" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.18"
+        numOctaves="4"
+        seed="420"
+        result="noise" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="noise"
+        scale="3.2"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="disp" />
+      <feColorMatrix
+        type="matrix"
+        values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1.55 -0.3"
+        in="noise"
+        result="mask" />
+      <feComposite in="disp" in2="mask" operator="out" />
+    </filter>
+    <!-- 六重镂空阴文遮罩 -->
+    <mask id="treasure-yin-cut">
+      <rect x="0" y="0" width="440" height="440" fill="white" />
+      <!-- 1. 左侧长柱八字阴文 -->
+      <text
+        x="86"
+        y="106"
+        font-family="'Georgia', serif"
+        font-size="16"
+        font-weight="bold"
+        text-anchor="middle"
+        fill="black">
+        钦
+      </text>
+      <text
+        x="86"
+        y="128"
+        font-family="'Georgia', serif"
+        font-size="16"
+        font-weight="bold"
+        text-anchor="middle"
+        fill="black">
+        定
+      </text>
+      <text
+        x="86"
+        y="150"
+        font-family="'Georgia', serif"
+        font-size="16"
+        font-weight="bold"
+        text-anchor="middle"
+        fill="black">
+        内
+      </text>
+      <text
+        x="86"
+        y="172"
+        font-family="'Georgia', serif"
+        font-size="16"
+        font-weight="bold"
+        text-anchor="middle"
+        fill="black">
+        府
+      </text>
+      <text
+        x="86"
+        y="194"
+        font-family="'Georgia', serif"
+        font-size="16"
+        font-weight="bold"
+        text-anchor="middle"
+        fill="black">
+        永
+      </text>
+      <text
+        x="86"
+        y="216"
+        font-family="'Georgia', serif"
+        font-size="16"
+        font-weight="bold"
+        text-anchor="middle"
+        fill="black">
+        久
+      </text>
+      <text
+        x="86"
+        y="238"
+        font-family="'Georgia', serif"
+        font-size="16"
+        font-weight="bold"
+        text-anchor="middle"
+        fill="black">
+        典
+      </text>
+      <text
+        x="86"
+        y="260"
+        font-family="'Georgia', serif"
+        font-size="16"
+        font-weight="bold"
+        text-anchor="middle"
+        fill="black">
+        藏
+      </text>
+      <!-- 2. 左下子印阴文 -->
+      <text
+        x="86"
+        y="306"
+        font-family="'Courier New', monospace"
+        font-size="11"
+        font-weight="bold"
+        text-anchor="middle"
+        fill="black">
+        甲等
+      </text>
+      <text
+        x="86"
+        y="326"
+        font-family="'Courier New', monospace"
+        font-size="11"
+        font-weight="bold"
+        text-anchor="middle"
+        fill="black">
+        御览
+      </text>
+      <text
+        x="86"
+        y="346"
+        font-family="'Courier New', monospace"
+        font-size="11"
+        font-weight="bold"
+        text-anchor="middle"
+        fill="black">
+        首版
+      </text>
+      <!-- 3. 右下双子印阴文 -->
+      <text
+        x="348"
+        y="292"
+        font-family="'Courier New', monospace"
+        font-size="12"
+        font-weight="bold"
+        text-anchor="middle"
+        fill="black">
+        审
+      </text>
+      <text
+        x="348"
+        y="311"
+        font-family="'Courier New', monospace"
+        font-size="12"
+        font-weight="bold"
+        text-anchor="middle"
+        fill="black">
+        定
+      </text>
+      <text
+        x="348"
+        y="330"
+        font-family="'Courier New', monospace"
+        font-size="12"
+        font-weight="bold"
+        text-anchor="middle"
+        fill="black">
+        真
+      </text>
+      <text
+        x="348"
+        y="349"
+        font-family="'Courier New', monospace"
+        font-size="12"
+        font-weight="bold"
+        text-anchor="middle"
+        fill="black">
+        迹
+      </text>
+      <!-- 4. 中央顶部皇室小印押 -->
+      <text
+        x="148"
+        y="138"
+        font-family="'Courier New', monospace"
+        font-size="10"
+        font-weight="bold"
+        text-anchor="middle"
+        fill="black">
+        宝
+      </text>
+      <text
+        x="292"
+        y="138"
+        font-family="'Courier New', monospace"
+        font-size="10"
+        font-weight="bold"
+        text-anchor="middle"
+        fill="black">
+        玺
+      </text>
+    </mask>
+  </defs>
+
+  <g
+    transform="rotate(1.8 220 220)"
+    filter="url(#imperial-treasure-seal)"
+    fill="none"
+    stroke="#911a12">
+    <!-- ================= 七重皇室金石锦地边饰 ================= -->
+    <!-- 第一重：外廓厚重金石印边 -->
+    <rect x="14" y="14" width="412" height="412" rx="6" stroke-width="7" />
+    <!-- 第二重：连珠锦地细框 -->
+    <rect x="25" y="25" width="390" height="390" stroke-width="2" stroke-dasharray="2 3.5" />
+    <!-- 第三重：粗细交替云雷回纹带 -->
+    <rect
+      x="32"
+      y="32"
+      width="376"
+      height="376"
+      stroke-width="5.5"
+      stroke-dasharray="18 3 4 3 10 3" />
+    <!-- 第四重：龟背几何点阵装饰环 -->
+    <rect x="41" y="41" width="358" height="358" stroke-width="2.5" stroke-dasharray="6 2 2 2" />
+    <!-- 第五重：八卦方位微缩刻度环 -->
+    <rect x="48" y="48" width="344" height="344" stroke-width="3" stroke-dasharray="2 5" />
+    <!-- 第六重与第七重：内廓双线主框 -->
+    <rect x="55" y="55" width="330" height="330" stroke-width="2.5" />
+    <rect x="60" y="60" width="320" height="320" stroke-width="0.9" />
+
+    <!-- ================= 三十六格博古分栏结构线 ================= -->
+    <line x1="114" y1="60" x2="114" y2="380" stroke-width="2.5" />
+    <line x1="318" y1="60" x2="318" y2="380" stroke-width="2.5" />
+    <line x1="60" y1="278" x2="318" y2="278" stroke-width="2.5" />
+    <line x1="114" y1="102" x2="318" y2="102" stroke-width="2" />
+    <line x1="114" y1="224" x2="318" y2="224" stroke-width="2" />
+    <line x1="318" y1="264" x2="380" y2="264" stroke-width="2" />
+    <line x1="114" y1="312" x2="318" y2="312" stroke-width="1.5" />
+    <line x1="114" y1="346" x2="318" y2="346" stroke-width="1.5" />
+    <line x1="216" y1="278" x2="216" y2="346" stroke-width="1.5" />
+
+    <!-- 1. 左上柱：朱红阴雕八字长柱 -->
+    <rect
+      x="66"
+      y="66"
+      width="42"
+      height="206"
+      fill="#911a12"
+      stroke="none"
+      mask="url(#treasure-yin-cut)" />
+    <!-- 2. 左下格：朱红阴雕六字子印 -->
+    <rect
+      x="66"
+      y="284"
+      width="42"
+      height="90"
+      fill="#911a12"
+      stroke="none"
+      mask="url(#treasure-yin-cut)" />
+
+    <!-- 3. 中上格：篆韵编码 -->
+    <text
+      x="216"
+      y="86"
+      font-family="'Courier New', monospace"
+      font-size="12"
+      font-weight="bold"
+      letter-spacing="2.5"
+      text-anchor="middle"
+      fill="#911a12"
+      stroke="none">
+      IMPERIAL · NO.001-A
+    </text>
+
+    <!-- 4. 中央主印区：螭龙云纹四角托架 + 双层花框 + 左右双小玺 + 超粗衬线 LTS -->
+    <path
+      d="M 122,114 L 146,114 L 146,106 M 310,114 L 286,114 L 286,106 M 122,212 L 146,212 L 146,220 M 310,212 L 286,212 L 286,220"
+      stroke-width="2" />
+    <rect x="130" y="120" width="172" height="86" stroke-width="0.9" stroke-dasharray="3 2" />
+    <!-- 两侧对称朱文小玺 -->
+    <rect
+      x="138"
+      y="126"
+      width="20"
+      height="18"
+      fill="#911a12"
+      stroke="none"
+      mask="url(#treasure-yin-cut)" />
+    <rect
+      x="282"
+      y="126"
+      width="20"
+      height="18"
+      fill="#911a12"
+      stroke="none"
+      mask="url(#treasure-yin-cut)" />
+    <circle cx="148" cy="196" r="2.5" fill="#911a12" stroke="none" />
+    <circle cx="292" cy="196" r="2.5" fill="#911a12" stroke="none" />
+    <!-- 核心超粗衬线 LTS -->
+    <text
+      x="216"
+      y="185"
+      font-family="'Georgia', serif"
+      font-size="66"
+      font-weight="900"
+      letter-spacing="2"
+      text-anchor="middle"
+      fill="#911a12"
+      stroke="none">
+      LTS
+    </text>
+
+    <!-- 5. 中下格：双行认证铭文 -->
+    <text
+      x="216"
+      y="246"
+      font-family="'Courier New', monospace"
+      font-size="12"
+      font-weight="bold"
+      letter-spacing="3.5"
+      text-anchor="middle"
+      fill="#911a12"
+      stroke="none">
+      LONG-TERM
+    </text>
+    <text
+      x="216"
+      y="266"
+      font-family="'Courier New', monospace"
+      font-size="11.5"
+      font-weight="bold"
+      letter-spacing="4.5"
+      text-anchor="middle"
+      fill="#911a12"
+      stroke="none">
+      SUPPORT
+    </text>
+
+    <!-- 6. 底部四格：双排对仗参数 -->
+    <text
+      x="165"
+      y="299"
+      font-family="'Courier New', monospace"
+      font-size="10.5"
+      font-weight="bold"
+      letter-spacing="1.5"
+      text-anchor="middle"
+      fill="#911a12"
+      stroke="none">
+      TIER: CORE
+    </text>
+    <text
+      x="267"
+      y="299"
+      font-family="'Courier New', monospace"
+      font-size="10.5"
+      font-weight="bold"
+      letter-spacing="1.5"
+      text-anchor="middle"
+      fill="#911a12"
+      stroke="none">
+      CYCLE: 5YR
+    </text>
+    <text
+      x="165"
+      y="333"
+      font-family="'Courier New', monospace"
+      font-size="10.5"
+      font-weight="bold"
+      letter-spacing="1.5"
+      text-anchor="middle"
+      fill="#911a12"
+      stroke="none">
+      CLASS: A1
+    </text>
+    <text
+      x="267"
+      y="333"
+      font-family="'Courier New', monospace"
+      font-size="10.5"
+      font-weight="bold"
+      letter-spacing="1.5"
+      text-anchor="middle"
+      fill="#911a12"
+      stroke="none">
+      STATUS: OK
+    </text>
+
+    <!-- 7. 底部通栏：防伪序列铭文 -->
+    <text
+      x="216"
+      y="368"
+      font-family="'Courier New', monospace"
+      font-size="11"
+      font-weight="bold"
+      letter-spacing="3.5"
+      text-anchor="middle"
+      fill="#911a12"
+      stroke="none">
+      ✦ VERIFIED SOVEREIGN ARCHIVE ✦
+    </text>
+
+    <!-- 8. 右上柱：干支纪年与吉金星象 -->
+    <circle cx="349" cy="84" r="12" stroke-width="1.5" />
+    <circle cx="349" cy="84" r="5" fill="#911a12" stroke="none" />
+    <text
+      x="349"
+      y="122"
+      font-family="'Georgia', serif"
+      font-size="16"
+      font-weight="bold"
+      text-anchor="middle"
+      fill="#911a12"
+      stroke="none">
+      丙
+    </text>
+    <text
+      x="349"
+      y="148"
+      font-family="'Georgia', serif"
+      font-size="16"
+      font-weight="bold"
+      text-anchor="middle"
+      fill="#911a12"
+      stroke="none">
+      午
+    </text>
+    <text
+      x="349"
+      y="174"
+      font-family="'Georgia', serif"
+      font-size="16"
+      font-weight="bold"
+      text-anchor="middle"
+      fill="#911a12"
+      stroke="none">
+      岁
+    </text>
+    <text
+      x="349"
+      y="200"
+      font-family="'Georgia', serif"
+      font-size="16"
+      font-weight="bold"
+      text-anchor="middle"
+      fill="#911a12"
+      stroke="none">
+      御
+    </text>
+    <text
+      x="349"
+      y="226"
+      font-family="'Georgia', serif"
+      font-size="16"
+      font-weight="bold"
+      text-anchor="middle"
+      fill="#911a12"
+      stroke="none">
+      造
+    </text>
+    <line x1="330" y1="242" x2="368" y2="242" stroke-width="2" />
+    <line x1="330" y1="250" x2="368" y2="250" stroke-width="2" />
+
+    <!-- 9. 右下印中印：四字朱文阴雕子印 -->
+    <rect
+      x="326"
+      y="271"
+      width="46"
+      height="103"
+      fill="#911a12"
+      stroke="none"
+      mask="url(#treasure-yin-cut)" />
+  </g>
+</svg>
+<svg xmlns="http://w3.org" viewBox="0 0 280 280" width="280" height="280">
+  <defs>
+    <!-- 蜡封有机颗粒肌理 -->
+    <filter id="wax-texture" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.09"
+        numOctaves="4"
+        seed="12"
+        result="noise" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="noise"
+        scale="3.2"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="disp" />
+      <feColorMatrix
+        type="matrix"
+        values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1.25 -0.1"
+        in="noise"
+        result="grain" />
+      <feComposite in="disp" in2="grain" operator="out" />
+    </filter>
+    <!-- 镂空浮雕遮罩：让凹陷文字透出底层质感 -->
+    <mask id="wax-emboss-mask">
+      <rect x="0" y="0" width="280" height="280" fill="white" />
+      <!-- 凹陷双环 -->
+      <circle cx="140" cy="140" r="88" fill="none" stroke="black" stroke-width="3.5" />
+      <circle
+        cx="140"
+        cy="140"
+        r="81"
+        fill="none"
+        stroke="black"
+        stroke-width="1.2"
+        stroke-dasharray="3 2" />
+      <!-- 皇冠图标镂空 -->
+      <polygon points="122,86 127,74 134,82 140,70 146,82 153,74 158,86" fill="black" />
+      <rect x="122" y="88" width="36" height="4" fill="black" />
+      <!-- 核心字母 LTS 凹陷 -->
+      <text
+        x="140"
+        y="156"
+        font-family="'Georgia', serif"
+        font-size="52"
+        font-weight="900"
+        letter-spacing="3"
+        text-anchor="middle"
+        fill="black">
+        LTS
+      </text>
+      <text
+        x="140"
+        y="182"
+        font-family="'Courier New', monospace"
+        font-size="11"
+        font-weight="bold"
+        letter-spacing="3"
+        text-anchor="middle"
+        fill="black">
+        LONG-TERM
+      </text>
+      <!-- 左右月桂装饰点阵 -->
+      <circle cx="76" cy="140" r="3" fill="black" />
+      <circle cx="204" cy="140" r="3" fill="black" />
+      <circle cx="82" cy="118" r="2.5" fill="black" />
+      <circle cx="198" cy="118" r="2.5" fill="black" />
+      <circle cx="82" cy="162" r="2.5" fill="black" />
+      <circle cx="198" cy="162" r="2.5" fill="black" />
+    </mask>
+  </defs>
+
+  <g transform="rotate(-6 140 140)" filter="url(#wax-texture)">
+    <!-- 暗部投影底蜡 -->
+    <path
+      d="M 140,22 C 165,19 192,32 214,48 C 236,64 256,88 258,116 C 260,144 254,174 238,198 C 222,222 198,246 170,254 C 142,262 110,256 84,242 C 58,228 34,204 26,176 C 18,148 22,114 36,88 C 50,62 76,40 102,30 C 115,25 128,23 140,22 Z"
+      fill="#5e1610"
+      transform="translate(3, 4)" />
+    <!-- 主体深勃艮第红蜡封（应用凹陷镂空遮罩） -->
+    <path
+      d="M 140,22 C 165,19 192,32 214,48 C 236,64 256,88 258,116 C 260,144 254,174 238,198 C 222,222 198,246 170,254 C 142,262 110,256 84,242 C 58,228 34,204 26,176 C 18,148 22,114 36,88 C 50,62 76,40 102,30 C 115,25 128,23 140,22 Z"
+      fill="#8f241b"
+      mask="url(#wax-emboss-mask)" />
+    <!-- 压印边缘微高光环 -->
+    <circle cx="140" cy="140" r="93" fill="none" stroke="#b53b30" stroke-width="2" opacity="0.7" />
+  </g>
+</svg>
+<svg xmlns="http://w3.org" viewBox="0 0 280 280" width="280" height="280">
+  <defs>
+    <filter id="kamon-ink" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.16"
+        numOctaves="3"
+        seed="45"
+        result="noise" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="noise"
+        scale="2.2"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="disp" />
+      <feColorMatrix
+        type="matrix"
+        values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1.4 -0.24"
+        in="noise"
+        result="mask" />
+      <feComposite in="disp" in2="mask" operator="out" />
+    </filter>
+    <!-- 中心镂空遮罩隔离花瓣与内圆 -->
+    <mask id="kamon-center-cut">
+      <rect x="0" y="0" width="280" height="280" fill="white" />
+      <circle cx="140" cy="140" r="66" fill="black" />
+    </mask>
+    <!-- 单个家纹花瓣 -->
+    <g id="chrysanthemum-petal">
+      <path d="M -12,-64 L -15,-106 A 15,15 0 0,1 15,-106 L 12,-64 Z" stroke-width="2" />
+    </g>
+    <g id="chrysanthemum-back-petal">
+      <path d="M -10,-64 L -13,-114 A 13,13 0 0,1 13,-114 L 10,-64 Z" stroke-width="1.4" />
+    </g>
+  </defs>
+
+  <g transform="rotate(-3 140 140)" filter="url(#kamon-ink)" fill="none" stroke="#24292e">
+    <!-- 外围细丝圆框与点阵 -->
+    <circle cx="140" cy="140" r="130" stroke-width="1.5" stroke-dasharray="2 4" />
+
+    <!-- 十六瓣八重双层菊花纹（带中心透明遮罩） -->
+    <g transform="translate(140,140)" mask="url(#kamon-center-cut)">
+      <!-- 底层交错 16 瓣 -->
+      <use href="#chrysanthemum-back-petal" transform="rotate(11.25)" />
+      <use href="#chrysanthemum-back-petal" transform="rotate(33.75)" />
+      <use href="#chrysanthemum-back-petal" transform="rotate(56.25)" />
+      <use href="#chrysanthemum-back-petal" transform="rotate(78.75)" />
+      <use href="#chrysanthemum-back-petal" transform="rotate(101.25)" />
+      <use href="#chrysanthemum-back-petal" transform="rotate(123.75)" />
+      <use href="#chrysanthemum-back-petal" transform="rotate(146.25)" />
+      <use href="#chrysanthemum-back-petal" transform="rotate(168.75)" />
+      <use href="#chrysanthemum-back-petal" transform="rotate(191.25)" />
+      <use href="#chrysanthemum-back-petal" transform="rotate(213.75)" />
+      <use href="#chrysanthemum-back-petal" transform="rotate(236.25)" />
+      <use href="#chrysanthemum-back-petal" transform="rotate(258.75)" />
+      <use href="#chrysanthemum-back-petal" transform="rotate(281.25)" />
+      <use href="#chrysanthemum-back-petal" transform="rotate(303.75)" />
+      <use href="#chrysanthemum-back-petal" transform="rotate(326.25)" />
+      <use href="#chrysanthemum-back-petal" transform="rotate(348.75)" />
+
+      <!-- 表层主 16 瓣 -->
+      <use href="#chrysanthemum-petal" transform="rotate(0)" />
+      <use href="#chrysanthemum-petal" transform="rotate(22.5)" />
+      <use href="#chrysanthemum-petal" transform="rotate(45)" />
+      <use href="#chrysanthemum-petal" transform="rotate(67.5)" />
+      <use href="#chrysanthemum-petal" transform="rotate(90)" />
+      <use href="#chrysanthemum-petal" transform="rotate(112.5)" />
+      <use href="#chrysanthemum-petal" transform="rotate(135)" />
+      <use href="#chrysanthemum-petal" transform="rotate(157.5)" />
+      <use href="#chrysanthemum-petal" transform="rotate(180)" />
+      <use href="#chrysanthemum-petal" transform="rotate(202.5)" />
+      <use href="#chrysanthemum-petal" transform="rotate(225)" />
+      <use href="#chrysanthemum-petal" transform="rotate(247.5)" />
+      <use href="#chrysanthemum-petal" transform="rotate(270)" />
+      <use href="#chrysanthemum-petal" transform="rotate(292.5)" />
+      <use href="#chrysanthemum-petal" transform="rotate(315)" />
+      <use href="#chrysanthemum-petal" transform="rotate(337.5)" />
+    </g>
+
+    <!-- 中心花蕊双环 -->
+    <circle cx="140" cy="140" r="66" stroke-width="3.5" />
+    <circle cx="140" cy="140" r="60" stroke-width="1" />
+
+    <!-- 和风竖向与横向铭文结构 -->
+    <line x1="88" y1="114" x2="192" y2="114" stroke-width="1.2" />
+    <line x1="88" y1="166" x2="192" y2="166" stroke-width="1.2" />
+    <text
+      x="140"
+      y="106"
+      font-family="'Courier New', monospace"
+      font-size="9"
+      font-weight="bold"
+      letter-spacing="3"
+      text-anchor="middle"
+      fill="#24292e"
+      stroke="none">
+      永続支援
+    </text>
+    <text
+      x="140"
+      y="153"
+      font-family="'Georgia', serif"
+      font-size="40"
+      font-weight="900"
+      letter-spacing="3"
+      text-anchor="middle"
+      fill="#24292e"
+      stroke="none">
+      LTS
+    </text>
+    <text
+      x="140"
+      y="181"
+      font-family="'Courier New', monospace"
+      font-size="8.5"
+      font-weight="bold"
+      letter-spacing="2.5"
+      text-anchor="middle"
+      fill="#24292e"
+      stroke="none">
+      CORE ARCHIVE
+    </text>
+  </g>
+</svg>
+<svg xmlns="http://w3.org" viewBox="0 0 280 310" width="280" height="310">
+  <defs>
+    <filter id="heraldic-ink" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.16"
+        numOctaves="3"
+        seed="67"
+        result="noise" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="noise"
+        scale="2.4"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="disp" />
+      <feColorMatrix
+        type="matrix"
+        values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1.42 -0.24"
+        in="noise"
+        result="mask" />
+      <feComposite in="disp" in2="mask" operator="out" />
+    </filter>
+    <!-- 盾牌区域透明遮罩（隔离交叉长剑与盾牌重叠部） -->
+    <mask id="shield-cutout">
+      <rect x="0" y="0" width="280" height="310" fill="white" />
+      <path
+        d="M 66,58 L 214,58 L 214,148 C 214,198 140,236 140,236 C 140,236 66,198 66,148 Z"
+        fill="black" />
+      <path d="M 48,238 Q 140,262 232,238 L 226,268 Q 140,290 54,268 Z" fill="black" />
+    </mask>
+  </defs>
+
+  <g transform="rotate(-4 140 155)" filter="url(#heraldic-ink)" fill="none" stroke="#1e2d3b">
+    <!-- 背景交叉骑士长剑（带盾牌透明遮罩） -->
+    <g mask="url(#shield-cutout)">
+      <!-- 左上至右下长剑 -->
+      <line x1="42" y1="32" x2="238" y2="228" stroke-width="4" />
+      <line x1="36" y1="54" x2="62" y2="28" stroke-width="3.5" />
+      <circle cx="38" cy="28" r="5" fill="#1e2d3b" stroke="none" />
+      <!-- 右上至左下长剑 -->
+      <line x1="238" y1="32" x2="42" y2="228" stroke-width="4" />
+      <line x1="218" y1="28" x2="244" y2="54" stroke-width="3.5" />
+      <circle cx="242" cy="28" r="5" fill="#1e2d3b" stroke="none" />
+    </g>
+
+    <!-- 顶部骑士头盔与三尖皇冠 -->
+    <polygon points="116,48 122,30 131,42 140,24 149,42 158,30 164,48" stroke-width="2" />
+    <rect x="114" y="48" width="52" height="5" fill="#1e2d3b" stroke="none" />
+
+    <!-- 主盾牌双重边框 -->
+    <path
+      d="M 66,58 L 214,58 L 214,148 C 214,198 140,236 140,236 C 140,236 66,198 66,148 Z"
+      stroke-width="4.5" />
+    <path
+      d="M 73,65 L 207,65 L 207,146 C 207,191 140,226 140,226 C 140,226 73,191 73,146 Z"
+      stroke-width="1.2" />
+
+    <!-- 盾牌内部分割线与斜纹装饰 -->
+    <line x1="73" y1="106" x2="207" y2="106" stroke-width="2" />
+    <line x1="73" y1="164" x2="207" y2="164" stroke-width="2" />
+    <line x1="140" y1="65" x2="140" y2="106" stroke-width="1.5" />
+
+    <!-- 盾牌顶部左右分格徽记 -->
+    <text
+      x="106"
+      y="92"
+      font-family="'Courier New', monospace"
+      font-size="11"
+      font-weight="bold"
+      text-anchor="middle"
+      fill="#1e2d3b"
+      stroke="none">
+      EST.26
+    </text>
+    <text
+      x="174"
+      y="92"
+      font-family="'Courier New', monospace"
+      font-size="11"
+      font-weight="bold"
+      text-anchor="middle"
+      fill="#1e2d3b"
+      stroke="none">
+      CORE·I
+    </text>
+
+    <!-- 盾牌中央主铭文 LTS -->
+    <text
+      x="140"
+      y="151"
+      font-family="'Georgia', serif"
+      font-size="48"
+      font-weight="900"
+      letter-spacing="3"
+      text-anchor="middle"
+      fill="#1e2d3b"
+      stroke="none">
+      LTS
+    </text>
+
+    <!-- 盾牌底部斜向纹章影线 -->
+    <line x1="94" y1="172" x2="186" y2="172" stroke-width="1" stroke-dasharray="3 2" />
+    <text
+      x="140"
+      y="196"
+      font-family="'Courier New', monospace"
+      font-size="10"
+      font-weight="bold"
+      letter-spacing="2"
+      text-anchor="middle"
+      fill="#1e2d3b"
+      stroke="none">
+      VERIFIED
+    </text>
+
+    <!-- 底部波浪格言卷轴 -->
+    <path d="M 48,238 Q 140,262 232,238 L 226,268 Q 140,290 54,268 Z" stroke-width="2.5" />
+    <text
+      x="140"
+      y="266"
+      font-family="'Courier New', monospace"
+      font-size="11"
+      font-weight="bold"
+      letter-spacing="2.5"
+      text-anchor="middle"
+      fill="#1e2d3b"
+      stroke="none">
+      LONG-TERM SUPPORT
+    </text>
+  </g>
+</svg>
+<svg xmlns="http://w3.org" viewBox="0 0 280 280" width="280" height="280">
+  <defs>
+    <filter id="deco-ink" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.17"
+        numOctaves="3"
+        seed="89"
+        result="noise" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="noise"
+        scale="2.2"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="disp" />
+      <feColorMatrix
+        type="matrix"
+        values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1.45 -0.25"
+        in="noise"
+        result="mask" />
+      <feComposite in="disp" in2="mask" operator="out" />
+    </filter>
+    <!-- 中心匾额遮罩 -->
+    <mask id="deco-plaque-cut">
+      <rect x="0" y="0" width="280" height="280" fill="white" />
+      <rect x="56" y="108" width="168" height="64" fill="black" />
+    </mask>
+  </defs>
+
+  <g transform="rotate(3 140 140)" filter="url(#deco-ink)" fill="none" stroke="#8a5a19">
+    <!-- 外围双重八角星阶梯框架 -->
+    <polygon points="140,14 266,140 140,266 14,140" stroke-width="3.5" />
+    <polygon points="140,24 256,140 140,256 24,140" stroke-width="1.2" />
+    <rect x="44" y="44" width="192" height="192" stroke-width="3" />
+    <rect x="50" y="50" width="180" height="180" stroke-width="1" />
+
+    <!-- 放射日光几何射线（带中心匾额遮罩） -->
+    <g mask="url(#deco-plaque-cut)" stroke-width="1.5">
+      <line x1="140" y1="50" x2="140" y2="230" />
+      <line x1="50" y1="140" x2="230" y2="140" />
+      <line x1="76" y1="50" x2="204" y2="230" />
+      <line x1="204" y1="50" x2="76" y2="230" />
+      <line x1="108" y1="50" x2="172" y2="230" />
+      <line x1="172" y1="50" x2="108" y2="230" />
+      <line x1="50" y1="84" x2="230" y2="196" />
+      <line x1="50" y1="196" x2="230" y2="84" />
+      <!-- 嵌套同心装饰艺术圆弧 -->
+      <circle cx="140" cy="140" r="76" stroke-width="2" />
+      <circle cx="140" cy="140" r="68" stroke-width="1" />
+    </g>
+
+    <!-- 上下阶梯式摩天楼塔尖装饰 -->
+    <polyline points="116,44 116,32 128,32 128,22 152,22 152,32 164,32 164,44" stroke-width="2" />
+    <polyline
+      points="116,236 116,248 128,248 128,258 152,258 152,248 164,248 164,236"
+      stroke-width="2" />
+
+    <!-- 中心 Art Deco 阶梯金属匾额 -->
+    <rect x="56" y="108" width="168" height="64" stroke-width="3" />
+    <rect x="61" y="113" width="158" height="54" stroke-width="1" />
+    <text
+      x="140"
+      y="155"
+      font-family="'Helvetica Neue', 'Arial Black', sans-serif"
+      font-size="46"
+      font-weight="900"
+      letter-spacing="6"
+      text-anchor="middle"
+      fill="#8a5a19"
+      stroke="none">
+      LTS
+    </text>
+
+    <!-- 上下对称金字塔小标 -->
+    <text
+      x="140"
+      y="96"
+      font-family="'Courier New', monospace"
+      font-size="9.5"
+      font-weight="bold"
+      letter-spacing="3"
+      text-anchor="middle"
+      fill="#8a5a19"
+      stroke="none">
+      LONG-TERM
+    </text>
+    <text
+      x="140"
+      y="192"
+      font-family="'Courier New', monospace"
+      font-size="9.5"
+      font-weight="bold"
+      letter-spacing="3"
+      text-anchor="middle"
+      fill="#8a5a19"
+      stroke="none">
+      EDITION 26
+    </text>
+  </g>
+</svg>
+<svg xmlns="http://w3.org" viewBox="0 0 380 110" width="380" height="110">
+  <defs>
+    <filter id="check-stamp-ink" x="-6%" y="-10%" width="112%" height="120%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.18"
+        numOctaves="3"
+        seed="108"
+        result="noise" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="noise"
+        scale="2.2"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="disp" />
+      <feColorMatrix
+        type="matrix"
+        values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1.4 -0.24"
+        in="noise"
+        result="mask" />
+      <feComposite in="disp" in2="mask" operator="out" />
+    </filter>
+    <!-- 骑缝安全防伪波浪底纹 -->
+    <pattern id="security-wave" width="16" height="8" patternUnits="userSpaceOnUse">
+      <path
+        d="M 0,4 Q 4,0 8,4 T 16,4"
+        fill="none"
+        stroke="#2c3e50"
+        stroke-width="0.6"
+        opacity="0.35" />
+    </pattern>
+  </defs>
+
+  <g transform="rotate(-2 190 55)" filter="url(#check-stamp-ink)" fill="none" stroke="#2c3e50">
+    <!-- 外围双重财务票据框 -->
+    <rect x="12" y="12" width="356" height="86" rx="3" stroke-width="3.5" />
+    <rect x="18" y="18" width="344" height="74" stroke-width="1" />
+
+    <!-- 左侧：防伪波浪底纹 + 核心字标 LTS -->
+    <rect x="22" y="22" width="118" height="66" fill="url(#security-wave)" stroke="none" />
+    <line x1="142" y1="18" x2="142" y2="92" stroke-width="2" />
+    <text
+      x="81"
+      y="69"
+      font-family="'Georgia', serif"
+      font-size="40"
+      font-weight="900"
+      letter-spacing="3"
+      text-anchor="middle"
+      fill="#2c3e50"
+      stroke="none">
+      LTS
+    </text>
+
+    <!-- 中间：双排财务安全核准栏 -->
+    <line x1="142" y1="55" x2="282" y2="55" stroke-width="1.2" />
+    <line x1="282" y1="18" x2="282" y2="92" stroke-width="2" />
+    <text
+      x="212"
+      y="42"
+      font-family="'Courier New', monospace"
+      font-size="11"
+      font-weight="bold"
+      letter-spacing="2"
+      text-anchor="middle"
+      fill="#2c3e50"
+      stroke="none">
+      LONG-TERM SUPPORT
+    </text>
+    <text
+      x="212"
+      y="77"
+      font-family="'Courier New', monospace"
+      font-size="10"
+      font-weight="bold"
+      letter-spacing="2.5"
+      text-anchor="middle"
+      fill="#2c3e50"
+      stroke="none">
+      ★ AUDITED &amp; LOCKED ★
+    </text>
+
+    <!-- 右侧：打孔骑缝校验码 -->
+    <circle cx="322" cy="44" r="14" stroke-width="1.5" stroke-dasharray="2 2" />
+    <text
+      x="322"
+      y="48"
+      font-family="'Courier New', monospace"
+      font-size="10"
+      font-weight="bold"
+      text-anchor="middle"
+      fill="#2c3e50"
+      stroke="none">
+      OK
+    </text>
+    <text
+      x="322"
+      y="78"
+      font-family="'Courier New', monospace"
+      font-size="8.5"
+      font-weight="bold"
+      letter-spacing="1"
+      text-anchor="middle"
+      fill="#2c3e50"
+      stroke="none">
+      NO.2612
+    </text>
+  </g>
+</svg>
