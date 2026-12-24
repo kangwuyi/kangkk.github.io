@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>GY/T 413-2024 超高清晰度电视综合测试图</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        background: #000;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: "SimHei", "Microsoft YaHei", sans-serif;
+      }
+      canvas {
+        width: 100vw;
+        height: 100vh;
+        object-fit: contain;
+        display: block;
+      }
+      .hud {
+        position: fixed;
+        bottom: 16px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(15, 15, 18, 0.88);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        padding: 8px 14px;
+        border-radius: 6px;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        z-index: 100;
+        transition: opacity 0.2s;
+      }
+      .hud.hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+      button {
+        background: #26262b;
+        color: #f0f0f0;
+        border: 1px solid #4a4a52;
+        padding: 5px 10px;
+        border-radius: 4px;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #3a3a42;
+      }
+      button.active {
+        background: #0066cc;
+        border-color: #3399ff;
+        color: #fff;
+      }
+      .hint {
+        font-size: 12px;
+        color: #999;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="c" width="3840" height="2160"></canvas>
+    <div class="hud" id="hud">
+      <button id="b4" class="active" onclick="setRes(3840, 2160)">
+        4K (3840×2160)
+      </button>
+      <button id="b8" onclick="setRes(7680, 4320)">8K (7680×4320)</button>
+      <button id="bp" class="active" onclick="togglePlay()">动态: 开</button>
+      <button id="ba" onclick="toggleAudio()">同步音: 关</button>
+      <button onclick="savePNG()">导出 PNG</button>
+      <span class="hint">按 H 隐藏</span>
+    </div>
+    <script>
+      const c = document.getElementById("c"),
+        ctx = c.getContext("2d", { colorSpace: "display-p3" });
+      let run = true,
+        aud = false,
+        actx = null,
+        frm = 0,
+        lastSec = -1;
+
+      function setRes(w, h) {
+        c.width = w;
+        c.height = h;
+        document.getElementById("b4").classList.toggle("active", w === 3840);
+        document.getElementById("b8").classList.toggle("active", w === 7680);
+        render(performance.now());
+      }
+      function togglePlay() {
+        run = !run;
+        const b = document.getElementById("bp");
+        b.textContent = run ? "动态: 开" : "动态: 关";
+        b.classList.toggle("active", run);
+        if (run) requestAnimationFrame(loop);
+      }
+      function toggleAudio() {
+        aud = !aud;
+        if (aud && !actx)
+          actx = new (window.AudioContext || window.webkitAudioContext)();
+        if (actx && actx.state === "suspended") actx.resume();
+        const b = document.getElementById("ba");
+        b.textContent = aud ? "同步音: 开" : "同步音: 关";
+        b.classList.toggle("active", aud);
+      }
+      function beep() {
+        if (!aud || !actx) return;
+        const o = actx.createOscillator(),
+          g = actx.createGain();
+        o.frequency.value = 1000;
+        g.gain.setValueAtTime(0.15, actx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + 0.06);
+        o.connect(g);
+        g.connect(actx.destination);
+        o.start();
+        o.stop(actx.currentTime + 0.06);
+      }
+      function savePNG() {
+        const a = document.createElement("a");
+        a.download = `GYT413-2024_${c.width}x${c.height}.png`;
+        a.href = c.toDataURL("image/png");
+        a.click();
+      }
+      window.addEventListener("keydown", (e) => {
+        if (e.key.toLowerCase() === "h")
+          document.getElementById("hud").classList.toggle("hidden");
+      });
+
+      function ramp(x, y, w, h, r1, g1, b1, r2, g2, b2) {
+        const g = ctx.createLinearGradient(x, y, x + w, y);
+        g.addColorStop(0, `rgb(${r1},${g1},${b1})`);
+        g.addColorStop(1, `rgb(${r2},${g2},${b2})`);
+        ctx.fillStyle = g;
+        ctx.fillRect(x, y, w, h);
+      }
+
+      function burst(x, y, w, h, f, cm) {
+        ctx.fillStyle = "#808080";
+        ctx.fillRect(x, y, w, h);
+        const cw = w / f.length,
+          pal = [
+            ["#fff", "#000"],
+            ["#ff0", "#00f"],
+            ["#0ff", "#f00"],
+            ["#0f0", "#f0f"],
+            ["#f00", "#0ff"],
+            ["#00f", "#ff0"],
+          ];
+        f.forEach((p, i) => {
+          const bx = x + i * cw,
+            [c1, c2] = cm ? pal[i % 6] : ["#ebebe6", "#101010"],
+            st = Math.max(1, p);
+          for (let px = 0; px < cw; px += st) {
+            ctx.fillStyle = Math.floor(px / st) % 2 === 0 ? c1 : c2;
+            ctx.fillRect(bx + px, y, Math.min(st, cw - px), h);
+          }
+        });
+      }
+
+      function wedge(x, y, w, h, vert) {
+        ctx.fillStyle = "#dcdcdc";
+        ctx.fillRect(x, y, w, h);
+        ctx.fillStyle = "#101010";
+        const n = 21;
+        for (let i = 0; i < n; i += 2) {
+          const t0 = i / n,
+            t1 = (i + 1) / n;
+          ctx.beginPath();
+          if (vert) {
+            const m1 = w * 0.25,
+              m2 = w * 0.04;
+            ctx.moveTo(x + w / 2 - m1 + t0 * m1 * 2, y);
+            ctx.lineTo(x + w / 2 - m1 + t1 * m1 * 2, y);
+            ctx.lineTo(x + w / 2 - m2 + t1 * m2 * 2, y + h);
+            ctx.lineTo(x + w / 2 - m2 + t0 * m2 * 2, y + h);
+          } else {
+            const m1 = h * 0.25,
+              m2 = h * 0.04;
+            ctx.moveTo(x, y + h / 2 - m1 + t0 * m1 * 2);
+            ctx.lineTo(x + w, y + h / 2 - m2 + t0 * m2 * 2);
+            ctx.lineTo(x + w, y + h / 2 - m2 + t1 * m2 * 2);
+            ctx.lineTo(x, y + h / 2 - m1 + t1 * m1 * 2);
+          }
+          ctx.closePath();
+          ctx.fill();
+        }
+      }
+
+      function mark(x, y, w, h, d) {
+        ctx.fillStyle = "#000";
+        ctx.fillRect(x, y, w, h);
+        ctx.fillStyle = "#fff";
+        for (let i = 0; i < 4; i++) {
+          ctx.beginPath();
+          if (d === "t" || d === "b") {
+            const tw = w / 4,
+              yy = d === "t" ? y : y + h,
+              yt = d === "t" ? y + h : y;
+            ctx.moveTo(x + i * tw, yy);
+            ctx.lineTo(x + (i + 1) * tw, yy);
+            ctx.lineTo(x + (i + 0.5) * tw, yt);
+          } else {
+            const th = h / 4,
+              xx = d === "l" ? x : x + w,
+              xt = d === "l" ? x + w : x;
+            ctx.moveTo(xx, y + i * th);
+            ctx.lineTo(xx, y + (i + 1) * th);
+            ctx.lineTo(xt, y + (i + 0.5) * th);
+          }
+          ctx.closePath();
+          ctx.fill();
+        }
+      }
+
+      function render(now) {
+        const W = c.width,
+          H = c.height;
+        ctx.save();
+        ctx.scale(W / 3840, H / 2160);
+        // 1. 灰色网格背景
+        ctx.fillStyle = "#737373";
+        ctx.fillRect(0, 0, 3840, 2160);
+        ctx.strokeStyle = "#fff";
+        ctx.lineWidth = 2;
+        for (let x = 0; x <= 3840; x += 60) {
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, 2160);
+          ctx.stroke();
+        }
+        for (let y = 0; y <= 2160; y += 60) {
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(3840, y);
+          ctx.stroke();
+        }
+        // 2. 四角标靶圆
+        [
+          [360, 360],
+          [3480, 360],
+          [360, 1800],
+          [3480, 1800],
+        ].forEach(([x, y]) => {
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.arc(x, y, 240, 0, Math.PI * 2);
+          ctx.stroke();
+        });
+        // 3. 顶部斜波与多波群
+        ramp(0, 0, 1200, 240, 0, 0, 0, 255, 0, 0);
+        ramp(2640, 0, 1200, 240, 0, 0, 0, 0, 255, 0);
+        burst(0, 240, 960, 240, [16, 12, 8, 6, 4, 2], 0);
+        burst(1200, 240, 480, 240, [12, 8, 6, 4, 2], 0);
+        burst(2160, 240, 480, 240, [12, 8, 6, 4, 2], 0);
+        for (let i = 0; i < 5; i++) wedge(2640 + i * 240, 240, 240, 240, 1);
+        // 4. 左侧信号区（彩群/肤色/BT2020与BT709对比块/75%白）
+        burst(0, 480, 240, 1200, [16, 12, 8, 6, 4, 2], 1);
+        ctx.fillStyle = "#d99e82";
+        ctx.fillRect(240, 480, 240, 240);
+        ctx.fillStyle = "#c68668";
+        ctx.fillRect(480, 480, 240, 240);
+        [
+          [720, "#bfbf00", "#b4b418"],
+          [960, "#00bf00", "#22b222"],
+          [1200, "#bf0000", "#b22222"],
+        ].forEach(([y, a, b]) => {
+          ctx.fillStyle = a;
+          ctx.fillRect(240, y, 240, 240);
+          ctx.fillStyle = b;
+          ctx.fillRect(480, y, 240, 240);
+        });
+        ctx.fillStyle = "#bfbfbf";
+        ctx.fillRect(240, 1440, 480, 240);
+        // 5. 右侧信号区（水平楔形/线序/BT2020与BT709对比块/3黑块）
+        for (let i = 0; i < 5; i++) wedge(2880, 480 + i * 240, 480, 240, 0);
+        for (let ly = 0; ly < 240; ly += 4) {
+          ctx.fillStyle = ly % 8 === 0 ? "#f00" : "#00f";
+          ctx.fillRect(3360, 480 + ly, 240, 2);
+          ctx.fillStyle = "#0f0";
+          ctx.fillRect(3360, 482 + ly, 240, 2);
+        }
+        ctx.fillStyle = "#737373";
+        ctx.fillRect(3600, 480, 240, 240);
+        [
+          [720, "#00bfbf", "#22b2b2"],
+          [960, "#bf00bf", "#b222b2"],
+          [1200, "#0000bf", "#2222b2"],
+        ].forEach(([y, a, b]) => {
+          ctx.fillStyle = a;
+          ctx.fillRect(3360, y, 240, 240);
+          ctx.fillStyle = b;
+          ctx.fillRect(3600, y, 240, 240);
+        });
+        ["#000", "#080808", "#121212"].forEach((col, i) => {
+          ctx.fillStyle = col;
+          ctx.fillRect(3360 + i * 160, 1440, 160, 240);
+        });
+        // 6. 中央主几何圆与铭牌
+        ctx.strokeStyle = "#fff";
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.arc(1920, 1080, 1080, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = "#0d0d0d";
+        ctx.fillRect(1440, 120, 960, 120);
+        ctx.fillRect(1680, 240, 480, 240);
+        ctx.lineWidth = 3;
+        ctx.strokeRect(1440, 120, 960, 120);
+        ctx.strokeRect(1680, 240, 480, 240);
+        ctx.fillStyle = "#fff";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.font = 'bold 48px "SimHei",sans-serif';
+        ctx.fillText("GY/T 413—2024 超高清晰度电视综合测试图", 1920, 180);
+        ctx.font = "bold 54px monospace";
+        ctx.fillText(W === 3840 ? "4K UHDTV" : "8K UHDTV", 1920, 320);
+        ctx.font = "32px monospace";
+        ctx.fillText(`${W} × ${H}  BT.2020 / HLG`, 1920, 405);
+        // 7. 中央声道电平与动态测试序列
+        ctx.fillStyle = "#141418";
+        ctx.fillRect(960, 480, 1920, 1200);
+        ctx.strokeRect(960, 480, 1920, 1200);
+        ["L", "R", "C", "LFE", "Ls", "Rs", "Lrs", "Rrs"].forEach((ch, i) => {
+          const bx = 1000 + i * 66,
+            by = 530,
+            mh = 1020,
+            lv = 0.45 + 0.45 * Math.abs(Math.sin(now * 0.004 + i * 0.8)),
+            ah = mh * lv;
+          ctx.fillStyle = "#26262e";
+          ctx.fillRect(bx, by, 48, mh);
+          const g = ctx.createLinearGradient(0, by + mh, 0, by);
+          g.addColorStop(0, "#0c6");
+          g.addColorStop(0.75, "#fc0");
+          g.addColorStop(1, "#f33");
+          ctx.fillStyle = g;
+          ctx.fillRect(bx, by + mh - ah, 48, ah);
+          ctx.fillStyle = "#fff";
+          ctx.font = "bold 20px monospace";
+          ctx.fillText(ch, bx + 24, by + mh + 32);
+        });
+        ctx.fillStyle = "#1d1f26";
+        ctx.fillRect(1580, 530, 1260, 1100);
+        ctx.strokeStyle = "#444857";
+        ctx.strokeRect(1580, 530, 1260, 1100);
+        ctx.save();
+        ctx.translate(2210, 1040);
+        ctx.rotate((now * 0.0018) % (Math.PI * 2));
+        for (let s = 0; s < 24; s++) {
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.arc(0, 0, 380, (s * Math.PI) / 12, ((s + 0.5) * Math.PI) / 12);
+          ctx.closePath();
+          ctx.fillStyle = s % 2 === 0 ? "#fff" : "#00a8ff";
+          ctx.fill();
+        }
+        ctx.restore();
+        ctx.fillStyle = "#000";
+        ctx.fillRect(1950, 985, 520, 110);
+        ctx.strokeStyle = "#fff";
+        ctx.strokeRect(1950, 985, 520, 110);
+        const ts = Math.floor(now / 1000),
+          hh = String(Math.floor(ts / 3600) % 24).padStart(2, "0"),
+          mm = String(Math.floor(ts / 60) % 60).padStart(2, "0"),
+          ss = String(ts % 60).padStart(2, "0"),
+          ff = String(frm % 50).padStart(2, "0");
+        ctx.fillStyle = "#0f8";
+        ctx.font = "bold 48px monospace";
+        ctx.fillText(`${hh}:${mm}:${ss}:${ff}`, 2210, 1040);
+        ctx.fillStyle = "#ff3b30";
+        ctx.fillRect(1640 + ((frm * 12) % 1060), 1500, 80, 80);
+        // 8. 底部100% HLG彩条、14级灰阶、蓝/亮斜波与音像同步游标
+        const hlg = [
+          "#fff",
+          "#ff0",
+          "#0ff",
+          "#0f0",
+          "#f0f",
+          "#f00",
+          "#00f",
+          "#000",
+        ];
+        hlg.forEach((col, i) => {
+          ctx.fillStyle = col;
+          ctx.fillRect(i * 480, 1680, 480, 120);
+        });
+        for (let i = 0; i < 14; i++) {
+          const g = Math.round((i / 13) * 255);
+          ctx.fillStyle = `rgb(${g},${g},${g})`;
+          ctx.fillRect(240 + i * 240, 1800, 240, 120);
+        }
+        ramp(0, 1920, 1200, 240, 0, 0, 0, 0, 0, 255);
+        ramp(2640, 1920, 1200, 240, 0, 0, 0, 255, 255, 255);
+        ctx.fillStyle = "#0a0a0a";
+        ctx.fillRect(1200, 1920, 1440, 120);
+        ctx.strokeStyle = "#fff";
+        ctx.strokeRect(1200, 1920, 1440, 120);
+        ctx.fillStyle = "#ff2a2a";
+        ctx.fillRect(1916, 1920, 8, 120);
+        const sw = Math.sin(((now % 1000) / 1000) * Math.PI * 2);
+        ctx.fillStyle = Math.abs(sw) < 0.08 ? "#0f6" : "#fff";
+        ctx.fillRect(1920 + sw * 640 - 18, 1928, 36, 104);
+        if (Math.abs(sw) < 0.06 && ts !== lastSec) {
+          lastSec = ts;
+          beep();
+        }
+        // 9. 8处有效图像边框识别锯齿
+        mark(720, 0, 240, 60, "t");
+        mark(2880, 0, 240, 60, "t");
+        mark(720, 2100, 240, 60, "b");
+        mark(2880, 2100, 240, 60, "b");
+        mark(0, 480, 60, 240, "l");
+        mark(0, 1440, 60, 240, "l");
+        mark(3780, 480, 60, 240, "r");
+        mark(3780, 1440, 60, 240, "r");
+        ctx.restore();
+      }
+      function loop(now) {
+        if (!run) return;
+        frm++;
+        render(now);
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    </script>
+  </body>
+</html>

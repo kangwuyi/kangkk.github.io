@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>GY/T 413-2024 超高清晰度电视综合测试图 (3840×2160)</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;background:#000;overflow:hidden;display:flex;justify-content:center;align-items:center}
+canvas{width:100vw;height:100vh;object-fit:contain;display:block}
+</style>
+</head>
+<body>
+<canvas id="c" width="3840" height="2160"></canvas>
+<script>
+const c=document.getElementById('c'),ctx=c.getContext('2d',{colorSpace:'display-p3'});
+
+function drawGrid(){
+  ctx.fillStyle='#68676a';
+  ctx.fillRect(0,0,3840,2160);
+  ctx.strokeStyle='#dfdfdf';
+  ctx.lineWidth=3;
+  for(let x=0;x<=3840;x+=240){
+    ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,2160);ctx.stroke();
+  }
+  for(let y=0;y<=2160;y+=240){
+    ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(3840,y);ctx.stroke();
+  }
+  ctx.strokeStyle='#ffffff';
+  ctx.lineWidth=4;
+  ctx.strokeRect(2,2,3836,2156);
+}
+
+function drawMainCircle(){
+  ctx.save();
+  ctx.strokeStyle='#f2f2f2';
+  ctx.lineWidth=5;
+  ctx.beginPath();
+  ctx.arc(1920,1080,1080,0,Math.PI*2);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawTopLeftRedRamp(){
+  ctx.fillStyle='#020203';
+  ctx.fillRect(0,60,120,120);
+  const g=ctx.createLinearGradient(120,0,960,0);
+  g.addColorStop(0,'#020203');
+  g.addColorStop(1,'#f20202');
+  ctx.fillStyle=g;
+  ctx.fillRect(120,60,840,120);
+  ctx.fillStyle='#f20202';
+  ctx.fillRect(960,60,240,120);
+}
+
+function drawTopRightGreenRamp(){
+  ctx.fillStyle='#02f002';
+  ctx.fillRect(2640,60,240,120);
+  const g=ctx.createLinearGradient(2880,0,3720,0);
+  g.addColorStop(0,'#02f002');
+  g.addColorStop(1,'#020203');
+  ctx.fillStyle=g;
+  ctx.fillRect(2880,60,840,120);
+  ctx.fillStyle='#020203';
+  ctx.fillRect(3720,60,120,120);
+}
+
+function drawBotLeftBlueRamp(){
+  ctx.fillStyle='#020203';
+  ctx.fillRect(0,1980,120,120);
+  const g=ctx.createLinearGradient(120,0,960,0);
+  g.addColorStop(0,'#020203');
+  g.addColorStop(1,'#0002eb');
+  ctx.fillStyle=g;
+  ctx.fillRect(120,1980,840,120);
+  ctx.fillStyle='#0002eb';
+  ctx.fillRect(960,1980,240,120);
+}
+
+function drawBotRightWhiteRamp(){
+  ctx.fillStyle='#f8f8f8';
+  ctx.fillRect(2640,1980,240,120);
+  const g=ctx.createLinearGradient(2880,0,3720,0);
+  g.addColorStop(0,'#f8f8f8');
+  g.addColorStop(1,'#020203');
+  ctx.fillStyle=g;
+  ctx.fillRect(2880,1980,840,120);
+  ctx.fillStyle='#020203';
+  ctx.fillRect(3720,1980,120,120);
+}
+
+function drawLumaBurstBox(cx,cy,w,h,cycles,orient,amp,label){
+  const x=Math.round(cx-w/2);
+  const y=Math.round(cy-h/2);
+  const img=ctx.createImageData(w,h);
+  const data=img.data;
+  for(let py=0;py<h;py++){
+    for(let px=0;px<w;px++){
+      const coord=orient==='h'?py:px;
+      const span=orient==='h'?h:w;
+      const val=Math.max(0,Math.min(255,Math.round(126 - amp*Math.cos((coord/span)*Math.PI*2*cycles))));
+      const idx=(py*w+px)*4;
+      data[idx]=val;
+      data[idx+1]=val;
+      data[idx+2]=val+2;
+      data[idx+3]=255;
+    }
+  }
+  ctx.putImageData(img,x,y);
+  ctx.strokeStyle='#b8b8b8';
+  ctx.lineWidth=2;
+  ctx.strokeRect(x,y,w,h);
+
+  ctx.fillStyle='#efefef';
+  ctx.font='bold 28px Arial,sans-serif';
+  ctx.textAlign='center';
+  ctx.textBaseline='top';
+  ctx.fillText(label,cx,y+h+10);
+}
+
+function drawChromaBurstBox(cx,cy,w,h,cycles,sat,label){
+  const x=Math.round(cx-w/2);
+  const y=Math.round(cy-h/2);
+  const img=ctx.createImageData(w,h);
+  const data=img.data;
+  for(let py=0;py<h;py++){
+    for(let px=0;px<w;px++){
+      const t=-Math.cos((px/w)*Math.PI*2*cycles)*sat;
+      const u=(t+1)/2;
+      const r=Math.round(28*(1-u)+212*u);
+      const g=Math.round(150*(1-u)+66*u);
+      const b=Math.round(32*(1-u)+208*u);
+      const idx=(py*w+px)*4;
+      data[idx]=r;
+      data[idx+1]=g;
+      data[idx+2]=b;
+      data[idx+3]=255;
+    }
+  }
+  ctx.putImageData(img,x,y);
+  ctx.strokeStyle='#b8b8b8';
+  ctx.lineWidth=2;
+  ctx.strokeRect(x,y,w,h);
+
+  ctx.fillStyle='#141414';
+  ctx.font='bold 24px Arial,sans-serif';
+  ctx.textAlign='center';
+  ctx.textBaseline='top';
+  ctx.fillText(label,cx,y+h+8);
+}
+
+// 右上横置契形清晰度条 (占据 5列1行: x:2640~3840, y:240~480，已清除内部格子线，无外边框，整体居中于 cx=3240, cy=360)
+// 数据标的数字前的白点直接画在楔形图形内部垂直正中间 (y = cy = 360)!
+function drawHorizontalWedge(x,cy,w,h){
+  const y=Math.round(cy-h/2);
+  const lines=11;
+  const leftHalf=6;
+  const rightHalf=28;
+  ctx.fillStyle='#e8e8e8';
+  for(let i=0;i<lines;i+=2){
+    const t0=i/lines,t1=(i+1)/lines;
+    const yL0=(cy-leftHalf)+t0*leftHalf*2;
+    const yL1=(cy-leftHalf)+t1*leftHalf*2;
+    const yR0=(cy-rightHalf)+t0*rightHalf*2;
+    const yR1=(cy-rightHalf)+t1*rightHalf*2;
+    ctx.beginPath();
+    ctx.moveTo(x,yL0);
+    ctx.lineTo(x+w,yR0);
+    ctx.lineTo(x+w,yR1);
+    ctx.lineTo(x,yL1);
+    ctx.closePath();
+    ctx.fill();
+  }
+  ctx.fillStyle='#efefef';
+  ctx.font='bold 26px Arial,sans-serif';
+  ctx.textAlign='center';
+  ctx.textBaseline='bottom';
+  ctx.fillText('2160',x+32,y-14);
+  ctx.fillText('360TVL',x+w-42,y-14);
+
+  // 1800, 1440, 1080, 720 对应的物理比例位置: (2160 - val) / (2160 - 360) = 0.2, 0.4, 0.6, 0.8
+  const marks=[
+    {r:0.20, txt:'1800'},
+    {r:0.40, txt:'1440'},
+    {r:0.60, txt:'1080'},
+    {r:0.80, txt:'720'}
+  ];
+  ctx.textBaseline='top';
+  marks.forEach(m=>{
+    const mx=x+w*m.r;
+    // 白点在楔形图形的垂直正中间 (y = cy)
+    ctx.fillStyle='#ffffff';
+    ctx.beginPath();ctx.arc(mx,cy,5.5,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#efefef';
+    ctx.fillText(m.txt,mx,y+h+14);
+  });
+}
+
+// 右侧竖置契形清晰度条 (占据 2列5行: x:2880~3360, y:480~1680，已清除内部格子线，无外边框，整体居中于 cx=3120, cy=1080)
+// 数据标的数字前的白点直接画在楔形图形内部水平正中间 (x = cx = 3120)!
+function drawVerticalWedge(cx,y,w,h){
+  const x=Math.round(cx-w/2);
+  const lines=11;
+  const topHalf=28;
+  const botHalf=6;
+  ctx.fillStyle='#e8e8e8';
+  for(let i=0;i<lines;i+=2){
+    const t0=i/lines,t1=(i+1)/lines;
+    const xT0=(cx-topHalf)+t0*topHalf*2;
+    const xT1=(cx-topHalf)+t1*topHalf*2;
+    const xB0=(cx-botHalf)+t0*botHalf*2;
+    const xB1=(cx-botHalf)+t1*botHalf*2;
+    ctx.beginPath();
+    ctx.moveTo(xT0,y);
+    ctx.lineTo(xT1,y);
+    ctx.lineTo(xB1,y+h);
+    ctx.lineTo(xB0,y+h);
+    ctx.closePath();
+    ctx.fill();
+  }
+  ctx.fillStyle='#efefef';
+  ctx.font='bold 26px Arial,sans-serif';
+  ctx.textAlign='center';
+  ctx.textBaseline='bottom';
+  ctx.fillText('360TVL',cx,y-14);
+  ctx.textBaseline='top';
+  ctx.fillText('2160',cx,y+h+14);
+
+  // 720, 1080, 1440, 1800 对应的物理比例位置: (val - 360) / (2160 - 360) = 0.2, 0.4, 0.6, 0.8
+  const marks=[
+    {r:0.20, txt:'720'},
+    {r:0.40, txt:'1080'},
+    {r:0.60, txt:'1440'},
+    {r:0.80, txt:'1800'}
+  ];
+  ctx.textAlign='left';
+  ctx.textBaseline='middle';
+  marks.forEach(m=>{
+    const my=y+h*m.r;
+    // 白点在楔形图形的水平正中间 (x = cx)
+    ctx.fillStyle='#ffffff';
+    ctx.beginPath();ctx.arc(cx,my,5.5,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#efefef';
+    ctx.fillText(m.txt,x+w+24,my);
+  });
+}
+
+function drawLineOrderBox(cx,cy,w,h){
+  const x=Math.round(cx-w/2);
+  const y=Math.round(cy-h/2);
+  ctx.fillStyle='#68676a';
+  ctx.fillRect(x,y,w,h);
+  ctx.strokeStyle='#c0c0c0';
+  ctx.lineWidth=2.5;
+  ctx.strokeRect(x,y,w,h);
+  ctx.beginPath();
+  ctx.moveTo(x,y);ctx.lineTo(x+w,y+h);
+  ctx.moveTo(x+w,y);ctx.lineTo(x,y+h);
+  ctx.moveTo(x+w/2,y);ctx.lineTo(x+w/2,y+h);
+  ctx.moveTo(x,y+h/2);ctx.lineTo(x+w,y+h/2);
+  ctx.stroke();
+}
+
+function drawBoundaryTriangles(){
+  ctx.fillStyle='#ffffff';
+  const size=28;
+  const h=size*1.3;
+  [840,3000].forEach(cx=>{
+    ctx.beginPath();ctx.moveTo(cx,0);ctx.lineTo(cx-size,h);ctx.lineTo(cx+size,h);ctx.closePath();ctx.fill();
+  });
+  [840,3000].forEach(cx=>{
+    ctx.beginPath();ctx.moveTo(cx,2160);ctx.lineTo(cx-size,2160-h);ctx.lineTo(cx+size,2160-h);ctx.closePath();ctx.fill();
+  });
+  [600,1560].forEach(cy=>{
+    ctx.beginPath();ctx.moveTo(0,cy);ctx.lineTo(h,cy-size);ctx.lineTo(h,cy+size);ctx.closePath();ctx.fill();
+  });
+  [600,1560].forEach(cy=>{
+    ctx.beginPath();ctx.moveTo(3840,cy);ctx.lineTo(3840-h,cy-size);ctx.lineTo(3840-h,cy+size);ctx.closePath();ctx.fill();
+  });
+}
+
+// ================= 主渲染流程 =================
+
+// 1. 16×9 灰色基准网格
+drawGrid();
+
+// 2. 清除两个独立清晰度楔形区域的内部网格线（保留外围网格边框）：
+// (a) 2160~360TVL 横置区域: 占据第 12~16 列 (5列, x: 2640~3840), 第 2 行 (1行, y: 240~480)
+ctx.fillStyle='#68676a';
+ctx.fillRect(2642,242,1196,236);
+// (b) 360TVL~2160 竖置区域: 占据第 13~14 列 (2列, x: 2880~3360), 第 3~7 行 (5行, y: 480~1680)
+ctx.fillRect(2882,482,476,1196);
+
+// 3. 中央基准大圆
+drawMainCircle();
+
+// 4. 顶部 3840×2160/50/P 与 UHDTV 两个独立线框
+ctx.save();
+ctx.beginPath();
+ctx.arc(1920,1080,1076,0,Math.PI*2);
+ctx.clip();
+
+ctx.fillStyle='#68676a';
+ctx.fillRect(1440,120,960,120);
+ctx.fillRect(1680,240,480,240);
+
+ctx.strokeStyle='#dfdfdf';
+ctx.lineWidth=3.5;
+ctx.strokeRect(1440,120,960,120);
+ctx.strokeRect(1680,240,480,240);
+ctx.restore();
+
+// 5. 中间大圆环内接矩形框：
+// 四个顶点严格落在圆环 (1920, 1080, R=1080) 上：
+// y = 1080 ± 520 -> y1 = 560, y2 = 1600 (不与任何 240px 水平网格线重叠)
+// x = 1920 ± 947 -> x1 = 973, x2 = 2867 (不与任何 240px 垂直网格线重叠)
+// 仅绘制透明镂空白色线框，完全不遮盖内部底部灰色网格!
+ctx.strokeStyle='#ffffff';
+ctx.lineWidth=3.5;
+ctx.strokeRect(973,560,1894,1040);
+
+// 6. 顶部左右斜波
+drawTopLeftRedRamp();
+drawTopRightGreenRamp();
+
+// 7. 顶部格式与标准文字
+ctx.fillStyle='#f2f2f2';
+ctx.textAlign='center';
+ctx.textBaseline='middle';
+ctx.font='500 56px Arial,sans-serif';
+ctx.fillText('3840×2160/50/P',1920,180);
+ctx.font='500 68px Arial,sans-serif';
+ctx.fillText('UHDTV',1920,360);
+
+// 8. 第2行 (网格行中心 cy = 360) 8组亮度多波群小方框
+const lumaBursts=[
+  {cx:120,  cy:360, cycles:2,  ori:'v', amp:118, lbl:'62.5TVL'},
+  {cx:360,  cy:360, cycles:4,  ori:'v', amp:118, lbl:'135'},
+  {cx:600,  cy:360, cycles:8,  ori:'v', amp:115, lbl:'270'},
+  {cx:840,  cy:360, cycles:16, ori:'v', amp:75,  lbl:'540'},
+  {cx:1320, cy:360, cycles:2,  ori:'v', amp:60,  lbl:'1080'},
+  {cx:1560, cy:360, cycles:48, ori:'v', amp:14,  lbl:'2160'},
+  {cx:2280, cy:360, cycles:2,  ori:'h', amp:60,  lbl:'1080'},
+  {cx:2520, cy:360, cycles:48, ori:'h', amp:14,  lbl:'2160TVL'}
+];
+lumaBursts.forEach(b=>drawLumaBurstBox(b.cx,b.cy,130,130,b.cycles,b.ori,b.amp,b.lbl));
+
+// 9. 右上横置契形清晰度条 (5列1行中心: cx=3240, cy=360, x=2760..3720)
+drawHorizontalWedge(2760,360,960,64);
+
+// 10. 左侧彩色多波群小方框
+const chromaBursts=[
+  {cy:600,  cycles:1.5, sat:1.0,  lbl:'9.28125MHz'},
+  {cy:840,  cycles:3,   sat:0.9,  lbl:'18.5625'},
+  {cy:1080, cycles:6,   sat:0.65, lbl:'37.125'},
+  {cy:1320, cycles:12,  sat:0.25, lbl:'74.25'},
+  {cy:1560, cycles:36,  sat:0.10, lbl:'148.5MHz'}
+];
+chromaBursts.forEach(b=>drawChromaBurstBox(120,b.cy,130,130,b.cycles,b.sat,b.lbl));
+
+// 11. 左侧色块矩阵
+ctx.fillStyle='#b3948e';
+ctx.fillRect(260,510,440,180);
+
+const leftPairs=[
+  {cy:840,  c2020:'#c2be06', c709:'#b9b809'},
+  {cy:1080, c2020:'#04bd06', c709:'#11bc0b'},
+  {cy:1320, c2020:'#e20204', c709:'#c40806'}
+];
+leftPairs.forEach(p=>{
+  ctx.fillStyle=p.c2020;ctx.fillRect(260,p.cy-90,200,180);
+  ctx.fillStyle=p.c709;ctx.fillRect(500,p.cy-90,200,180);
+});
+
+ctx.fillStyle='#c0c0c0';
+ctx.fillRect(260,1470,440,180);
+
+// 12. 右侧竖置契形清晰度条 (2列5行中心: cx=3120, cy=1080, y=600..1560)
+drawVerticalWedge(3120,600,64,960);
+
+// 13. 右侧第3行交叉线方框与色块矩阵
+drawLineOrderBox(3480,600,170,170);
+
+const rightPairs=[
+  {cy:840,  c2020:'#02b8bf', c709:'#13bbbe'},
+  {cy:1080, c2020:'#dc02be', c709:'#be08ba'},
+  {cy:1320, c2020:'#0101bc', c709:'#0901b7'}
+];
+rightPairs.forEach(p=>{
+  ctx.fillStyle=p.c2020;ctx.fillRect(3380,p.cy-90,200,180);
+  ctx.fillStyle=p.c709;ctx.fillRect(3620,p.cy-90,200,180);
+});
+
+ctx.fillStyle='#020203';
+ctx.fillRect(3380,1470,200,180);
+
+// 14. 第8行 (y: 1680~1800): 全宽 8 条 100% 彩条 (白/黄/青/绿/品/红/蓝/黑)
+const fullBars=['#fcfcfc','#fdfc06','#02f3fc','#04f602','#fe03fa','#f90303','#0002f5','#020203'];
+fullBars.forEach((col,i)=>{
+  ctx.fillStyle=col;
+  ctx.fillRect(i*480,1680,480,120);
+});
+
+// 15. 第8.5行 (y: 1800~1920): 16 列分段灰阶条
+const row85Colors=[
+  '#c0c0c0',
+  '#020203',
+  '#020203',
+  '#020203',
+  '#19171b',
+  '#343035',
+  '#4e484c',
+  '#68676a',
+  '#808082',
+  '#9a989b',
+  '#b5b4b5',
+  '#ccccce',
+  '#e6e4e7',
+  '#ffffff',
+  '#ffffff',
+  '#c0c0c0'
+];
+row85Colors.forEach((col,i)=>{
+  ctx.fillStyle=col;
+  ctx.fillRect(i*240,1800,240,120);
+});
+
+// 16. 第9行 (y: 1920~2160): 左蓝斜波、中央音像同步黑色长条与两侧底部延伸连接线、右白斜波
+drawBotLeftBlueRamp();
+drawBotRightWhiteRamp();
+
+ctx.strokeStyle='#dfdfdf';
+ctx.lineWidth=3.5;
+ctx.beginPath();
+ctx.moveTo(1200,2050);ctx.lineTo(1300,2050);
+ctx.moveTo(2540,2050);ctx.lineTo(2640,2050);
+ctx.stroke();
+
+ctx.fillStyle='#020203';
+ctx.fillRect(1300,1920,1240,130);
+ctx.strokeStyle='#dcdcdc';
+ctx.lineWidth=3.5;
+ctx.strokeRect(1300,1920,1240,130);
+
+for(let tx=-500;tx<=500;tx+=100){
+  const lx=1920+tx;
+  ctx.fillStyle='#ececec';
+  if(tx===0){
+    ctx.fillRect(1892,1928,5,52);
+    ctx.fillRect(1916,1928,5,52);
+    ctx.fillRect(1966,1928,5,52);
+  }
+  ctx.fillRect(lx-2,2010,4,34);
+}
+
+// 17. 8 处白色边界三角形指示标
+drawBoundaryTriangles();
+</script>
+</body>
+</html>
