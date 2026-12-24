@@ -4,6 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>404 - Page Not Found</title>
+    <link rel="preconnect" href="https://googleapis.com" />
+    <link rel="preconnect" href="https://gstatic.com" crossorigin />
+    <link href="https://googleapis.com" rel="stylesheet" />
     <style>
       * {
         box-sizing: border-box;
@@ -16,7 +19,6 @@
         width: 100%;
         height: 100%;
         overflow: hidden;
-        /* 100% 铺满屏幕的灰白透明方格背景，对齐原图网格密度与灰度 */
         background-color: #ffffff;
         background-image: conic-gradient(
           #cccccc 90deg,
@@ -30,193 +32,58 @@
         justify-content: center;
       }
 
-      .wrapper {
-        width: min(88vw, 720px);
-        display: flex;
-        align-items: center;
-        justify-content: center;
+      .container {
+        text-align: center;
+        font-family: "Reenie Beanie", cursive;
+        color: #0b0b0b;
         user-select: none;
+        padding: 20px;
       }
 
-      svg {
-        width: 100%;
-        height: auto;
-        display: block;
-        overflow: visible;
+      /* 第一行：oops... 加粗手写效果 */
+      .oops {
+        font-size: clamp(78px, 12vw, 136px);
+        line-height: 0.72;
+        letter-spacing: -0.02em;
+        /* 模拟粗马克笔重描的饱满圆润边缘 */
+        -webkit-text-stroke: 3.2px #0b0b0b;
+        paint-order: stroke fill;
+        margin-bottom: clamp(4px, 0.8vw, 10px);
+      }
+
+      /* 第二、三行：自然窄高细手写体 */
+      .line {
+        font-size: clamp(46px, 7.2vw, 82px);
+        line-height: 0.96;
+        letter-spacing: 0.005em;
+        -webkit-text-stroke: 1.1px #0b0b0b;
+        paint-order: stroke fill;
+      }
+
+      /* 结尾 o_O 颜文字 */
+      .emoticon {
+        display: inline-block;
+        margin-left: 0.12em;
+      }
+
+      .emoticon .small-o {
+        font-size: 0.85em;
+      }
+
+      .emoticon .big-o {
+        font-size: 1.12em;
       }
     </style>
   </head>
   <body>
-    <main
-      class="wrapper"
-      role="main"
-      aria-label="oops... the page you're looking for doesn't exist o_O">
-      <svg viewBox="0 0 680 340" xmlns="http://w3.org">
-        <!-- 第一行：oops...（粗圆手写笔触） -->
-        <g
-          fill="none"
-          stroke="#0b0b0b"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="11.5">
-          <!-- o -->
-          <path
-            d="M 244,58 C 231,58 226,77 228,94 C 230,108 242,110 250,99 C 258,87 256,59 244,58 Z" />
-          <!-- o -->
-          <path
-            d="M 278,58 C 265,58 261,78 263,94 C 265,108 277,109 285,98 C 293,86 291,59 278,58 Z" />
-          <!-- p -->
-          <path d="M 303,58 C 304,84 303,116 301,142" />
-          <path d="M 304,64 C 316,55 332,62 332,81 C 332,99 316,108 303,103" />
-          <!-- s -->
-          <path
-            d="M 366,64 C 355,55 339,60 340,71 C 341,82 366,82 367,95 C 368,107 350,111 338,103" />
-        </g>
-        <!-- 三个椭圆圆点 ... -->
-        <g fill="#0b0b0b">
-          <ellipse cx="385" cy="100" rx="5.2" ry="5.6" />
-          <ellipse cx="406" cy="100" rx="5.2" ry="5.6" />
-          <ellipse cx="427" cy="100" rx="5.2" ry="5.6" />
-        </g>
-
-        <!-- 第二行：the page you're looking for（窄高纤细手写笔触） -->
-        <g
-          fill="none"
-          stroke="#0b0b0b"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="4.2">
-          <!-- t -->
-          <path d="M 118,132 L 118,186" />
-          <path d="M 111,152 L 126,151" />
-          <!-- h -->
-          <path d="M 133,131 L 133,186" />
-          <path d="M 133,161 C 138,150 148,151 149,163 L 149,186" />
-          <!-- e -->
-          <path
-            d="M 157,168 L 172,166 C 172,153 160,150 157,162 C 154,176 162,188 173,182" />
-
-          <!-- p -->
-          <path d="M 196,154 L 196,212" />
-          <path
-            d="M 196,159 C 204,150 215,155 215,169 C 215,182 204,187 196,182" />
-          <!-- a -->
-          <path
-            d="M 237,161 C 229,151 221,158 221,170 C 221,182 230,186 237,177" />
-          <path d="M 237,155 L 238,185" />
-          <!-- g -->
-          <path
-            d="M 260,160 C 252,151 244,158 244,170 C 244,182 253,185 260,176" />
-          <path d="M 260,155 L 260,200 C 260,210 250,213 244,207" />
-          <!-- e -->
-          <path
-            d="M 269,168 L 284,166 C 284,153 272,150 269,162 C 266,176 274,188 285,182" />
-
-          <!-- y -->
-          <path d="M 307,155 L 316,182" />
-          <path d="M 325,154 L 311,209" />
-          <!-- o -->
-          <path
-            d="M 338,154 C 330,155 329,184 338,185 C 347,185 347,154 338,154 Z" />
-          <!-- u -->
-          <path d="M 353,155 L 353,177 C 353,186 364,186 366,176" />
-          <path d="M 366,155 L 367,185" />
-          <!-- ' -->
-          <path d="M 375,137 L 374,149" />
-          <!-- r -->
-          <path d="M 382,155 L 382,185" />
-          <path d="M 382,163 C 385,155 391,153 395,156" />
-          <!-- e -->
-          <path
-            d="M 400,168 L 415,166 C 415,153 403,150 400,162 C 397,176 405,188 416,182" />
-
-          <!-- l -->
-          <path d="M 439,130 L 439,185" />
-          <!-- o -->
-          <path
-            d="M 454,154 C 446,155 445,184 454,185 C 463,185 463,154 454,154 Z" />
-          <!-- o -->
-          <path
-            d="M 476,154 C 468,155 467,184 476,185 C 485,185 485,154 476,154 Z" />
-          <!-- k -->
-          <path d="M 492,130 L 492,185" />
-          <path d="M 505,154 L 493,169 L 507,185" />
-          <!-- i -->
-          <path d="M 514,156 L 514,185" />
-          <circle cx="514" cy="144" r="1.4" fill="#0b0b0b" />
-          <!-- n -->
-          <path d="M 523,155 L 523,185" />
-          <path d="M 523,162 C 527,152 537,152 538,163 L 538,185" />
-          <!-- g -->
-          <path
-            d="M 561,160 C 553,151 545,158 545,170 C 545,182 554,185 561,176" />
-          <path d="M 561,155 L 561,200 C 561,210 551,213 545,207" />
-
-          <!-- f -->
-          <path d="M 597,136 C 591,129 585,134 585,146 L 585,185" />
-          <path d="M 579,155 L 594,154" />
-          <!-- o -->
-          <path
-            d="M 606,154 C 598,155 597,184 606,185 C 615,185 615,154 606,154 Z" />
-          <!-- r -->
-          <path d="M 622,155 L 622,185" />
-          <path d="M 622,163 C 625,155 631,153 635,156" />
-        </g>
-
-        <!-- 第三行：doesn't exist o_O -->
-        <g
-          fill="none"
-          stroke="#0b0b0b"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="4.2">
-          <!-- d -->
-          <path
-            d="M 204,228 C 195,224 189,232 189,243 C 189,254 197,258 204,250" />
-          <path d="M 204,203 L 204,256" />
-          <!-- o -->
-          <path
-            d="M 220,226 C 212,227 211,255 220,256 C 229,256 229,226 220,226 Z" />
-          <!-- e -->
-          <path
-            d="M 236,239 L 251,237 C 251,225 239,222 236,234 C 233,248 241,259 252,253" />
-          <!-- s -->
-          <path
-            d="M 271,229 C 265,223 257,226 258,233 C 259,240 271,240 272,248 C 273,255 263,258 257,252" />
-          <!-- n -->
-          <path d="M 280,227 L 280,256" />
-          <path d="M 280,234 C 284,224 294,224 295,235 L 295,256" />
-          <!-- ' -->
-          <path d="M 303,209 L 302,221" />
-          <!-- t -->
-          <path d="M 314,205 L 314,256" />
-          <path d="M 307,224 L 322,223" />
-
-          <!-- e -->
-          <path
-            d="M 346,239 L 361,237 C 361,225 349,222 346,234 C 343,248 351,259 362,253" />
-          <!-- x -->
-          <path d="M 368,227 L 383,256" />
-          <path d="M 383,227 L 368,256" />
-          <!-- i -->
-          <path d="M 391,228 L 391,256" />
-          <circle cx="391" cy="216" r="1.4" fill="#0b0b0b" />
-          <!-- s -->
-          <path
-            d="M 412,229 C 406,223 398,226 399,233 C 400,240 412,240 413,248 C 414,255 404,258 398,252" />
-          <!-- t -->
-          <path d="M 425,205 L 425,256" />
-          <path d="M 418,224 L 433,223" />
-
-          <!-- o_O 颜文字（左小椭圆、中间粗下划线、右大歪圆） -->
-          <path
-            d="M 461,228 C 452,229 451,254 461,255 C 471,255 471,228 461,228 Z" />
-          <path d="M 474,256 L 491,256" stroke-width="4.6" />
-          <path
-            d="M 512,211 C 493,212 491,255 512,256 C 533,256 533,211 512,211 Z"
-            stroke-width="4.4" />
-        </g>
-      </svg>
+    <main class="container" role="main">
+      <div class="oops">oops...</div>
+      <p class="line">the page you're looking for</p>
+      <p class="line">
+        doesn't exist<span class="emoticon"
+          ><span class="small-o">o</span>_<span class="big-o">O</span></span
+        >
+      </p>
     </main>
   </body>
 </html>
