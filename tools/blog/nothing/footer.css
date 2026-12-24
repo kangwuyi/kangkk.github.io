@@ -1,0 +1,17 @@
+
+
+/* 底部版权栏 */
+.sheet-footer {
+  margin-top: 30px;
+  padding-top: 12px;
+  border-top: 2px double var(--ink-black);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: "Courier New", monospace;
+  font-size: 11px;
+  font-weight: bold;
+  color: var(--ink-muted);
+  position: relative;
+  z-index: 4;
+}

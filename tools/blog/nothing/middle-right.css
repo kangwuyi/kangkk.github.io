@@ -1,0 +1,63 @@
+
+
+/* 右侧边栏与多印章展示区 */
+.aside-shell {
+  margin-bottom: 16px;
+  filter: drop-shadow(3px 3px 0 rgba(20, 19, 17, 0.16));
+}
+
+.aside-card {
+  border: 1.5px solid var(--ink-black);
+  background: var(--paper-card);
+  padding: 14px;
+  position: relative;
+  clip-path: polygon(0% 0%, 100% 0%, 100% 96.5%, 68% 99.6%, 54% 97.2%, 22% 99.8%, 0% 98.2%);
+}
+
+.aside-card h3 {
+  font-family: "Helvetica Neue", "PingFang SC", sans-serif;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  border-bottom: 1.5px solid var(--ink-black);
+  padding-bottom: 6px;
+  margin-bottom: 10px;
+  color: var(--ink-black);
+}
+
+.aside-card p {
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--ink-charcoal);
+}
+
+.stamps-showcase {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-around;
+  gap: 12px;
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(20, 19, 17, 0.25);
+}
+
+.contrast-shell {
+  filter: drop-shadow(4px 4px 0 var(--stamp-vermilion));
+}
+
+.contrast-note {
+  background: var(--ink-black);
+  color: var(--paper-card);
+  border: none;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 4.5% 100%, 0 92%);
+}
+
+.contrast-note h3 {
+  color: #fff;
+  border-bottom-color: rgba(255, 255, 255, 0.22);
+}
+
+.contrast-note p {
+  color: #f3efe6;
+}
