@@ -636,6 +636,9 @@ body {
   transform: rotate(-2deg);
   mix-blend-mode: multiply;
 }
+.note-notdate {
+  color: #756b5e; /* 首选：陈墨褪色褐 */
+}
 .note-domainname {
   text-transform: uppercase;
   /* 1. 确保为内联流式排版（若是 inline-block 且超宽可能会整块掉行） */
