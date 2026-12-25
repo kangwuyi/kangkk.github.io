@@ -982,23 +982,30 @@ body {
   max-width: 100%;
   isolation: isolate;
 }
+.content-reminders-name {
+  position: relative;
+  font-weight: 600;
+  border-bottom: 1px dotted #8c8273;
+  padding-bottom: 1px;
+}
 .content-reminders-seal-kangjian,
 .content-reminders-seal-kangwuyi {
   position: absolute;
   display: block;
   height: auto;
-  transform: translateY(-50%);
+  z-index: -1;
 }
 .content-reminders-seal-kangjian {
-  right: 30px;
+  right: 10px;
   top: calc(50% - 2px);
-  width: 20px;
+  width: 30px;
+  transform: translate(10px, -25%) rotate(6deg);
 }
 .content-reminders-seal-kangwuyi {
   right: -34px;
   top: calc(50% + 2px);
-  width: 60px;
-  z-index: -1;
+  width: 80px;
+  transform: translate(-30px, -40%) rotate(-10deg);
 }
 .content-reminder-stamps {
   display: flex;
@@ -1057,11 +1064,6 @@ body {
 .content-reminder-stamps a:nth-child(4) img:hover {
   outline: 2px solid brown;
   border-radius: 5px;
-}
-.content-reminders-name {
-  font-weight: 600;
-  border-bottom: 1px dotted #8c8273;
-  padding-bottom: 1px;
 }
 
 /* 复古残缺印章 */
