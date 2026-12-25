@@ -1,0 +1,47 @@
+<!-- 绿底白文（阴刻镂空）「LTS」纯矢量 SVG 印章 -->
+<svg width="136" height="68" viewBox="0 0 240 120" xmlns="http://www.w3.org/2000/svg"  role="img" aria-label="LTS 绿底白文印章">
+  <defs>
+    <!-- 模拟印泥边缘微残与纸面渗透肌理 -->
+    <filter id="lts-green-intaglio" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.16" numOctaves="3" seed="28" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.4" xChannelSelector="R" yChannelSelector="G" result="displaced" />
+      <feGaussianBlur in="displaced" stdDeviation="0.2" />
+    </filter>
+
+    <!-- 阴刻镂空遮罩：白色区域保留绿色印泥，黑色区域完全镂空透底 -->
+    <mask id="lts-intaglio-mask">
+      <!-- 印章实心底面 -->
+      <rect x="12" y="14" width="216" height="92" rx="10" fill="#FFFFFF" />
+      
+      <!-- 阴刻内框细线 -->
+      <rect x="20" y="22" width="200" height="76" rx="6" fill="none" stroke="#000000" stroke-width="2.4" />
+
+      <!-- 左右阴刻菱形星点 -->
+      <polygon points="37,60 41,56 45,60 41,64" fill="#000000" />
+      <polygon points="195,60 199,56 203,60 199,64" fill="#000000" />
+
+      <!-- 阴刻镂空「LTS」纯矢量路径字形 -->
+      <g fill="#000000">
+        <!-- L -->
+        <path d="M 62,38 H 76 V 71 H 98 V 82 H 62 Z" />
+        <!-- T -->
+        <path d="M 103,38 H 143 V 49 H 130 V 82 H 116 V 49 H 103 Z" />
+        <!-- S -->
+        <path d="M 150,68 H 163 C 163.5,72 166.5,73.5 171,73.5 C 175.5,73.5 178,71.8 178,69.2 C 178,66.8 175.5,65.6 168.5,64.2 C 157.5,62 151.5,58.5 151.5,50.5 C 151.5,42.5 158.5,37.2 169.8,37.2 C 181.2,37.2 188.5,42.5 189,51.2 H 176.2 C 175.8,47.8 173.2,46.2 169.5,46.2 C 165.8,46.2 163.8,47.8 163.8,50 C 163.8,52.4 166.2,53.5 173,54.8 C 184.2,57 190.5,60.5 190.5,68.8 C 190.5,77.5 183,82.8 170.5,82.8 C 158,82.8 150.5,77.2 150,68 Z" />
+      </g>
+
+      <!-- 印泥自然飞白斑点（模拟吃墨不均的复古金石感） -->
+      <circle cx="52" cy="30" r="1.4" fill="#000000" />
+      <circle cx="186" cy="91" r="1.6" fill="#000000" />
+      <circle cx="146" cy="28" r="1.1" fill="#000000" />
+      <circle cx="92" cy="92" r="1.3" fill="#000000" />
+      <path d="M 28,44 L 32,47" stroke="#000000" stroke-width="1.3" />
+      <path d="M 208,72 L 213,75" stroke="#000000" stroke-width="1.4" />
+    </mask>
+  </defs>
+
+  <!-- 整体微倾 -3.5 度，应用阴刻遮罩与石刻质感滤镜 -->
+  <g transform="rotate(-3.5 120 60)" filter="url(#lts-green-intaglio)">
+    <rect x="12" y="14" width="216" height="92" rx="10" fill="#1E6B4B" mask="url(#lts-intaglio-mask)" />
+  </g>
+</svg>
