@@ -614,21 +614,23 @@ body {
 }
 
 .item-note {
-  grid-column: 2 / -1;
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  gap: 0 12px;
+  align-items: start;
   margin: 0;
   margin-bottom: 0 !important;
   color: var(--ink-secondary);
   font-size: 12px;
   line-height: 1.5;
-  display: flex;
-  align-items: flex-start;
 }
 
 .note-stamp {
   width: 32px;
   height: 18px;
-  margin: 1px 6px 0 0;
-  flex: none;
+  margin-top: 1px;
+  justify-self: end;
   color: var(--blue-pencil);
   opacity: 0.78;
   transform: rotate(-2deg);
@@ -727,6 +729,11 @@ body {
   }
   .item-note {
     grid-column: 1;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0 6px;
+  }
+  .note-stamp {
+    justify-self: start;
   }
   .doc-meta-top,
   .doc-meta-sub {
