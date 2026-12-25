@@ -843,7 +843,7 @@ body {
 .redacted-blocks {
   /* 1. 强制使用严格等宽字体，确保每个字符宽度精确等于 1ch */
   font-family: "Courier New", "Courier", "Liberation Mono", "DejaVu Sans Mono", monospace;
-  font-size: 0.8em;
+  font-size: 0.6em;
   line-height: 1.25;
 
   /* 2. 隐藏内部文字颜色（仅保留宽度撑开格子） */
