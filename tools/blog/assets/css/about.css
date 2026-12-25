@@ -919,7 +919,7 @@ body {
 
 /* 落款与朱砂印章区 */
 .footer-signoff {
-  margin-top: 34px;
+  /* margin-top: 34px; */
   padding-top: 24px;
   border-top: 1px dashed var(--border-hairline);
   display: flex;
@@ -979,16 +979,46 @@ body {
   color: #2c2a27;
 }
 .content-reminder-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 0;
+  margin-top: 12px;
   text-decoration: none !important;
   position: relative;
 }
 .content-reminder-stamps a {
+  display: inline-flex;
   text-decoration: none !important;
   position: relative;
 }
+.content-reminder-stamps a:nth-child(1) {
+  margin-left: 10px;
+  margin-right: 17px;
+}
+.content-reminder-stamps a:nth-child(2) {
+  margin-right: 24px;
+}
+.content-reminder-stamps a:nth-child(3) {
+  margin-right: 10px;
+}
 .content-reminder-stamps img {
+  display: block;
   height: 40px;
   width: auto;
+  max-width: 100%;
+}
+.content-reminder-stamps a:nth-child(1) img {
+  transform: translate(-1px, 1px) rotate(-2deg);
+}
+.content-reminder-stamps a:nth-child(2) img {
+  transform: translate(1px, -1px) rotate(1.5deg);
+}
+.content-reminder-stamps a:nth-child(3) img {
+  transform: translate(-1px, -2px) rotate(2deg);
+}
+.content-reminder-stamps a:nth-child(4) img {
+  transform: translate(1px, 1px) rotate(-1.5deg);
 }
 .content-reminders-name {
   font-weight: 600;
