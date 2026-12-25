@@ -636,6 +636,107 @@ body {
   transform: rotate(-2deg);
   mix-blend-mode: multiply;
 }
+.note-domainname {
+  text-transform: uppercase;
+  /* 1. 确保为内联流式排版（若是 inline-block 且超宽可能会整块掉行） */
+  display: inline;
+
+  /* 2. 允许在任意字符处断开换行（适合无空格的长域名或长网址） */
+  overflow-wrap: anywhere; /* 现代浏览器首选，兼顾 Flex/Grid 子项防溢出 */
+  word-wrap: break-word; /* 兼容旧版浏览器 */
+  word-break: break-all; /* 强制在任意字母/符号（如点号）处折行，防止撑破窄屏 */
+}
+/* 公共基础油墨质感（可按需与下方任一方案叠加） */
+[class^="domain-style-"] {
+  color: #24201c;
+  font-style: normal;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+/* 1. 【首选】经典人文旧式衬线栈（Garamond / Palatino 书卷气，适合正文行内） */
+.note-domainname.domain-style-1 {
+  font-family: "Garamond", "Palatino Linotype", "Book Antiqua", "Palatino", Georgia, serif;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  border-bottom: 1px dashed rgba(166, 52, 41, 0.6);
+  padding: 0 2px 1px;
+}
+
+/* 2. 机械打字机档案栈（Courier 家族，模拟老式油墨敲击纸纤维，适合「更迭清单」） */
+.note-domainname.domain-style-2 {
+  font-family: "Courier New", "Courier", "Liberation Mono", "DejaVu Sans Mono", monospace;
+  font-size: 0.96em;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  background-color: rgba(215, 203, 182, 0.38);
+  border: 1px solid rgba(90, 82, 72, 0.22);
+  padding: 1px 6px;
+  border-radius: 2px;
+}
+
+/* 3. 报刊铅字过渡衬线栈（Baskerville / Times 家族，极具民国公文与老报纸庄重感） */
+.note-domainname.domain-style-3 {
+  font-family: "Baskerville", "Times New Roman", "Times", "Liberation Serif", serif;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: rgba(36, 32, 28, 0.55);
+  text-underline-offset: 4px;
+}
+
+/* 4. 宽字面苏格兰衬线栈（Georgia 家族，屏幕阅读清晰度极高、字怀饱满复古） */
+.note-domainname.domain-style-4 {
+  font-family: "Georgia", "Charter", "Bitstream Charter", serif;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  border-bottom: 1.5px double rgba(36, 32, 28, 0.48);
+  padding-bottom: 1px;
+}
+
+/* 5. 早期电传与终端等宽栈（Consolas / Monaco 家族，克制理性的服务器迁移凭证风） */
+.note-domainname.domain-style-5 {
+  font-family: "SFMono-Regular", "Consolas", "Monaco", "Menlo", "Ubuntu Mono", monospace;
+  font-size: 0.92em;
+  letter-spacing: 0.03em;
+  color: #3b332b;
+  background: linear-gradient(180deg, transparent 62%, rgba(166, 52, 41, 0.14) 62%);
+  padding: 0 4px;
+}
+
+/* 6. 古典斜体手稿批注栈（Palatino / Georgia 斜体，宛如钢笔手写夹注） */
+.note-domainname.domain-style-6 {
+  font-family: "Palatino Linotype", "Book Antiqua", "Georgia", serif;
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: #4a3b32;
+  padding: 0 3px;
+}
+
+/* 7. 瑞士复古索引无衬线栈（Gill Sans / Optima 人文无衬线，像老式图书馆分类卡片） */
+.note-domainname.domain-style-7 {
+  font-family: "Optima", "Gill Sans", "Gill Sans MT", "Candara", "Trebuchet MS", sans-serif;
+  font-size: 0.98em;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  border: 1px solid rgba(166, 52, 41, 0.45);
+  color: #8f2b21;
+  padding: 1px 6px;
+}
+
+/* 8. 复古双线框印章凭证栈（Times / Georgia 紧凑加粗，适合现用主址高亮归档） */
+.note-domainname.domain-style-8 {
+  font-family: "Times New Roman", "Georgia", serif;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  background-color: rgba(246, 240, 228, 0.85);
+  border-top: 1px solid rgba(36, 32, 28, 0.65);
+  border-bottom: 1px solid rgba(36, 32, 28, 0.65);
+  padding: 1px 7px;
+}
 
 .item-index {
   font-family: "Palatino Linotype", Georgia, serif;
