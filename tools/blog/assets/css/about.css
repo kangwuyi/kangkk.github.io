@@ -632,9 +632,8 @@ body {
   margin-top: 1px;
   justify-self: end;
   color: var(--blue-pencil);
-  opacity: 0.78;
+  opacity: 0.86;
   transform: rotate(-2deg);
-  filter: url(#ink-distress);
   mix-blend-mode: multiply;
 }
 
