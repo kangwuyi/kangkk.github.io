@@ -876,6 +876,16 @@ body {
   background: transparent !important;
   color: transparent !important;
 }
+
+/* ==========================================================================
+   复古手稿批注淡色样式（退居主文之后 · 温润褪色墨迹感）
+   ========================================================================== */
+
+/* 石墨铅笔灰（偏冷调淡灰褐，宛如档案员用 2H 铅笔随手附注） */
+.annotation-faded {
+  color: #857d73;
+}
+
 .item-index {
   font-family: "Palatino Linotype", Georgia, serif;
   font-weight: 700;
