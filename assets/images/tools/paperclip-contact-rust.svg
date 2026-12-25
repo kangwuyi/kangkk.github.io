@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 120">
+  <defs>
+    <!-- 8. 纸面铁锈渗色扩散滤镜 -->
+    <filter id="rust-spread" x="-25%" y="-25%" width="150%" height="150%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.24"
+        numOctaves="4"
+        seed="19"
+        result="rustTex" />
+      <feDisplacementMap in="SourceGraphic" in2="rustTex" scale="3.2" />
+      <feGaussianBlur stdDeviation="0.8" />
+    </filter>
+  </defs>
+  <g filter="url(#rust-spread)">
+    <path
+      d="M 14 22 L 14 86 C 14 102, 44 102, 44 86 L 44 26 C 44 15, 22 15, 22 26 L 22 76 C 22 84, 36 84, 36 76 L 36 33"
+      fill="none"
+      stroke="#7A3614"
+      stroke-width="5.6"
+      stroke-linecap="round"
+      stroke-dasharray="12 6 8 5 16 7"
+      opacity="0.26" />
+    <!-- 纸张上边缘被钢丝勒出的局部受压锈晕 -->
+    <ellipse cx="29" cy="18" rx="17" ry="4.5" fill="#6E2E10" opacity="0.22" />
+  </g>
+</svg>

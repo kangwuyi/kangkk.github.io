@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" preserveAspectRatio="none">
+  <defs>
+    <!-- 7. 狐斑扩散滤镜 -->
+    <filter id="stain-blur" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.03"
+        numOctaves="3"
+        seed="4"
+        result="stainNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="stainNoise" scale="14" />
+      <feGaussianBlur stdDeviation="1.8" />
+    </filter>
+  </defs>
+  <g filter="url(#stain-blur)">
+    <!-- 右上群落 -->
+    <circle cx="695" cy="145" r="7" fill="#8C5828" opacity="0.24" />
+    <circle cx="712" cy="162" r="4.5" fill="#7A481D" opacity="0.28" />
+    <circle cx="682" cy="174" r="9" fill="#9A6634" opacity="0.18" />
+    <circle cx="728" cy="138" r="3.5" fill="#7A481D" opacity="0.25" />
+    <circle cx="705" cy="188" r="5" fill="#8C5828" opacity="0.22" />
+    <!-- 左下群落 -->
+    <circle cx="88" cy="790" r="8" fill="#8C5828" opacity="0.22" />
+    <circle cx="106" cy="812" r="5" fill="#7A481D" opacity="0.26" />
+    <circle cx="74" cy="825" r="10" fill="#9A6634" opacity="0.17" />
+    <circle cx="118" cy="782" r="3.5" fill="#7A481D" opacity="0.24" />
+    <!-- 中右散点 -->
+    <circle cx="736" cy="540" r="6" fill="#8C5828" opacity="0.21" />
+    <circle cx="722" cy="558" r="4" fill="#7A481D" opacity="0.25" />
+  </g>
+</svg>

@@ -194,27 +194,9 @@ body {
   top: 39%;
   left: 44px;
   width: 11px;
-  height: 9px;
-  border-radius: 58% 42% 46% 54%;
-  background: radial-gradient(
-    circle at 40% 40%,
-    rgba(52, 42, 34, 0.36) 45%,
-    rgba(88, 68, 48, 0.18) 78%,
-    transparent 100%
-  );
-  filter: url(#hole-rough);
+  height: 16px;
   pointer-events: none;
   z-index: 4;
-}
-.single-ink-drop::after {
-  content: "";
-  position: absolute;
-  top: 12px;
-  left: 7px;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: rgba(52, 42, 34, 0.28);
 }
 
 /* 显著立体的横贯信纸对折压痕 */

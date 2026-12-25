@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1120" preserveAspectRatio="none">
+  <defs>
+    <!-- 6. 物理级水渍毛细纤维渗透与干燥咖啡环浓缩边 -->
+    <filter id="capillary-water-stain" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.016"
+        numOctaves="4"
+        seed="27"
+        result="macroFlow" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="macroFlow"
+        scale="34"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="warpedShape" />
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.14"
+        numOctaves="4"
+        seed="41"
+        result="fiberNoise" />
+      <feDisplacementMap
+        in="warpedShape"
+        in2="fiberNoise"
+        scale="7.5"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="capillaryEdge" />
+      <feMorphology in="capillaryEdge" operator="erode" radius="2.4" result="innerPool" />
+      <feComposite in="capillaryEdge" in2="innerPool" operator="out" result="concentratedRim" />
+      <feColorMatrix
+        in="fiberNoise"
+        type="matrix"
+        values="
+          0 0 0 0 0.56
+          0 0 0 0 0.43
+          0 0 0 0 0.27
+          0 0 0 0.38 0"
+        result="paperMottle" />
+      <feComposite in="paperMottle" in2="innerPool" operator="in" result="texturedInterior" />
+      <feGaussianBlur in="concentratedRim" stdDeviation="0.85" result="softRim" />
+      <feMerge>
+        <feMergeNode in="innerPool" />
+        <feMergeNode in="texturedInterior" />
+        <feMergeNode in="softRim" />
+      </feMerge>
+    </filter>
+    <!-- 湿纸收缩褶皱光影渐变 -->
+    <linearGradient id="wet-cockle-ridges" x1="0%" y1="0%" x2="100%" y2="85%">
+      <stop offset="0%" stop-color="#8A6B45" stop-opacity="0.16" />
+      <stop offset="16%" stop-color="#B08E62" stop-opacity="0.08" />
+      <stop offset="28%" stop-color="#6E5130" stop-opacity="0.22" />
+      <stop offset="33%" stop-color="#FFFDF8" stop-opacity="0.02" />
+      <stop offset="44%" stop-color="#765836" stop-opacity="0.24" />
+      <stop offset="50%" stop-color="#FFFDF8" stop-opacity="0.01" />
+      <stop offset="63%" stop-color="#7C5D39" stop-opacity="0.21" />
+      <stop offset="76%" stop-color="#A6855A" stop-opacity="0.11" />
+      <stop offset="100%" stop-color="#6B4E2E" stop-opacity="0.25" />
+    </linearGradient>
+  </defs>
+  <g filter="url(#capillary-water-stain)">
+    <!-- 主水渍群：自左上至中上部斜向漫延 -->
+    <path
+      d="M -25 -20
+           L 445 -20
+           C 415 38, 372 82, 345 128
+           C 378 118, 412 108, 432 126
+           C 412 152, 368 175, 342 195
+           C 375 215, 418 265, 456 328
+           L 476 364
+           L 462 372
+           C 425 318, 385 262, 346 226
+           C 312 214, 272 225, 245 256
+           C 226 285, 212 316, 198 318
+           C 186 315, 182 288, 168 282
+           C 152 278, 138 296, 128 292
+           C 122 284, 134 256, 118 238
+           C 95 218, 68 212, 46 226
+           C 26 248, 8 278, -4 276
+           C -12 270, 6 232, 14 205
+           C -2 192, -18 188, -25 185 Z"
+      fill="url(#wet-cockle-ridges)" />
+    <!-- 次级干缩水线叠加层 -->
+    <path
+      d="M 45 25
+           C 135 15, 245 35, 315 88
+           C 278 135, 222 182, 168 218
+           C 122 210, 74 185, 42 145
+           C 22 105, 25 55, 45 25 Z"
+      fill="#7D5E3A"
+      opacity="0.11" />
+    <!-- 主水渍右侧伴生的独立飞溅水滴与细流 -->
+    <ellipse
+      cx="436"
+      cy="168"
+      rx="7"
+      ry="11"
+      transform="rotate(-18 436 168)"
+      fill="#785936"
+      opacity="0.22" />
+    <path
+      d="M 454 195 C 464 218, 478 248, 488 275 L 481 278 C 470 250, 458 222, 449 198 Z"
+      fill="#785936"
+      opacity="0.20" />
+    <circle cx="412" cy="148" r="4.5" fill="#785936" opacity="0.21" />
+  </g>
+</svg>

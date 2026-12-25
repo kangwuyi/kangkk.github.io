@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1120" preserveAspectRatio="none">
+  <defs>
+    <!-- 6. 物理级水渍毛细纤维渗透与干燥咖啡环浓缩边 -->
+    <filter id="capillary-water-stain" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.016"
+        numOctaves="4"
+        seed="27"
+        result="macroFlow" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="macroFlow"
+        scale="34"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="warpedShape" />
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.14"
+        numOctaves="4"
+        seed="41"
+        result="fiberNoise" />
+      <feDisplacementMap
+        in="warpedShape"
+        in2="fiberNoise"
+        scale="7.5"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="capillaryEdge" />
+      <feMorphology in="capillaryEdge" operator="erode" radius="2.4" result="innerPool" />
+      <feComposite in="capillaryEdge" in2="innerPool" operator="out" result="concentratedRim" />
+      <feColorMatrix
+        in="fiberNoise"
+        type="matrix"
+        values="
+          0 0 0 0 0.56
+          0 0 0 0 0.43
+          0 0 0 0 0.27
+          0 0 0 0.38 0"
+        result="paperMottle" />
+      <feComposite in="paperMottle" in2="innerPool" operator="in" result="texturedInterior" />
+      <feGaussianBlur in="concentratedRim" stdDeviation="0.85" result="softRim" />
+      <feMerge>
+        <feMergeNode in="innerPool" />
+        <feMergeNode in="texturedInterior" />
+        <feMergeNode in="softRim" />
+      </feMerge>
+    </filter>
+    <linearGradient id="wet-secondary-pool" x1="100%" y1="100%" x2="10%" y2="0%">
+      <stop offset="0%" stop-color="#735534" stop-opacity="0.22" />
+      <stop offset="35%" stop-color="#9A7A50" stop-opacity="0.12" />
+      <stop offset="58%" stop-color="#6E5030" stop-opacity="0.20" />
+      <stop offset="66%" stop-color="#FFFDF8" stop-opacity="0.02" />
+      <stop offset="85%" stop-color="#8C6C44" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#6E5030" stop-opacity="0.22" />
+    </linearGradient>
+  </defs>
+  <g filter="url(#capillary-water-stain)">
+    <!-- 右下角二次受潮渗入水渍 -->
+    <path
+      d="M 825 880
+           L 825 1140
+           L 515 1140
+           C 528 1098, 558 1068, 578 1042
+           C 554 1036, 526 1046, 518 1036
+           C 514 1026, 545 1006, 572 992
+           C 596 968, 618 935, 646 922
+           C 668 914, 682 932, 696 924
+           C 712 912, 718 882, 742 872
+           C 768 864, 796 874, 825 880 Z"
+      fill="url(#wet-secondary-pool)" />
+    <circle cx="548" cy="1008" r="5" fill="#785936" opacity="0.20" />
+  </g>
+</svg>
