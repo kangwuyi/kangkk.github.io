@@ -896,6 +896,18 @@ body {
   color: #857d73;
 }
 
+.date-stamp {
+  display: inline-block;
+  width: 70px;
+  height: 14px;
+  margin: 0 2px;
+  color: var(--blue-pencil);
+  vertical-align: middle;
+  opacity: 0.88;
+  transform: rotate(-1deg);
+  mix-blend-mode: multiply;
+}
+
 .item-index {
   font-family: "Palatino Linotype", Georgia, serif;
   font-weight: 700;
