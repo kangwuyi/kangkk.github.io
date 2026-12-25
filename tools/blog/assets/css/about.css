@@ -978,6 +978,18 @@ body {
 .content-reminders {
   color: #2c2a27;
 }
+.content-reminder-stamps {
+  text-decoration: none !important;
+  position: relative;
+}
+.content-reminder-stamps a {
+  text-decoration: none !important;
+  position: relative;
+}
+.content-reminder-stamps img {
+  height: 40px;
+  width: auto;
+}
 .content-reminders-name {
   font-weight: 600;
   border-bottom: 1px dotted #8c8273;
