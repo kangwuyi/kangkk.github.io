@@ -1043,9 +1043,19 @@ body {
   height: 40px;
   width: auto;
   max-width: 100%;
+  /* 初始状态：outline 紧贴边框且透明 */
+  outline: 2px solid transparent;
+  outline-offset: 0px;
+  /* 丝滑过渡效果 */
+  transition:
+    outline-color 0.25s ease,
+    outline-offset 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.25s ease,
+    color 0.25s ease;
 }
 .content-reminder-stamps a:nth-child(1) img {
   transform: translate(-1px, 5px) rotate(-10deg);
+  border-radius: 5px;
 }
 .content-reminder-stamps a:nth-child(1) img:hover {
   outline: 2px solid red;
@@ -1053,6 +1063,7 @@ body {
 }
 .content-reminder-stamps a:nth-child(2) img {
   transform: translate(1px, -1px) rotate(1.5deg);
+  border-radius: 5px;
 }
 .content-reminder-stamps a:nth-child(2) img:hover {
   outline: 2px solid black;
@@ -1060,6 +1071,7 @@ body {
 }
 .content-reminder-stamps a:nth-child(3) img {
   transform: translate(-1px, 3px) rotate(9deg);
+  border-radius: 50%;
 }
 .content-reminder-stamps a:nth-child(3) img:hover {
   outline: 2px solid blue;
@@ -1067,10 +1079,11 @@ body {
 }
 .content-reminder-stamps a:nth-child(4) img {
   transform: translate(1px, 9px) rotate(-1.5deg);
+  border-radius: 2px;
 }
 .content-reminder-stamps a:nth-child(4) img:hover {
   outline: 2px solid brown;
-  border-radius: 5px;
+  border-radius: 2px;
 }
 
 /* 复古残缺印章 */
