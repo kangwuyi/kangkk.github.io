@@ -947,9 +947,13 @@ body {
 }
 .archive-note-copilot {
   color: cadetblue;
+  overflow-wrap: anywhere;
+  word-break: break-all;
 }
 .archive-note-doubao {
   color: forestgreen;
+  overflow-wrap: anywhere;
+  word-break: break-all;
 }
 
 .signature-block {
