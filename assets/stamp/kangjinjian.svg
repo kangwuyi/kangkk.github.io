@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <!-- 模拟唐代水蜜朱砂手工盖章受力浓度渐变 -->
+    <linearGradient id="tang-red-press-1" x1="15%" y1="15%" x2="95%" y2="95%">
+      <stop offset="0%" stop-color="#9A1414" stop-opacity="0.98" />
+      <stop offset="55%" stop-color="#B81D1D" stop-opacity="0.93" />
+      <stop offset="88%" stop-color="#CC2929" stop-opacity="0.82" />
+      <stop offset="100%" stop-color="#D93838" stop-opacity="0.72" />
+    </linearGradient>
+
+    <!-- 真实盖章物理滤镜：印泥边缘微溢 + 生宣纸纤维沙眼 -->
+    <filter id="tang-white-stamp-1" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.088"
+        numOctaves="5"
+        seed="6185"
+        result="inkEdge" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="inkEdge"
+        scale="4.6"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="distorted" />
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.46"
+        numOctaves="3"
+        seed="29"
+        result="paper" />
+      <feComponentTransfer in="paper" result="paperMask">
+        <feFuncA type="linear" slope="2.6" intercept="-0.78" />
+      </feComponentTransfer>
+      <feComposite in="distorted" in2="paperMask" operator="out" />
+    </filter>
+  </defs>
+
+  <!-- 宣纸底色（如需透明底，删去此行并将笔画颜色改为 #FFFFFF 即可） -->
+  <rect width="400" height="400" fill="#F7F2E8" />
+
+  <g filter="url(#tang-white-stamp-1)">
+    <!-- 1. 盛唐圆角微鼓朱砂印泥底块 -->
+    <rect x="34" y="34" width="332" height="332" rx="22" ry="22" fill="url(#tang-red-press-1)" />
+
+    <!-- 2. 唐风圆润丰腴白文篆书：右起竖读【康 金 健 印】 -->
+    <g
+      fill="none"
+      stroke="#F7F2E8"
+      stroke-width="11.5"
+      stroke-linecap="round"
+      stroke-linejoin="round">
+      <!-- 右上：【康】（广 + 隶 + 水 盛唐丰腴篆法） -->
+      <g transform="translate(210, 52)">
+        <path d="M 66,2 L 66,18 M 12,18 L 122,18 M 18,18 L 18,128" />
+        <path d="M 38,38 L 112,38 L 112,78 L 38,78 M 30,58 L 122,58 M 76,24 L 76,128" />
+        <path d="M 36,96 L 54,108 M 32,126 L 56,114 M 118,96 L 100,108 M 122,126 L 98,114" />
+      </g>
+
+      <!-- 右下：【金】（古篆“金”字：人字宝盖 + 二横 + 竖贯 + 左右两金点） -->
+      <g transform="translate(210, 210)">
+        <path d="M 66,6 C 46,28 26,44 10,54 M 66,6 C 86,28 106,44 122,54" />
+        <path d="M 30,52 L 102,52 M 20,82 L 112,82 M 66,34 L 66,124" />
+        <path d="M 36,94 L 46,112 M 96,94 L 86,112 M 14,124 L 118,124" />
+      </g>
+
+      <!-- 左上：【健】（左亻挺拔 + 右建[廴+聿]圆转） -->
+      <g transform="translate(54, 52)">
+        <path d="M 28,10 C 20,32 12,50 4,62 M 18,40 L 18,128" />
+        <path
+          d="M 68,20 L 116,20 L 116,56 L 68,56 M 62,38 L 122,38 M 66,76 L 118,76 M 62,96 L 122,96 M 92,6 L 92,108" />
+        <path
+          d="M 34,26 L 52,26 L 38,62 L 54,62 C 48,88 38,108 28,120 M 34,100 C 58,120 90,128 124,126" />
+      </g>
+
+      <!-- 左下：【印】 -->
+      <g transform="translate(54, 210)">
+        <path d="M 56,10 L 16,22 L 16,124 L 58,112 M 16,54 L 54,54 M 16,86 L 54,86" />
+        <path d="M 76,14 L 122,14 L 122,88 L 96,88 M 76,14 L 76,128" />
+      </g>
+    </g>
+
+    <!-- 3. 真实盖章边缘自然破残缺口与透气白点 -->
+    <polygon points="366,118 354,128 366,138" fill="#F7F2E8" />
+    <polygon points="186,366 196,354 206,366" fill="#F7F2E8" />
+    <circle cx="200" cy="200" r="4.5" fill="#F7F2E8" />
+  </g>
+</svg>

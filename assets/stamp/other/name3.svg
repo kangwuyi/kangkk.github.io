@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <!-- 汉玉金石朱砂印泥滤镜 -->
+    <filter id="ink-jade-bi" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.12"
+        numOctaves="5"
+        seed="1633"
+        result="edge" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="edge"
+        scale="2.5"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="rough" />
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.41"
+        numOctaves="3"
+        seed="68"
+        result="pores" />
+      <feComponentTransfer in="pores" result="poreMask">
+        <feFuncA type="linear" slope="2.2" intercept="-0.68" />
+      </feComponentTransfer>
+      <feComposite in="rough" in2="poreMask" operator="out" />
+    </filter>
+
+    <!-- 西汉玉璧经典蒲纹/乳钉谷纹底纹 -->
+    <pattern id="jade-grain" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="2.5" fill="#9B1818" opacity="0.55" />
+      <path
+        d="M 8,5.5 C 12,5.5 14,9 11,12"
+        fill="none"
+        stroke="#9B1818"
+        stroke-width="1"
+        opacity="0.5" />
+    </pattern>
+  </defs>
+
+  <g filter="url(#ink-jade-bi)" fill="none" stroke="#9B1818" color="#9B1818">
+    <!-- 1. 外层汉代玉璧宽边轮缘与蒲纹玉肉 -->
+    <circle cx="300" cy="300" r="286" stroke-width="8" />
+    <circle cx="300" cy="300" r="274" stroke-width="2" />
+    <circle cx="300" cy="300" r="274" fill="url(#jade-grain)" stroke="none" />
+
+    <!-- 2. 盘绕玉璧外环的西汉透雕双螭虎（Twin Chilong Dragons 首尾相逐） -->
+    <!-- 顶部与底部玉璧出廓如意云头饰（出廓璧特征） -->
+    <path d="M 262,16 C 282,4 318,4 338,16 L 324,34 L 276,34 Z" fill="#9B1818" stroke="none" />
+    <path
+      d="M 262,584 C 282,596 318,596 338,584 L 324,566 L 276,566 Z"
+      fill="#9B1818"
+      stroke="none" />
+
+    <!-- 第一条西汉螭虎（左半环向上盘旋，回首张口、猫耳豹身、S形分叉长尾） -->
+    <g>
+      <path
+        d="M 255,58 C 165,68 82,138 66,238 C 52,328 96,422 178,482"
+        stroke="#9B1818"
+        stroke-width="18"
+        stroke-linecap="round" />
+      <!-- 阴刻白文螭虎脊背云气纹 -->
+      <path
+        d="M 235,62 C 162,74 96,136 78,225 C 66,295 92,378 156,445"
+        stroke="#FFFDFB"
+        stroke-width="2.5"
+        stroke-dasharray="14 8" />
+      <!-- 螭虎龙头（圆目、双耳、张口衔珠） -->
+      <polygon points="274,56 238,40 242,74 274,70" fill="#9B1818" stroke="none" />
+      <circle cx="250" cy="54" r="3" fill="#FFFDFB" stroke="none" />
+      <!-- 螭虎矫健四爪 -->
+      <path
+        d="M 118,142 L 86,118 M 82,285 L 48,278 M 128,415 L 98,438"
+        stroke="#9B1818"
+        stroke-width="5"
+        stroke-linecap="round" />
+    </g>
+
+    <!-- 第二条西汉螭虎（右半环旋转180度对称盘旋，构成太极双龙环抱） -->
+    <g transform="rotate(180 300 300)">
+      <path
+        d="M 255,58 C 165,68 82,138 66,238 C 52,328 96,422 178,482"
+        stroke="#9B1818"
+        stroke-width="18"
+        stroke-linecap="round" />
+      <path
+        d="M 235,62 C 162,74 96,136 78,225 C 66,295 92,378 156,445"
+        stroke="#FFFDFB"
+        stroke-width="2.5"
+        stroke-dasharray="14 8" />
+      <polygon points="274,56 238,40 242,74 274,70" fill="#9B1818" stroke="none" />
+      <circle cx="250" cy="54" r="3" fill="#FFFDFB" stroke="none" />
+      <path
+        d="M 118,142 L 86,118 M 82,285 L 48,278 M 128,415 L 98,438"
+        stroke="#9B1818"
+        stroke-width="5"
+        stroke-linecap="round" />
+    </g>
+
+    <!-- 3. 玉璧中央方孔（好）演化而成的白文玉印圣台：“趙華彬印” -->
+    <circle cx="300" cy="300" r="158" fill="#FFFDFB" stroke="#9B1818" stroke-width="4.5" />
+    <rect
+      x="196"
+      y="196"
+      width="208"
+      height="208"
+      rx="6"
+      fill="#9B1818"
+      stroke="#FFFDFB"
+      stroke-width="2.5" />
+    <rect x="204" y="204" width="192" height="192" stroke="#FFFDFB" stroke-width="1.2" />
+
+    <!-- 印台内部白文四字（右起竖读：趙 華 彬 印） -->
+    <line x1="300" y1="204" x2="300" y2="396" stroke="#FFFDFB" stroke-width="2" />
+    <g
+      fill="#FFFDFB"
+      stroke="#FFFDFB"
+      stroke-width="1.2"
+      font-family="'SimSun', 'STKaiti', serif"
+      font-weight="bold"
+      font-size="68"
+      text-anchor="middle">
+      <!-- 右上：趙 -->
+      <text x="348" y="282">趙</text>
+      <!-- 右下：華 -->
+      <text x="348" y="372">華</text>
+      <!-- 左上：彬 -->
+      <text x="252" y="282">彬</text>
+      <!-- 左下：印 -->
+      <text x="252" y="372">印</text>
+    </g>
+  </g>
+</svg>

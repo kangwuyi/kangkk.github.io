@@ -1,0 +1,134 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 480 680" width="480" height="680">
+  <defs>
+    <!-- 宣纸文人朱砂印泥滤镜 -->
+    <filter id="ink-gourd" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.12"
+        numOctaves="5"
+        seed="1799"
+        result="edge" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="edge"
+        scale="2.5"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="rough" />
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.41"
+        numOctaves="3"
+        seed="62"
+        result="pores" />
+      <feComponentTransfer in="pores" result="poreMask">
+        <feFuncA type="linear" slope="2.2" intercept="-0.68" />
+      </feComponentTransfer>
+      <feComposite in="rough" in2="poreMask" operator="out" />
+    </filter>
+
+    <!-- 葫芦藤蔓卷草底纹 -->
+    <pattern id="gourd-vine" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path
+        d="M 0,10 Q 5,2 10,10 T 20,10"
+        fill="none"
+        stroke="#9E1919"
+        stroke-width="0.9"
+        opacity="0.5" />
+      <circle cx="10" cy="10" r="1.5" fill="#9E1919" opacity="0.5" />
+    </pattern>
+  </defs>
+
+  <g filter="url(#ink-gourd)" fill="none" stroke="#9E1919" color="#9E1919">
+    <!-- 1. 顶部自然弯曲的葫芦蒂把与缠绕藤叶（Gourd Stem & Leaves） -->
+    <path
+      d="M 240,86 C 240,48 265,24 296,28 C 284,42 268,52 256,86 Z"
+      fill="#9E1919"
+      stroke="none" />
+    <!-- 左右垂拂的葫芦叶片与卷须 -->
+    <path
+      d="M 246,72 C 195,54 148,78 134,116 C 165,108 198,98 228,94"
+      stroke="#9E1919"
+      stroke-width="3"
+      stroke-linecap="round" />
+    <path
+      d="M 254,72 C 305,54 352,78 366,116 C 335,108 302,98 272,94"
+      stroke="#9E1919"
+      stroke-width="3"
+      stroke-linecap="round" />
+
+    <!-- 2. 宝葫芦双腹连体异形轮廓（上腹小圆 + 束腰 + 下腹大圆） -->
+    <path
+      d="M 240,84 C 318,84 366,136 366,204 C 366,252 332,286 306,304 C 364,332 418,392 418,476 C 418,576 342,648 240,648 C 138,648 62,576 62,476 C 62,392 116,332 174,304 C 148,286 114,252 114,204 C 114,136 162,84 240,84 Z"
+      fill="#FFFDFB"
+      stroke="#9E1919"
+      stroke-width="8.5"
+      stroke-linejoin="round" />
+    <path
+      d="M 240,98 C 308,98 352,146 352,204 C 352,248 320,280 292,298 C 350,326 404,386 404,474 C 404,566 334,634 240,634 C 146,634 76,566 76,474 C 76,386 130,326 188,298 C 160,280 128,248 128,204 C 128,146 172,98 240,98 Z"
+      fill="url(#gourd-vine)"
+      stroke="#9E1919"
+      stroke-width="2" />
+
+    <!-- 葫芦束腰处的锦缎丝带蝴蝶结（象征福禄系腰） -->
+    <g transform="translate(240, 302)">
+      <rect
+        x="-56"
+        y="-12"
+        width="112"
+        height="24"
+        rx="4"
+        fill="#9E1919"
+        stroke="#FFFDFB"
+        stroke-width="2" />
+      <text
+        x="0"
+        y="6"
+        fill="#FFFDFB"
+        stroke="none"
+        font-family="'SimSun', serif"
+        font-size="15"
+        font-weight="bold"
+        letter-spacing="6"
+        text-anchor="middle">
+        福祿永昌
+      </text>
+    </g>
+
+    <!-- 3. 上腹圆台（朱文阳刻姓氏）：“趙氏” -->
+    <circle cx="240" cy="196" r="82" fill="#FFFDFB" stroke="#9E1919" stroke-width="4" />
+    <circle cx="240" cy="196" r="74" stroke="#9E1919" stroke-width="1.2" stroke-dasharray="3 3" />
+    <text
+      x="240"
+      y="222"
+      fill="#9E1919"
+      stroke="none"
+      font-family="'SimSun', 'STKaiti', serif"
+      font-size="78"
+      font-weight="bold"
+      text-anchor="middle">
+      趙
+    </text>
+
+    <!-- 4. 下腹大圆台（白文阴刻重朱砂名字）：“華彬” -->
+    <circle cx="240" cy="476" r="136" fill="#9E1919" stroke="#FFFDFB" stroke-width="3" />
+    <circle cx="240" cy="476" r="126" stroke="#FFFDFB" stroke-width="1.5" />
+
+    <!-- 下腹双栏竖排白文大字（右“華”左“彬”） -->
+    <line x1="240" y1="364" x2="240" y2="588" stroke="#FFFDFB" stroke-width="2.5" />
+    <g
+      fill="#FFFDFB"
+      stroke="#FFFDFB"
+      stroke-width="1.5"
+      font-family="'SimSun', 'STKaiti', serif"
+      font-weight="bold"
+      font-size="88"
+      text-anchor="middle">
+      <!-- 右半圆：華 -->
+      <text x="298" y="508">華</text>
+      <!-- 左半圆：彬 -->
+      <text x="182" y="508">彬</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <filter id="seal-red-zhepai" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.115"
+        numOctaves="5"
+        seed="388"
+        result="stoneChip" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="stoneChip"
+        scale="5.8"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="chiseled" />
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.42"
+        numOctaves="3"
+        seed="65"
+        result="stoneGrain" />
+      <feComponentTransfer in="stoneGrain" result="grainMask">
+        <feFuncA type="linear" slope="2.8" intercept="-0.82" />
+      </feComponentTransfer>
+      <feComposite in="chiseled" in2="grainMask" operator="out" />
+    </filter>
+  </defs>
+
+  <rect width="400" height="400" fill="#F8F4EC" />
+
+  <g filter="url(#seal-red-zhepai)">
+    <!-- 深沉陈年朱砂红底 -->
+    <polygon points="40,42 362,38 358,360 36,362" fill="#941414" />
+
+    <!-- 浙派碎切白文篆书：右起竖读【黃 氏 烜 越】 -->
+    <g
+      fill="none"
+      stroke="#F8F4EC"
+      stroke-width="11.5"
+      stroke-linecap="butt"
+      stroke-linejoin="miter">
+      <!-- 右上：【黃】 -->
+      <g transform="translate(210, 54)">
+        <path d="M 14,22 L 116,22 M 44,6 L 44,40 M 86,6 L 86,40" />
+        <path d="M 24,42 L 106,42 L 106,96 L 24,96 Z M 65,22 L 65,96 M 24,68 L 106,68" />
+        <path d="M 46,104 L 18,128 M 84,104 L 112,128" />
+      </g>
+
+      <!-- 右下：【氏】 -->
+      <g transform="translate(216, 214)">
+        <path
+          d="M 96,12 L 24,28 L 24,118 L 68,104 M 24,62 L 94,58 M 64,22 C 66,76 82,114 114,126 L 118,108" />
+      </g>
+
+      <!-- 左上：【烜】 -->
+      <g transform="translate(56, 54)">
+        <path d="M 12,36 L 22,64 M 56,36 L 46,64 M 34,10 L 34,88 L 12,126 M 34,88 L 56,120" />
+        <path
+          d="M 70,18 L 122,18 M 74,42 L 118,42 L 118,96 L 74,96 Z M 74,68 L 118,68 M 68,122 L 124,122" />
+      </g>
+
+      <!-- 左下：【越】 -->
+      <g transform="translate(56, 212)">
+        <path
+          d="M 8,32 L 54,32 M 31,8 L 31,72 M 12,56 L 52,56 M 31,72 L 52,72 M 14,68 L 14,124 M 14,98 L 62,126 L 126,126" />
+        <path
+          d="M 66,34 L 120,34 M 88,8 C 90,62 102,96 122,112 L 124,92 M 114,48 L 76,98 M 106,12 L 118,24" />
+      </g>
+    </g>
+
+    <!-- 浙派切刀大块金石破残缺口 -->
+    <polygon points="362,38 340,38 362,60" fill="#F8F4EC" />
+    <polygon points="36,362 58,362 36,340" fill="#F8F4EC" />
+    <polygon points="196,38 205,48 214,38" fill="#F8F4EC" />
+    <circle cx="204" cy="200" r="4.5" fill="#F8F4EC" />
+  </g>
+</svg>

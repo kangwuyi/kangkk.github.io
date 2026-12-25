@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 220 520" width="220" height="520">
+  <defs>
+    <filter id="seal-kangguofeng-4" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.095"
+        numOctaves="5"
+        seed="7705"
+        result="heavy" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="heavy"
+        scale="5.2"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="bold" />
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.42"
+        numOctaves="3"
+        seed="61"
+        result="paper" />
+      <feComponentTransfer in="paper" result="mask">
+        <feFuncA type="linear" slope="2.7" intercept="-0.80" />
+      </feComponentTransfer>
+      <feComposite in="bold" in2="mask" operator="out" />
+    </filter>
+  </defs>
+
+  <rect width="220" height="520" fill="#F6F1E7" />
+
+  <g
+    filter="url(#seal-kangguofeng-4)"
+    fill="none"
+    stroke="#8E1212"
+    stroke-linecap="round"
+    stroke-linejoin="round">
+    <!-- 缶庐厚重残破竖长边框 -->
+    <path d="M 34,32 L 186,28 L 184,492 L 32,488 Z" stroke-width="11.5" />
+
+    <!-- 上：【康】 -->
+    <g transform="translate(50, 48)" stroke-width="8">
+      <path d="M 60,2 L 60,14 M 12,14 L 110,14 M 18,14 L 18,122" />
+      <path d="M 36,34 L 100,34 L 100,72 L 36,72 M 28,52 L 110,52 M 68,18 L 68,122" />
+      <path d="M 36,88 L 52,100 M 32,118 L 54,106 M 104,88 L 88,100 M 108,118 L 86,106" />
+    </g>
+
+    <!-- 中：【國】 -->
+    <g transform="translate(50, 196)" stroke-width="7.5">
+      <path d="M 12,10 L 108,10 L 108,122 L 12,122 Z" />
+      <path d="M 26,26 L 94,26 M 30,44 L 58,44 L 58,76 L 30,76 Z M 26,96 L 62,88" />
+      <path d="M 74,18 C 76,64 86,94 100,106 L 102,88 M 96,48 L 66,92" />
+    </g>
+
+    <!-- 下：【峰】 -->
+    <g transform="translate(50, 344)" stroke-width="8">
+      <path d="M 24,10 L 24,118 M 10,46 L 10,118 L 38,118 L 38,46" />
+      <path d="M 72,8 L 52,36 M 62,22 L 108,22 L 70,54 M 58,36 L 110,60" />
+      <path d="M 54,74 L 112,74 M 50,96 L 116,96 M 84,56 L 84,124" />
+    </g>
+
+    <!-- 金石自然破残缺口 -->
+    <polygon points="186,28 166,28 186,48" fill="#F6F1E7" stroke="none" />
+    <polygon points="32,488 52,488 32,468" fill="#F6F1E7" stroke="none" />
+  </g>
+</svg>

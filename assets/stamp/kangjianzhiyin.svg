@@ -1,0 +1,77 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <filter id="song-seal-2" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.08"
+        numOctaves="5"
+        seed="1102"
+        result="chip" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="chip"
+        scale="3.4"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="stone" />
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.45"
+        numOctaves="3"
+        seed="42"
+        result="paper" />
+      <feComponentTransfer in="paper" result="mask">
+        <feFuncA type="linear" slope="2.4" intercept="-0.75" />
+      </feComponentTransfer>
+      <feComposite in="stone" in2="mask" operator="out" />
+    </filter>
+  </defs>
+
+  <rect width="400" height="400" fill="#F8F4EC" />
+
+  <g
+    filter="url(#song-seal-2)"
+    fill="none"
+    stroke="#9B1818"
+    stroke-width="5.2"
+    stroke-linecap="square"
+    stroke-linejoin="miter">
+    <!-- 宋代官印阔边重廓 -->
+    <rect x="36" y="36" width="328" height="328" stroke-width="10.5" />
+
+    <!-- 右上：【康】九叠盘曲 -->
+    <g transform="translate(206, 52)">
+      <path d="M 70,2 L 70,14 M 12,14 L 130,14 M 18,14 L 18,132" />
+      <path
+        d="M 36,28 L 122,28 L 122,42 L 46,42 L 46,56 L 122,56 L 122,70 L 36,70 M 80,18 L 80,132" />
+      <path d="M 34,84 L 62,84 L 62,98 L 34,98 L 34,114 L 62,114 L 62,128 L 34,128" />
+      <path d="M 126,84 L 98,84 L 98,98 L 126,98 L 126,114 L 98,114 L 98,128 L 126,128" />
+    </g>
+
+    <!-- 右下：【健】九叠盘曲 -->
+    <g transform="translate(206, 208)">
+      <!-- 亻部盘曲 -->
+      <path d="M 32,8 L 12,34 L 26,34 L 12,56 M 20,46 L 20,132" />
+      <!-- 聿部九叠 -->
+      <path d="M 68,16 L 126,16 L 126,30 L 78,30 L 78,44 L 126,44 L 126,58 L 68,58" />
+      <path d="M 68,72 L 126,72 M 68,86 L 126,86 M 68,100 L 126,100 M 98,6 L 98,112" />
+      <!-- 廴部叠折 -->
+      <path d="M 36,20 L 56,20 L 40,52 L 56,52 L 36,118 M 38,106 L 74,126 L 128,126" />
+    </g>
+
+    <!-- 左上：【之】九叠盘曲 -->
+    <g transform="translate(54, 52)">
+      <path
+        d="M 70,6 L 70,22 M 16,22 L 124,22 L 124,38 L 24,38 L 24,54 L 124,54 L 124,70 L 16,70 L 16,86 L 124,86" />
+      <path d="M 70,86 L 70,118 M 12,118 L 128,118 M 12,130 L 128,130" />
+    </g>
+
+    <!-- 左下：【印】九叠盘曲 -->
+    <g transform="translate(54, 208)">
+      <path
+        d="M 62,12 L 14,12 L 14,132 L 62,132 M 14,32 L 62,32 M 14,52 L 62,52 M 14,72 L 62,72 M 14,92 L 62,92 M 14,112 L 62,112" />
+      <path d="M 78,12 L 128,12 L 128,104 L 112,104 L 112,32 L 96,32 L 96,104 M 78,12 L 78,136" />
+    </g>
+  </g>
+</svg>

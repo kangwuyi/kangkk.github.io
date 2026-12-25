@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 460 460" width="460" height="460">
+  <defs>
+    <filter id="seal-li-lianzhu" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.085"
+        numOctaves="5"
+        seed="822"
+        result="chip" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="chip"
+        scale="4.4"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="stone" />
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.45"
+        numOctaves="3"
+        seed="33"
+        result="paper" />
+      <feComponentTransfer in="paper" result="mask">
+        <feFuncA type="linear" slope="2.6" intercept="-0.78" />
+      </feComponentTransfer>
+      <feComposite in="stone" in2="mask" operator="out" />
+    </filter>
+  </defs>
+
+  <rect width="460" height="460" fill="#F5F1E8" />
+
+  <g filter="url(#seal-li-lianzhu)">
+    <!-- 1. 右上联黑底印块（【李 氏】） -->
+    <polygon points="216,32 426,34 424,244 214,242" fill="#1B1A19" />
+    <!-- 2. 左下联黑底印块（【瑞 楚】，与右上印在中心斜角相连） -->
+    <polygon points="34,216 244,218 242,428 32,426" fill="#1B1A19" />
+    <!-- 两印交接处的白文隔断线 -->
+    <rect x="208" y="208" width="42" height="42" fill="none" stroke="#F5F1E8" stroke-width="4" />
+
+    <!-- 右上印白文篆书：右【李】左【氏】 -->
+    <g fill="none" stroke="#F5F1E8" stroke-width="8.5" stroke-linecap="square">
+      <!-- 右半：【李】 -->
+      <g transform="translate(324, 48)">
+        <path d="M 10,32 L 82,32 M 46,8 L 46,88 M 46,38 L 12,76 M 46,38 L 80,76" />
+        <path d="M 26,98 L 66,98 L 46,124 L 46,174 L 30,174 M 10,134 L 82,134" />
+      </g>
+      <!-- 左半：【氏】 -->
+      <g transform="translate(228, 48)">
+        <path
+          d="M 76,12 L 16,28 L 16,158 L 52,140 M 16,80 L 74,76 M 48,24 C 50,98 64,148 84,168 L 88,144" />
+      </g>
+    </g>
+
+    <!-- 左下印白文篆书：右【瑞】左【楚】 -->
+    <g fill="none" stroke="#F5F1E8" stroke-width="8.5" stroke-linecap="square">
+      <!-- 右半：【瑞】 -->
+      <g transform="translate(142, 232)">
+        <path d="M 8,22 L 34,22 M 10,82 L 32,82 M 21,22 L 21,168 M 8,172 L 36,160" />
+        <path d="M 44,18 L 44,48 L 88,48 L 88,18 M 66,10 L 66,48" />
+        <path
+          d="M 42,68 L 90,68 M 66,68 L 58,92 M 44,92 L 88,92 L 88,172 M 44,92 L 44,172 M 58,92 L 58,164 M 74,92 L 74,164" />
+      </g>
+      <!-- 左半：【楚】 -->
+      <g transform="translate(46, 232)">
+        <path d="M 8,32 L 40,32 M 24,10 L 24,84 M 24,38 L 8,72 M 24,38 L 40,72" />
+        <path d="M 48,32 L 80,32 M 64,10 L 64,84 M 64,38 L 48,72 M 64,38 L 80,72" />
+        <path
+          d="M 14,98 L 76,98 L 44,120 L 44,164 M 44,132 L 78,132 M 22,118 L 12,168 M 18,146 L 58,172 L 84,172" />
+      </g>
+    </g>
+  </g>
+</svg>

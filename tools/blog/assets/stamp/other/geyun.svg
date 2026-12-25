@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <filter id="seal-geyun-round" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.08"
+        numOctaves="4"
+        seed="882"
+        result="edge" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="edge"
+        scale="2.6"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="soft" />
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.45"
+        numOctaves="3"
+        seed="39"
+        result="paper" />
+      <feComponentTransfer in="paper" result="mask">
+        <feFuncA type="linear" slope="2.3" intercept="-0.74" />
+      </feComponentTransfer>
+      <feComposite in="soft" in2="mask" operator="out" />
+    </filter>
+  </defs>
+
+  <rect width="400" height="400" fill="#F8F4EC" />
+
+  <g
+    filter="url(#seal-geyun-round)"
+    fill="none"
+    stroke="#A51B1B"
+    stroke-linecap="round"
+    stroke-linejoin="round">
+    <!-- 圆形细朱文印框（带左下自然微断） -->
+    <path d="M 200,36 A 164,164 0 1,1 78,310 M 64,292 A 164,164 0 0,1 200,36" stroke-width="6" />
+
+    <!-- 右上象限：【葛】 -->
+    <g transform="translate(206, 78)" stroke-width="5.2">
+      <path d="M 8,16 L 44,16 M 26,4 L 26,30 M 60,16 L 96,16 M 78,4 L 78,30" />
+      <path d="M 18,38 L 88,38 L 88,64 L 18,64 Z M 18,51 L 88,51" />
+      <path d="M 34,64 L 14,82 M 24,74 L 94,74 L 94,108 L 70,108" />
+      <path d="M 42,82 L 24,106 M 48,88 L 68,106" />
+    </g>
+
+    <!-- 右下象限：【氏】 -->
+    <g transform="translate(206, 208)" stroke-width="5.5">
+      <path
+        d="M 78,12 L 20,24 L 20,98 L 56,86 M 20,52 L 76,48 M 52,20 C 54,66 68,96 92,106 L 96,90" />
+    </g>
+
+    <!-- 左上象限：【藏】（小篆简繁适度篆法） -->
+    <g transform="translate(88, 78)" stroke-width="5">
+      <!-- 艹字头 -->
+      <path d="M 10,16 L 46,16 M 28,4 L 28,30 M 62,16 L 98,16 M 80,4 L 80,30" />
+      <!-- 厂 + 臣 + 戈 -->
+      <path d="M 14,38 L 96,38 M 16,38 L 16,108" />
+      <path d="M 28,50 L 58,50 L 58,98 L 28,98 Z M 43,50 L 43,98 M 28,74 L 58,74" />
+      <path d="M 74,44 C 76,76 86,98 98,108 M 94,58 L 68,96" />
+    </g>
+
+    <!-- 左下象限：【雲】 -->
+    <g transform="translate(88, 208)" stroke-width="5.2">
+      <path d="M 12,12 L 96,12 M 54,12 L 54,58 M 12,28 L 96,28 L 96,56 M 12,28 L 12,56" />
+      <path d="M 26,38 L 40,38 M 26,48 L 40,48 M 68,38 L 82,38 M 68,48 L 82,48" />
+      <path d="M 20,70 L 88,70 M 10,86 L 98,86 M 48,86 L 26,106 L 86,106 M 76,96 L 94,110" />
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <filter id="seal-lanqian-round" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.08"
+        numOctaves="4"
+        seed="418"
+        result="edge" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="edge"
+        scale="2.6"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="soft" />
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.45"
+        numOctaves="3"
+        seed="39"
+        result="paper" />
+      <feComponentTransfer in="paper" result="mask">
+        <feFuncA type="linear" slope="2.3" intercept="-0.74" />
+      </feComponentTransfer>
+      <feComposite in="soft" in2="mask" operator="out" />
+    </filter>
+  </defs>
+
+  <rect width="400" height="400" fill="#F8F4EC" />
+
+  <g
+    filter="url(#seal-lanqian-round)"
+    fill="none"
+    stroke="#A51B1B"
+    stroke-linecap="round"
+    stroke-linejoin="round">
+    <!-- 正圆形细朱文印框（带左下自然微断） -->
+    <path d="M 200,36 A 164,164 0 1,1 78,310 M 64,292 A 164,164 0 0,1 200,36" stroke-width="6" />
+
+    <!-- 右半圆（纵贯全圆）：【蘭】 -->
+    <g transform="translate(206, 74)" stroke-width="4.8">
+      <path d="M 8,24 Q 30,18 50,24 M 29,8 L 29,46 M 68,24 Q 90,18 110,24 M 89,8 L 89,46" />
+      <path d="M 10,58 L 46,58 L 46,104 L 10,104 M 10,80 L 46,80 M 10,58 L 10,236" />
+      <path
+        d="M 70,58 L 106,58 L 106,236 C 106,242 96,242 92,234 M 70,58 L 70,104 L 106,104 M 70,80 L 106,80" />
+      <path
+        d="M 32,122 Q 58,118 84,122 M 36,142 C 36,134 80,134 80,142 L 80,172 C 80,180 36,180 36,172 Z M 36,157 L 80,157 M 58,112 L 58,234 M 58,184 C 48,204 36,218 26,226 M 58,184 C 68,204 80,218 90,226" />
+    </g>
+
+    <!-- 左上象限：【氏】 -->
+    <g transform="translate(88, 78)" stroke-width="5">
+      <path
+        d="M 78,12 L 20,24 L 20,98 L 56,86 M 20,52 L 76,48 M 52,20 C 54,66 68,96 92,106 L 96,90" />
+    </g>
+
+    <!-- 左下象限：【倩】 -->
+    <g transform="translate(88, 206)" stroke-width="4.8">
+      <path d="M 24,10 C 16,28 10,42 4,52 M 14,36 L 14,112" />
+      <path d="M 36,18 Q 66,14 96,18 M 40,36 Q 66,32 92,36 M 32,54 Q 66,50 100,54 M 66,6 L 66,54" />
+      <path
+        d="M 42,68 C 42,62 90,62 90,68 L 90,110 C 90,114 78,114 74,108 M 42,68 L 42,112 M 42,84 Q 66,80 90,84 M 42,98 Q 66,94 90,98" />
+    </g>
+  </g>
+</svg>

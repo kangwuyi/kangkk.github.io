@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 580 580" width="580" height="580">
+  <defs>
+    <!-- 宋元官印铜印朱砂滤镜 -->
+    <filter id="ink-jiudie" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.13"
+        numOctaves="5"
+        seed="1566"
+        result="edge" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="edge"
+        scale="2.8"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="chipped" />
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.41"
+        numOctaves="3"
+        seed="75"
+        result="sand" />
+      <feComponentTransfer in="sand" result="mask">
+        <feFuncA type="linear" slope="2.3" intercept="-0.69" />
+      </feComponentTransfer>
+      <feComposite in="chipped" in2="mask" operator="out" />
+    </filter>
+  </defs>
+
+  <g filter="url(#ink-jiudie)" fill="none" stroke="#9B1818" color="#9B1818">
+    <!-- 1. 宋代官印特有的“宽边双廓”（Broad Official Rim） -->
+    <rect x="22" y="22" width="536" height="536" rx="6" stroke-width="14" />
+    <rect x="44" y="44" width="492" height="492" stroke-width="2.5" />
+
+    <!-- 2. 四字九叠篆风格满密回环线条构造（右起竖读：趙 華 彬 印） -->
+    <!-- 中央双线垂直分隔柱 -->
+    <line x1="286" y1="54" x2="286" y2="526" stroke-width="3.5" />
+    <line x1="294" y1="54" x2="294" y2="526" stroke-width="3.5" />
+    <line x1="54" y1="290" x2="526" y2="290" stroke-width="3" />
+
+    <!-- 右上区：【趙】九叠盘曲篆阵（左“走”部叠折 + 右“肖”部回环） -->
+    <g
+      transform="translate(306, 62)"
+      stroke="#9B1818"
+      stroke-width="5.5"
+      stroke-linecap="square"
+      stroke-linejoin="miter">
+      <!-- 左侧“走”字九叠回环 -->
+      <path d="M 12,12 L 96,12 L 96,28 L 24,28 L 24,44 L 96,44 L 96,60 L 12,60" />
+      <line x1="54" y1="6" x2="54" y2="145" />
+      <path d="M 54,82 L 96,82 L 96,98 L 68,98 L 68,114 L 96,114" />
+      <path d="M 28,82 L 28,155 L 12,175 M 28,132 L 98,195 L 198,195" />
+      <!-- 右侧“肖”字九叠盘曲 -->
+      <path
+        d="M 118,12 L 118,52 L 134,52 L 134,12 M 156,6 L 156,64 M 178,12 L 178,52 L 194,52 L 194,12" />
+      <path d="M 118,68 L 194,68 L 194,172 L 178,172 L 178,84 L 134,84 L 134,172 L 118,172 Z" />
+      <path d="M 146,102 L 166,102 L 166,118 L 146,118 L 146,134 L 166,134 L 166,150 L 146,150" />
+    </g>
+
+    <!-- 右下区：【華】九叠盘曲篆阵（对称重楼叠阁结构） -->
+    <g
+      transform="translate(306, 304)"
+      stroke="#9B1818"
+      stroke-width="5.5"
+      stroke-linecap="square"
+      stroke-linejoin="miter">
+      <!-- 顶部双叠草头 -->
+      <path d="M 16,12 L 92,12 L 92,28 L 32,28 L 32,44 L 92,44" />
+      <path d="M 194,12 L 118,12 L 118,28 L 178,28 L 178,44 L 118,44" />
+      <!-- 中部四重盘曲横梁 -->
+      <path d="M 16,62 L 194,62 L 194,78 L 32,78 L 32,94 L 178,94 L 178,110 L 16,110" />
+      <!-- 竖向穿插柱 -->
+      <line x1="56" y1="54" x2="56" y2="148" />
+      <line x1="105" y1="6" x2="105" y2="206" />
+      <line x1="154" y1="54" x2="154" y2="148" />
+      <!-- 底部三叠底座 -->
+      <path
+        d="M 16,132 L 194,132 L 194,148 L 32,148 L 32,164 L 178,164 L 178,180 L 16,180 L 16,196 L 194,196" />
+    </g>
+
+    <!-- 左上区：【彬】九叠盘曲篆阵（双木成林 + 三撇叠纹） -->
+    <g
+      transform="translate(64, 62)"
+      stroke="#9B1818"
+      stroke-width="5.5"
+      stroke-linecap="square"
+      stroke-linejoin="miter">
+      <!-- 左侧“木”部九叠 -->
+      <path d="M 12,24 L 68,24 L 68,40 L 12,40 L 12,56 L 68,56" />
+      <line x1="40" y1="8" x2="40" y2="198" />
+      <path d="M 14,76 L 14,196 L 26,196 L 26,92 M 66,76 L 66,196 L 54,196 L 54,92" />
+
+      <!-- 中部“木”部九叠 -->
+      <path d="M 82,24 L 138,24 L 138,40 L 82,40 L 82,56 L 138,56" />
+      <line x1="110" y1="8" x2="110" y2="198" />
+      <path d="M 84,76 L 84,196 L 96,196 L 96,92 M 136,76 L 136,196 L 124,196 L 124,92" />
+
+      <!-- 右侧“彡”部九叠三曲纹 -->
+      <path d="M 154,14 L 198,14 L 198,32 L 166,32 L 166,50 L 198,50" />
+      <path d="M 154,78 L 198,78 L 198,96 L 166,96 L 166,114 L 198,114" />
+      <path d="M 154,142 L 198,142 L 198,160 L 166,160 L 166,178 L 198,178 L 198,196 L 154,196" />
+    </g>
+
+    <!-- 左下区：【印】九叠盘曲篆阵（左爪右卩回环结构） -->
+    <g
+      transform="translate(64, 304)"
+      stroke="#9B1818"
+      stroke-width="5.5"
+      stroke-linecap="square"
+      stroke-linejoin="miter">
+      <!-- 左侧盘曲折笔 -->
+      <path
+        d="M 92,14 L 16,14 L 16,196 L 92,196 L 92,178 L 34,178 L 34,158 L 92,158 L 92,138 L 34,138 L 34,118 L 92,118 L 92,98 L 34,98 L 34,78 L 92,78 L 92,58 L 34,58 L 34,36 L 92,36" />
+      <!-- 右侧双耳“卩”部叠折 -->
+      <path
+        d="M 116,14 L 196,14 L 196,154 L 178,154 L 178,34 L 156,34 L 156,134 L 138,134 L 138,34 L 116,34 L 116,204" />
+    </g>
+  </g>
+</svg>

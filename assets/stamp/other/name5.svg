@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 560 560" width="560" height="560">
+  <defs>
+    <!-- 汉印金石崩边重朱砂滤镜 -->
+    <filter id="ink-han-name" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.14"
+        numOctaves="5"
+        seed="1401"
+        result="edge" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="edge"
+        scale="3.6"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="chipped" />
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.42"
+        numOctaves="3"
+        seed="81"
+        result="sand" />
+      <feComponentTransfer in="sand" result="mask">
+        <feFuncA type="linear" slope="2.4" intercept="-0.71" />
+      </feComponentTransfer>
+      <feComposite in="chipped" in2="mask" operator="out" />
+    </filter>
+
+    <!-- 汉代回字云雷纹边饰底纹 -->
+    <pattern id="han-border-fret" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path
+        d="M 2,14 L 2,2 L 14,2 L 14,10 L 6,10 L 6,6 L 10,6"
+        fill="none"
+        stroke="#9E1919"
+        stroke-width="1.3"
+        opacity="0.65" />
+    </pattern>
+  </defs>
+
+  <g filter="url(#ink-han-name)" fill="none" stroke="#9E1919" color="#9E1919">
+    <!-- 1. 外层青铜重廓与回字云雷纹护边 -->
+    <rect x="22" y="22" width="516" height="516" rx="6" stroke-width="10" />
+    <rect
+      x="38"
+      y="38"
+      width="484"
+      height="484"
+      fill="url(#han-border-fret)"
+      stroke="#9E1919"
+      stroke-width="2" />
+
+    <!-- 2. 核心满白文实心朱砂大印面（四象田字界格） -->
+    <rect x="54" y="54" width="452" height="452" fill="#9E1919" stroke="#FFFDFB" stroke-width="2" />
+
+    <!-- 汉印经典“田字十字界格”白文留白分界线 -->
+    <line x1="280" y1="62" x2="280" y2="498" stroke="#FFFDFB" stroke-width="5.5" />
+    <line x1="62" y1="280" x2="498" y2="280" stroke="#FFFDFB" stroke-width="5.5" />
+    <!-- 界格交叉点菱形金石装饰 -->
+    <polygon
+      points="280,264 296,280 280,296 264,280"
+      fill="#9E1919"
+      stroke="#FFFDFB"
+      stroke-width="3" />
+
+    <!-- 3. 传统印章右起竖读四字白文篆意铭文：“趙 華 彬 印” -->
+    <!-- 右上：趙（赵） -->
+    <g transform="translate(390, 172)">
+      <text
+        x="0"
+        y="38"
+        fill="#FFFDFB"
+        stroke="#FFFDFB"
+        stroke-width="2.5"
+        font-family="'SimSun', 'STKaiti', serif"
+        font-size="118"
+        font-weight="bold"
+        text-anchor="middle">
+        趙
+      </text>
+    </g>
+
+    <!-- 右下：華（华） -->
+    <g transform="translate(390, 392)">
+      <text
+        x="0"
+        y="38"
+        fill="#FFFDFB"
+        stroke="#FFFDFB"
+        stroke-width="2.5"
+        font-family="'SimSun', 'STKaiti', serif"
+        font-size="118"
+        font-weight="bold"
+        text-anchor="middle">
+        華
+      </text>
+    </g>
+
+    <!-- 左上：彬 -->
+    <g transform="translate(170, 172)">
+      <text
+        x="0"
+        y="38"
+        fill="#FFFDFB"
+        stroke="#FFFDFB"
+        stroke-width="2.5"
+        font-family="'SimSun', 'STKaiti', serif"
+        font-size="118"
+        font-weight="bold"
+        text-anchor="middle">
+        彬
+      </text>
+    </g>
+
+    <!-- 左下：印 -->
+    <g transform="translate(170, 392)">
+      <text
+        x="0"
+        y="38"
+        fill="#FFFDFB"
+        stroke="#FFFDFB"
+        stroke-width="2.5"
+        font-family="'SimSun', 'STKaiti', serif"
+        font-size="118"
+        font-weight="bold"
+        text-anchor="middle">
+        印
+      </text>
+    </g>
+  </g>
+</svg>

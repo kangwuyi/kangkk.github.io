@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <filter id="jp-shuniku-4" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.085"
+        numOctaves="4"
+        seed="404"
+        result="inkEdge" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="inkEdge"
+        scale="2.4"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="softEdge" />
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.45"
+        numOctaves="3"
+        seed="34"
+        result="paper" />
+      <feComponentTransfer in="paper" result="paperMask">
+        <feFuncA type="linear" slope="2.3" intercept="-0.74" />
+      </feComponentTransfer>
+      <feComposite in="softEdge" in2="paperMask" operator="out" />
+    </filter>
+  </defs>
+
+  <rect width="400" height="400" fill="#FAF7F0" />
+
+  <g
+    filter="url(#jp-shuniku-4)"
+    fill="none"
+    stroke="#CC2222"
+    stroke-linecap="round"
+    stroke-linejoin="round">
+    <!-- 1. 日本落款角印标志性“外粗内细二重枠” -->
+    <rect x="40" y="40" width="320" height="320" stroke-width="8.5" />
+    <rect x="54" y="54" width="292" height="292" stroke-width="2.5" />
+
+    <!-- 2. 四字日本篆书：右起竖读【楊 健 之 印】 -->
+    <g stroke-width="6">
+      <!-- 右上：【楊】 -->
+      <g transform="translate(208, 68)">
+        <path d="M 6,36 L 42,36 M 24,8 L 24,120 M 24,36 L 6,84 M 24,36 L 42,74" />
+        <path d="M 54,10 L 114,10 L 114,48 L 54,48 Z M 54,29 L 114,29" />
+        <path d="M 48,64 L 124,64" />
+        <path
+          d="M 66,64 L 50,90 M 58,80 L 120,80 C 118,108 112,120 98,122 M 80,80 C 72,100 62,114 50,122 M 100,80 C 92,102 82,116 68,124" />
+      </g>
+
+      <!-- 右下：【健】 -->
+      <g transform="translate(208, 210)">
+        <path d="M 28,8 C 20,32 10,52 4,66 M 16,42 L 16,122" />
+        <path
+          d="M 62,16 L 112,16 L 112,48 L 62,48 M 56,32 L 120,32 M 58,66 L 116,66 M 54,84 L 120,84 M 88,4 L 88,100" />
+        <path
+          d="M 32,24 L 50,24 L 36,58 L 52,58 C 46,82 36,102 26,116 M 32,96 C 56,116 88,124 124,122" />
+      </g>
+
+      <!-- 左上：【之】 -->
+      <g transform="translate(68, 68)">
+        <path
+          d="M 62,10 L 62,42 M 20,42 L 104,42 L 104,80 M 20,42 L 20,80 M 20,80 L 104,80 M 62,80 L 62,114 M 10,118 L 114,118" />
+      </g>
+
+      <!-- 左下：【印】 -->
+      <g transform="translate(68, 210)">
+        <path d="M 54,10 L 16,22 L 16,120 L 56,108 M 16,54 L 52,54 M 16,84 L 52,84" />
+        <path d="M 74,14 L 118,14 L 118,86 L 92,86 M 74,14 L 74,124" />
+      </g>
+    </g>
+  </g>
+</svg>

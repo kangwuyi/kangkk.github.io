@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <!-- 殷商青铜重器金石崩边朱砂滤镜 -->
+    <filter id="ink-shang-ya" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.14"
+        numOctaves="5"
+        seed="1701"
+        result="edge" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="edge"
+        scale="3.5"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="chipped" />
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.41"
+        numOctaves="3"
+        seed="88"
+        result="sand" />
+      <feComponentTransfer in="sand" result="mask">
+        <feFuncA type="linear" slope="2.4" intercept="-0.71" />
+      </feComponentTransfer>
+      <feComposite in="chipped" in2="mask" operator="out" />
+    </filter>
+
+    <!-- 商代细密云雷回字纹锦地底纹 -->
+    <pattern id="shang-leiwen" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path
+        d="M 2,14 L 2,2 L 14,2 L 14,10 L 6,10 L 6,6 L 10,6"
+        fill="none"
+        stroke="#9B1818"
+        stroke-width="1.3"
+        opacity="0.6" />
+    </pattern>
+  </defs>
+
+  <g filter="url(#ink-shang-ya)" fill="none" stroke="#9B1818" color="#9B1818">
+    <!-- 1. 殷商宗庙礼器特有的“亞字形（十字折角）”双重厚重外廓 -->
+    <path
+      d="M 155,24 L 445,24 L 445,155 L 576,155 L 576,445 L 445,445 L 445,576 L 155,576 L 155,445 L 24,445 L 24,155 L 155,155 Z"
+      fill="#FFFDFB"
+      stroke="#9B1818"
+      stroke-width="9"
+      stroke-linejoin="miter" />
+    <path
+      d="M 168,38 L 432,38 L 432,168 L 562,168 L 562,432 L 432,432 L 432,562 L 168,562 L 168,432 L 38,432 L 38,168 L 168,168 Z"
+      fill="url(#shang-leiwen)"
+      stroke="#9B1818"
+      stroke-width="2" />
+
+    <!-- 2. 亞形四翼凸出端部的商代饕餮神目与夔龙纹饰 -->
+    <g fill="#9B1818" stroke="none">
+      <!-- 顶部饕餮双目 -->
+      <rect x="215" y="56" width="170" height="44" rx="4" />
+      <circle cx="255" cy="78" r="10" fill="#FFFDFB" />
+      <circle cx="255" cy="78" r="4" fill="#9B1818" />
+      <circle cx="345" cy="78" r="10" fill="#FFFDFB" />
+      <circle cx="345" cy="78" r="4" fill="#9B1818" />
+
+      <!-- 底部饕餮双目 -->
+      <rect x="215" y="500" width="170" height="44" rx="4" />
+      <circle cx="255" cy="522" r="10" fill="#FFFDFB" />
+      <circle cx="255" cy="522" r="4" fill="#9B1818" />
+      <circle cx="345" cy="522" r="10" fill="#FFFDFB" />
+      <circle cx="345" cy="522" r="4" fill="#9B1818" />
+
+      <!-- 左侧青铜扉棱立柱 -->
+      <rect x="56" y="215" width="44" height="170" rx="4" />
+      <line
+        x1="78"
+        y1="225"
+        x2="78"
+        y2="375"
+        stroke="#FFFDFB"
+        stroke-width="3"
+        stroke-dasharray="12 6" />
+
+      <!-- 右侧青铜扉棱立柱 -->
+      <rect x="500" y="215" width="44" height="170" rx="4" />
+      <line
+        x1="522"
+        y1="225"
+        x2="522"
+        y2="375"
+        stroke="#FFFDFB"
+        stroke-width="3"
+        stroke-dasharray="12 6" />
+    </g>
+
+    <!-- 3. 正中央青铜铭文圣龛：朱白文混雕“趙華彬”三字 -->
+    <rect
+      x="148"
+      y="148"
+      width="304"
+      height="304"
+      fill="#FFFDFB"
+      stroke="#9B1818"
+      stroke-width="5.5" />
+    <rect x="158" y="158" width="284" height="284" stroke="#9B1818" stroke-width="1.8" />
+
+    <!-- 印台内部双栏布局（右列白文实心底“趙” + 左列阳刻朱文“華彬”） -->
+    <rect x="304" y="168" width="128" height="264" fill="#9B1818" stroke="none" />
+    <text
+      x="368"
+      y="336"
+      fill="#FFFDFB"
+      stroke="#FFFDFB"
+      stroke-width="1.5"
+      font-family="'SimSun', 'STKaiti', serif"
+      font-size="108"
+      font-weight="bold"
+      text-anchor="middle">
+      趙
+    </text>
+
+    <!-- 左列阳刻朱文：“華”与“彬” -->
+    <g
+      fill="#9B1818"
+      stroke="none"
+      font-family="'SimSun', 'STKaiti', serif"
+      font-weight="bold"
+      font-size="88"
+      text-anchor="middle">
+      <text x="234" y="268">華</text>
+      <text x="234" y="396">彬</text>
+    </g>
+  </g>
+</svg>

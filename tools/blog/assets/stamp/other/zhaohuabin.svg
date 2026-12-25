@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <filter id="real-stamp-wu" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.095"
+        numOctaves="5"
+        seed="909"
+        result="heavy" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="heavy"
+        scale="5.5"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="bold" />
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.40"
+        numOctaves="3"
+        seed="66"
+        result="paper" />
+      <feComponentTransfer in="paper" result="mask">
+        <feFuncA type="linear" slope="2.7" intercept="-0.80" />
+      </feComponentTransfer>
+      <feComposite in="bold" in2="mask" operator="out" />
+    </filter>
+  </defs>
+
+  <rect width="400" height="400" fill="#F8F4EC" />
+
+  <g
+    filter="url(#real-stamp-wu)"
+    fill="none"
+    stroke="#8F1313"
+    stroke-linecap="round"
+    stroke-linejoin="round">
+    <!-- 缶庐厚重残破外边框 -->
+    <path d="M 40,42 L 360,38 L 358,362 L 38,358 Z" stroke-width="13" />
+
+    <!-- 右半印：【趙】（石鼓文雄浑奔放结体） -->
+    <g transform="translate(204, 62)" stroke-width="10">
+      <path
+        d="M 6,38 L 58,34 M 32,10 L 32,136 M 10,84 L 56,80 M 32,136 L 56,136 M 14,108 L 14,262 C 18,224 48,214 70,238 C 90,258 114,264 134,254" />
+      <path d="M 76,28 L 88,74 M 104,12 L 104,88 M 130,28 L 118,74" />
+      <path
+        d="M 76,102 L 130,102 L 130,218 M 76,102 L 76,218 M 76,142 L 130,142 M 76,178 L 130,178" />
+    </g>
+
+    <!-- 左上：【華】 -->
+    <g transform="translate(60, 62)" stroke-width="9.5">
+      <path d="M 12,22 L 54,22 M 33,8 L 33,42 M 76,22 L 118,22 M 97,8 L 97,42" />
+      <path d="M 10,48 L 118,48 M 14,74 L 114,74 M 10,100 L 118,100" />
+      <path d="M 32,48 L 32,100 M 98,48 L 98,100 M 65,36 L 65,138" />
+      <path d="M 20,120 L 110,120" />
+    </g>
+
+    <!-- 左下：【彬】 -->
+    <g transform="translate(60, 214)" stroke-width="9.5">
+      <path d="M 8,32 L 44,32 M 26,10 L 26,126 M 26,48 L 8,92 M 26,48 L 42,92" />
+      <path d="M 52,32 L 88,32 M 70,10 L 70,126 M 70,48 L 52,92 M 70,48 L 86,92" />
+      <path d="M 126,18 L 98,48 M 128,56 L 98,88 M 130,94 L 98,126" />
+    </g>
+
+    <!-- 吴昌硕印特有的边框大残缺破口 -->
+    <polygon points="360,38 338,38 360,62" fill="#F8F4EC" stroke="none" />
+    <polygon points="38,358 62,358 38,334" fill="#F8F4EC" stroke="none" />
+  </g>
+</svg>

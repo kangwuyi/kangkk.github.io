@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 440 420" width="440" height="420">
+  <defs>
+    <filter id="seal-rock-ma" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.09"
+        numOctaves="5"
+        seed="966"
+        result="rock" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="rock"
+        scale="4.8"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="chipped" />
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.45"
+        numOctaves="3"
+        seed="42"
+        result="paper" />
+      <feComponentTransfer in="paper" result="mask">
+        <feFuncA type="linear" slope="2.6" intercept="-0.78" />
+      </feComponentTransfer>
+      <feComposite in="chipped" in2="mask" operator="out" />
+    </filter>
+  </defs>
+
+  <rect width="440" height="420" fill="#F7F3EA" />
+
+  <g
+    filter="url(#seal-rock-ma)"
+    fill="none"
+    stroke="#981616"
+    stroke-linecap="round"
+    stroke-linejoin="round">
+    <!-- 天然不规则鹅卵石/溪石随形边框（带有几处自然残断） -->
+    <path
+      d="M 118,46 C 185,24 295,34 356,78 C 408,116 416,208 388,284 M 372,312 C 332,374 235,396 146,382 C 68,370 28,304 34,218 C 40,136 62,64 118,46"
+      stroke-width="8.5" />
+
+    <!-- 右侧：【馬】（顺应右侧宽阔石腹，高大舒展） -->
+    <g transform="translate(232, 82)" stroke-width="7.5">
+      <path
+        d="M 24,14 L 88,14 L 88,146 L 110,146 L 110,218 M 24,14 L 24,146 L 110,146 M 56,14 L 56,146 M 24,56 L 88,56 M 24,100 L 88,100" />
+      <path d="M 18,168 L 12,218 M 42,168 L 42,218 M 66,168 L 66,218 M 90,168 L 90,218" />
+    </g>
+
+    <!-- 左上：【洋】（一，随左上石势微倾） -->
+    <g transform="translate(76, 86) rotate(-6)" stroke-width="6.5">
+      <path d="M 12,14 L 28,26 M 10,50 L 30,62 M 12,110 L 30,84" />
+      <path
+        d="M 58,8 L 70,22 M 96,8 L 84,22 M 42,28 L 110,28 M 46,52 L 106,52 M 38,78 L 114,78 M 76,28 L 76,118" />
+    </g>
+
+    <!-- 左下：【洋】（二，随左下石势微仰，与上字错落） -->
+    <g transform="translate(82, 224) rotate(5)" stroke-width="6.5">
+      <path d="M 18,10 C 10,32 26,48 18,68 C 10,88 26,104 18,118" />
+      <path
+        d="M 54,10 L 70,24 M 100,10 L 84,24 M 40,28 L 112,28 M 44,54 L 108,54 M 38,80 L 114,80 M 76,24 L 76,118" />
+    </g>
+  </g>
+</svg>
