@@ -149,6 +149,12 @@ body {
   width: 50px;
   transform: rotate(180deg);
 }
+.wyxjyzswgdqfzy-v2 {
+  position: absolute;
+  bottom: 40%;
+  right: -96px;
+  height: 50px;
+}
 /* 四周历史不规则毛边与咬痕 */
 .paper-sheet::before {
   content: "";
