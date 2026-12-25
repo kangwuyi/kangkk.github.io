@@ -145,8 +145,9 @@ body {
 .wyxjyzswgdqfzy {
   position: absolute;
   top: 280px;
-  right: -10px;
+  left: -10px;
   width: 50px;
+  transform: rotate(180deg);
 }
 /* 四周历史不规则毛边与咬痕 */
 .paper-sheet::before {
