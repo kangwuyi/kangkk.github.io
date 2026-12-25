@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="300" height="300" style="display: block;">
+  <defs>
+    <!-- 1. 1:1 复刻原图“定向横向拉丝刮痕 + 细碎白点”噪点滤镜 -->
+    <filter id="exact-horizontal-grunge" x="0%" y="0%" width="100%" height="100%">
+      <!-- 第一层：极细长的水平刮擦丝线（X轴极长、Y轴极密） -->
+      <feTurbulence type="fractalNoise" baseFrequency="0.004 0.55" numOctaves="3" seed="21" result="fineLines" />
+      <!-- 第二层：中长条状水平剥落斑块 -->
+      <feTurbulence type="turbulence" baseFrequency="0.008 0.16" numOctaves="2" seed="8" result="mediumScratches" />
+      <!-- 第三层：细碎颗粒白点 -->
+      <feTurbulence type="fractalNoise" baseFrequency="0.16 0.38" numOctaves="2" seed="45" result="speckles" />
+
+      <!-- 合并三层噪点形成不规则水平刮擦场 -->
+      <feBlend in="fineLines" in2="mediumScratches" mode="screen" result="layer12" />
+      <feBlend in="layer12" in2="speckles" mode="multiply" result="rawGrunge" />
+
+      <!-- 硬阈值二值化裁切：只保留锐利透明(0)的横向划痕与碎点，保持 100% 饱和钴蓝(1) -->
+      <feComponentTransfer in="rawGrunge" result="alphaCutout">
+        <feFuncA type="discrete" tableValues="0 0 0 1 1 1 1 1 1 1" />
+      </feComponentTransfer>
+
+      <feComposite in="SourceGraphic" in2="alphaCutout" operator="in" />
+    </filter>
+
+    <!-- 2. 上下环形文字轨道 -->
+    <path id="notary-top-arc" d="M 69,200 A 131,131 0 1,1 331,200" />
+    <path id="notary-bottom-arc" d="M 46.5,200 A 153.5,153.5 0 0,0 353.5,200" />
+
+    <!-- 3. 精确同心圆环与中心阴刻白文“365”透明镂空遮罩 -->
+    <mask id="notary-exact-mask">
+      <!-- 白色保留蓝色印泥，黑色区域完全挖空为透明 -->
+      <rect x="0" y="0" width="400" height="400" fill="white" />
+      
+      <!-- 锯齿基环内侧的第1道极细白缝 (r=164.5, 宽 2.5px) -->
+      <circle cx="200" cy="200" r="164.5" fill="none" stroke="black" stroke-width="2.5" />
+      
+      <!-- 保留 r=161.8 处 2.8px 细蓝外内环 -->
+      
+      <!-- 紧凑型白色文字圆环：宽度 36px (r=124.4 ~ 160.4) -->
+      <circle cx="200" cy="200" r="142.4" fill="none" stroke="black" stroke-width="36" />
+      
+      <!-- 保留 r=123.0 处 2.8px 细蓝内框 -->
+      
+      <!-- 中心大圆盘外侧的第2道极细白缝 (r=120.3, 宽 2.5px) -->
+      <circle cx="200" cy="200" r="120.3" fill="none" stroke="black" stroke-width="2.5" />
+
+      <!-- 中心实心大圆盘 (r=119) 正中的阴刻白文“365”（100% 透明镂空） -->
+      <text x="200" y="239" text-anchor="middle" fill="black"
+            font-family="'Arial Black', 'Helvetica Neue', 'Impact', sans-serif"
+            font-size="112" font-weight="900" letter-spacing="1">365</text>
+    </mask>
+  </defs>
+
+  <!-- 印章本体（高饱和公证印台蓝 #0D1AE2 + 定向横向刮擦滤镜） -->
+  <g filter="url(#exact-horizontal-grunge)" fill="#0D1AE2">
+    
+    <!-- 1. 44 齿宽底钝角浅锯齿多边形 (r_out=186, r_in=175.5，齿高仅 10.5px 彻底消除尖刺感) -->
+    <g mask="url(#notary-exact-mask)">
+      <polygon points="200.00,14.00 212.52,24.95 226.47,15.89 237.31,28.51 252.40,21.53 261.33,35.57 277.27,30.81 284.11,45.97 300.56,43.53 305.17,59.51 321.80,59.43 324.10,75.90 340.57,78.20 340.49,94.83 356.47,99.44 354.03,115.89 369.19,122.73 364.43,138.67 378.47,147.60 371.49,162.69 384.11,173.53 375.05,187.48 386.00,200.00 375.05,212.52 384.11,226.47 371.49,237.31 378.47,252.40 364.43,261.33 369.19,277.27 354.03,284.11 356.47,300.56 340.49,305.17 340.57,321.80 324.10,324.10 321.80,340.57 305.17,340.49 300.56,356.47 284.11,354.03 277.27,369.19 261.33,364.43 252.40,378.47 237.31,371.49 226.47,384.11 212.52,375.05 200.00,386.00 187.48,375.05 173.53,384.11 162.69,371.49 147.60,378.47 138.67,364.43 122.73,369.19 115.89,354.03 99.44,356.47 94.83,340.49 78.20,340.57 75.90,324.10 59.43,321.80 59.51,305.17 43.53,300.56 45.97,284.11 30.81,277.27 35.57,261.33 21.53,252.40 28.51,237.31 15.89,226.47 24.95,212.52 14.00,200.00 24.95,187.48 15.89,173.53 28.51,162.69 21.53,147.60 35.57,138.67 30.81,122.73 45.97,115.89 43.53,99.44 59.51,94.83 59.43,78.20 75.90,75.90 78.20,59.43 94.83,59.51 99.44,43.53 115.89,45.97 122.73,30.81 138.67,35.57 147.60,21.53 162.69,28.51 173.53,15.89 187.48,24.95" />
+    </g>
+
+    <!-- 2. 大号顶格粗黑无衬线文字 -->
+    <text font-family="'Arial Black', 'Arial', 'Helvetica Neue', sans-serif" font-size="33" font-weight="900">
+      <textPath href="#notary-top-arc" startOffset="50%" text-anchor="middle" textLength="242" lengthAdjust="spacingAndGlyphs">NOTARY</textPath>
+    </text>
+    <text font-family="'Arial Black', 'Arial', 'Helvetica Neue', sans-serif" font-size="33" font-weight="900">
+      <textPath href="#notary-bottom-arc" startOffset="50%" text-anchor="middle" textLength="264" lengthAdjust="spacingAndGlyphs">NOTARY</textPath>
+    </text>
+
+    <!-- 左右 3 点与 9 点钟方向的实心蓝圆点 -->
+    <circle cx="57.6" cy="200" r="4.5" />
+    <circle cx="342.4" cy="200" r="4.5" />
+  </g>
+</svg>
