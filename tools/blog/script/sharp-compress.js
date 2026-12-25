@@ -21,7 +21,12 @@ async function main() {
 
   const encoderOptions = {
     jpeg: { quality: qualityPercent, mozjpeg: true },
-    png: { compressionLevel: quality - 1, palette: false },
+    png: {
+      quality: qualityPercent,
+      palette: true,
+      compressionLevel: 9,
+      effort: 10
+    },
     webp: { quality: qualityPercent, effort: 6 },
     avif: { quality: qualityPercent, effort: 6 }
   };
@@ -35,15 +40,22 @@ async function main() {
   const tempPath = path.join(tempDir, path.basename(inputPath));
 
   try {
+    const originalSize = (await fs.stat(inputPath)).size;
     const result = await sharp(inputPath)
       .withMetadata()
       .toFormat(metadata.format, options)
       .toFile(tempPath);
-    await fs.rename(tempPath, inputPath);
-    console.log(`✅ 压缩完成：${inputPath}`);
+
+    if (result.size < originalSize) {
+      await fs.rename(tempPath, inputPath);
+      console.log(`✅ 压缩完成：${inputPath}`);
+    } else {
+      console.log(`ℹ️ 编码结果没有更小，保留原图：${inputPath}`);
+    }
+
     console.log(`   格式: ${metadata.format}；质量: ${quality}/10`);
     console.log(`   尺寸: ${metadata.width} x ${metadata.height}`);
-    console.log(`   文件大小: ${result.size} 字节`);
+    console.log(`   文件大小: ${originalSize} -> ${result.size} 字节`);
   } finally {
     await fs.unlink(tempPath).catch((error) => {
       if (error.code !== 'ENOENT') throw error;
