@@ -143,10 +143,6 @@ body {
   z-index: 1;
 }
 
-.sheet-wrapper:hover .paper-sheet {
-  transform: translateY(-2px);
-}
-
 /* 四周历史不规则毛边与咬痕 */
 .paper-sheet::before {
   content: "";
