@@ -180,12 +180,26 @@ body {
 /* 物理真实水渍系统 */
 .realistic-water-stains {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  height: auto;
   pointer-events: none;
   z-index: 3;
   mix-blend-mode: multiply;
+}
+
+.realistic-water-stains-top {
+  top: 0;
+  left: 2.5px;
+  width: calc(100% - 5px);
+  aspect-ratio: 5 / 7;
+  transform: scaleY(1.11101);
+  transform-origin: top center;
+}
+
+.realistic-water-stains-bottom {
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  aspect-ratio: 5 / 7;
 }
 
 /* 独立墨点与单点茶渍滴落 */
