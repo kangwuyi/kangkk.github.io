@@ -1076,7 +1076,6 @@ body {
   color: var(--stamp-red);
   opacity: 0.86;
   transform: rotate(-7deg);
-  filter: url(#ink-distress);
   pointer-events: none;
   mix-blend-mode: multiply;
 }
