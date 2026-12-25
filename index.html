@@ -129,10 +129,13 @@
         <blockquote class="profile-card-quote">
           我有一壶酒，足以慰风尘。尽倾江海里，赠饮天下人
         </blockquote>
-        <img class="hero-wuyizhiyin" src="./seal-wuyizhiyin.png" />
-        <img class="hero-kangkang" src="./kangkang-black.webp" />
+        <img class="hero-wuyizhiyin" src="./assets/stamp/wuyizhiyin.png" />
+        <img class="hero-kangkang" src="./assets/stamp/kangkang-black.webp" />
         <div class="hero-wiki">
-          <img class="hero-wiki-img" src="./wiki.png" draggable="false" />
+          <img
+            class="hero-wiki-img"
+            src="./assets/stamp/wiki.png"
+            draggable="false" />
         </div>
       </header>
 
@@ -342,10 +345,7 @@
       </main>
 
       <div class="footer-iframe">
-        <iframe
-          src="./footer.html"
-          title="网站页脚"
-          frameborder="0"></iframe>
+        <iframe src="./footer.html" title="网站页脚" frameborder="0"></iframe>
       </div>
     </div>
     <script>
@@ -415,7 +415,8 @@
       const footerFrame = document.querySelector(".footer-iframe iframe");
 
       footerFrame.addEventListener("load", () => {
-        const footer = footerFrame.contentDocument?.querySelector(".site-footer");
+        const footer =
+          footerFrame.contentDocument?.querySelector(".site-footer");
         if (!footer) return;
 
         const resizeFooterFrame = () => {
