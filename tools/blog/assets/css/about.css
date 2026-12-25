@@ -924,7 +924,7 @@ body {
   border-top: 1px dashed var(--border-hairline);
   display: flex;
   justify-content: space-between;
-  align-items: flex-end;
+  align-items: flex-start;
   gap: 24px;
   flex-wrap: wrap;
 }
