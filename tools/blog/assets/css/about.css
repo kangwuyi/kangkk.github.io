@@ -616,6 +616,7 @@ body {
 .item-note {
   grid-column: 2 / -1;
   margin: 0;
+  margin-bottom: 0 !important;
   color: var(--ink-secondary);
   font-size: 12px;
   line-height: 1.5;
