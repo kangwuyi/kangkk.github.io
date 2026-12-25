@@ -92,11 +92,11 @@
         font-weight="bold"
         letter-spacing="6"
         text-anchor="middle">
-        福祿永昌
+        武运昌隆
       </text>
     </g>
 
-    <!-- 3. 上腹圆台（朱文阳刻姓氏）：“趙氏” -->
+    <!-- 3. 上腹圆台（朱文阳刻姓氏）： -->
     <circle cx="240" cy="196" r="82" fill="#FFFDFB" stroke="#9E1919" stroke-width="4" />
     <circle cx="240" cy="196" r="74" stroke="#9E1919" stroke-width="1.2" stroke-dasharray="3 3" />
     <text
@@ -108,14 +108,14 @@
       font-size="78"
       font-weight="bold"
       text-anchor="middle">
-      趙
+      康
     </text>
 
-    <!-- 4. 下腹大圆台（白文阴刻重朱砂名字）：“華彬” -->
+    <!-- 4. 下腹大圆台（白文阴刻重朱砂名字） -->
     <circle cx="240" cy="476" r="136" fill="#9E1919" stroke="#FFFDFB" stroke-width="3" />
     <circle cx="240" cy="476" r="126" stroke="#FFFDFB" stroke-width="1.5" />
 
-    <!-- 下腹双栏竖排白文大字（右“華”左“彬”） -->
+    <!-- 下腹双栏竖排白文大字 -->
     <line x1="240" y1="364" x2="240" y2="588" stroke="#FFFDFB" stroke-width="2.5" />
     <g
       fill="#FFFDFB"
@@ -125,10 +125,9 @@
       font-weight="bold"
       font-size="88"
       text-anchor="middle">
-      <!-- 右半圆：華 -->
-      <text x="298" y="508">華</text>
-      <!-- 左半圆：彬 -->
-      <text x="182" y="508">彬</text>
+      <text x="298" y="508">五</text>
+      <!-- 左半圆： -->
+      <text x="182" y="508">一</text>
     </g>
   </g>
 </svg>

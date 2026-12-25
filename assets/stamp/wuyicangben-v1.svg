@@ -36,10 +36,10 @@
       font-size="23"
       font-weight="700"
       text-anchor="middle">
-      <text x="68" y="43">五</text>
-      <text x="68" y="75">一</text>
-      <text x="32" y="43">藏</text>
-      <text x="32" y="75">本</text>
+      <text x="68" y="43">勘</text>
+      <text x="68" y="75">阅</text>
+      <text x="32" y="43">校</text>
+      <text x="32" y="75">订</text>
     </g>
   </g>
 </svg>
