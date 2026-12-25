@@ -8,21 +8,21 @@
     :root {
       /* 主题色偏暖白色，与屏幕背景无缝融合 */
       --screen-bg: #faf8f4;
-      --paper-base: #fcfbf8;
+
       --paper-card: #ffffff;
-      --paper-aged: #f3efe6;
+
 
       /* 高反差油墨与印泥色系 */
       --ink-black: #141311;
-      --ink-charcoal: #47423a;
-      --ink-muted: #7d7569;
+
+
 
       /* 三色印泥：朱红、暗蓝、黑沉 */
-      --stamp-vermilion: #c92616;
-      --stamp-navy: #163663;
-      --stamp-charcoal: #1f1d1a;
 
-      --tape-color: rgba(232, 212, 162, 0.72);
+      --stamp-navy: #163663;
+
+
+
     }
 
     * {
@@ -60,7 +60,6 @@
         radial-gradient(circle at 90% 88%, rgba(210, 190, 150, 0.16) 0%, transparent 36%);
     }
 
-
     /* ================= 多形状残缺印章系统 ================= */
     .stamp {
       display: inline-flex;
@@ -74,25 +73,6 @@
       pointer-events: none;
       position: relative;
       filter: contrast(1.15);
-    }
-
-    /* 1. 朱红色印泥：锯齿缺角矩形验讫章 */
-    .stamp-vermilion-rect {
-      color: var(--stamp-vermilion);
-      border: 3.5px solid var(--stamp-vermilion);
-      box-shadow: inset 0 0 0 1.5px var(--stamp-vermilion);
-      background: rgba(201, 38, 22, 0.06);
-      padding: 8px 14px;
-      font-size: 13px;
-      line-height: 1.25;
-      letter-spacing: 0.14em;
-      transform: rotate(-4deg);
-      clip-path: polygon(
-        0% 0%, 28% 0%, 31% 14%, 35% 0%, 72% 0%, 75% 10%, 79% 0%, 100% 0%,
-        100% 38%, 92% 42%, 100% 47%, 100% 100%,
-        64% 100%, 60% 86%, 56% 100%, 22% 100%, 19% 90%, 16% 100%, 0% 100%,
-        0% 65%, 8% 60%, 0% 54%
-      );
     }
 
     /* 2. 暗蓝色印泥：残缺双环圆形公章 */
@@ -129,83 +109,13 @@
       padding: 4px;
     }
 
-    /* 3. 黑沉色印泥：斜切磨损菱形/六边形档案章 */
-    .stamp-charcoal-hex {
-      color: var(--stamp-charcoal);
-      border: 3px solid var(--stamp-charcoal);
-      background: rgba(31, 29, 26, 0.07);
-      padding: 9px 18px;
-      font-size: 12px;
-      line-height: 1.25;
-      letter-spacing: 0.15em;
-      transform: rotate(3.5deg);
-      clip-path: polygon(
-        8% 0%, 44% 0%, 47% 15%, 51% 0%, 92% 0%,
-        100% 50%,
-        92% 100%, 62% 100%, 58% 85%, 54% 100%, 8% 100%,
-        0% 50%
-      );
-    }
-
-    /* 4. 朱红色印泥：窄长条形日期批注章 */
-    .stamp-vermilion-strip {
-      color: var(--stamp-vermilion);
-      border: 2.5px solid var(--stamp-vermilion);
-      background: rgba(201, 38, 22, 0.05);
-      padding: 4px 12px;
-      font-family: "Courier New", monospace;
-      font-size: 11.5px;
-      font-weight: 900;
-      letter-spacing: 0.12em;
-      transform: rotate(-2deg);
-      clip-path: polygon(
-        0% 0%, 18% 0%, 21% 18%, 24% 0%, 82% 0%, 85% 20%, 88% 0%, 100% 0%,
-        100% 100%, 55% 100%, 52% 80%, 49% 100%, 0% 100%
-      );
-    }
-
-
 .pinned-stamps-group {
       display: flex;
       align-items: center;
       gap: 14px;
       flex-shrink: 0;
     }
-.pinned-header-row {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 8px;
-    }
-.aside-card {
-      border: 1.5px solid var(--ink-black);
-      background: var(--paper-card);
-      padding: 14px;
-      margin-bottom: 16px;
-      box-shadow: 3px 3px 0 rgba(20, 19, 17, 0.12);
-      position: relative;
-    }
-.aside-card h3 {
-      font-family: "Helvetica Neue", "PingFang SC", sans-serif;
-      font-size: 12px;
-      font-weight: 900;
-      letter-spacing: 0.08em;
-      border-bottom: 1.5px solid var(--ink-black);
-      padding-bottom: 6px;
-      margin-bottom: 10px;
-      color: var(--ink-black);
-    }
-.stamps-showcase {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-around;
-      gap: 12px;
-      margin-top: 14px;
-      padding-top: 10px;
-      border-top: 1px dashed rgba(20, 19, 17, 0.25);
-    }
+
     .stamp-preview {
       width: 320px;
       min-height: 150px;
@@ -218,7 +128,7 @@
       box-shadow: 3px 3px 0 rgba(20, 19, 17, 0.12);
     }
     .stamp-preview .pinned-stamps-group { justify-content: center; }
-  </style>
+</style>
 </head>
 <body>
   <main class="stamp-preview"><div class="pinned-stamps-group"><div class="stamp stamp-navy-circle">
