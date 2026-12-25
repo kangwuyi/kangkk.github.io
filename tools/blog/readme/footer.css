@@ -4,8 +4,10 @@
   padding-top: 12px;
   border-top: 2px double var(--ink-black);
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
+  gap: 8px 20px;
   font-family: "Courier New", monospace;
   font-size: 11px;
   font-weight: bold;
@@ -14,12 +16,21 @@
   z-index: 4;
 }
 
+.sheet-footer > span {
+  flex: 1 1 260px;
+  min-width: 0;
+  line-height: 1.5;
+}
+
 .icon-link-box {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  flex: 2 1 360px;
+  align-items: flex-start;
+  align-content: flex-start;
+  justify-content: flex-end;
   gap: 5px 9px;
-  margin-top: 4px;
+  min-width: 0;
 }
 
 .icon-link {
@@ -36,4 +47,31 @@
   height: 12px;
   flex: none;
   fill: currentColor;
+}
+
+@media (max-width: 640px) {
+  .sheet-footer {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .sheet-footer > span,
+  .icon-link-box {
+    flex: none;
+    width: 100%;
+  }
+
+  .icon-link-box {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-content: flex-start;
+    align-items: start;
+    gap: 10px 8px;
+  }
+
+  .icon-link {
+    justify-self: start;
+    min-height: 0;
+    padding: 0 2px;
+  }
 }
