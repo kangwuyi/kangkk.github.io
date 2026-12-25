@@ -648,6 +648,9 @@ body {
   overflow-wrap: anywhere; /* 现代浏览器首选，兼顾 Flex/Grid 子项防溢出 */
   word-wrap: break-word; /* 兼容旧版浏览器 */
   word-break: break-all; /* 强制在任意字母/符号（如点号）处折行，防止撑破窄屏 */
+  /* 3. 域名左右外部呼吸感（替代手动敲空格，且紧贴逗号不会导致标点掉行） */
+  margin: 0 0.22em;
+  padding: 0 0.12em 1px;
 }
 /* 公共基础油墨质感（可按需与下方任一方案叠加） */
 [class^="domain-style-"] {
@@ -740,7 +743,139 @@ body {
   border-bottom: 1px solid rgba(36, 32, 28, 0.65);
   padding: 1px 7px;
 }
+/* --------------------------------------------------------------------------
+   新增样式 1：【现行主址 · 档案卡片高亮体】（适合第 壹 条 kangwuyi.com）
+   特征：老式铅字衬线 + 微黄旧卡纸底衬 + 朱砂红实线底边，彰显唯一现行主址
+   -------------------------------------------------------------------------- */
+.note-domainname.domain-style-9 {
+  font-family: "Baskerville", "Times New Roman", "Georgia", serif;
+  font-weight: 700;
+  color: #24201c;
+  letter-spacing: 0.035em;
+  margin: 0 0.24em;
+  padding: 1px 0.32em;
+  background-color: rgba(215, 203, 182, 0.42);
+  border-top: 1px solid rgba(36, 32, 28, 0.18);
+  border-bottom: 1.5px solid rgba(166, 52, 41, 0.82);
+  border-radius: 2px;
+}
 
+/* --------------------------------------------------------------------------
+   新增样式 2：【中期沿革 · 机械打字机凭证体】（适合第 贰 至 捌 条历次更迭域名）
+   特征：等宽打字机字体 + 极细双点线底边，仿佛档案员用机械打字机逐条敲录
+   -------------------------------------------------------------------------- */
+.note-domainname.domain-style-10 {
+  font-family: "Courier New", "Courier", "Liberation Mono", "DejaVu Sans Mono", monospace;
+  font-size: 0.96em;
+  font-weight: 600;
+  color: #362f28;
+  letter-spacing: 0.025em;
+  margin: 0 0.22em;
+  padding: 0 0.18em 1px;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: rgba(90, 82, 72, 0.65);
+  text-underline-offset: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   新增样式 3：【早年旧域 · 褪色斜体手稿体】（适合第 玖 至 拾壹 条早期/失考旧域）
+   特征：古典斜体衬线 + 氧化褪色暗褐字色，传递岁久漫漶、旧域退居备查的年代感
+   -------------------------------------------------------------------------- */
+.note-domainname.domain-style-11 {
+  font-family: "Palatino Linotype", "Book Antiqua", "Garamond", Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  color: #6b5f52;
+  letter-spacing: 0.03em;
+  margin: 0 0.22em;
+  padding: 0 0.15em 1px;
+  border-bottom: 1px solid rgba(117, 107, 94, 0.35);
+}
+/* ==========================================================================
+   档案机密涂黑遮蔽样式（不可见 · 不可选中 · 不可复制）
+   适用标签：<span class="redacted-ink" aria-hidden="true">█████</span>
+   ========================================================================== */
+.redacted-ink {
+  /* 1. 复古陈年墨块质感（炭黑底色 + 极微弱油墨边缘） */
+  background-color: #24201c;
+  color: transparent !important;
+  text-shadow: none !important;
+  border-radius: 1.5px;
+  padding: 0 0.25em;
+  margin: 0 0.15em;
+  box-shadow: 0 0 1px rgba(36, 32, 28, 0.85);
+
+  /* 2. 彻底禁止鼠标选中、拖拽与指针交互 */
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  pointer-events: none;
+
+  /* 3. 保持内联断行能力，随段落自然折行 */
+  display: inline;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* 防止外部全选（Ctrl+A）时露出选区高亮底色 */
+.redacted-ink::selection,
+.redacted-ink *::selection {
+  background: transparent !important;
+  color: transparent !important;
+}
+/* ==========================================================================
+   档案分格涂黑遮蔽样式（独立黑块 + 细隔离缝 · 不可见/不可选/不可复制）
+   适用标签：<span class="redacted-blocks" aria-hidden="true">██████████</span>
+   ========================================================================== */
+.redacted-blocks {
+  /* 1. 强制使用严格等宽字体，确保每个字符宽度精确等于 1ch */
+  font-family: "Courier New", "Courier", "Liberation Mono", "DejaVu Sans Mono", monospace;
+  font-size: 0.8em;
+  line-height: 1.25;
+
+  /* 2. 隐藏内部文字颜色（仅保留宽度撑开格子） */
+  color: transparent !important;
+  text-shadow: none !important;
+
+  /* 3. 利用周期性线性渐变按 1ch（单字符宽度）切割出黑色方块与纸底隔离缝 */
+  /* 原理：每 1ch 为一个周期，前 calc(1ch - 1.5px) 为炭墨黑块，最后 1.5px 为透明隔离缝 */
+  background-image: repeating-linear-gradient(
+    90deg,
+    #24201c 0,
+    #24201c calc(1ch - 1.5px),
+    transparent calc(1ch - 1.5px),
+    transparent 1ch
+  );
+  background-position: left center;
+  background-repeat: repeat-x;
+
+  /* 4. 左右微呼吸间距（最右侧去掉末尾多余的透明缝隙） */
+  margin: 0 0.22em;
+  padding: 1px 0;
+
+  /* 5. 彻底禁止鼠标选中、拖拽、长按菜单与点击交互 */
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  pointer-events: none;
+
+  /* 6. 保持内联断行能力，跨行时每行黑块独立保持完整 */
+  display: inline;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* 防止外部 Ctrl+A 全选时暴露选区高亮背景 */
+.redacted-blocks::selection,
+.redacted-blocks *::selection {
+  background: transparent !important;
+  color: transparent !important;
+}
 .item-index {
   font-family: "Palatino Linotype", Georgia, serif;
   font-weight: 700;
