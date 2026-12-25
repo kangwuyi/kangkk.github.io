@@ -960,7 +960,7 @@ body {
   position: relative;
   text-align: right;
   padding-right: 18px;
-  padding-bottom: 6px;
+  padding-bottom: 10px;
 }
 
 .org-name {
@@ -997,6 +997,19 @@ body {
   filter: url(#ink-distress);
   pointer-events: none;
   mix-blend-mode: multiply;
+}
+
+.winter-seal {
+  position: absolute;
+  top: 20px;
+  right: 108px;
+  width: 28px;
+  height: 52px;
+  color: var(--stamp-red);
+  opacity: 0.88;
+  transform: rotate(-3deg);
+  mix-blend-mode: multiply;
+  pointer-events: none;
 }
 
 @media (max-width: 640px) {
