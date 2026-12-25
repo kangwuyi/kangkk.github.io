@@ -661,16 +661,16 @@ body {
     border-color 0.2s ease;
 }
 
-/* 1. 【首选】经典人文旧式衬线栈（Garamond / Palatino 书卷气，适合正文行内） */
 .note-domainname.domain-style-1 {
-  font-family: "Garamond", "Palatino Linotype", "Book Antiqua", "Palatino", Georgia, serif;
+  font-family: "Palatino Linotype", "Book Antiqua", "Garamond", Georgia, serif;
+  font-style: italic;
   font-weight: 600;
+  color: #2e2823;
   letter-spacing: 0.03em;
-  border-bottom: 1px dashed rgba(166, 52, 41, 0.6);
-  padding: 0 2px 1px;
+  margin: 0 0.22em;
+  padding: 0 0.1em;
 }
 
-/* 2. 机械打字机档案栈（Courier 家族，模拟老式油墨敲击纸纤维，适合「更迭清单」） */
 .note-domainname.domain-style-2 {
   font-family: "Courier New", "Courier", "Liberation Mono", "DejaVu Sans Mono", monospace;
   font-size: 0.96em;
@@ -682,18 +682,35 @@ body {
   border-radius: 2px;
 }
 
-/* 3. 报刊铅字过渡衬线栈（Baskerville / Times 家族，极具民国公文与老报纸庄重感） */
 .note-domainname.domain-style-3 {
-  font-family: "Baskerville", "Times New Roman", "Times", "Liberation Serif", serif;
+  font-family: "Garamond", "Palatino Linotype", "Book Antiqua", "Palatino", Georgia, serif;
+  font-size: 0.96em;
   font-weight: 700;
+  color: #4a4138;
   letter-spacing: 0.04em;
-  text-decoration: underline;
-  text-decoration-style: dotted;
-  text-decoration-color: rgba(36, 32, 28, 0.55);
-  text-underline-offset: 4px;
+  margin: 0 0.26em;
+  padding: 1px 0.24em;
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.85),
+    0 -0.5px 0 rgba(36, 32, 28, 0.25);
+  background: linear-gradient(180deg, rgba(168, 154, 134, 0.12) 0%, rgba(255, 252, 245, 0.45) 100%);
+  border-radius: 2px;
+}
+.note-domainname.domain-style-3::before {
+  content: "[";
+  font-style: normal;
+  color: rgba(166, 52, 41, 0.68);
+  margin-right: 3px;
+  font-weight: 400;
+}
+.note-domainname.domain-style-3::after {
+  content: "]";
+  font-style: normal;
+  color: rgba(166, 52, 41, 0.68);
+  margin-left: 3px;
+  font-weight: 400;
 }
 
-/* 4. 宽字面苏格兰衬线栈（Georgia 家族，屏幕阅读清晰度极高、字怀饱满复古） */
 .note-domainname.domain-style-4 {
   font-family: "Georgia", "Charter", "Bitstream Charter", serif;
   font-weight: 600;
@@ -702,7 +719,6 @@ body {
   padding-bottom: 1px;
 }
 
-/* 5. 早期电传与终端等宽栈（Consolas / Monaco 家族，克制理性的服务器迁移凭证风） */
 .note-domainname.domain-style-5 {
   font-family: "SFMono-Regular", "Consolas", "Monaco", "Menlo", "Ubuntu Mono", monospace;
   font-size: 0.92em;
@@ -712,7 +728,6 @@ body {
   padding: 0 4px;
 }
 
-/* 6. 古典斜体手稿批注栈（Palatino / Georgia 斜体，宛如钢笔手写夹注） */
 .note-domainname.domain-style-6 {
   font-family: "Palatino Linotype", "Book Antiqua", "Georgia", serif;
   font-style: italic;
@@ -722,7 +737,6 @@ body {
   padding: 0 3px;
 }
 
-/* 7. 瑞士复古索引无衬线栈（Gill Sans / Optima 人文无衬线，像老式图书馆分类卡片） */
 .note-domainname.domain-style-7 {
   font-family: "Optima", "Gill Sans", "Gill Sans MT", "Candara", "Trebuchet MS", sans-serif;
   font-size: 0.98em;
@@ -733,7 +747,6 @@ body {
   padding: 1px 6px;
 }
 
-/* 8. 复古双线框印章凭证栈（Times / Georgia 紧凑加粗，适合现用主址高亮归档） */
 .note-domainname.domain-style-8 {
   font-family: "Times New Roman", "Georgia", serif;
   font-weight: 700;
@@ -743,10 +756,6 @@ body {
   border-bottom: 1px solid rgba(36, 32, 28, 0.65);
   padding: 1px 7px;
 }
-/* --------------------------------------------------------------------------
-   新增样式 1：【现行主址 · 档案卡片高亮体】（适合第 壹 条 kangwuyi.com）
-   特征：老式铅字衬线 + 微黄旧卡纸底衬 + 朱砂红实线底边，彰显唯一现行主址
-   -------------------------------------------------------------------------- */
 .note-domainname.domain-style-9 {
   font-family: "Baskerville", "Times New Roman", "Georgia", serif;
   font-weight: 700;
@@ -759,38 +768,39 @@ body {
   border-bottom: 1.5px solid rgba(166, 52, 41, 0.82);
   border-radius: 2px;
 }
-
-/* --------------------------------------------------------------------------
-   新增样式 2：【中期沿革 · 机械打字机凭证体】（适合第 贰 至 捌 条历次更迭域名）
-   特征：等宽打字机字体 + 极细双点线底边，仿佛档案员用机械打字机逐条敲录
-   -------------------------------------------------------------------------- */
 .note-domainname.domain-style-10 {
-  font-family: "Courier New", "Courier", "Liberation Mono", "DejaVu Sans Mono", monospace;
+  font-family: "Courier New", "Courier", "Liberation Mono", monospace;
   font-size: 0.96em;
   font-weight: 600;
-  color: #362f28;
+  color: #3b332b;
   letter-spacing: 0.025em;
-  margin: 0 0.22em;
-  padding: 0 0.18em 1px;
+  margin: 0 0.24em;
+  padding: 0 0.18em;
+  background: linear-gradient(180deg, transparent 58%, rgba(196, 168, 124, 0.28) 58%);
   text-decoration: underline;
-  text-decoration-style: dotted;
-  text-decoration-color: rgba(90, 82, 72, 0.65);
+  text-decoration-style: wavy;
+  text-decoration-color: rgba(166, 52, 41, 0.48);
   text-underline-offset: 4px;
 }
-
-/* --------------------------------------------------------------------------
-   新增样式 3：【早年旧域 · 褪色斜体手稿体】（适合第 玖 至 拾壹 条早期/失考旧域）
-   特征：古典斜体衬线 + 氧化褪色暗褐字色，传递岁久漫漶、旧域退居备查的年代感
-   -------------------------------------------------------------------------- */
 .note-domainname.domain-style-11 {
-  font-family: "Palatino Linotype", "Book Antiqua", "Garamond", Georgia, serif;
-  font-style: italic;
-  font-weight: 600;
-  color: #6b5f52;
+  font-family: "Courier New", "Courier", "Liberation Mono", "DejaVu Sans Mono", monospace;
+  font-size: 0.96em;
+  font-weight: 700;
+  color: #3d352e;
   letter-spacing: 0.03em;
-  margin: 0 0.22em;
-  padding: 0 0.15em 1px;
-  border-bottom: 1px solid rgba(117, 107, 94, 0.35);
+  margin: 0 0.26em;
+  padding: 0 0.14em 1px;
+  border-bottom: 1.5px double rgba(166, 52, 41, 0.52);
+}
+.note-domainname.domain-style-11::after {
+  content: "初";
+  font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  font-size: 0.62em;
+  font-weight: 600;
+  color: #a63429;
+  vertical-align: super;
+  margin-left: 2px;
+  opacity: 0.82;
 }
 /* ==========================================================================
    档案机密涂黑遮蔽样式（不可见 · 不可选中 · 不可复制）
