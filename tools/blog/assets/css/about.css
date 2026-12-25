@@ -977,6 +977,28 @@ body {
 }
 .content-reminders {
   color: #2c2a27;
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  isolation: isolate;
+}
+.content-reminders-seal-kangjian,
+.content-reminders-seal-kangwuyi {
+  position: absolute;
+  display: block;
+  height: auto;
+  transform: translateY(-50%);
+}
+.content-reminders-seal-kangjian {
+  right: 30px;
+  top: calc(50% - 2px);
+  width: 20px;
+}
+.content-reminders-seal-kangwuyi {
+  right: -34px;
+  top: calc(50% + 2px);
+  width: 60px;
+  z-index: -1;
 }
 .content-reminder-stamps {
   display: flex;
