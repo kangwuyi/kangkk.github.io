@@ -931,7 +931,7 @@ body {
 
 .archive-note {
   font-size: 12.5px;
-  line-height: 1.8;
+  line-height: 1.6;
   color: var(--ink-faded);
   max-width: 370px;
 }
