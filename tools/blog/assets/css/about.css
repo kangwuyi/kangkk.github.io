@@ -987,6 +987,7 @@ body {
   width: fit-content;
   max-width: 100%;
   isolation: isolate;
+  margin-bottom: 0 !important;
 }
 .content-reminders-name {
   position: relative;
@@ -1018,7 +1019,7 @@ body {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 0;
-  margin-top: 12px;
+  /* margin-top: 12px; */
   text-decoration: none !important;
   position: relative;
 }
