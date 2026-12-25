@@ -620,6 +620,20 @@ body {
   color: var(--ink-secondary);
   font-size: 12px;
   line-height: 1.5;
+  display: flex;
+  align-items: flex-start;
+}
+
+.note-stamp {
+  width: 32px;
+  height: 18px;
+  margin: 1px 6px 0 0;
+  flex: none;
+  color: var(--blue-pencil);
+  opacity: 0.78;
+  transform: rotate(-2deg);
+  filter: url(#ink-distress);
+  mix-blend-mode: multiply;
 }
 
 .item-index {
