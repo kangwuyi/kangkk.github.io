@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 110" width="380" height="110">
+  <defs>
+    <filter id="check-stamp-ink" x="-6%" y="-10%" width="112%" height="120%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.18"
+        numOctaves="3"
+        seed="108"
+        result="noise" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="noise"
+        scale="2.2"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="disp" />
+      <feColorMatrix
+        type="matrix"
+        values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1.4 -0.24"
+        in="noise"
+        result="mask" />
+      <feComposite in="disp" in2="mask" operator="out" />
+    </filter>
+    <!-- 骑缝安全防伪波浪底纹 -->
+    <pattern
+      id="security-wave"
+      width="16"
+      height="8"
+      patternUnits="userSpaceOnUse">
+      <path
+        d="M 0,4 Q 4,0 8,4 T 16,4"
+        fill="none"
+        stroke="#2c3e50"
+        stroke-width="0.6"
+        opacity="0.35" />
+    </pattern>
+  </defs>
+
+  <g
+    transform="rotate(-2 190 55)"
+    filter="url(#check-stamp-ink)"
+    fill="none"
+    stroke="#2c3e50">
+    <!-- 外围双重财务票据框 -->
+    <rect x="12" y="12" width="356" height="86" rx="3" stroke-width="3.5" />
+    <rect x="18" y="18" width="344" height="74" stroke-width="1" />
+
+    <!-- 左侧：防伪波浪底纹 + 核心字标 LTS -->
+    <rect
+      x="22"
+      y="22"
+      width="118"
+      height="66"
+      fill="url(#security-wave)"
+      stroke="none" />
+    <line x1="142" y1="18" x2="142" y2="92" stroke-width="2" />
+    <text
+      x="81"
+      y="69"
+      font-family="'Georgia', serif"
+      font-size="40"
+      font-weight="900"
+      letter-spacing="3"
+      text-anchor="middle"
+      fill="#2c3e50"
+      stroke="none">
+      LTS
+    </text>
+
+    <!-- 中间：双排财务安全核准栏 -->
+    <line x1="142" y1="55" x2="282" y2="55" stroke-width="1.2" />
+    <line x1="282" y1="18" x2="282" y2="92" stroke-width="2" />
+    <text
+      x="212"
+      y="42"
+      font-family="'Courier New', monospace"
+      font-size="11"
+      font-weight="bold"
+      letter-spacing="2"
+      text-anchor="middle"
+      fill="#2c3e50"
+      stroke="none">
+      LT SUPPORT
+    </text>
+    <text
+      x="212"
+      y="77"
+      font-family="'Courier New', monospace"
+      font-size="10"
+      font-weight="bold"
+      letter-spacing="2.5"
+      text-anchor="middle"
+      fill="#2c3e50"
+      stroke="none">
+      ★ KANGWUYI ★
+    </text>
+
+    <!-- 右侧：打孔骑缝校验码 -->
+    <circle cx="322" cy="44" r="14" stroke-width="1.5" stroke-dasharray="2 2" />
+    <text
+      x="322"
+      y="48"
+      font-family="'Courier New', monospace"
+      font-size="10"
+      font-weight="bold"
+      text-anchor="middle"
+      fill="#2c3e50"
+      stroke="none">
+      11
+    </text>
+    <text
+      x="324"
+      y="78"
+      font-family="'Courier New', monospace"
+      font-size="8.5"
+      font-weight="bold"
+      letter-spacing="1"
+      text-anchor="middle"
+      fill="#2c3e50"
+      stroke="none">
+      AUDITED
+    </text>
+  </g>
+</svg>
