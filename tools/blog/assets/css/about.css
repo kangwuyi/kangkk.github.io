@@ -1009,16 +1009,32 @@ body {
   max-width: 100%;
 }
 .content-reminder-stamps a:nth-child(1) img {
-  transform: translate(-1px, 1px) rotate(-2deg);
+  transform: translate(-1px, 1px) rotate(-10deg);
+}
+.content-reminder-stamps a:nth-child(1) img:hover {
+  outline: 2px solid red;
+  border-radius: 5px;
 }
 .content-reminder-stamps a:nth-child(2) img {
   transform: translate(1px, -1px) rotate(1.5deg);
 }
+.content-reminder-stamps a:nth-child(2) img:hover {
+  outline: 2px solid black;
+  border-radius: 5px;
+}
 .content-reminder-stamps a:nth-child(3) img {
-  transform: translate(-1px, -2px) rotate(2deg);
+  transform: translate(-1px, -2px) rotate(9deg);
+}
+.content-reminder-stamps a:nth-child(3) img:hover {
+  outline: 2px solid blue;
+  border-radius: 50%;
 }
 .content-reminder-stamps a:nth-child(4) img {
   transform: translate(1px, 1px) rotate(-1.5deg);
+}
+.content-reminder-stamps a:nth-child(4) img:hover {
+  outline: 2px solid brown;
+  border-radius: 5px;
 }
 .content-reminders-name {
   font-weight: 600;
