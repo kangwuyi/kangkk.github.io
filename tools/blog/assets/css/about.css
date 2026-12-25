@@ -607,10 +607,18 @@ body {
 .notice-list li {
   display: grid;
   grid-template-columns: 132px 1fr;
-  gap: 12px;
+  gap: 2px 12px;
   font-size: 14.5px;
   line-height: 1.75;
   align-items: baseline;
+}
+
+.item-note {
+  grid-column: 2 / -1;
+  margin: 0;
+  color: var(--ink-secondary);
+  font-size: 12px;
+  line-height: 1.5;
 }
 
 .item-index {
@@ -701,6 +709,9 @@ body {
   .notice-list li {
     grid-template-columns: 1fr;
     gap: 2px;
+  }
+  .item-note {
+    grid-column: 1;
   }
   .doc-meta-top,
   .doc-meta-sub {
