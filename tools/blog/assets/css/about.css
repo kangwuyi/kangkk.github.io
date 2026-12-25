@@ -1,0 +1,714 @@
+:root {
+  --bg-desk: #dcd3c3;
+  --paper-base: #f6f0e4;
+  --paper-cream: #ede4d3;
+  --ink-primary: #221e1a;
+  --ink-secondary: #564e44;
+  --ink-faded: #847a6c;
+  --stamp-red: #9e3126;
+  --blue-pencil: #2b547e;
+  --border-hairline: rgba(34, 30, 26, 0.24);
+  --border-heavy: rgba(34, 30, 26, 0.82);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-desk);
+  background-image:
+    radial-gradient(circle at 18% 15%, rgba(255, 252, 244, 0.45), transparent 55%),
+    radial-gradient(circle at 82% 88%, rgba(154, 138, 116, 0.3), transparent 60%);
+  color: var(--ink-primary);
+  font-family:
+    "Songti SC", "STSong", "Noto Serif SC", "SimSun", "Source Han Serif SC", Georgia, serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 64px 20px 92px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+/* 外层包裹容器：允许胶带与回形针跨出纸张边缘而不被裁剪 */
+.sheet-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 790px;
+  filter: drop-shadow(0 22px 38px rgba(42, 34, 24, 0.18))
+    drop-shadow(0 4px 10px rgba(42, 34, 24, 0.1));
+}
+
+/* 顶部半透明氧化修补牛皮胶带（完整横跨纸张上边缘与桌面） */
+.repair-tape-top {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1.4deg);
+  width: 184px;
+  height: 38px;
+  background: linear-gradient(
+    90deg,
+    rgba(198, 162, 98, 0.46) 0%,
+    rgba(218, 186, 126, 0.62) 22%,
+    rgba(208, 174, 112, 0.54) 50%,
+    rgba(216, 184, 124, 0.64) 78%,
+    rgba(194, 158, 94, 0.48) 100%
+  );
+  border-top: 1px solid rgba(150, 116, 62, 0.38);
+  border-bottom: 1px solid rgba(150, 116, 62, 0.42);
+  box-shadow:
+    0 2px 5px rgba(58, 42, 22, 0.14),
+    inset 0 0 12px rgba(164, 126, 68, 0.25);
+  filter: url(#tape-edge);
+  z-index: 25;
+  pointer-events: none;
+}
+.repair-tape-top::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(145, 108, 52, 0.12) 3px
+  );
+}
+
+/* 右侧边缘二次修补小胶带 */
+.repair-tape-side {
+  position: absolute;
+  top: 46%;
+  right: -14px;
+  transform: rotate(86deg);
+  width: 82px;
+  height: 24px;
+  background: rgba(206, 172, 110, 0.52);
+  border-top: 1px solid rgba(148, 114, 60, 0.35);
+  border-bottom: 1px solid rgba(148, 114, 60, 0.35);
+  box-shadow: 0 1px 4px rgba(58, 42, 22, 0.12);
+  filter: url(#tape-edge);
+  z-index: 25;
+  pointer-events: none;
+}
+
+/* ============================================================
+       物理真实做旧回形针（穿插夹在纸张右上边缘：后半圈压在纸背、前半圈夹在纸面）
+       ============================================================ */
+.realistic-paperclip-back {
+  position: absolute;
+  top: -16px;
+  right: 54px;
+  width: 56px;
+  height: 112px;
+  transform: rotate(11deg);
+  pointer-events: none;
+  z-index: 0;
+  filter: drop-shadow(0 2px 3px rgba(34, 24, 14, 0.25));
+}
+
+.realistic-paperclip-front {
+  position: absolute;
+  top: -16px;
+  right: 54px;
+  width: 56px;
+  height: 112px;
+  transform: rotate(11deg);
+  pointer-events: none;
+  z-index: 24;
+  filter: drop-shadow(1.5px 3px 3.5px rgba(38, 26, 14, 0.34));
+}
+
+/* 主纸张画布 */
+.paper-sheet {
+  position: relative;
+  background-color: var(--paper-base);
+  background-image:
+    linear-gradient(180deg, rgba(255, 253, 248, 0.62) 0%, rgba(235, 224, 205, 0.4) 100%),
+    repeating-linear-gradient(0deg, transparent, transparent 31px, rgba(86, 78, 68, 0.048) 32px);
+  padding: 62px 68px 74px;
+  overflow: hidden;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 1;
+}
+
+.sheet-wrapper:hover .paper-sheet {
+  transform: translateY(-2px);
+}
+
+/* 四周历史不规则毛边与咬痕 */
+.paper-sheet::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border: 9px solid var(--bg-desk);
+  filter: url(#torn-edge);
+  pointer-events: none;
+  z-index: 15;
+}
+
+/* 边缘氧化暗晕 */
+.paper-sheet::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow:
+    inset 0 0 48px rgba(138, 110, 74, 0.22),
+    inset 0 0 12px rgba(98, 74, 44, 0.16);
+  pointer-events: none;
+  z-index: 14;
+}
+
+/* 全局细腻纸浆纤维颗粒 */
+.paper-grain {
+  position: absolute;
+  inset: 0;
+  filter: url(#paper-texture);
+  opacity: 0.42;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  z-index: 13;
+}
+
+/* 物理真实水渍系统 */
+.realistic-water-stains {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+  mix-blend-mode: multiply;
+}
+
+/* 独立墨点与单点茶渍滴落 */
+.single-ink-drop {
+  position: absolute;
+  top: 39%;
+  left: 44px;
+  width: 11px;
+  height: 9px;
+  border-radius: 58% 42% 46% 54%;
+  background: radial-gradient(
+    circle at 40% 40%,
+    rgba(52, 42, 34, 0.36) 45%,
+    rgba(88, 68, 48, 0.18) 78%,
+    transparent 100%
+  );
+  filter: url(#hole-rough);
+  pointer-events: none;
+  z-index: 4;
+}
+.single-ink-drop::after {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: 7px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(52, 42, 34, 0.28);
+}
+
+/* 显著立体的横贯信纸对折压痕 */
+.fold-crease-primary {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 47.2%;
+  height: 16px;
+  transform: translateY(-50%);
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(48, 36, 24, 0.08) 22%,
+    rgba(42, 31, 20, 0.26) 44%,
+    rgba(255, 254, 250, 0.92) 51%,
+    rgba(52, 40, 26, 0.18) 59%,
+    rgba(48, 36, 24, 0.06) 78%,
+    transparent 100%
+  );
+  filter: url(#crease-warp);
+  pointer-events: none;
+  z-index: 11;
+}
+
+.fold-crease-primary::after {
+  content: "";
+  position: absolute;
+  left: 2%;
+  right: 2%;
+  top: 7.5px;
+  height: 1.5px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255, 252, 245, 0.85) 0px,
+    rgba(255, 252, 245, 0.85) 14px,
+    rgba(130, 108, 82, 0.22) 15px,
+    rgba(130, 108, 82, 0.22) 19px
+  );
+}
+
+.fold-crease-secondary {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 76.5%;
+  height: 12px;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(44, 33, 22, 0.2) 45%,
+    rgba(255, 254, 250, 0.85) 52%,
+    rgba(48, 36, 24, 0.13) 62%,
+    transparent 100%
+  );
+  filter: url(#crease-warp);
+  pointer-events: none;
+  z-index: 11;
+}
+
+/* 左侧档案装订孔 */
+.binder-hole {
+  position: absolute;
+  left: 24px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--bg-desk);
+  box-shadow:
+    inset 1.5px 2px 3px rgba(34, 26, 18, 0.42),
+    0 0 0 4px rgba(156, 128, 92, 0.16),
+    0 0 0 8px rgba(176, 148, 112, 0.08);
+  filter: url(#hole-rough);
+  z-index: 12;
+  pointer-events: none;
+}
+.binder-hole.top {
+  top: 24%;
+}
+.binder-hole.bottom {
+  bottom: 24%;
+}
+
+/* 回形针夹持在纸面上的局部铁锈渗色与压痕（配合实体做旧回形针） */
+.paperclip-contact-rust {
+  position: absolute;
+  top: -16px;
+  right: 54px;
+  width: 56px;
+  height: 112px;
+  transform: rotate(11deg);
+  pointer-events: none;
+  z-index: 4;
+  mix-blend-mode: multiply;
+}
+
+/* 清晰可见的陈年霉菌狐斑群（Foxing Spots） */
+.foxing-spots-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+  mix-blend-mode: multiply;
+}
+
+/* 密集的穿透式书蠹虫蛀孔与连缀虫道 */
+.wormhole {
+  position: absolute;
+  background: var(--bg-desk);
+  border-radius: 50%;
+  box-shadow:
+    inset 1px 1.5px 2.5px rgba(34, 24, 14, 0.52),
+    0 0 0 1.8px rgba(122, 84, 44, 0.46),
+    0 0 4px rgba(136, 96, 52, 0.25);
+  filter: url(#hole-rough);
+  pointer-events: none;
+  z-index: 12;
+}
+
+.worm-tunnel {
+  position: absolute;
+  background: rgba(168, 134, 92, 0.26);
+  border: 1px solid rgba(126, 90, 48, 0.28);
+  border-radius: 10px;
+  filter: url(#hole-rough);
+  pointer-events: none;
+  z-index: 11;
+}
+
+/* 右下角撕裂缺角 */
+.corner-tear {
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  width: 66px;
+  height: 52px;
+  background: var(--bg-desk);
+  clip-path: polygon(100% 22%, 78% 45%, 60% 50%, 44% 78%, 18% 100%, 100% 100%);
+  filter: url(#torn-edge);
+  z-index: 15;
+  pointer-events: none;
+}
+
+/* 内容主层级 */
+.content-layer {
+  position: relative;
+  z-index: 6;
+}
+
+/* 顶部档案眉标 */
+.doc-meta-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+  padding-bottom: 11px;
+  border-bottom: 2px solid var(--border-heavy);
+}
+
+.doc-meta-sub {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--ink-faded);
+  padding: 9px 0 24px;
+  border-bottom: 1px solid var(--border-hairline);
+  letter-spacing: 0.06em;
+}
+
+/* 档案员蓝铅笔手批注记 */
+.curator-blue-note {
+  font-family: "Bradley Hand", "Segoe Print", "Snell Roundhand", "KaiTi", "STKaiti", cursive, serif;
+  color: var(--blue-pencil);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  transform: rotate(-1.8deg);
+  display: inline-block;
+  border-bottom: 1.5px solid rgba(43, 84, 126, 0.55);
+  padding: 0 4px 1px;
+  opacity: 0.88;
+  filter: url(#pencil-grain);
+}
+
+.curator-margin-mark {
+  position: absolute;
+  right: -12px;
+  top: 12px;
+  font-family: "Bradley Hand", "Segoe Print", "KaiTi", "STKaiti", cursive, serif;
+  color: var(--blue-pencil);
+  font-size: 13px;
+  line-height: 1.35;
+  transform: rotate(6deg);
+  border: 1.5px solid rgba(43, 84, 126, 0.52);
+  padding: 4px 8px;
+  opacity: 0.85;
+  filter: url(#pencil-grain);
+  pointer-events: none;
+}
+
+/* 主标题区 */
+.header-block {
+  padding: 32px 0 26px;
+  text-align: center;
+  border-bottom: 1px solid var(--border-hairline);
+  position: relative;
+}
+
+.kicker-tag {
+  display: inline-block;
+  font-size: 12px;
+  letter-spacing: 0.32em;
+  color: var(--stamp-red);
+  border: 1px solid rgba(158, 49, 38, 0.52);
+  padding: 3px 14px 3px 18px;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
+.main-title {
+  font-size: clamp(25px, 4vw, 34px);
+  font-weight: 700;
+  line-height: 1.38;
+  letter-spacing: 0.08em;
+  color: var(--ink-primary);
+  margin-bottom: 11px;
+}
+
+.subtitle {
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-style: italic;
+  font-size: 14.5px;
+  color: var(--ink-secondary);
+  letter-spacing: 0.04em;
+}
+
+/* 正文排版 */
+.article-body {
+  padding: 30px 0 22px;
+  font-size: 16px;
+  line-height: 1.95;
+  color: var(--ink-primary);
+  text-align: justify;
+  position: relative;
+}
+
+.salutation {
+  font-weight: 600;
+  margin-bottom: 15px;
+  letter-spacing: 0.06em;
+}
+
+.article-body p {
+  margin-bottom: 18px;
+  text-indent: 2em;
+}
+
+/* 要目细则框 */
+.notice-box {
+  margin: 28px 0;
+  padding: 24px 28px;
+  background-color: rgba(235, 224, 204, 0.46);
+  border-top: 1.5px solid var(--border-heavy);
+  border-bottom: 1.5px solid var(--border-heavy);
+  position: relative;
+}
+
+/* 要目栏内及周边的多处书蠹虫蛀孔群 */
+.wormhole.w1 {
+  top: 12px;
+  right: 38px;
+  width: 7px;
+  height: 5px;
+  transform: rotate(22deg);
+}
+.wormhole.w2 {
+  top: 20px;
+  right: 28px;
+  width: 5px;
+  height: 5px;
+}
+.wormhole.w3 {
+  top: 15px;
+  right: 19px;
+  width: 4px;
+  height: 6px;
+  transform: rotate(-15deg);
+}
+.worm-tunnel.t1 {
+  top: 14px;
+  right: 20px;
+  width: 24px;
+  height: 6px;
+  transform: rotate(12deg);
+}
+
+.wormhole.w4 {
+  bottom: 16px;
+  left: 92px;
+  width: 8px;
+  height: 5px;
+  border-radius: 40% 60% 55% 45%;
+  transform: rotate(-18deg);
+}
+.wormhole.w5 {
+  bottom: 22px;
+  left: 104px;
+  width: 4.5px;
+  height: 4.5px;
+}
+.wormhole.w6 {
+  bottom: 12px;
+  left: 82px;
+  width: 5.5px;
+  height: 4px;
+}
+
+.wormhole.w7 {
+  top: 52%;
+  right: 14px;
+  width: 6px;
+  height: 5.5px;
+}
+.wormhole.w8 {
+  top: 61%;
+  right: 22px;
+  width: 4.5px;
+  height: 7px;
+  transform: rotate(30deg);
+}
+.worm-tunnel.t2 {
+  top: 55%;
+  right: 15px;
+  width: 7px;
+  height: 18px;
+  transform: rotate(-22deg);
+}
+
+.wormhole.w9 {
+  top: 34%;
+  left: 14px;
+  width: 5.5px;
+  height: 5px;
+}
+.wormhole.w10 {
+  top: 82%;
+  right: 118px;
+  width: 6.5px;
+  height: 4.5px;
+  transform: rotate(10deg);
+}
+.wormhole.w11 {
+  top: 86%;
+  right: 110px;
+  width: 4px;
+  height: 4px;
+}
+
+.notice-box-title {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--ink-secondary);
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.notice-box-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border-hairline);
+}
+
+.notice-list {
+  list-style: none;
+  display: grid;
+  gap: 13px;
+}
+
+.notice-list li {
+  display: grid;
+  grid-template-columns: 82px 1fr;
+  gap: 12px;
+  font-size: 14.5px;
+  line-height: 1.75;
+  align-items: baseline;
+}
+
+.item-index {
+  font-family: "Palatino Linotype", Georgia, serif;
+  font-weight: 700;
+  font-size: 13.5px;
+  color: var(--stamp-red);
+  letter-spacing: 0.08em;
+}
+
+/* 落款与朱砂印章区 */
+.footer-signoff {
+  margin-top: 34px;
+  padding-top: 24px;
+  border-top: 1px dashed var(--border-hairline);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.archive-note {
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: var(--ink-faded);
+  max-width: 370px;
+}
+
+.signature-block {
+  position: relative;
+  text-align: right;
+  padding-right: 18px;
+  padding-bottom: 6px;
+}
+
+.org-name {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  margin-bottom: 6px;
+}
+
+.sign-date {
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+  letter-spacing: 0.1em;
+}
+
+/* 复古残缺印章 */
+.vintage-seal {
+  position: absolute;
+  right: -8px;
+  top: -24px;
+  width: 88px;
+  height: 88px;
+  color: var(--stamp-red);
+  opacity: 0.86;
+  transform: rotate(-7deg);
+  filter: url(#ink-distress);
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+
+@media (max-width: 640px) {
+  body {
+    padding: 36px 12px 52px;
+  }
+  .paper-sheet {
+    padding: 42px 26px 48px 38px;
+  }
+  .realistic-paperclip-back,
+  .realistic-paperclip-front,
+  .paperclip-contact-rust {
+    right: 26px;
+  }
+  .binder-hole {
+    left: 12px;
+    width: 12px;
+    height: 12px;
+  }
+  .curator-margin-mark {
+    position: static;
+    display: inline-block;
+    margin-top: 8px;
+  }
+  .notice-list li {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .doc-meta-top,
+  .doc-meta-sub {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+}

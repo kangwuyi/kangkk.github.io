@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>馆藏特藏处公告 · 文献编目与阅览规约</title>
+    <link rel="stylesheet" href="./assets/css/about.css" />
+  </head>
+  <body>
+    <!-- 零 JS 纯矢量质感与物理做旧滤镜库 -->
+    <svg class="svg-defs" aria-hidden="true">
+      <defs>
+        <!-- 1. 细腻棉麻纸浆纤维颗粒 -->
+        <filter id="paper-texture" x="0%" y="0%" width="100%" height="100%">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.80"
+            numOctaves="4"
+            seed="15"
+            result="noise" />
+          <feColorMatrix
+            type="matrix"
+            values="
+          1 0 0 0 0
+          0 1 0 0 0
+          0 0 1 0 0
+          0 0 0 0.28 0"
+            in="noise"
+            result="coloredNoise" />
+        </filter>
+
+        <!-- 2. 四周不规则撕裂毛边置换 -->
+        <filter id="torn-edge" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence
+            type="turbulence"
+            baseFrequency="0.038"
+            numOctaves="4"
+            seed="9"
+            result="ripNoise" />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="ripNoise"
+            scale="10"
+            xChannelSelector="R"
+            yChannelSelector="G" />
+        </filter>
+
+        <!-- 3. 装订孔与虫蛀孔边缘粗糙置换 -->
+        <filter id="hole-rough" x="-25%" y="-25%" width="150%" height="150%">
+          <feTurbulence
+            type="turbulence"
+            baseFrequency="0.28"
+            numOctaves="3"
+            seed="6"
+            result="holeNoise" />
+          <feDisplacementMap in="SourceGraphic" in2="holeNoise" scale="2.5" />
+        </filter>
+
+        <!-- 4. 折痕微扰动 -->
+        <filter id="crease-warp" x="-5%" y="-50%" width="110%" height="200%">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.018 0.22"
+            numOctaves="2"
+            seed="3"
+            result="creaseNoise" />
+          <feDisplacementMap in="SourceGraphic" in2="creaseNoise" scale="2.8" />
+        </filter>
+
+        <!-- 5. 胶带锯齿撕裂边缘 -->
+        <filter id="tape-edge" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence
+            type="turbulence"
+            baseFrequency="0.22"
+            numOctaves="3"
+            seed="11"
+            result="tapeNoise" />
+          <feDisplacementMap in="SourceGraphic" in2="tapeNoise" scale="3.2" />
+        </filter>
+
+        <!-- 6. 物理级水渍毛细纤维渗透与干燥咖啡环浓缩边 -->
+        <filter id="capillary-water-stain" x="-15%" y="-15%" width="130%" height="130%">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.016"
+            numOctaves="4"
+            seed="27"
+            result="macroFlow" />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="macroFlow"
+            scale="34"
+            xChannelSelector="R"
+            yChannelSelector="G"
+            result="warpedShape" />
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.14"
+            numOctaves="4"
+            seed="41"
+            result="fiberNoise" />
+          <feDisplacementMap
+            in="warpedShape"
+            in2="fiberNoise"
+            scale="7.5"
+            xChannelSelector="R"
+            yChannelSelector="G"
+            result="capillaryEdge" />
+          <feMorphology in="capillaryEdge" operator="erode" radius="2.4" result="innerPool" />
+          <feComposite in="capillaryEdge" in2="innerPool" operator="out" result="concentratedRim" />
+          <feColorMatrix
+            in="fiberNoise"
+            type="matrix"
+            values="
+          0 0 0 0 0.56
+          0 0 0 0 0.43
+          0 0 0 0 0.27
+          0 0 0 0.38 0"
+            result="paperMottle" />
+          <feComposite in="paperMottle" in2="innerPool" operator="in" result="texturedInterior" />
+          <feGaussianBlur in="concentratedRim" stdDeviation="0.85" result="softRim" />
+          <feMerge>
+            <feMergeNode in="innerPool" />
+            <feMergeNode in="texturedInterior" />
+            <feMergeNode in="softRim" />
+          </feMerge>
+        </filter>
+
+        <!-- 7. 狐斑扩散滤镜 -->
+        <filter id="stain-blur" x="-20%" y="-20%" width="140%" height="140%">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.03"
+            numOctaves="3"
+            seed="4"
+            result="stainNoise" />
+          <feDisplacementMap in="SourceGraphic" in2="stainNoise" scale="14" />
+          <feGaussianBlur stdDeviation="1.8" />
+        </filter>
+
+        <!-- 8. 纸面铁锈渗色扩散滤镜 -->
+        <filter id="rust-spread" x="-25%" y="-25%" width="150%" height="150%">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.24"
+            numOctaves="4"
+            seed="19"
+            result="rustTex" />
+          <feDisplacementMap in="SourceGraphic" in2="rustTex" scale="3.2" />
+          <feGaussianBlur stdDeviation="0.8" />
+        </filter>
+
+        <!-- 9. 蓝铅笔干涩蜡质颗粒 -->
+        <filter id="pencil-grain" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.65"
+            numOctaves="2"
+            seed="7"
+            result="penNoise" />
+          <feDisplacementMap in="SourceGraphic" in2="penNoise" scale="1.4" />
+        </filter>
+
+        <!-- 10. 朱砂印章油墨斑驳残缺 -->
+        <filter id="ink-distress" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.46"
+            numOctaves="3"
+            seed="21"
+            result="inkNoise" />
+          <feDisplacementMap in="SourceGraphic" in2="inkNoise" scale="2.8" />
+        </filter>
+
+        <!-- 11. 金属氧化锈斑纹理滤镜（用于真实做旧回形针表面坑洼与锈蚀剥落） -->
+        <filter id="oxidized-metal-rust" x="-15%" y="-15%" width="130%" height="130%">
+          <!-- 微小金属蚀坑变形 -->
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.35"
+            numOctaves="4"
+            seed="33"
+            result="pitNoise" />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="pitNoise"
+            scale="1.15"
+            xChannelSelector="R"
+            yChannelSelector="G"
+            result="pittedWire" />
+          <!-- 斑驳铁锈色块生成 -->
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.16"
+            numOctaves="4"
+            seed="52"
+            result="rustPatch" />
+          <feColorMatrix
+            in="rustPatch"
+            type="matrix"
+            values="
+          0 0 0 0 0.48
+          0 0 0 0 0.19
+          0 0 0 0 0.06
+          0 0 0 2.4 -0.75"
+            result="rustOxide" />
+          <!-- 仅将锈斑裁切到金属丝轮廓内部 -->
+          <feComposite in="rustOxide" in2="pittedWire" operator="in" result="clippedRust" />
+          <feBlend in="pittedWire" in2="clippedRust" mode="multiply" />
+        </filter>
+
+        <!-- 金属底座渐变（旧化黄铜/氧化镀镍钢丝色） -->
+        <linearGradient id="aged-wire-base" x1="0%" y1="0%" x2="100%" y2="85%">
+          <stop offset="0%" stop-color="#8A8277" />
+          <stop offset="28%" stop-color="#5C5349" />
+          <stop offset="55%" stop-color="#786A58" />
+          <stop offset="82%" stop-color="#483D32" />
+          <stop offset="100%" stop-color="#6B5A48" />
+        </linearGradient>
+
+        <!-- 金属圆柱体高光反射渐变 -->
+        <linearGradient id="aged-wire-specular" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#FFFDF8" stop-opacity="0.10" />
+          <stop offset="35%" stop-color="#FFFDF8" stop-opacity="0.62" />
+          <stop offset="65%" stop-color="#2A1E14" stop-opacity="0.25" />
+          <stop offset="100%" stop-color="#1E140C" stop-opacity="0.55" />
+        </linearGradient>
+
+        <!-- 湿纸收缩褶皱光影渐变 -->
+        <linearGradient id="wet-cockle-ridges" x1="0%" y1="0%" x2="100%" y2="85%">
+          <stop offset="0%" stop-color="#8A6B45" stop-opacity="0.16" />
+          <stop offset="16%" stop-color="#B08E62" stop-opacity="0.08" />
+          <stop offset="28%" stop-color="#6E5130" stop-opacity="0.22" />
+          <stop offset="33%" stop-color="#FFFDF8" stop-opacity="0.02" />
+          <stop offset="44%" stop-color="#765836" stop-opacity="0.24" />
+          <stop offset="50%" stop-color="#FFFDF8" stop-opacity="0.01" />
+          <stop offset="63%" stop-color="#7C5D39" stop-opacity="0.21" />
+          <stop offset="76%" stop-color="#A6855A" stop-opacity="0.11" />
+          <stop offset="100%" stop-color="#6B4E2E" stop-opacity="0.25" />
+        </linearGradient>
+
+        <linearGradient id="wet-secondary-pool" x1="100%" y1="100%" x2="10%" y2="0%">
+          <stop offset="0%" stop-color="#735534" stop-opacity="0.22" />
+          <stop offset="35%" stop-color="#9A7A50" stop-opacity="0.12" />
+          <stop offset="58%" stop-color="#6E5030" stop-opacity="0.20" />
+          <stop offset="66%" stop-color="#FFFDF8" stop-opacity="0.02" />
+          <stop offset="85%" stop-color="#8C6C44" stop-opacity="0.15" />
+          <stop offset="100%" stop-color="#6E5030" stop-opacity="0.22" />
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <main class="sheet-wrapper">
+      <!-- 完整跨边缘的半透明氧化牛皮修补胶带 -->
+      <div class="repair-tape-top" aria-hidden="true"></div>
+      <div class="repair-tape-side" aria-hidden="true"></div>
+
+      <!-- ============================================================
+         物理真实做旧回形针（后半层：位于纸背、露出纸张上边缘顶部U形弯弧）
+         ============================================================ -->
+      <svg class="realistic-paperclip-back" viewBox="0 0 60 120" aria-hidden="true">
+        <g filter="url(#oxidized-metal-rust)">
+          <!-- 后侧顶弯弧与外侧下弯段（压在纸张背面，仅顶部弧线露在纸上缘外） -->
+          <path
+            d="M 14 26 L 14 16 C 14 5, 44 5, 44 16 L 44 88 C 44 103, 16 103, 16 88 L 16 74"
+            fill="none"
+            stroke="#261D15"
+            stroke-width="4.2"
+            stroke-linecap="round" />
+          <path
+            d="M 14 26 L 14 16 C 14 5, 44 5, 44 16 L 44 88 C 44 103, 16 103, 16 88 L 16 74"
+            fill="none"
+            stroke="url(#aged-wire-base)"
+            stroke-width="3.4"
+            stroke-linecap="round" />
+          <path
+            d="M 14 26 L 14 16 C 14 5, 44 5, 44 16 L 44 88 C 44 103, 16 103, 16 88 L 16 74"
+            fill="none"
+            stroke="url(#aged-wire-specular)"
+            stroke-width="1.6"
+            stroke-linecap="round" />
+        </g>
+      </svg>
+
+      <!-- ============================================================
+         物理真实做旧回形针（前半层：从纸张上边缘穿出，紧贴纸面并带有真实金属立体感与锈斑）
+         ============================================================ -->
+      <svg class="realistic-paperclip-front" viewBox="0 0 60 120" aria-hidden="true">
+        <g filter="url(#oxidized-metal-rust)">
+          <!-- 底层金属暗色轮廓边缘 -->
+          <path
+            d="M 14 22 L 14 86 C 14 102, 44 102, 44 86 L 44 26 C 44 15, 22 15, 22 26 L 22 76 C 22 84, 36 84, 36 76 L 36 33"
+            fill="none"
+            stroke="#241A12"
+            stroke-width="4.2"
+            stroke-linecap="round" />
+          <!-- 中层旧化氧化钢丝本体 -->
+          <path
+            d="M 14 22 L 14 86 C 14 102, 44 102, 44 86 L 44 26 C 44 15, 22 15, 22 26 L 22 76 C 22 84, 36 84, 36 76 L 36 33"
+            fill="none"
+            stroke="url(#aged-wire-base)"
+            stroke-width="3.4"
+            stroke-linecap="round" />
+          <!-- 顶层圆柱高光棱线（被局部锈迹打断） -->
+          <path
+            d="M 14 22 L 14 86 C 14 102, 44 102, 44 86 L 44 26 C 44 15, 22 15, 22 26 L 22 76 C 22 84, 36 84, 36 76 L 36 33"
+            fill="none"
+            stroke="url(#aged-wire-specular)"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-dasharray="14 4 22 5 11 3" />
+          <!-- 钢丝末端切口端面高光 -->
+          <circle cx="36" cy="33" r="1.4" fill="#3B2A1E" />
+        </g>
+      </svg>
+
+      <article class="paper-sheet">
+        <!-- 质感纹理层 -->
+        <div class="paper-grain"></div>
+
+        <!-- 物理级真实水渍图层 -->
+        <svg
+          class="realistic-water-stains"
+          viewBox="0 0 800 1120"
+          preserveAspectRatio="none"
+          aria-hidden="true">
+          <g filter="url(#capillary-water-stain)">
+            <!-- 主水渍群：自左上至中上部斜向漫延 -->
+            <path
+              d="M -25 -20
+                   L 445 -20
+                   C 415 38, 372 82, 345 128
+                   C 378 118, 412 108, 432 126
+                   C 412 152, 368 175, 342 195
+                   C 375 215, 418 265, 456 328
+                   L 476 364
+                   L 462 372
+                   C 425 318, 385 262, 346 226
+                   C 312 214, 272 225, 245 256
+                   C 226 285, 212 316, 198 318
+                   C 186 315, 182 288, 168 282
+                   C 152 278, 138 296, 128 292
+                   C 122 284, 134 256, 118 238
+                   C 95 218, 68 212, 46 226
+                   C 26 248, 8 278, -4 276
+                   C -12 270, 6 232, 14 205
+                   C -2 192, -18 188, -25 185 Z"
+              fill="url(#wet-cockle-ridges)" />
+
+            <!-- 次级干缩水线叠加层 -->
+            <path
+              d="M 45 25
+                   C 135 15, 245 35, 315 88
+                   C 278 135, 222 182, 168 218
+                   C 122 210, 74 185, 42 145
+                   C 22 105, 25 55, 45 25 Z"
+              fill="#7D5E3A"
+              opacity="0.11" />
+
+            <!-- 主水渍右侧伴生的独立飞溅水滴与细流 -->
+            <ellipse
+              cx="436"
+              cy="168"
+              rx="7"
+              ry="11"
+              transform="rotate(-18 436 168)"
+              fill="#785936"
+              opacity="0.22" />
+            <path
+              d="M 454 195 C 464 218, 478 248, 488 275 L 481 278 C 470 250, 458 222, 449 198 Z"
+              fill="#785936"
+              opacity="0.20" />
+            <circle cx="412" cy="148" r="4.5" fill="#785936" opacity="0.21" />
+
+            <!-- 右下角二次受潮渗入水渍 -->
+            <path
+              d="M 825 880
+                   L 825 1140
+                   L 515 1140
+                   C 528 1098, 558 1068, 578 1042
+                   C 554 1036, 526 1046, 518 1036
+                   C 514 1026, 545 1006, 572 992
+                   C 596 968, 618 935, 646 922
+                   C 668 914, 682 932, 696 924
+                   C 712 912, 718 882, 742 872
+                   C 768 864, 796 874, 825 880 Z"
+              fill="url(#wet-secondary-pool)" />
+            <circle cx="548" cy="1008" r="5" fill="#785936" opacity="0.20" />
+          </g>
+        </svg>
+
+        <!-- 独立墨滴 -->
+        <div class="single-ink-drop"></div>
+
+        <!-- 回形针在纸张夹持处留下的局部接触锈渍与压凹暗影 -->
+        <svg class="paperclip-contact-rust" viewBox="0 0 60 120" aria-hidden="true">
+          <g filter="url(#rust-spread)">
+            <path
+              d="M 14 22 L 14 86 C 14 102, 44 102, 44 86 L 44 26 C 44 15, 22 15, 22 26 L 22 76 C 22 84, 36 84, 36 76 L 36 33"
+              fill="none"
+              stroke="#7A3614"
+              stroke-width="5.6"
+              stroke-linecap="round"
+              stroke-dasharray="12 6 8 5 16 7"
+              opacity="0.26" />
+            <!-- 纸张上边缘被钢丝勒出的局部受压锈晕 -->
+            <ellipse cx="29" cy="18" rx="17" ry="4.5" fill="#6E2E10" opacity="0.22" />
+          </g>
+        </svg>
+
+        <!-- 清晰可见的陈年霉菌狐斑群（Foxing Spots） -->
+        <svg
+          class="foxing-spots-svg"
+          viewBox="0 0 800 1000"
+          preserveAspectRatio="none"
+          aria-hidden="true">
+          <g filter="url(#stain-blur)">
+            <!-- 右上群落 -->
+            <circle cx="695" cy="145" r="7" fill="#8C5828" opacity="0.24" />
+            <circle cx="712" cy="162" r="4.5" fill="#7A481D" opacity="0.28" />
+            <circle cx="682" cy="174" r="9" fill="#9A6634" opacity="0.18" />
+            <circle cx="728" cy="138" r="3.5" fill="#7A481D" opacity="0.25" />
+            <circle cx="705" cy="188" r="5" fill="#8C5828" opacity="0.22" />
+            <!-- 左下群落 -->
+            <circle cx="88" cy="790" r="8" fill="#8C5828" opacity="0.22" />
+            <circle cx="106" cy="812" r="5" fill="#7A481D" opacity="0.26" />
+            <circle cx="74" cy="825" r="10" fill="#9A6634" opacity="0.17" />
+            <circle cx="118" cy="782" r="3.5" fill="#7A481D" opacity="0.24" />
+            <!-- 中右散点 -->
+            <circle cx="736" cy="540" r="6" fill="#8C5828" opacity="0.21" />
+            <circle cx="722" cy="558" r="4" fill="#7A481D" opacity="0.25" />
+          </g>
+        </svg>
+
+        <!-- 高对比度立体横贯信纸对折压痕 -->
+        <div class="fold-crease-primary"></div>
+        <div class="fold-crease-secondary"></div>
+
+        <!-- 装订孔与右下撕裂缺角 -->
+        <div class="binder-hole top"></div>
+        <div class="binder-hole bottom"></div>
+        <div class="corner-tear"></div>
+
+        <div class="content-layer">
+          <!-- 顶部档案编号 -->
+          <header>
+            <div class="doc-meta-top">
+              <span>ARCHIVE BULLETIN · NO. 1926-084</span>
+              <span>PUBLIC NOTICE</span>
+            </div>
+            <div class="doc-meta-sub">
+              <span>密级：公开传阅 · 卷宗号 乙-042</span>
+              <span class="curator-blue-note">✎ 归档核验：乙类特藏·已校（1926.11）</span>
+            </div>
+
+            <div class="header-block">
+              <span class="kicker-tag">特 别 公 告</span>
+              <h1 class="main-title">关于旧藏文献整理及阅览室暂行开放的通告</h1>
+              <p class="subtitle">
+                Notice on the Restoration of Historical Manuscripts &amp; Reading Room Schedule
+              </p>
+              <div class="curator-margin-mark">存照<br />No.84</div>
+            </div>
+          </header>
+
+          <!-- 公告正文 -->
+          <section class="article-body">
+            <div class="salutation">敬启者：</div>
+
+            <p>
+              本馆所藏早期手稿、善本舆图及零散报刊底片，历经寒暑，部分纸页边缘已见脆化与蠹蚀痕迹。自本月初起，修缮工坊已依古法完成首期除尘、托裱与恒湿归档工作，现定于下周一起恢复部分阅览席位。
+            </p>
+
+            <p>
+              为兼顾典籍存续与学者研读之便，凡调阅特藏原件者，请提前三日递交纸本申请单，并于入室前净手、寄存随身墨水笔具。其余常规刊物均已制成微缩胶片，可于西厢检索室自由取阅。
+            </p>
+
+            <!-- 要目细则框（密集嵌入 11 处穿透式书蠹虫蛀孔与 2 处虫道） -->
+            <div class="notice-box">
+              <span class="worm-tunnel t1"></span>
+              <span class="worm-tunnel t2"></span>
+              <span class="wormhole w1"></span>
+              <span class="wormhole w2"></span>
+              <span class="wormhole w3"></span>
+              <span class="wormhole w4"></span>
+              <span class="wormhole w5"></span>
+              <span class="wormhole w6"></span>
+              <span class="wormhole w7"></span>
+              <span class="wormhole w8"></span>
+              <span class="wormhole w9"></span>
+              <span class="wormhole w10"></span>
+              <span class="wormhole w11"></span>
+
+              <div class="notice-box-title">要 目 细 则</div>
+              <ul class="notice-list">
+                <li>
+                  <span class="item-index">壹 · 开放时辰</span>
+                  <span>每周二至周日 09:00 — 17:00（逢周一闭馆进行库房通风与虫蛀巡检）。</span>
+                </li>
+                <li>
+                  <span class="item-index">贰 · 调卷限额</span>
+                  <span>每位读者每日至多申请调阅善本原件两函，单次阅览时长不超过两小时。</span>
+                </li>
+                <li>
+                  <span class="item-index">叁 · 抄录规范</span>
+                  <span>特藏室内仅限使用本馆配发之软芯铅笔与无酸抄录纸，严禁强光摄录。</span>
+                </li>
+              </ul>
+            </div>
+
+            <p>纸寿千年，唯赖护持。倘有未尽事宜，请径询值日司事。特此布告，咸使闻知。</p>
+          </section>
+
+          <!-- 落款与印章 -->
+          <footer class="footer-signoff">
+            <div class="archive-note">
+              ※ 备注：本通告原件钤有馆藏朱文方印，复制传抄请保留文首编号以备查验。
+            </div>
+
+            <div class="signature-block">
+              <svg class="vintage-seal" viewBox="0 0 100 100" aria-label="文献馆藏印章">
+                <rect
+                  x="8"
+                  y="8"
+                  width="84"
+                  height="84"
+                  rx="4"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="4.5" />
+                <rect
+                  x="14"
+                  y="14"
+                  width="72"
+                  height="72"
+                  rx="2"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5" />
+                <line x1="50" y1="14" x2="50" y2="86" stroke="currentColor" stroke-width="1.5" />
+                <text
+                  x="68"
+                  y="43"
+                  font-size="23"
+                  font-weight="700"
+                  text-anchor="middle"
+                  fill="currentColor"
+                  font-family="serif">
+                  文
+                </text>
+                <text
+                  x="68"
+                  y="75"
+                  font-size="23"
+                  font-weight="700"
+                  text-anchor="middle"
+                  fill="currentColor"
+                  font-family="serif">
+                  献
+                </text>
+                <text
+                  x="32"
+                  y="43"
+                  font-size="23"
+                  font-weight="700"
+                  text-anchor="middle"
+                  fill="currentColor"
+                  font-family="serif">
+                  馆
+                </text>
+                <text
+                  x="32"
+                  y="75"
+                  font-size="23"
+                  font-weight="700"
+                  text-anchor="middle"
+                  fill="currentColor"
+                  font-family="serif">
+                  藏
+                </text>
+              </svg>
+
+              <div class="org-name">旧京文献整理处 谨启</div>
+              <div class="sign-date">丙寅年 冬月廿五日</div>
+            </div>
+          </footer>
+        </div>
+      </article>
+    </main>
+  </body>
+</html>
