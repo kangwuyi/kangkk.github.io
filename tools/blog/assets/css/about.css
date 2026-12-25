@@ -636,6 +636,7 @@ body {
   color: #756b5e; /* 首选：陈墨褪色褐 */
 }
 .note-domainname {
+  position: relative;
   text-transform: uppercase;
   /* 1. 确保为内联流式排版（若是 inline-block 且超宽可能会整块掉行） */
   display: inline;
@@ -890,6 +891,15 @@ body {
 /* 石墨铅笔灰（偏冷调淡灰褐，宛如档案员用 2H 铅笔随手附注） */
 .annotation-faded {
   color: #857d73;
+  position: relative;
+}
+.annotation-seal-lts-v1 {
+  position: absolute;
+  top: -25px;
+  left: -10px;
+  width: 180px;
+  z-index: -1;
+  transform: rotate(5deg);
 }
 
 .date-stamp {
