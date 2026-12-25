@@ -935,6 +935,18 @@ body {
   color: var(--ink-faded);
   max-width: 370px;
 }
+.archive-note-gemini,
+.archive-note-copilot {
+  overflow-wrap: break-word;
+  text-wrap: balance; /* 现代浏览器自动平衡上下两行长度 */
+  display: inline-block; /* 空间足够时整体同行，极窄屏才被迫折行 */
+}
+.archive-note-gemini {
+  color: brown;
+}
+.archive-note-copilot {
+  color: cadetblue;
+}
 
 .signature-block {
   position: relative;
