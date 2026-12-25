@@ -606,7 +606,7 @@ body {
 
 .notice-list li {
   display: grid;
-  grid-template-columns: 82px 1fr;
+  grid-template-columns: 132px 1fr;
   gap: 12px;
   font-size: 14.5px;
   line-height: 1.75;
@@ -619,6 +619,7 @@ body {
   font-size: 13.5px;
   color: var(--stamp-red);
   letter-spacing: 0.08em;
+  min-width: 132px;
 }
 
 /* 落款与朱砂印章区 */
