@@ -299,8 +299,8 @@ body {
 
 .journal-code-assets__barcode-svg svg {
   display: block;
-  width: 135px;
-  height: 36px;
+  height: 32px;
+  width: auto;
 }
 
 .journal-code-assets__sequence {
