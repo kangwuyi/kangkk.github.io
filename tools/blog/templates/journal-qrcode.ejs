@@ -1,38 +1,27 @@
-<div id="mw-data-after-content" aria-expanded="false">
-  <div class="qcode-any-page-assets">
-    <div class="qcode-any-page-assets_left">
-      <div><strong>頁麵物料標識</strong></div>
-      <div>
-        標題:
-        <%= journal.title %>
-      </div>
-      <div>
-        哈希:
-        <span class="qcode-any-page-assets_left--hash" title="完整 MD5：<%= journal.pageFullHash %>"
-          ><%= journal.pageHash %></span
-        >
-      </div>
-    </div>
-    <div class="qcode-any-page-assets_center">
-      <div class="qcode-any-page-assets_center--barcode">
-        <!--?xml version="1.0" standalone="no" ?-->
-        <%- journal.barcodeSvg %>
-      </div>
-      <div class="qcode-any-page-assets_center--num">
-        <span class="qcode-any-page-assets_center--txt">ID&nbsp;&nbsp;&nbsp;</span
-        ><%= journal.sequenceId %>
-      </div>
-    </div>
-    <div class="qcode-any-page-assets_right">
-      <p>
-        <span class="qrlite-result"
-          ><span
-            class="svg-container"
-            title="https://365.kangwuyi.com/tools/blog/dist/<%- journal.journalFileName %>">
-            <%- journal.qrCodeSvg %>
-          </span></span
-        >
-      </p>
-    </div>
+<aside class="journal-code-assets" aria-label="日记物料标识">
+  <div class="journal-code-assets__meta">
+    <strong class="journal-code-assets__heading">頁麵物料標識</strong>
+    <span class="journal-code-assets__title">標題: <%= journal.title %></span>
+    <span class="journal-code-assets__hash">
+      哈希:
+      <span
+        class="journal-code-assets__hash-value"
+        title="完整 MD5：<%= journal.pageFullHash %>"
+        ><%= journal.pageHash %></span
+      >
+    </span>
   </div>
-</div>
+  <div class="journal-code-assets__barcode">
+    <div class="journal-code-assets__barcode-svg">
+      <%- journal.barcodeSvg %>
+    </div>
+    <span class="journal-code-assets__sequence">
+      <span class="journal-code-assets__sequence-label">ID&nbsp;&nbsp;&nbsp;</span><%= journal.sequenceId %>
+    </span>
+  </div>
+  <div
+    class="journal-code-assets__qrcode"
+    title="https://365.kangwuyi.com/tools/blog/dist/<%- journal.journalFileName %>">
+    <%- journal.qrCodeSvg %>
+  </div>
+</aside>
