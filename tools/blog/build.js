@@ -11,6 +11,12 @@ const {
   loadJournalTemplate,
   removeParameter
 } = require('./journal-template');
+const {
+  PUBLIC_JOURNAL_BASE_URL,
+  createSequenceId,
+  createQrCodeSvg,
+  createBarcodeSvg
+} = require('./journal-codes');
 
 const markdownDirectory = path.join(__dirname, 'markdown');
 const outputDirectory = path.join(__dirname, 'dist');
@@ -120,12 +126,14 @@ async function buildSite() {
 
       const title = path.basename(sourceFile, path.extname(sourceFile));
       const outputPath = createHashedPageName(`${categoryName}${title}`);
+      const sequenceId = createSequenceId(allPosts.length + 1);
       const entry = {
         sourceFile,
         markdown,
         title,
         outputPath,
-        url: encodeUrlPath(outputPath)
+        url: encodeUrlPath(outputPath),
+        sequenceId
       };
 
       markdownOutputPaths.set(path.resolve(sourceFile), outputPath);
@@ -148,6 +156,8 @@ async function buildSite() {
         markdownOutputPaths
       );
       const { filename, source } = loadJournalTemplate(templatesDirectory, markdown);
+      const qrCodeSvg = await createQrCodeSvg(`${PUBLIC_JOURNAL_BASE_URL}${post.outputPath}`);
+      const barcodeSvg = createBarcodeSvg(post.sequenceId);
 
       pages.push({
         outputPath: post.outputPath,
@@ -160,7 +170,10 @@ async function buildSite() {
                 assetPrefix: '../',
                 archiveUrl: 'index.html',
                 title: post.title,
-                content
+                content,
+                qrCodeSvg,
+                barcodeSvg,
+                sequenceId: post.sequenceId
               }
             },
             { filename }

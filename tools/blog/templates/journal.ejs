@@ -35,6 +35,17 @@
           </header>
           <div class="md-content markdown-body"><%- journal.content %></div>
 
+          <div class="journal-codes" aria-label="Journal codes">
+            <div class="journal-qrcode">
+              <%- journal.qrCodeSvg %>
+              <span class="journal-code-caption">Journal QR</span>
+            </div>
+            <div class="journal-barcode">
+              <%- journal.barcodeSvg %>
+              <span class="journal-code-caption"><%= journal.sequenceId %></span>
+            </div>
+          </div>
+
           <div class="githubchart-wrap">
             <img src="https://kangwuyi.github.io/githubchart-api/githubchart-green.svg" alt="" />
           </div>

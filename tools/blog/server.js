@@ -1,4 +1,5 @@
 const http = require('node:http');
+const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 const ejs = require('ejs');
@@ -11,6 +12,12 @@ const {
   loadJournalTemplate,
   removeParameter
 } = require('./journal-template');
+const {
+  PUBLIC_JOURNAL_BASE_URL,
+  createSequenceId,
+  createQrCodeSvg,
+  createBarcodeSvg
+} = require('./journal-codes');
 
 const templatesDirectory = path.join(__dirname, 'templates');
 const examplePath = path.join(templatesDirectory, 'example.json');
@@ -108,6 +115,11 @@ async function renderJournal(url) {
   const post = example.posts.find((item) => item.slug === url.searchParams.get('id'));
   if (!post) return null;
   if (!isJournalVisible(post.content)) return null;
+  const postIndex = example.posts.findIndex((item) => item.slug === post.slug);
+  const sequenceId = createSequenceId(postIndex + 1);
+  const outputPath = `${crypto.createHash('md5').update(`${post.category}${post.title}`, 'utf8').digest('hex')}.html`;
+  const qrCodeSvg = await createQrCodeSvg(`${PUBLIC_JOURNAL_BASE_URL}${outputPath}`);
+  const barcodeSvg = createBarcodeSvg(sequenceId);
   const currentInterHtml = await getCurrentInterHtml(post.content);
   const { filename, source } = loadJournalTemplate(templatesDirectory, post.content);
   const content = removeParameter(post.content, 'interhtml');
@@ -120,7 +132,10 @@ async function renderJournal(url) {
           assetPrefix: '',
           archiveUrl: '/',
           title: post.title,
-          content: post.contentFormat === 'markdown' ? marked.parse(content) : content
+          content: post.contentFormat === 'markdown' ? marked.parse(content) : content,
+          qrCodeSvg,
+          barcodeSvg,
+          sequenceId
         }
       },
       { filename }
