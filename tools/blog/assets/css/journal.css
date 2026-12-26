@@ -193,3 +193,31 @@ body {
   border-top: 1px solid #eae8e4;
   border-bottom: 1px solid #eae8e4;
 }
+
+.poem-footer {
+  position: relative;
+  z-index: 1;
+  width: min(calc(100% - 40px), 1240px);
+  margin: clamp(32px, 6vw, 64px) auto 0;
+}
+
+.wrap > .poem-footer {
+  width: min(100%, 1240px);
+}
+
+.poem-footer .footer-iframe,
+.poem-footer iframe {
+  display: block;
+  width: 100%;
+}
+
+.poem-footer iframe {
+  height: 200px;
+  border: 0;
+}
+
+@media (max-width: 600px) {
+  .poem-footer iframe {
+    height: 260px;
+  }
+}

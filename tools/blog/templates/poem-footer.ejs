@@ -1,5 +1,33 @@
-<footer>
+<footer class="poem-footer">
   <div class="footer-iframe">
-    <iframe src="https://365.kangwuyi.com/footer.html" title="网站页脚" frameborder="0"></iframe>
+    <iframe src="https://365.kangwuyi.com/footer.html" title="网站页脚"></iframe>
   </div>
 </footer>
+
+<script>
+  (() => {
+    const footerFrame = document.querySelector(".poem-footer .footer-iframe iframe");
+    const footerOrigin = new URL(footerFrame.src, window.location.href).origin;
+
+    window.addEventListener("message", (event) => {
+      if (
+        event.origin !== footerOrigin ||
+        event.source !== footerFrame.contentWindow ||
+        event.data?.type !== "site-footer:resize"
+      ) {
+        return;
+      }
+
+      const height = event.data.height;
+      if (typeof height !== "number" || !Number.isFinite(height) || height <= 0) {
+        return;
+      }
+
+      footerFrame.style.height = `${Math.ceil(height)}px`;
+    });
+
+    footerFrame.addEventListener("load", () => {
+      footerFrame.contentWindow.postMessage({ type: "site-footer:request-height" }, footerOrigin);
+    });
+  })();
+</script>
