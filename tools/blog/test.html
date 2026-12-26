@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>THE CITY CHRONICLES — Exact 1:1 Layout</title>
+    <link rel="preconnect" href="https://googleapis.com" />
+    <link rel="preconnect" href="https://gstatic.com" crossorigin />
+    <link href="https://googleapis.com" rel="stylesheet" />
+    <style>
+      :root {
+        --paper-bg: #ededec;
+        --ink-heavy: #262626;
+        --ink-body: #2c2c2c;
+        --ink-muted: #555555;
+        --line-color: #3a3a3a;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background-color: #ffffff;
+        color: var(--ink-body);
+        font-family: "Libre Baskerville", Georgia, "Times New Roman", serif;
+        display: flex;
+        justify-content: center;
+        padding: 20px 16px;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .newspaper-sheet {
+        width: 100%;
+        max-width: 720px;
+        background-color: var(--paper-bg);
+        padding: 22px 26px 36px;
+      }
+
+      /* 1. 顶部元数据栏：顶部 1px 实线 + 底部「实线 + 点线」组合 */
+      .meta-bar {
+        position: relative;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11.5px;
+        color: var(--ink-body);
+        padding: 6px 2px 7px;
+        border-top: 3px solid var(--line-color);
+        border-bottom: 3px solid var(--line-color);
+        margin-bottom: 3px;
+      }
+
+      /* 2. 主报头：上方紧接点线，底部「点线 + 实线」组合 */
+      .masthead {
+        position: relative;
+        text-align: center;
+        padding: 12px 0 11px;
+        border-bottom: 1.5px dotted var(--line-color);
+        margin-bottom: 24px;
+      }
+
+      /* 报头点线下方紧跟的实线 */
+      .masthead::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -4.5px;
+        border-bottom: 1px solid var(--line-color);
+      }
+
+      .masthead h1 {
+        font-family: "Playfair Display", "Times New Roman", serif;
+        font-weight: 900;
+        font-size: clamp(28px, 6.2vw, 49px);
+        line-height: 1;
+        letter-spacing: 0.015em;
+        text-transform: uppercase;
+        color: var(--ink-heavy);
+        transform: scaleY(1.06);
+      }
+
+      /* 3. 主视觉黑白图片与摄影师署名（底部无分割线） */
+      .hero-figure {
+        margin-bottom: 16px;
+      }
+
+      .hero-image-frame {
+        width: 100%;
+        aspect-ratio: 16 / 9.2;
+        overflow: hidden;
+        background-color: #dcdcdc;
+      }
+
+      .hero-image-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: grayscale(100%) contrast(130%) brightness(95%);
+        display: block;
+      }
+
+      .photo-credit {
+        text-align: right;
+        font-size: 10px;
+        color: var(--ink-muted);
+        margin-top: 6px;
+      }
+
+      /* 4. 下方双栏文章主体 */
+      .article-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 30px;
+        align-items: start;
+      }
+
+      .headline-block h2 {
+        font-family: "Libre Baskerville", Georgia, serif;
+        font-weight: 400;
+        font-size: clamp(21px, 3.2vw, 27px);
+        line-height: 1.24;
+        text-transform: uppercase;
+        letter-spacing: 0.01em;
+        margin-bottom: 12px;
+        color: #3f3f3f;
+      }
+
+      .headline-block .subtitle {
+        font-size: 12.5px;
+        line-height: 1.4;
+        color: var(--ink-body);
+        margin-bottom: 18px;
+      }
+
+      .body-copy p {
+        font-size: 12px;
+        line-height: 1.65;
+        text-align: justify;
+        hyphens: auto;
+        color: var(--ink-body);
+        margin-bottom: 10px;
+      }
+
+      .right-col p + p {
+        text-indent: 1.3em;
+      }
+
+      @media (max-width: 600px) {
+        .newspaper-sheet {
+          padding: 18px 16px 28px;
+        }
+        .article-grid {
+          grid-template-columns: 1fr;
+          row-gap: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="newspaper-sheet">
+      <header>
+        <div class="meta-bar">
+          <span>Life in the 60s</span>
+          <span>Date: September 29, 1964</span>
+        </div>
+
+        <div class="meta-dotted-1"></div>
+        <div class="meta-dotted-2"></div>
+        <div class="meta-dotted-3"></div>
+        <div class="meta-dotted-4"></div>
+        <div class="meta-dotted-5"></div>
+
+        <div class="masthead">
+          <h1>THE CITY CHRONICLES</h1>
+        </div>
+      </header>
+
+      <figure class="hero-figure">
+        <div class="hero-image-frame">
+          <img
+            src="./assets/images/tudou-v1.jpg"
+            alt="1960s street scene with vintage automobiles and pedestrians" />
+        </div>
+        <figcaption class="photo-credit">
+          Cat (Tudou) · Pingxifu, Beijing · 21 Sep 2021, 11:35:19
+        </figcaption>
+      </figure>
+
+      <article class="article-grid">
+        <section class="left-col body-copy">
+          <div class="headline-block">
+            <h2>THE GOLDEN AGE<br />OF AUTOMOBILES</h2>
+            <p class="subtitle">How Cars Shaped Urban Life in the 1960s</p>
+          </div>
+          <p>
+            The 1960s marked the zenith of the automobile era, where cars became not just a mode of
+            transportation but a symbol of personal freedom, modernity, and postwar prosperity
+            across bustling metropolitan avenues.
+          </p>
+        </section>
+
+        <section class="right-col body-copy">
+          <p>
+            pedestrians and public transport. However, the post-war economic boom of the 1950s and
+            1960s saw a sharp increase in car ownership, and city planners had to shift their focus
+            to accommodate this new lifestyle.
+          </p>
+          <p>
+            While cars provided convenience and independence, they also introduced problems. Traffic
+            congestion became a daily struggle, especially during rush hour in bustling urban
+            centers where avenues were never built for such volume.
+          </p>
+        </section>
+      </article>
+    </main>
+  </body>
+</html>

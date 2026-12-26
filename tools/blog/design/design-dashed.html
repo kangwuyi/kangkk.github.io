@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>虚线样式展示</title>
+    <style id="dash-patterns">
+      /* ==========================================================================
+   SVG 虚线与报刊分割线样式库 (共 19 款)
+   用法示例：<div class="svg-divider dashed-dots"></div>
+   ========================================================================== */
+
+      /* 基础通用重置类（配合任意样式类使用，消除默认 hr 边框并保证居中不截断半个点） */
+      .svg-divider {
+        border: none;
+        margin: 0;
+        width: 100%;
+        background-repeat: repeat-x;
+        background-position: left center;
+      }
+
+      /* --------------------------------------------------------------------------
+   第一组：基础编辑与报刊分割线 (5 款)
+   -------------------------------------------------------------------------- */
+
+      /* 1. 细腻圆点虚线 - 出版物 / 报刊段落分割首选 */
+      .dashed-dots {
+        height: 2px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='2' viewBox='0 0 6 2'%3E%3Ccircle cx='1' cy='1' r='1' fill='%23222222'/%3E%3C/svg%3E");
+        background-repeat: repeat-x;
+      }
+
+      /* 2. 经典短横虚线 - 编辑排版 / 票据风 */
+      .dashed-ticks {
+        height: 1px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='1' viewBox='0 0 7 1'%3E%3Crect width='4' height='1' fill='%23222222'/%3E%3C/svg%3E");
+        background-repeat: repeat-x;
+      }
+
+      /* 3. 长短节奏虚线 - 工业制图 / 现代瑞士网格 */
+      .dashed-rhythm {
+        height: 2px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='2' viewBox='0 0 16 2'%3E%3Crect x='0' y='0' width='8' height='2' fill='%23222222'/%3E%3Crect x='11' y='0' width='2' height='2' fill='%23222222'/%3E%3C/svg%3E");
+        background-repeat: repeat-x;
+      }
+
+      /* 4. 45° 细斜线纹理 - 复古剪报 / 警示分割带 */
+      .dashed-diagonal {
+        height: 6px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6' viewBox='0 0 6 6'%3E%3Cpath d='M-1,1 l2,-2 M0,6 l6,-6 M5,7 l2,-2' stroke='%23222222' stroke-width='1'/%3E%3C/svg%3E");
+        background-repeat: repeat-x;
+      }
+
+      /* 5. 十字准星 / 加号虚线 - 现代极简 / 档案卡片索引 */
+      .dashed-plus {
+        height: 5px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='5' viewBox='0 0 12 5'%3E%3Cpath d='M2.5 0v5M0 2.5h5' stroke='%23222222' stroke-width='1'/%3E%3C/svg%3E");
+        background-repeat: repeat-x;
+      }
+
+      /* --------------------------------------------------------------------------
+   第二组：Figma 高分编辑与档案质感虚线 (5 款)
+   -------------------------------------------------------------------------- */
+
+      /* 6. 双层错落虚线 - 复古报刊 / 活字印刷滚轮压痕感 */
+      .dashed-staggered {
+        height: 4px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='4' viewBox='0 0 8 4'%3E%3Crect x='0' y='0' width='4' height='1' fill='%23222222'/%3E%3Crect x='4' y='3' width='4' height='1' fill='%23222222'/%3E%3C/svg%3E");
+        background-repeat: repeat-x;
+      }
+
+      /* 7. 建筑标尺刻度线 - 瑞士网格 / 时间线 / 数据档案 */
+      .dashed-ruler {
+        height: 6px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='6' viewBox='0 0 20 6'%3E%3Cpath d='M0 0v6M5 3v3M10 3v3M15 3v3' stroke='%23222222' stroke-width='1'/%3E%3C/svg%3E");
+        background-repeat: repeat-x;
+      }
+
+      /* 8. 微菱形星屑线 - 古典书籍 / 诗歌排版 / 艺术画廊 */
+      .dashed-diamond {
+        height: 5px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='5' viewBox='0 0 12 5'%3E%3Cpolygon points='2.5,0 5,2.5 2.5,5 0,2.5' fill='%23222222'/%3E%3C/svg%3E");
+        background-repeat: repeat-x;
+      }
+
+      /* 9. 锯齿波浪撕裂线 - 票据优惠券 / 手工拼贴边缘 */
+      .dashed-zigzag {
+        height: 4px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='4' viewBox='0 0 8 4'%3E%3Cpath d='M0 4 L4 0 L8 4' fill='none' stroke='%23222222' stroke-width='1' stroke-linecap='square'/%3E%3C/svg%3E");
+        background-repeat: repeat-x;
+      }
+
+      /* 10. 渐变消隐虚线 - 现代极简 / 呼吸感留白（一深一浅交替） */
+      .dashed-fading {
+        height: 1.5px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='2' viewBox='0 0 14 2'%3E%3Crect x='0' y='0' width='5' height='1.5' fill='%23222222'/%3E%3Crect x='7' y='0' width='5' height='1.5' fill='%23222222' fill-opacity='0.3'/%3E%3C/svg%3E");
+        background-repeat: repeat-x;
+      }
+
+      /* --------------------------------------------------------------------------
+   第三组：几何编织、实验排版与现代 UI 虚线 (8 款)
+   -------------------------------------------------------------------------- */
+
+      /* 11. 双线嵌套虚线 - 工业轨道 / 杂志大标题下划线 */
+      .dashed-rail {
+        height: 7px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath d='M0 0.5h12M0 6.5h12' stroke='%23222222' stroke-width='1'/%3E%3Crect x='2' y='3' width='6' height='1' fill='%23222222'/%3E%3C/svg%3E");
+        background-repeat: repeat-x;
+      }
+
+      /* 12. 摩尔斯电码虚线 - 极客档案 / 实验性先锋排版 */
+      .dashed-morse {
+        height: 2px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='2' viewBox='0 0 26 2'%3E%3Crect x='0' y='0' width='7' height='2' fill='%23222222'/%3E%3Ccircle cx='11' cy='1' r='1' fill='%23222222'/%3E%3Crect x='15' y='0' width='5' height='2' fill='%23222222'/%3E%3Ccircle cx='23' cy='1' r='1' fill='%23222222'/%3E%3C/svg%3E");
+        background-repeat: repeat-x;
+      }
+
+      /* 13. 连续正弦圆弧波浪 - 艺术画册 / 生活美学柔和过渡 */
+      .dashed-wave {
+        height: 5px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='5' viewBox='0 0 16 5'%3E%3Cpath d='M0 2.5 Q 4 0, 8 2.5 T 16 2.5' fill='none' stroke='%23222222' stroke-width='1.2'/%3E%3C/svg%3E");
+        background-repeat: repeat-x;
+      }
+
+      /* 14. 胶片齿孔虚线 - 影像志 / 35mm 复古摄影集 */
+      .dashed-sprocket {
+        height: 8px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='8' viewBox='0 0 10 8'%3E%3Crect x='2' y='0' width='4' height='2.5' rx='0.8' fill='%23222222'/%3E%3Crect x='2' y='5.5' width='4' height='2.5' rx='0.8' fill='%23222222'/%3E%3C/svg%3E");
+        background-repeat: repeat-x;
+      }
+
+      /* 15. 十字交叉网格缝线 - 手工装帧 / 帆布拼贴针脚 */
+      .dashed-cross {
+        height: 5px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='5' viewBox='0 0 11 5'%3E%3Cpath d='M0.5 0.5 L4.5 4.5 M4.5 0.5 L0.5 4.5' stroke='%23222222' stroke-width='1'/%3E%3C/svg%3E");
+        background-repeat: repeat-x;
+      }
+
+      /* 16. 空心圆环珍珠链 - 极简大留白 / 时尚专栏 */
+      .dashed-rings {
+        height: 5px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='5' viewBox='0 0 10 5'%3E%3Ccircle cx='2.5' cy='2.5' r='1.8' fill='none' stroke='%23222222' stroke-width='1'/%3E%3C/svg%3E");
+        background-repeat: repeat-x;
+      }
+
+      /* 17. 胶囊药丸序列 - 现代 UI / 交互式轻量卡片 */
+      .dashed-pills {
+        height: 3px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='3' viewBox='0 0 14 3'%3E%3Crect x='0' y='0' width='8' height='3' rx='1.5' fill='%23222222'/%3E%3C/svg%3E");
+        background-repeat: repeat-x;
+      }
+
+      /* 18. 复古波浪花边 - 古典书籍 / 欧式蕾丝信笺 */
+      .dashed-scallop {
+        height: 5px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='5' viewBox='0 0 10 5'%3E%3Cpath d='M0 5 A 5 5 0 0 1 10 5' fill='none' stroke='%23222222' stroke-width='1'/%3E%3C/svg%3E");
+        background-repeat: repeat-x;
+      }
+
+      /* --------------------------------------------------------------------------
+   第四组：参考图 1:1 复刻组合线 (1 款)
+   -------------------------------------------------------------------------- */
+
+      /* 19. 报刊双重分割线 - 上方细实线 + 下方规律方点阵列 */
+      .dashed-double-rule {
+        height: 7px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='7' viewBox='0 0 6 7'%3E%3Crect x='0' y='0' width='6' height='0.8' fill='%23222222' fill-opacity='0.65'/%3E%3Crect x='0' y='4.5' width='2.2' height='2.2' rx='0.4' fill='%23222222'/%3E%3C/svg%3E");
+        background-repeat: repeat-x;
+      }
+    </style>
+    <style>
+      :root {
+        color: #262626;
+        background: #f5f3ef;
+        font-family: system-ui, sans-serif;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 48px 24px;
+      }
+
+      main {
+        width: min(100%, 1120px);
+        margin: 0 auto;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(1.75rem, 4vw, 2.5rem);
+      }
+
+      .intro {
+        margin: 8px 0 28px;
+        color: #68645f;
+      }
+
+      .pattern-list {
+        display: grid;
+        gap: 14px;
+      }
+
+      .pattern-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+        gap: 20px;
+        align-items: stretch;
+        padding: 20px;
+        border: 1px solid #e1ddd6;
+        border-radius: 12px;
+        background: #fff;
+      }
+
+      .pattern-title {
+        margin: 0 0 12px;
+        font-size: 1rem;
+        font-weight: 650;
+      }
+
+      .pattern-preview {
+        display: flex;
+        min-height: 64px;
+        align-items: center;
+        padding: 0 16px;
+        border-radius: 6px;
+        background: #f8f7f4;
+      }
+
+      .pattern-preview > div {
+        width: 100%;
+      }
+
+      pre {
+        height: 100%;
+        margin: 0;
+        padding: 14px 16px;
+        overflow: auto;
+        border-radius: 6px;
+        background: #222;
+        color: #f2eee8;
+        font:
+          0.78rem/1.55 ui-monospace,
+          SFMono-Regular,
+          Consolas,
+          monospace;
+        tab-size: 2;
+      }
+
+      @media (max-width: 700px) {
+        body {
+          padding: 32px 16px;
+        }
+
+        .pattern-row {
+          grid-template-columns: 1fr;
+          gap: 16px;
+          padding: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>虚线样式展示</h1>
+      <p class="intro">左侧预览样式效果，右侧为对应的 CSS 源代码。</p>
+      <section class="pattern-list" id="pattern-list" aria-label="虚线样式列表"></section>
+    </main>
+    <script>
+      const patterns = [
+        ["dashed-staggered", "错位短线"],
+        ["dashed-ruler", "刻度尺"],
+        ["dashed-diamond", "菱形点线"],
+        ["dashed-zigzag", "锯齿线"],
+        ["dashed-fading", "渐隐短线"],
+        ["dashed-dots", "圆点线"],
+        ["dashed-ticks", "短刻线"],
+        ["dashed-rhythm", "长短节奏线"],
+        ["dashed-diagonal", "斜纹线"],
+        ["dashed-plus", "加号线"],
+      ];
+      const patternRules = Array.from(document.getElementById("dash-patterns").sheet.cssRules);
+      const patternSource = document.getElementById("dash-patterns").textContent;
+      const patternList = document.getElementById("pattern-list");
+
+      for (const [className, label] of patterns) {
+        const rule = patternRules.find((item) => item.selectorText === `.${className}`);
+        if (!rule) {
+          throw new Error(`Missing CSS rule for .${className}`);
+        }
+        const sourceRule = patternSource.match(
+          new RegExp(`\\.${className}\\s*\\{([\\s\\S]*?)\\n\\s*\\}`)
+        );
+        if (!sourceRule) {
+          throw new Error(`Missing CSS source for .${className}`);
+        }
+
+        const row = document.createElement("article");
+        row.className = "pattern-row";
+
+        const previewColumn = document.createElement("div");
+        const heading = document.createElement("h2");
+        heading.className = "pattern-title";
+        heading.textContent = label;
+
+        const preview = document.createElement("div");
+        preview.className = "pattern-preview";
+        const sample = document.createElement("div");
+        sample.className = className;
+        sample.setAttribute("aria-hidden", "true");
+        preview.append(sample);
+        previewColumn.append(heading, preview);
+
+        const code = document.createElement("pre");
+        const codeContent = document.createElement("code");
+        const declarations = sourceRule[1]
+          .trim()
+          .split("\n")
+          .map((declaration) => `  ${declaration.trim()}`);
+        codeContent.textContent = [`.${className} {`, ...declarations, "}"].join("\n");
+        code.append(codeContent);
+
+        row.append(previewColumn, code);
+        patternList.append(row);
+      }
+    </script>
+  </body>
+</html>
