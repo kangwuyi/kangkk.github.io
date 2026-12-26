@@ -3,13 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>THE CITY CHRONICLES — Exact 1:1 Layout</title>
-    <link rel="preconnect" href="https://googleapis.com" />
-    <link rel="preconnect" href="https://gstatic.com" crossorigin />
-    <link href="https://googleapis.com" rel="stylesheet" />
+    <title>是日平淡 别无他事</title>
     <style>
       :root {
-        --paper-bg: #ededec;
         --ink-heavy: #262626;
         --ink-body: #2c2c2c;
         --ink-muted: #555555;
@@ -35,7 +31,6 @@
       .newspaper-sheet {
         width: 100%;
         max-width: 720px;
-        background-color: var(--paper-bg);
         padding: 22px 26px 36px;
       }
 
@@ -71,6 +66,14 @@
         position: relative;
         text-align: center;
         padding: 5px 0;
+      }
+      .masthead-img {
+        width: 60px;
+        position: absolute;
+        top: 50%;
+        left: 40px;
+        transform: translateY(-35%) rotate(10deg);
+        z-index: -1;
       }
 
       .masthead h1 {
@@ -176,6 +179,10 @@
 
         <div class="masthead">
           <h1>是日平淡 别无他事</h1>
+          <img
+            class="masthead-img"
+            src="https://365.kangwuyi.com/assets/stamp/copy/jinriwushi-v1.png"
+            alt="今日无事" />
         </div>
         <div class="dashed-pills"></div>
       </header>
