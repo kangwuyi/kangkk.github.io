@@ -33,21 +33,6 @@ a {
 }
 
 /*  */
-.icon--color {
-  color: #39c;
-}
-
-.home--left_text-china {
-  color: #c00;
-}
-
-.home--left_text-hlg {
-  color: #ea760a;
-}
-
-.home--left_text-td {
-  color: #2fb2ab;
-}
 .life tr td:nth-of-type(2) {
   padding: 5px 10px 5px 5px;
 }
@@ -55,59 +40,6 @@ a {
 .work tr td:nth-of-type(2) {
   padding: 5px;
   min-width: 90px;
-}
-
-.readme-wrap {
-  width: 600px;
-  margin: 40px auto 0;
-}
-
-.readme-wrap .iconfont {
-  font-size: 14px;
-}
-
-.readme-wrap p {
-  font-size: 12px;
-}
-
-.readme-wrap table {
-  margin: 10px 0;
-  font-size: 14px;
-  color: #333333;
-}
-
-.readme-wrap table img {
-  width: 14px;
-  height: 14px;
-  padding-top: 3px;
-}
-
-.readme-wrap table .icon {
-  font-size: 14px;
-  width: 14px;
-  height: 14px;
-}
-
-.readme-wrap table p {
-  margin-bottom: 0;
-  margin-top: 5px;
-}
-
-.readme-wrap table p:first-of-type {
-  margin-top: 0;
-}
-
-.readme-wrap table td sub {
-  transform: scale(0.8);
-  display: inline-block;
-  transform-origin: left top;
-  color: #ba832c;
-}
-
-.text .icon {
-  font-size: 20px;
-  width: 20px;
-  height: 20px;
 }
 
 .tag {
@@ -216,36 +148,166 @@ a {
   fill: currentColor;
   overflow: hidden;
 }
-.header {
-  width: 250px;
+:root {
+  --ink-heavy: #262626;
+  --ink-body: #2c2c2c;
+  --ink-muted: #555555;
+  --line-color: #3a3a3a;
 }
 
-.header--title {
-  font-family: Lato, "Helvetica Neue", Helvetica, Arial, sans-serif;
-  display: inline-block;
-  color: #11181b;
-  font-size: 28px;
-  transform: rotateX(180deg) rotateY(180deg);
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-.header--title a {
-  text-decoration: none;
-  color: #11181b;
+body {
+  background-color: #ffffff;
+  color: var(--ink-body);
+  font-family: "Libre Baskerville", Georgia, "Times New Roman", serif;
+  display: flex;
+  justify-content: center;
+  padding: 20px 16px;
+  -webkit-font-smoothing: antialiased;
 }
 
-.hr-link {
-  background-color: #bbb;
-  background-image: -webkit-linear-gradient(0deg, #fff, #bbb, #fff);
-  border: 0;
-  height: 1px;
-  margin: 0 0 20px;
+.newspaper-sheet {
+  width: 100%;
+  max-width: 720px;
+  padding: 22px 26px 36px;
 }
 
-.header--title_sup {
-  vertical-align: super;
+/* 1. 顶部元数据栏：顶部 1px 实线 + 底部「实线 + 点线」组合 */
+.meta-bar {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11.5px;
+  color: var(--ink-body);
+  padding: 6px 2px 7px;
+  border-top: 3px solid var(--line-color);
+  border-bottom: 3px solid var(--line-color);
+  margin-bottom: 5px;
 }
 
-.header--title_sub {
-  font-size: 30px;
-  vertical-align: bottom;
+.dashed-pills {
+  height: 2px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='1' viewBox='0 0 7 1'%3E%3Crect width='4' height='1' fill='%23222222'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+}
+
+.newspaper-header {
+  border-bottom: 3px solid var(--line-color);
+  padding-bottom: 5px;
+}
+
+/* 2. 主报头：上方紧接点线，底部「点线 + 实线」组合 */
+.masthead {
+  position: relative;
+  text-align: center;
+  padding: 5px 0;
+}
+
+.masthead-img {
+  width: 60px;
+  position: absolute;
+  top: 50%;
+  left: 40px;
+  transform: translateY(-35%) rotate(10deg);
+  z-index: -1;
+}
+
+.masthead h1 {
+  /* font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; */
+  font-family: "LXGW WenKai", "Kaiti SC", cursive, serif;
+
+  font-weight: 900;
+  font-size: clamp(28px, 6.2vw, 49px);
+  line-height: 1;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  color: var(--ink-heavy);
+  transform: scaleY(1.06);
+}
+
+/* 3. 主视觉黑白图片与摄影师署名（底部无分割线） */
+.hero-figure {
+  margin-bottom: 16px;
+  margin-top: 20px;
+}
+
+.hero-image-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9.2;
+  overflow: hidden;
+  background-color: #dcdcdc;
+}
+
+.hero-image-frame img.cat {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%) contrast(130%) brightness(95%);
+  display: block;
+}
+
+.photo-credit {
+  text-align: right;
+  font-size: 10px;
+  color: var(--ink-muted);
+  margin-top: 6px;
+}
+
+/* 4. 下方双栏文章主体 */
+.article-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 30px;
+  align-items: start;
+}
+
+.headline-block h2 {
+  font-family: "Libre Baskerville", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(21px, 3.2vw, 27px);
+  line-height: 1.24;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  margin-bottom: 12px;
+  color: #3f3f3f;
+}
+
+.headline-block .subtitle {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--ink-body);
+  margin-bottom: 12px;
+  border-bottom: 1px dashed gray;
+  padding-bottom: 8px;
+}
+
+.body-copy p {
+  font-size: 12px;
+  line-height: 1.65;
+  text-align: justify;
+  hyphens: auto;
+  color: var(--ink-body);
+  margin-bottom: 10px;
+}
+
+.right-col p + p {
+  text-indent: 1.3em;
+}
+
+@media (max-width: 600px) {
+  .newspaper-sheet {
+    padding: 18px 16px 28px;
+  }
+
+  .article-grid {
+    grid-template-columns: 1fr;
+    row-gap: 14px;
+  }
 }
