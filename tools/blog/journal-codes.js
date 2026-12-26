@@ -23,7 +23,7 @@ function createPageHash(markdown) {
 async function createQrCodeSvg(pageUrl) {
   return QRCode.toString(pageUrl, {
     type: 'svg',
-    margin: 1,
+    margin: 0,
     width: 160,
     errorCorrectionLevel: 'M'
   });
@@ -39,7 +39,8 @@ function createBarcodeSvg(sequenceId) {
     text: sequenceId,
     scale: 2,
     height: 12,
-    includetext: false
+    includetext: false,
+    padding: 0
   });
 }
 

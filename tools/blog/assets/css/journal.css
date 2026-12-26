@@ -196,10 +196,11 @@ body {
 
 .journal-codes {
   display: grid;
-  grid-template-columns: 180px 250px 58px;
+  grid-template-columns: 180px 176px 58px;
   align-items: center;
+  justify-content: end;
   gap: 16px;
-  width: min(520px, 100%);
+  width: 100%;
   min-height: 72px;
   margin-top: 32px;
   color: #1f4a78;
@@ -250,8 +251,8 @@ body {
 
 .journal-barcode svg {
   display: block;
-  width: 250px;
-  height: 48px;
+  width: 176px;
+  height: 69px;
 }
 
 .journal-code-caption {
@@ -302,7 +303,8 @@ body {
   }
 
   .journal-barcode svg {
-    width: min(250px, 100%);
+    width: 176px;
+    height: 69px;
   }
 
   .journal-qrcode {
