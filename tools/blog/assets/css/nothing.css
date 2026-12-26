@@ -2,9 +2,12 @@
   font-family: "iconfont";
   /* Project id 2193116 */
   src:
-    url("//at.alicdn.com/t/c/font_2193116_9nt11ne6rji.woff2?t=1686675493999") format("woff2"),
-    url("//at.alicdn.com/t/c/font_2193116_9nt11ne6rji.woff?t=1686675493999") format("woff"),
-    url("//at.alicdn.com/t/c/font_2193116_9nt11ne6rji.ttf?t=1686675493999") format("truetype");
+    url("https://365.kangwuyi.com/tools/blog/assets/lib/iconfont/font_2193116_9nt11ne6rji.woff2?t=1686675493999")
+      format("woff2"),
+    url("https://365.kangwuyi.com/tools/blog/assets/lib/iconfont/font_2193116_9nt11ne6rji.woff?t=1686675493999")
+      format("woff"),
+    url("https://365.kangwuyi.com/tools/blog/assets/lib/iconfont/font_2193116_9nt11ne6rji.ttf?t=1686675493999")
+      format("truetype");
 }
 
 .iconfont {
