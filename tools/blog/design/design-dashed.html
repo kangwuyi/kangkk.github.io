@@ -272,20 +272,39 @@
       <section class="pattern-list" id="pattern-list" aria-label="虚线样式列表"></section>
     </main>
     <script>
-      const patterns = [
-        ["dashed-staggered", "错位短线"],
-        ["dashed-ruler", "刻度尺"],
-        ["dashed-diamond", "菱形点线"],
-        ["dashed-zigzag", "锯齿线"],
-        ["dashed-fading", "渐隐短线"],
-        ["dashed-dots", "圆点线"],
-        ["dashed-ticks", "短刻线"],
-        ["dashed-rhythm", "长短节奏线"],
-        ["dashed-diagonal", "斜纹线"],
-        ["dashed-plus", "加号线"],
+      const patternClassNames = [
+        "dashed-dots",
+        "dashed-ticks",
+        "dashed-rhythm",
+        "dashed-diagonal",
+        "dashed-plus",
+        "dashed-staggered",
+        "dashed-ruler",
+        "dashed-diamond",
+        "dashed-zigzag",
+        "dashed-fading",
+        "dashed-rail",
+        "dashed-morse",
+        "dashed-wave",
+        "dashed-sprocket",
+        "dashed-cross",
+        "dashed-rings",
+        "dashed-pills",
+        "dashed-scallop",
+        "dashed-double-rule",
       ];
       const patternRules = Array.from(document.getElementById("dash-patterns").sheet.cssRules);
       const patternSource = document.getElementById("dash-patterns").textContent;
+      const patterns = patternClassNames.map((className) => {
+        const comment = Array.from(patternSource.matchAll(/\/\*([\s\S]*?)\*\//g)).find((match) => {
+          const followingSource = patternSource.slice(match.index + match[0].length);
+          return new RegExp(`^\\s*\\.${className}\\b`).test(followingSource);
+        });
+        if (!comment) {
+          throw new Error(`Missing comment before .${className}`);
+        }
+        return [className, comment[1].trim().replace(/\s+/g, " ")];
+      });
       const patternList = document.getElementById("pattern-list");
 
       for (const [className, label] of patterns) {

@@ -50,30 +50,33 @@
         padding: 6px 2px 7px;
         border-top: 3px solid var(--line-color);
         border-bottom: 3px solid var(--line-color);
-        margin-bottom: 3px;
+        margin-bottom: 5px;
       }
 
+      .dashed-pills {
+        height: 2px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='3' viewBox='0 0 14 3'%3E%3Crect x='0' y='0' width='8' height='3' rx='1.5' fill='%23222222'/%3E%3C/svg%3E");
+        background-repeat: repeat-x;
+      }
+      .solid-box {
+        height: 12px;
+        overflow: hidden;
+      }
+      .newspaper-header {
+        border-bottom: 3px solid var(--line-color);
+        padding-bottom: 5px;
+      }
       /* 2. 主报头：上方紧接点线，底部「点线 + 实线」组合 */
       .masthead {
         position: relative;
         text-align: center;
-        padding: 12px 0 11px;
-        border-bottom: 1.5px dotted var(--line-color);
-        margin-bottom: 24px;
-      }
-
-      /* 报头点线下方紧跟的实线 */
-      .masthead::after {
-        content: "";
-        position: absolute;
-        left: 0;
-        right: 0;
-        bottom: -4.5px;
-        border-bottom: 1px solid var(--line-color);
+        padding: 5px 0;
       }
 
       .masthead h1 {
-        font-family: "Playfair Display", "Times New Roman", serif;
+        /* font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; */
+        font-family: "LXGW WenKai", "Kaiti SC", cursive, serif;
+
         font-weight: 900;
         font-size: clamp(28px, 6.2vw, 49px);
         line-height: 1;
@@ -86,6 +89,7 @@
       /* 3. 主视觉黑白图片与摄影师署名（底部无分割线） */
       .hero-figure {
         margin-bottom: 16px;
+        margin-top: 20px;
       }
 
       .hero-image-frame {
@@ -162,23 +166,21 @@
   </head>
   <body>
     <main class="newspaper-sheet">
-      <header>
+      <header class="newspaper-header">
         <div class="meta-bar">
-          <span>Life in the 60s</span>
-          <span>Date: September 29, 1964</span>
+          <span>Life in the 20s</span>
+          <span>January 1, 2024</span>
         </div>
 
-        <div class="meta-dotted-1"></div>
-        <div class="meta-dotted-2"></div>
-        <div class="meta-dotted-3"></div>
-        <div class="meta-dotted-4"></div>
-        <div class="meta-dotted-5"></div>
+        <div class="dashed-pills"></div>
 
         <div class="masthead">
-          <h1>THE CITY CHRONICLES</h1>
+          <h1>是日平淡 别无他事</h1>
         </div>
+        <div class="dashed-pills"></div>
       </header>
 
+      <!-- <div class="solid-box" style="margin-bottom: 40px"></div> -->
       <figure class="hero-figure">
         <div class="hero-image-frame">
           <img
