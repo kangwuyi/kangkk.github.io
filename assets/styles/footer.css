@@ -32,6 +32,7 @@ a:focus-visible {
 }
 
 .site-footer {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -41,13 +42,23 @@ a:focus-visible {
   border-top: 2px dashed #d8cbb5;
   color: #68757b;
   font-size: 12px;
+  overflow: hidden;
+}
+
+.site-footer-seal-kwy {
+  position: absolute;
+  right: 25px;
+  top: calc(50%);
+  width: 80px;
+  transform: translate(-30px, -40%) rotate(-15deg);
+  z-index: -1;
 }
 
 .footer-note {
   min-width: 0;
   max-width: 100%;
+  position: relative;
 }
-
 .footer-note p {
   margin: 0;
 }
@@ -62,6 +73,7 @@ a:focus-visible {
 }
 
 .footer-meta {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-self: flex-end;
