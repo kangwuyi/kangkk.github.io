@@ -37,7 +37,7 @@ a:focus-visible {
   align-items: flex-start;
   gap: 0;
   width: 100%;
-  padding: 22px 0 34px;
+  padding: 22px 0 0 0;
   border-top: 2px dashed #d8cbb5;
   color: #68757b;
   font-size: 12px;
@@ -127,7 +127,7 @@ a:focus-visible {
 
 @media (max-width: 480px) {
   .site-footer {
-    padding-block: 18px 24px;
+    padding-block: 18px 24px 0 24px;
   }
 
   .footer-links {
