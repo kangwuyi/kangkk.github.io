@@ -128,14 +128,21 @@ async function buildSite() {
 
       const title = path.basename(sourceFile, path.extname(sourceFile));
       const outputPath = createHashedPageName(`${categoryName}${title}`);
-      const sequenceId = createSequenceId(allPosts.length + 1);
+      const sequenceIndex = allPosts.length + 1;
+      const sequenceSortId = String(sequenceIndex);
+      const sequenceId = createSequenceId(sequenceIndex);
+      const pageHash = createPageHash(markdown);
+      const pageFullHash = createFullPageHash(markdown);
       const entry = {
         sourceFile,
         markdown,
         title,
         outputPath,
         url: encodeUrlPath(outputPath),
-        sequenceId
+        sequenceId,
+        sequenceSortId,
+        pageHash,
+        pageFullHash
       };
 
       markdownOutputPaths.set(path.resolve(sourceFile), outputPath);
@@ -160,8 +167,6 @@ async function buildSite() {
       const { filename, source } = loadJournalTemplate(templatesDirectory, markdown);
       const qrCodeSvg = await createQrCodeSvg(`${PUBLIC_JOURNAL_BASE_URL}${post.outputPath}`);
       const barcodeSvg = createBarcodeSvg(post.sequenceId);
-      const pageHash = createPageHash(markdown);
-      const pageFullHash = createFullPageHash(markdown);
 
       pages.push({
         outputPath: post.outputPath,
@@ -178,8 +183,9 @@ async function buildSite() {
                 qrCodeSvg,
                 barcodeSvg,
                 sequenceId: post.sequenceId,
-                pageHash,
-                pageFullHash,
+                sequenceSortId: post.sequenceSortId,
+                pageHash: post.pageHash,
+                pageFullHash: post.pageFullHash,
                 journalFileName: post.outputPath
               }
             },
@@ -244,6 +250,20 @@ async function buildSite() {
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, page.content, 'utf8');
   }
+
+  const indexMap = allPosts.map((post) => ({
+    sequenceId: post.sequenceId,
+    sequenceSortId: post.sequenceSortId,
+    pageHash: post.pageHash,
+    pageFullHash: post.pageFullHash,
+    journalFileName: post.outputPath,
+    title: post.title
+  }));
+  fs.writeFileSync(
+    path.join(outputDirectory, 'indexMap.json'),
+    `${JSON.stringify(indexMap, null, 2)}\n`,
+    'utf8'
+  );
 
   return { categories: categories.length, posts: allPosts.length, pages: pages.length };
 }

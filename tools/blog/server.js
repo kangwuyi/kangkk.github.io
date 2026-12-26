@@ -119,7 +119,9 @@ async function renderJournal(url) {
   if (!isJournalVisible(post.content)) return null;
   const visiblePosts = example.posts.filter((item) => isJournalVisible(item.content));
   const postIndex = visiblePosts.findIndex((item) => item.slug === post.slug);
-  const sequenceId = createSequenceId(postIndex + 1);
+  const sequenceIndex = postIndex + 1;
+  const sequenceSortId = String(sequenceIndex);
+  const sequenceId = createSequenceId(sequenceIndex);
   const outputPath = `${crypto.createHash('md5').update(`${post.category}${post.title}`, 'utf8').digest('hex')}.html`;
   const qrCodeSvg = await createQrCodeSvg(`${PUBLIC_JOURNAL_BASE_URL}${outputPath}`);
   const barcodeSvg = createBarcodeSvg(sequenceId);
@@ -141,6 +143,7 @@ async function renderJournal(url) {
           qrCodeSvg,
           barcodeSvg,
           sequenceId,
+          sequenceSortId,
           pageHash,
           pageFullHash,
           journalFileName: outputPath
