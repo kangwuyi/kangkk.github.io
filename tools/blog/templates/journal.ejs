@@ -34,14 +34,14 @@
             <h1 class="md-title"><%= journal.title %></h1>
           </header>
           <div class="md-content markdown-body"><%- journal.content %></div>
-
-          <%- include('journal-qrcode', { journal: journal }) %>
-
-          <div class="githubchart-wrap">
-            <img src="https://kangwuyi.github.io/githubchart-api/githubchart-green.svg" alt="" />
-          </div>
         </article>
       </main>
+      <div class="githubchart-wrap">
+        <img src="https://kangwuyi.github.io/githubchart-api/githubchart-green.svg" alt="" />
+      </div>
+      <div class="journal-qrcode-wrap">
+        <%- include('journal-qrcode', { journal: journal }) %>
+      </div>
       <%- include('journal-footer') %>
     </div>
   </body>
