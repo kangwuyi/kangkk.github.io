@@ -195,17 +195,19 @@ body {
 }
 
 .journal-code-assets {
-  margin-top: 24px;
-  padding-top: 12px;
-  border-top: 1px solid #eaecf0;
-  display: flex;
+  margin-left: auto;
+  display: grid;
+  grid-template-columns: 180px 135px 58px;
   justify-content: flex-end;
   align-items: center;
   gap: 12px;
+  box-sizing: border-box;
   font-size: 12px;
 }
 
 .journal-code-assets__meta {
+  display: flex;
+  flex-direction: column;
   text-align: right;
   font-size: 12px;
   color: #484d56;
@@ -215,6 +217,11 @@ body {
 .journal-code-assets__heading {
   color: #1f3f62;
   font-weight: 700;
+}
+
+.journal-code-assets__title,
+.journal-code-assets__hash {
+  display: block;
 }
 
 .journal-code-assets__hash-value {
@@ -248,6 +255,7 @@ body {
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
+  width: 135px;
 }
 .journal-code-assets__barcode-svg {
   line-height: 0;
@@ -261,8 +269,8 @@ body {
 
 .journal-code-assets__barcode-svg svg {
   display: block;
-  height: 32px;
-  width: auto;
+  width: 135px;
+  height: 36px;
 }
 
 .journal-code-assets__sequence {
@@ -303,6 +311,12 @@ body {
   box-sizing: border-box;
 }
 
+.journal-code-assets__qrcode svg {
+  display: block;
+  width: 50px;
+  height: 50px;
+}
+
 .poem-footer {
   position: relative;
   z-index: 1;
@@ -327,11 +341,17 @@ body {
 
 @media (max-width: 600px) {
   .journal-code-assets {
+    width: 100%;
+    min-height: 0;
     grid-template-columns: minmax(0, 1fr) 58px;
+    grid-template-rows: auto auto;
+    align-items: end;
     gap: 10px;
   }
 
   .journal-code-assets__meta {
+    width: 100%;
+    align-items: flex-end;
     grid-column: 1;
     grid-row: 1;
   }
@@ -339,6 +359,7 @@ body {
   .journal-code-assets__barcode {
     grid-column: 1;
     grid-row: 2;
+    justify-self: end;
   }
 
   .journal-code-assets__qrcode {

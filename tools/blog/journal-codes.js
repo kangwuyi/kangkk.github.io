@@ -32,7 +32,7 @@ async function createQrCodeSvg(pageUrl) {
   return QRCode.toString(pageUrl, {
     type: 'svg',
     margin: 0,
-    width: 160,
+    width: 54,
     errorCorrectionLevel: 'M'
   });
 }
@@ -42,14 +42,21 @@ function createBarcodeSvg(sequenceId) {
     throw new Error(`Journal barcode id must be 10 digits: ${sequenceId}`);
   }
 
-  return bwipjs.toSVG({
+  const svg = bwipjs.toSVG({
     bcid: 'code128',
     text: sequenceId,
-    scale: 2,
+    scale: 1,
     height: 12,
     includetext: false,
     padding: 0
   });
+
+  return svg
+    .replace(
+      /<svg viewBox="0 0 (\d+) (\d+)"/,
+      '<svg viewBox="0 0 $1 $2" width="135" height="36" preserveAspectRatio="none"'
+    )
+    .replace(/\s+xmlns=/, ' xmlns=');
 }
 
 module.exports = {
