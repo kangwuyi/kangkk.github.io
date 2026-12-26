@@ -1,0 +1,38 @@
+<div id="mw-data-after-content" aria-expanded="false">
+  <div class="qcode-any-page-assets">
+    <div class="qcode-any-page-assets_left">
+      <div><strong>頁麵物料標識</strong></div>
+      <div>
+        標題:
+        <%= journal.title %>
+      </div>
+      <div>
+        哈希:
+        <span class="qcode-any-page-assets_left--hash" title="完整 MD5：<%= journal.pageFullHash %>"
+          ><%= journal.pageHash %></span
+        >
+      </div>
+    </div>
+    <div class="qcode-any-page-assets_center">
+      <div class="qcode-any-page-assets_center--barcode">
+        <!--?xml version="1.0" standalone="no" ?-->
+        <%- journal.barcodeSvg %>
+      </div>
+      <div class="qcode-any-page-assets_center--num">
+        <span class="qcode-any-page-assets_center--txt">ID&nbsp;&nbsp;&nbsp;</span
+        ><%= journal.sequenceId %>
+      </div>
+    </div>
+    <div class="qcode-any-page-assets_right">
+      <p>
+        <span class="qrlite-result"
+          ><span
+            class="svg-container"
+            title="https://365.kangwuyi.com/tools/blog/dist/<%- journal.journalFileName %>">
+            <%- journal.qrCodeSvg %>
+          </span></span
+        >
+      </p>
+    </div>
+  </div>
+</div>

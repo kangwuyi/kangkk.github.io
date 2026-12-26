@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-  <%- include('poem-header', { journal: journal }) %>
+  <%- include('journal-header', { journal: journal }) %>
   <body>
     <div class="wrap">
       <div class="wrap-dot" aria-hidden="true"></div>
@@ -35,27 +35,14 @@
           </header>
           <div class="md-content markdown-body"><%- journal.content %></div>
 
-          <div class="journal-codes" aria-label="Journal codes">
-            <div class="journal-code-meta">
-              <strong class="journal-code-heading">頁面物料標識</strong>
-              <span>標題: <%= journal.title %></span>
-              <span>哈希: <b class="journal-code-hash"><%= journal.pageHash %></b></span>
-            </div>
-            <div class="journal-barcode">
-              <%- journal.barcodeSvg %>
-              <span class="journal-code-caption">ID&nbsp; <%= journal.sequenceId %></span>
-            </div>
-            <div class="journal-qrcode">
-              <%- journal.qrCodeSvg %>
-            </div>
-          </div>
+          <%- include('journal-header', { journal: journal }) %>
 
           <div class="githubchart-wrap">
             <img src="https://kangwuyi.github.io/githubchart-api/githubchart-green.svg" alt="" />
           </div>
         </article>
       </main>
-      <%- include('poem-footer') %>
+      <%- include('journal-footer') %>
     </div>
   </body>
 </html>
