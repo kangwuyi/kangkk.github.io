@@ -195,48 +195,63 @@ body {
 }
 
 .journal-code-assets {
-  display: grid;
-  grid-template-columns: 180px 176px 58px;
+  margin-top: 24px;
+  padding-top: 12px;
+  border-top: 1px solid #eaecf0;
+  display: flex;
+  justify-content: flex-end;
   align-items: center;
-  justify-content: end;
-  gap: 16px;
-  width: 100%;
-  margin-top: 32px;
-  color: #1f4a78;
+  gap: 12px;
+  font-size: 12px;
 }
 
 .journal-code-assets__meta {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-  font-size: 15px;
-  line-height: 1.25;
-  white-space: nowrap;
+  text-align: right;
+  font-size: 12px;
+  color: #484d56;
+  line-height: 1.45;
 }
 
 .journal-code-assets__heading {
-  margin-bottom: 4px;
   color: #1f3f62;
-  font-size: 16px;
   font-weight: 700;
 }
 
 .journal-code-assets__hash-value {
-  color: #bc7181;
-  font-family: monospace;
+  letter-spacing: 0.2px;
+  word-break: break-all;
+  text-transform: uppercase;
+  font-weight: 900;
+  color: #a88488;
   font-style: italic;
-  letter-spacing: 0.04em;
+  font-family:
+    "CuboxInter",
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    "PingFang SC",
+    "Hiragino Sans GB",
+    "Microsoft YaHei",
+    "Noto Sans CJK SC",
+    "Source Han Sans SC",
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
 }
 
 .journal-code-assets__barcode {
+  flex-shrink: 0;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 3px;
-  width: 176px;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
 }
-
+.journal-code-assets__barcode-svg {
+  line-height: 0;
+}
 .journal-code-assets__barcode-svg,
 .journal-code-assets__qrcode {
   display: flex;
@@ -246,22 +261,46 @@ body {
 
 .journal-code-assets__barcode-svg svg {
   display: block;
-  width: 176px;
-  height: 69px;
+  height: 32px;
+  width: auto;
 }
 
 .journal-code-assets__sequence {
-  color: #1f4a78;
-  font-family: monospace;
-  font-size: 13px;
+  margin-top: 3px;
+  font-family:
+    math,
+    cursive,
+    fangsong,
+    -apple-system,
+    BlinkMacSystemFont,
+    "PingFang SC",
+    "Hiragino Sans GB",
+    sans-serif;
+  font-size: 11px;
+  font-weight: 900;
   line-height: 1;
-  letter-spacing: 0.16em;
+  letter-spacing: 3.5px;
+  color: #484d56;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+  text-decoration-color: #a88488;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0px;
+  text-underline-position: under;
+}
+.journal-code-assets__sequence-label {
+  letter-spacing: 0px;
+  color: #a88488;
 }
 
-.journal-code-assets__qrcode svg {
-  display: block;
-  width: 58px;
-  height: 58px;
+.journal-code-assets__qrcode {
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+  box-sizing: border-box;
 }
 
 .poem-footer {
