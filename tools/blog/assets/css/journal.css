@@ -191,6 +191,7 @@ body {
 }
 
 .md-title {
+  position: relative;
   margin: 22px 0 0;
   color: #242321;
   font-family: Georgia, "Times New Roman", serif;
@@ -199,6 +200,10 @@ body {
   letter-spacing: -0.055em;
   line-height: 1.02;
   overflow-wrap: anywhere;
+}
+.md-title-img {
+  width: 25px;
+  vertical-align: bottom;
 }
 
 .markdown-body {

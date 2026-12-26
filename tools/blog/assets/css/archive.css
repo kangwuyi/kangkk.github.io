@@ -182,6 +182,10 @@ h1 {
 
 #page-title {
   font-family: "JPScript", Georgia, "Times New Roman", serif;
+  background-image: url("https://365.kangwuyi.com/assets/images/test.svg");
+  background-size: cover; /* 等比例缩放并铺满整个容器（可能会裁剪边缘） */
+  background-position: bottom; /* 图片居中对齐 */
+  background-repeat: no-repeat; /* 禁止图片平铺重复 */
 }
 
 .description {

@@ -33,7 +33,13 @@
 
         <article class="journal-entry">
           <header class="journal-entry-header">
-            <h1 class="md-title"><%= journal.title %></h1>
+            <h1 class="md-title">
+              <%= journal.title %>
+              <img
+                class="md-title-img"
+                src="https://365.kangwuyi.com/tools/blog/assets/images/red-bow.png"
+                alt="" />
+            </h1>
           </header>
           <div class="md-content markdown-body"><%- journal.content %></div>
         </article>
