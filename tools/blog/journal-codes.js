@@ -20,6 +20,14 @@ function createPageHash(markdown) {
     .toUpperCase();
 }
 
+function createFullPageHash(markdown) {
+  return crypto
+    .createHash('md5')
+    .update(markdown, 'utf8')
+    .digest('hex')
+    .toUpperCase();
+}
+
 async function createQrCodeSvg(pageUrl) {
   return QRCode.toString(pageUrl, {
     type: 'svg',
@@ -48,6 +56,7 @@ module.exports = {
   PUBLIC_JOURNAL_BASE_URL,
   createSequenceId,
   createPageHash,
+  createFullPageHash,
   createQrCodeSvg,
   createBarcodeSvg
 };

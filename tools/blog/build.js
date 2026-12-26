@@ -15,6 +15,7 @@ const {
   PUBLIC_JOURNAL_BASE_URL,
   createSequenceId,
   createPageHash,
+  createFullPageHash,
   createQrCodeSvg,
   createBarcodeSvg
 } = require('./journal-codes');
@@ -160,6 +161,7 @@ async function buildSite() {
       const qrCodeSvg = await createQrCodeSvg(`${PUBLIC_JOURNAL_BASE_URL}${post.outputPath}`);
       const barcodeSvg = createBarcodeSvg(post.sequenceId);
       const pageHash = createPageHash(markdown);
+      const pageFullHash = createFullPageHash(markdown);
 
       pages.push({
         outputPath: post.outputPath,
@@ -176,7 +178,9 @@ async function buildSite() {
                 qrCodeSvg,
                 barcodeSvg,
                 sequenceId: post.sequenceId,
-                pageHash
+                pageHash,
+                pageFullHash,
+                journalFileName: post.outputPath
               }
             },
             { filename }
