@@ -186,3 +186,10 @@ body {
 .markdown-body {
   background-color: transparent !important;
 }
+
+.githubchart-wrap {
+  margin-top: 40px;
+  padding: 20px 0;
+  border-top: 1px solid #eae8e4;
+  border-bottom: 1px solid #eae8e4;
+}
