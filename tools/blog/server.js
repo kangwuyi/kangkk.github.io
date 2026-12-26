@@ -15,6 +15,7 @@ const {
 const {
   PUBLIC_JOURNAL_BASE_URL,
   createSequenceId,
+  createPageHash,
   createQrCodeSvg,
   createBarcodeSvg
 } = require('./journal-codes');
@@ -120,6 +121,7 @@ async function renderJournal(url) {
   const outputPath = `${crypto.createHash('md5').update(`${post.category}${post.title}`, 'utf8').digest('hex')}.html`;
   const qrCodeSvg = await createQrCodeSvg(`${PUBLIC_JOURNAL_BASE_URL}${outputPath}`);
   const barcodeSvg = createBarcodeSvg(sequenceId);
+  const pageHash = createPageHash(post.content);
   const currentInterHtml = await getCurrentInterHtml(post.content);
   const { filename, source } = loadJournalTemplate(templatesDirectory, post.content);
   const content = removeParameter(post.content, 'interhtml');
@@ -135,7 +137,8 @@ async function renderJournal(url) {
           content: post.contentFormat === 'markdown' ? marked.parse(content) : content,
           qrCodeSvg,
           barcodeSvg,
-          sequenceId
+          sequenceId,
+          pageHash
         }
       },
       { filename }

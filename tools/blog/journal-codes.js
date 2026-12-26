@@ -1,5 +1,6 @@
 const bwipjs = require('bwip-js');
 const QRCode = require('qrcode');
+const crypto = require('node:crypto');
 
 const PUBLIC_JOURNAL_BASE_URL = 'https://365.kangwuyi.com/tools/blog/dist/';
 
@@ -8,6 +9,15 @@ function createSequenceId(index) {
     throw new Error(`Journal sequence id is out of range: ${index}`);
   }
   return String(index).padStart(10, '0');
+}
+
+function createPageHash(markdown) {
+  return crypto
+    .createHash('md5')
+    .update(markdown, 'utf8')
+    .digest('hex')
+    .slice(0, 8)
+    .toUpperCase();
 }
 
 async function createQrCodeSvg(pageUrl) {
@@ -29,14 +39,14 @@ function createBarcodeSvg(sequenceId) {
     text: sequenceId,
     scale: 2,
     height: 12,
-    includetext: true,
-    textxalign: 'center'
+    includetext: false
   });
 }
 
 module.exports = {
   PUBLIC_JOURNAL_BASE_URL,
   createSequenceId,
+  createPageHash,
   createQrCodeSvg,
   createBarcodeSvg
 };
