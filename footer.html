@@ -89,5 +89,38 @@
         </nav>
       </div>
     </footer>
+    <script>
+      (() => {
+        const footer = document.querySelector(".site-footer");
+        if (!footer || window.parent === window) return;
+
+        const sendFooterSize = () => {
+          const { width, height } = footer.getBoundingClientRect();
+          // The parent must validate event.origin and event.source before applying these dimensions.
+          window.parent.postMessage(
+            {
+              type: "site-footer:resize",
+              width: Math.ceil(width),
+              height: Math.ceil(height),
+            },
+            "*",
+          );
+        };
+
+        new ResizeObserver(sendFooterSize).observe(footer);
+        window.addEventListener("message", (event) => {
+          if (
+            event.source !== window.parent ||
+            event.data?.type !== "site-footer:request-height"
+          ) {
+            return;
+          }
+
+          sendFooterSize();
+        });
+
+        sendFooterSize();
+      })();
+    </script>
   </body>
 </html>
