@@ -380,3 +380,40 @@ body {
 .life tr td:nth-of-type(2) {
   padding: 5px 10px 5px 5px;
 }
+/* 印章 */
+.chenhuiping {
+  position: absolute;
+  top: -5px;
+  right: 30px;
+  width: 50px;
+  z-index: -1;
+}
+.wukan {
+  position: absolute;
+  bottom: -3px;
+  left: 30px;
+  width: 50px;
+  z-index: -1;
+}
+.huangxuanyue {
+  position: absolute;
+  bottom: 0;
+  left: 30%;
+  width: 50px;
+  z-index: -1;
+  opacity: 0.4;
+}
+.liruichu {
+  position: absolute;
+  bottom: -3px;
+  left: 70%;
+  width: 60px;
+  z-index: -1;
+}
+.lanqian {
+  position: absolute;
+  bottom: 0px;
+  left: 30px;
+  width: 50px;
+  z-index: -1;
+}
