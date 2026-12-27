@@ -43,6 +43,7 @@ a {
 }
 .work p {
   line-height: 16px;
+  position: relative;
 }
 
 .tag {

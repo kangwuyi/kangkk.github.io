@@ -27,8 +27,6 @@
     </filter>
   </defs>
 
-  <rect width="460" height="460" fill="#F5F1E8" />
-
   <g filter="url(#seal-li-lianzhu)">
     <!-- 1. 右上联黑底印块（【陳 氏】） -->
     <polygon points="216,32 426,34 424,244 214,242" fill="#1B1A19" />
