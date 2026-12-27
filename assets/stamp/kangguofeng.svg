@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 220 520" width="220" height="520">
+<svg xmlns="http://www.w3.org/2000/svg"  viewBox="22 18 174 484" width="174" height="484">
   <defs>
     <filter id="seal-kangguofeng-4" x="-10%" y="-10%" width="120%" height="120%">
       <feTurbulence
@@ -26,8 +26,6 @@
       <feComposite in="bold" in2="mask" operator="out" />
     </filter>
   </defs>
-
-  <rect width="220" height="520" fill="#F6F1E7" />
 
   <g
     filter="url(#seal-kangguofeng-4)"
