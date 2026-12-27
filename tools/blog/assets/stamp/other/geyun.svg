@@ -27,8 +27,6 @@
     </filter>
   </defs>
 
-  <rect width="400" height="400" fill="#F8F4EC" />
-
   <g
     filter="url(#seal-geyun-round)"
     fill="none"

@@ -27,8 +27,6 @@
     </filter>
   </defs>
 
-  <rect width="440" height="420" fill="#F7F3EA" />
-
   <g
     filter="url(#seal-rock-ma)"
     fill="none"

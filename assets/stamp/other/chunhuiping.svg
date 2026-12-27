@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="500" height="500">
+  <defs>
+    <!-- 1. 印章边缘古朴残破滤镜 -->
+    <filter id="seal-distress" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.16" numOctaves="3" seed="12" result="edgeNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="edgeNoise" scale="7" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    <!-- 2. 稳定的透明噪点遮罩：白色保留纯黑实体，黑色挖出透明小孔 -->
+    <filter id="noise-mask-filter" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="35" result="noise" />
+      <!-- 将噪点转为高对比度黑白点阵：约 75% 保留纯黑底色，25% 变成透明噪点 -->
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 1
+        0 0 0 0 1
+        0 0 0 0 1
+        12 12 12 -4.5 0" in="noise" result="bwNoise" />
+    </filter>
+
+    <mask id="ink-grain-mask">
+      <!-- 底层铺白（默认全部显示），叠加噪点挖洞 -->
+      <rect x="0" y="0" width="500" height="500" fill="#ffffff" />
+      <rect x="0" y="0" width="500" height="500" filter="url(#noise-mask-filter)" fill="#000000" />
+    </mask>
+  </defs>
+
+  <!-- 整体应用边缘残破效果 -->
+  <g filter="url(#seal-distress)">
+    <!-- 纯黑印章底块（#000000），通过 mask 稳定挖出透明噪点 -->
+    <g mask="url(#ink-grain-mask)" fill="#999999">
+      <!-- 上右方印（陳氏） -->
+      <rect x="242" y="42" width="216" height="216" />
+      <!-- 下左方印（慧萍） -->
+      <rect x="42" y="242" width="216" height="216" />
+      <!-- 两印交接处的古印粘连墨块 -->
+      <circle cx="250" cy="250" r="18" />
+    </g>
+
+    <!-- 白文印文（纯白锐利字口） -->
+    <g fill="#ffffff" font-family="'STKaiti', 'KaiTi', 'BiauKai', 'DFKai-SB', 'FangSong', serif" font-weight="bold" text-anchor="middle" dominant-baseline="central">
+      <!-- 上右方印：竖排从右至左（右列：陳，左列：氏） -->
+      <text x="398" y="152" font-size="145" transform="scale(0.88, 1.15)" transform-origin="398 152">陳</text>
+      <text x="302" y="152" font-size="145" transform="scale(0.88, 1.15)" transform-origin="302 152">氏</text>
+
+      <!-- 下左方印：竖排从右至左（右列：慧，左列：萍） -->
+      <text x="198" y="352" font-size="145" transform="scale(0.88, 1.15)" transform-origin="198 352">慧</text>
+      <text x="102" y="352" font-size="145" transform="scale(0.88, 1.15)" transform-origin="102 352">萍</text>
+    </g>
+  </g>
+</svg>
