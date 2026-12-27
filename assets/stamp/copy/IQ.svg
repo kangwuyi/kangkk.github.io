@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <!-- 炼金术羊皮纸朱砂墨印滤镜 -->
+    <filter id="ink-squaring" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.13"
+        numOctaves="5"
+        seed="1299"
+        result="edge" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="edge"
+        scale="2.6"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="chipped" />
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.41"
+        numOctaves="3"
+        seed="82"
+        result="sand" />
+      <feComponentTransfer in="sand" result="mask">
+        <feFuncA type="linear" slope="2.3" intercept="-0.69" />
+      </feComponentTransfer>
+      <feComposite in="chipped" in2="mask" operator="out" />
+    </filter>
+
+    <!-- 炼金火焰斜线底纹 -->
+    <pattern
+      id="alch-fire-hatch"
+      width="5"
+      height="5"
+      patternTransform="rotate(-45 0 0)"
+      patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="5" stroke="#A11919" stroke-width="0.9" opacity="0.6" />
+    </pattern>
+
+    <!-- 环形拉丁格言路径 -->
+    <path id="sq-top" d="M 76,300 A 224,224 0 1,1 524,300" />
+    <path id="sq-bot" d="M 524,300 A 224,224 0 1,1 76,300" />
+  </defs>
+
+  <g filter="url(#ink-squaring)" fill="none" stroke="#A11919" color="#A11919">
+    <!-- 1. 外层双重圆环与四角太阳光芒尖角（合成八芒星外廓） -->
+    <polygon
+      points="300,12 375,118 504,96 482,225 588,300 482,375 504,504 375,482 300,588 225,482 96,504 118,375 12,300 118,225 96,96 225,118"
+      fill="url(#alch-fire-hatch)"
+      stroke="#A11919"
+      stroke-width="5" />
+    <circle cx="300" cy="300" r="248" fill="#FFFDFB" stroke="#A11919" stroke-width="6.5" />
+    <circle cx="300" cy="300" r="238" stroke-width="1.8" />
+
+    <!-- 2. 环形炼金术格言 -->
+    <g
+      fill="#A11919"
+      stroke="none"
+      font-family="'Times New Roman', Georgia, serif"
+      font-weight="bold">
+      <text font-size="17" letter-spacing="6">
+        <textPath href="#sq-top" startOffset="50%" text-anchor="middle">
+          ✦ FAC EX MASCULO ET FEMINA CIRCULUM ✦
+        </textPath>
+      </text>
+      <text font-size="15" letter-spacing="5">
+        <textPath href="#sq-bot" startOffset="50%" text-anchor="middle">
+          LAPIS PHILOSOPHORUM · SAPIENTIA
+        </textPath>
+      </text>
+    </g>
+
+    <!-- 3. 核心炼金几何奇观：“化圆为方”（外圆 -> 正三角 -> 正方形 -> 内圆） -->
+    <!-- 第1重：外大圆（灵魂与宇宙） -->
+    <circle cx="300" cy="300" r="198" stroke-width="4.5" />
+
+    <!-- 第2重：内接等边三角形（身、心、灵三位一体） -->
+    <polygon points="300,102 471,399 129,399" stroke-width="5" />
+
+    <!-- 第3重：嵌入三角形内的正方形（地、水、火、风四元素逻辑） -->
+    <rect
+      x="208"
+      y="215"
+      width="184"
+      height="184"
+      fill="#FFFDFB"
+      stroke="#A11919"
+      stroke-width="4.5" />
+
+    <!-- 第4重：正方形内切圆（贤者之石核心） -->
+    <circle
+      cx="300"
+      cy="307"
+      r="92"
+      fill="url(#alch-fire-hatch)"
+      stroke="#A11919"
+      stroke-width="3.5" />
+
+    <!-- 4. 正中央白文智慧印牌：“IQ 170”与赫尔墨斯双蛇微符 -->
+    <g transform="translate(300, 307)">
+      <!-- 上下炼金水星/太阳符号点缀 -->
+      <circle cx="0" cy="-54" r="10" fill="#FFFDFB" stroke="#A11919" stroke-width="2.5" />
+      <circle cx="0" cy="-54" r="3" fill="#A11919" stroke="none" />
+
+      <circle cx="0" cy="54" r="10" fill="#FFFDFB" stroke="#A11919" stroke-width="2.5" />
+      <path d="M -6,48 A 7,7 0 0,0 6,48" stroke="#A11919" stroke-width="2" />
+
+      <!-- 实心朱砂六角铭牌 -->
+      <polygon
+        points="-64,-24 64,-24 78,0 64,24 -64,24 -78,0"
+        fill="#A11919"
+        stroke="#FFFDFB"
+        stroke-width="2.5" />
+      <text
+        x="0"
+        y="8"
+        fill="#FFFDFB"
+        stroke="none"
+        font-family="'Times New Roman', Georgia, serif"
+        font-size="24"
+        font-weight="bold"
+        letter-spacing="3"
+        text-anchor="middle">
+        IQ 170
+      </text>
+    </g>
+  </g>
+</svg>
