@@ -96,8 +96,8 @@
         <span>130<i class="iconfont i2">&#xe623;</i></span>
       </div>
 
-      <div class="agelist">
-        <table class="life">
+      <div class="age-list">
+        <table class="compact-borderless-table">
           <tbody>
             <tr>
               <td><i class="iconfont">&#xe644;</i></td>
@@ -184,14 +184,58 @@
         </table>
       </div>
 
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 400 4"
+        width="100%"
+        height="4"
+        preserveAspectRatio="none">
+        <path
+          d="M0,2 Q40,1.1 80,1.8 T160,1.4 T240,1.9 T320,1.3 T400,2 Q360,2.7 320,2.5 T240,2.2 T160,2.6 T80,2.3 T0,2 Z"
+          fill="#222222" />
+      </svg>
+
       <div class="hr-box">
         <p>
-          岁月悠悠，希望可以活到一百岁，年龄的五个阶段已过小半了，回头看时，自己一直在原地打转发呆打盹。
+          我们可以坐在椅子上晒着午后的阳光，谈论今天的生命科学，真的已经把人类尺度的上限加到了150岁。<!-- 
+           -->我不贪心，可以活到一百岁最好。年龄的五个阶段已过小半了，回头看时，自己却一直在原地打转发呆打盹。
         </p>
       </div>
 
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 400 12"
+        width="100%"
+        height="12"
+        preserveAspectRatio="none">
+        <defs>
+          <filter id="ink-bleed" filterUnits="userSpaceOnUse" x="0" y="0" width="400" height="12">
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency="0.04 0.3"
+              numOctaves="2"
+              result="noise" />
+            <feDisplacementMap
+              in="SourceGraphic"
+              in2="noise"
+              scale="2.8"
+              xChannelSelector="R"
+              yChannelSelector="G" />
+          </filter>
+        </defs>
+        <line
+          x1="2"
+          y1="6"
+          x2="398"
+          y2="6"
+          stroke="#222222"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          filter="url(#ink-bleed)" />
+      </svg>
+
       <div class="history-list">
-        <table class="work">
+        <table class="compact-borderless-table work">
           <caption class="caption">
             互联网行业工作履历简述，余者一笔带过
           </caption>
@@ -202,7 +246,12 @@
               <td>在很长的一段时间里辗转于域名的圈子。</td>
             </tr>
             <tr>
-              <td><img src="./assets/icons/tongdun_favicon.ico" alt="https://tongdun.com/" /></td>
+              <td>
+                <img
+                  class="history-logo"
+                  src="./assets/icons/tongdun_favicon.ico"
+                  alt="https://tongdun.com/" />
+              </td>
               <td>2014 - 2015</td>
               <td class="has--leader">
                 遇到伟哥、斌哥还有可爱的萍萍等等非常多的优秀的同事们。
@@ -278,7 +327,10 @@
             </tr>
             <tr>
               <td>
-                <img src="./assets/icons/360_favicon.ico" alt="https://360.com/" /><br />&nbsp;
+                <img
+                  class="history-logo"
+                  src="./assets/icons/360_favicon.ico"
+                  alt="https://360.com/" /><br />&nbsp;
               </td>
               <td>2021 - 2024<br />&nbsp;</td>
               <td class="has--leader">
@@ -398,6 +450,17 @@
           </tbody>
         </table>
       </div>
+
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 400 8"
+        width="100%"
+        height="8"
+        preserveAspectRatio="none">
+        <path
+          d="M0,5 L30,3.2 L65,4.5 L95,2 L140,4.8 L185,2.5 L220,4.2 L270,1.8 L315,4.6 L360,2.8 L400,5 L370,5.8 L280,5.5 L190,6 L90,5.6 L0,5 Z"
+          fill="#222222" />
+      </svg>
 
       <div class="last-letter">
         <p>

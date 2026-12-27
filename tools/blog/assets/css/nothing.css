@@ -32,14 +32,14 @@ a {
   color: #777777;
 }
 
-/*  */
-.life tr td:nth-of-type(2) {
-  padding: 5px 10px 5px 5px;
-}
-
 .work tr td:nth-of-type(2) {
   padding: 5px;
   min-width: 90px;
+}
+
+.work .history-logo {
+  width: 14px;
+  margin-top: 3px;
 }
 
 .tag {
@@ -312,4 +312,49 @@ body {
     grid-template-columns: 1fr;
     row-gap: 14px;
   }
+}
+.age-list {
+  font-size: 12px;
+  margin-top: 20px;
+}
+.hr-box {
+  margin: 10px auto;
+  font-size: 14px;
+}
+
+.history-list {
+  font-size: 12px;
+  margin-top: 20px;
+}
+
+/* 基础紧凑无线框样式 */
+.compact-borderless-table {
+  width: 100%; /* 根据需要可改为 auto */
+  border-collapse: collapse; /* 消除单元格之间的默认间隙 */
+  border-spacing: 0;
+  border: none;
+  font-size: 12px;
+}
+
+.compact-borderless-table th,
+.compact-borderless-table td {
+  border: none; /* 彻底移除所有边框 */
+  padding: 2px 0; /* 上下 4px、左右 8px，保持紧凑 */
+  text-align: left; /* 默认左对齐 */
+  vertical-align: top; /* 多行文本时顶部对齐更整齐 */
+}
+
+/* 可选：第一列贴紧左侧，最后一列贴紧右侧，消除多余留白 */
+.compact-borderless-table th:first-child,
+.compact-borderless-table td:first-child {
+  padding-left: 0;
+}
+
+.compact-borderless-table th:last-child,
+.compact-borderless-table td:last-child {
+  padding-right: 0;
+}
+
+.life tr td:nth-of-type(2) {
+  padding: 5px 10px 5px 5px;
 }
