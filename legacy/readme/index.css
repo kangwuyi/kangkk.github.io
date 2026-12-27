@@ -57,22 +57,27 @@ body {
 
 /* body header */
 .body-header {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   width: 100%;
   height: 20px;
   border-bottom: 2px dashed var(--paper-fiber-edge);
   margin-bottom: 20px;
   padding: 0 10px;
 }
-.body-header * {
+
+.body-header a {
+  text-decoration: none;
+  color: var(--paper-fiber-edge);
+  font-size: 14px;
+  line-height: 14px;
   text-transform: uppercase;
   font-family: "Courier New", "Courier", "Liberation Mono", "DejaVu Sans Mono", monospace;
-  font-size: 0.96em;
   font-weight: 600;
   letter-spacing: 0.02em;
 }
-.body-header a {
-  margin-right: 10px;
-}
+
 .body-wrap {
   padding: 54px 20px 80px;
   display: flex;
