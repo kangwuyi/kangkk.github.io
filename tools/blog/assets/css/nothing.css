@@ -309,6 +309,7 @@ a {
 }
 
 .body-copy p {
+  position: relative;
   font-size: 12px;
   line-height: 1.65;
   text-align: justify;
@@ -431,6 +432,14 @@ a {
   width: 50px;
   z-index: -1;
   transform: translate(-1px, 5px) rotate(-6deg);
+}
+.mayangyang {
+  position: absolute;
+  bottom: 10px;
+  left: 40px;
+  width: 50px;
+  z-index: -1;
+  transform: rotate(16deg);
 }
 .date-seal-2023-11 {
   position: absolute;
