@@ -10,6 +10,13 @@
       format("truetype");
 }
 
+:root {
+  --ink-heavy: #262626;
+  --ink-body: #2c2c2c;
+  --ink-muted: #555555;
+  --line-color: #3a3a3a;
+}
+
 .iconfont {
   font-family: "iconfont" !important;
   font-size: 14px;
@@ -17,9 +24,29 @@
   -webkit-font-smoothing: antialiased;
   -webkit-text-stroke-width: 0.2px;
   -moz-osx-font-smoothing: grayscale;
+  color: #777777;
 }
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
 html {
   color: #777777;
+}
+
+body {
+  background-color: #ffffff;
+  color: var(--ink-body);
+  font-family: "Libre Baskerville", Georgia, "Times New Roman", serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 16px;
+  -webkit-font-smoothing: antialiased;
 }
 
 a {
@@ -27,16 +54,13 @@ a {
   text-decoration: none;
 }
 
-/*  */
-.iconfont {
-  color: #777777;
-}
-
 .work tr td:nth-of-type(2) {
   padding: 5px;
   min-width: 90px;
 }
-
+.work tr td:nth-of-type(3) {
+  padding: 5px 0;
+}
 .work .history-logo {
   width: 14px;
   margin-top: 3px;
@@ -44,6 +68,7 @@ a {
 .work p {
   line-height: 16px;
   position: relative;
+  color: #777777;
 }
 
 .tag {
@@ -164,30 +189,6 @@ a {
   vertical-align: -0.15em;
   fill: currentColor;
   overflow: hidden;
-}
-:root {
-  --ink-heavy: #262626;
-  --ink-body: #2c2c2c;
-  --ink-muted: #555555;
-  --line-color: #3a3a3a;
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  background-color: #ffffff;
-  color: var(--ink-body);
-  font-family: "Libre Baskerville", Georgia, "Times New Roman", serif;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 20px 16px;
-  -webkit-font-smoothing: antialiased;
 }
 
 .newspaper-sheet {
