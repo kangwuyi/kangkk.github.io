@@ -147,12 +147,14 @@ body {
   top: 280px;
   left: -10px;
   width: 50px;
+  height: auto;
   transform: rotate(180deg);
 }
 .wyxjyzswgdqfzy-v2 {
   position: absolute;
   bottom: 40%;
   right: -96px;
+  width: auto;
   height: 50px;
 }
 /* 四周历史不规则毛边与咬痕 */

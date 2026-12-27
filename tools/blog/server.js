@@ -155,10 +155,10 @@ async function renderJournal(url) {
   );
 }
 
-function send(res, status, contentType, content) {
+function send(res, status, contentType, content, cacheControl = 'no-store') {
   res.writeHead(status, {
     'Content-Type': contentType,
-    'Cache-Control': 'no-store'
+    'Cache-Control': cacheControl
   });
   res.end(content);
 }
@@ -196,7 +196,10 @@ http.createServer(async (req, res) => {
             error.code === 'ENOENT' ? 'Static file not found' : 'Unable to read static file'
           );
         }
-        send(res, 200, asset.contentType, content);
+        const cacheControl = asset.contentType.startsWith('text/html')
+          ? 'no-cache'
+          : 'public, max-age=86400';
+        send(res, 200, asset.contentType, content, cacheControl);
       });
     }
 
