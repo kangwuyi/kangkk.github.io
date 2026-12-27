@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Figma 高赞风格胶囊组件 (Pills & Badges)</title>
+    <style>
+      :root {
+        --bg-canvas: #faf9f6;
+        --text-main: #18181b;
+        --text-muted: #71717a;
+      }
+
+      body {
+        margin: 0;
+        padding: 48px 24px;
+        background-color: var(--bg-canvas);
+        color: var(--text-main);
+        font-family: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", sans-serif;
+        display: flex;
+        justify-content: center;
+      }
+
+      .showcase {
+        max-width: 680px;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+      }
+
+      .group-title {
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        margin-bottom: 12px;
+      }
+
+      .pill-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+      }
+
+      /* =========================================
+     基础胶囊骨架 (Figma 黄金比例)
+     ========================================= */
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 11px;
+        border-radius: 9999px;
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 1.4;
+        letter-spacing: -0.01em;
+        font-variant-numeric: tabular-nums;
+        user-select: none;
+        transition:
+          transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1),
+          box-shadow 0.18s ease,
+          background-color 0.18s ease;
+      }
+
+      /* 1. 现代 SaaS 极简微边框风 (Untitled UI / Linear 风格) */
+      .pill-soft-neutral {
+        background: #f4f4f5;
+        color: #3f3f46;
+        box-shadow: inset 0 0 0 1px rgba(24, 24, 27, 0.08);
+      }
+      .pill-soft-emerald {
+        background: #ecfdf5;
+        color: #065f46;
+        box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.22);
+      }
+      .pill-soft-amber {
+        background: #fffbeb;
+        color: #92400e;
+        box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.24);
+      }
+      .pill-soft-indigo {
+        background: #eef2ff;
+        color: #3730a3;
+        box-shadow: inset 0 0 0 1px rgba(99, 102, 241, 0.22);
+      }
+
+      /* 状态呼吸圆点 */
+      .dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background-color: currentColor;
+        position: relative;
+      }
+      .pill-soft-emerald .dot {
+        background-color: #10b981;
+        box-shadow: 0 0 0 2.5px rgba(16, 185, 129, 0.18);
+      }
+      .pill-soft-amber .dot {
+        background-color: #f59e0b;
+        box-shadow: 0 0 0 2.5px rgba(245, 158, 11, 0.18);
+      }
+
+      /* 2. 纸质雕版/复古印章风 (暖白纸感 + 虚线/双线) */
+      .pill-editorial {
+        background: #f5f2eb;
+        color: #4a453c;
+        border: 1px solid rgba(74, 69, 60, 0.22);
+        box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+        font-family: "Georgia", "Songti SC", serif;
+        letter-spacing: 0.02em;
+      }
+      .pill-editorial-dashed {
+        background: transparent;
+        color: #57534e;
+        border: 1px dashed rgba(87, 83, 78, 0.45);
+      }
+      .pill-editorial-vermilion {
+        background: #fdf6f5;
+        color: #9e2a2b;
+        border: 1px solid rgba(158, 42, 43, 0.28);
+      }
+
+      /* 3. 高光拟物立体胶囊 (Vercel / Raycast 暗黑微光风格) */
+      .pill-dark-gloss {
+        background: linear-gradient(180deg, #27272a 0%, #18181b 100%);
+        color: #fafafa;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.16),
+          0 1px 2px rgba(0, 0, 0, 0.18),
+          0 0 0 1px #18181b;
+      }
+      .pill-light-elevated {
+        background: linear-gradient(180deg, #ffffff 0%, #f4f4f5 100%);
+        color: #18181b;
+        box-shadow:
+          inset 0 1px 0 #ffffff,
+          0 1px 2px rgba(0, 0, 0, 0.06),
+          0 0 0 1px rgba(24, 24, 27, 0.12);
+      }
+
+      /* 4. 可交互筛选胶囊 (纯 CSS Checkbox 切换，无 JS) */
+      .pill-toggle input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+      }
+      .pill-toggle label {
+        cursor: pointer;
+        background: #ffffff;
+        color: #52525b;
+        box-shadow: inset 0 0 0 1px rgba(24, 24, 27, 0.14);
+      }
+      .pill-toggle label:hover {
+        background: #f4f4f5;
+        transform: translateY(-1px);
+      }
+      .pill-toggle input:checked + label {
+        background: #18181b;
+        color: #ffffff;
+        box-shadow: 0 2px 6px rgba(24, 24, 27, 0.18);
+      }
+
+      /* 尾部小数字角标 */
+      .pill-count {
+        padding: 0 5px;
+        border-radius: 9999px;
+        background: rgba(0, 0, 0, 0.06);
+        font-size: 11px;
+      }
+      .pill-toggle input:checked + label .pill-count {
+        background: rgba(255, 255, 255, 0.18);
+        color: #fafafa;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="showcase">
+      <!-- 组 1 -->
+      <div>
+        <div class="group-title">01 / 现代极简内描边 (Untitled UI / Linear)</div>
+        <div class="pill-row">
+          <span class="pill pill-soft-neutral">默认归档</span>
+          <span class="pill pill-soft-emerald"><span class="dot"></span>运行正常</span>
+          <span class="pill pill-soft-amber"><span class="dot"></span>待审核</span>
+          <span class="pill pill-soft-indigo">v2.4.0 正式版</span>
+        </div>
+      </div>
+
+      <!-- 组 2 -->
+      <div>
+        <div class="group-title">02 / 纸质出版与暖白复古风 (Editorial / Gazette)</div>
+        <div class="pill-row">
+          <span class="pill pill-editorial">丙午年 · 馆藏</span>
+          <span class="pill pill-editorial-dashed">草稿未定</span>
+          <span class="pill pill-editorial-vermilion">朱批审阅</span>
+        </div>
+      </div>
+
+      <!-- 组 3 -->
+      <div>
+        <div class="group-title">03 / 顶部高光立体质感 (Raycast / Apple HIG)</div>
+        <div class="pill-row">
+          <span class="pill pill-dark-gloss">⌘ K 快捷指令</span>
+          <span class="pill pill-light-elevated">精选案例 <span class="pill-count">12</span></span>
+        </div>
+      </div>
+
+      <!-- 组 4 -->
+      <div>
+        <div class="group-title">04 / 纯 CSS 可点击筛选胶囊 (点击体验)</div>
+        <div class="pill-row">
+          <div class="pill-toggle">
+            <input type="checkbox" id="tag-1" checked />
+            <label for="tag-1" class="pill">全部笔记 <span class="pill-count">24</span></label>
+          </div>
+          <div class="pill-toggle">
+            <input type="checkbox" id="tag-2" />
+            <label for="tag-2" class="pill">视觉设计 <span class="pill-count">9</span></label>
+          </div>
+          <div class="pill-toggle">
+            <input type="checkbox" id="tag-3" />
+            <label for="tag-3" class="pill">时间线 <span class="pill-count">5</span></label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

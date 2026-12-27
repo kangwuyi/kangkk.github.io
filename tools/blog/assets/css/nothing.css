@@ -41,6 +41,9 @@ a {
   width: 14px;
   margin-top: 3px;
 }
+.work p {
+  line-height: 16px;
+}
 
 .tag {
   padding: 10px 0 0 0;
@@ -72,20 +75,38 @@ a {
   color: mediumaquamarine;
   vertical-align: bottom;
 }
-
-.owner {
+/* =========================================
+     基础胶囊骨架 (Figma 黄金比例)
+     ========================================= */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 500;
+  user-select: none;
   height: 12px;
-  line-height: 12px;
-  text-align: center;
-  display: inline-block;
-  background: red;
-  color: #ffffff;
-  border-radius: 5px;
-  padding: 0 5px;
+  vertical-align: text-top;
 }
-
-.owner.blue {
-  background: blue;
+/* 2. 纸质雕版/复古印章风 (暖白纸感 + 虚线/双线) */
+.pill-editorial {
+  background: #f5f2eb;
+  color: #4a453c;
+  border: 1px solid rgba(74, 69, 60, 0.22);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+  font-family: "Georgia", "Songti SC", serif;
+  letter-spacing: 0.02em;
+}
+.pill-editorial-dashed {
+  background: transparent;
+  color: #57534e;
+  border: 1px dashed rgba(87, 83, 78, 0.45);
+}
+.pill-editorial-vermilion {
+  background: #fdf6f5;
+  color: #9e2a2b;
+  border: 1px solid rgba(158, 42, 43, 0.28);
 }
 
 .a-link {
