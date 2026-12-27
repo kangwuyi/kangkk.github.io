@@ -12,7 +12,7 @@ body {
   min-height: 100vh;
   display: grid;
   place-items: center;
-  background: #d8d8d8;
+  background: #2a150d;
   font-family: Arial, Helvetica, sans-serif;
 }
 
@@ -64,8 +64,9 @@ body {
   margin-left: auto;
   display: flex;
   gap: 16px;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 800;
+  text-transform: uppercase;
 }
 
 a {
@@ -130,7 +131,7 @@ a:focus-visible {
   font-family: Arial, Helvetica, sans-serif;
   font-size: clamp(100px, 22vw, 237px);
   font-weight: 900;
-  line-height: .72;
+  line-height: 0.72;
   letter-spacing: -15px;
   white-space: nowrap;
 }
@@ -177,7 +178,7 @@ a:focus-visible {
   margin: 0 0 17px;
   max-width: 390px;
   font-size: clamp(34px, 4.9vw, 53px);
-  line-height: .82;
+  line-height: 0.82;
   letter-spacing: -2px;
   text-transform: uppercase;
 }
