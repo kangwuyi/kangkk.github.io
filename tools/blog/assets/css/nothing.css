@@ -324,6 +324,9 @@ body {
 .right-col p + p {
   text-indent: 1.3em;
 }
+.right-col p {
+  position: relative;
+}
 
 @media (max-width: 600px) {
   .newspaper-sheet {
@@ -340,6 +343,7 @@ body {
   margin-top: 20px;
 }
 .hr-box {
+  position: relative;
   margin: 10px auto;
   font-size: 14px;
 }
@@ -418,4 +422,28 @@ body {
   left: 30px;
   width: 50px;
   z-index: -1;
+}
+.date-seal-2023-11 {
+  position: absolute;
+  bottom: -20px;
+  right: -20px;
+  width: 100px;
+  z-index: -1;
+  opacity: 0.5;
+}
+.date-seal-2021-08 {
+  position: absolute;
+  bottom: -5px;
+  right: -10px;
+  width: 50px;
+  z-index: -1;
+  opacity: 0.3;
+}
+.date-seal-2018-03 {
+  position: absolute;
+  bottom: 10px;
+  right: 40px;
+  width: 50px;
+  z-index: -1;
+  opacity: 0.4;
 }
