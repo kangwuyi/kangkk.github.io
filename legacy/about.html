@@ -8,8 +8,19 @@
   </head>
   <body>
     <div class="body-header">
-      <a href="">主页</a>
+      <a href="https://kangwuyi.com/">kangwuyi</a>
+      <a href="https://365.kangwuyi.com/">365</a>
+      <a href="https://365.kangwuyi.com/legacy">legacy</a>
+      <a
+        href="https://kangwuyi.notion.site/1fcf4cc399b7442b96e2e9df35e0374b?v=d143ac63ea444485996a359b4e8b896c"
+        >Notion</a
+      >
+      <!-- split line -->
+      <a style="float: right" href="https://365.kangwuyi.com/legacy/dist/index.html">Index</a>
+      <a style="float: right" href="https://365.kangwuyi.com/legacy/readme/index.html">readme</a>
+      <a style="float: right" href="https://365.kangwuyi.com/legacy/nothing.html">nothing</a>
     </div>
+
     <!-- 零 JS 纯矢量质感与物理做旧滤镜库 -->
     <svg class="svg-defs" aria-hidden="true">
       <defs>
@@ -192,459 +203,463 @@
       </defs>
     </svg>
 
-    <main class="sheet-wrapper">
-      <!-- 完整跨边缘的半透明氧化牛皮修补胶带 -->
-      <div class="repair-tape-top" aria-hidden="true"></div>
-      <div class="repair-tape-side" aria-hidden="true"></div>
+    <div class="body-wrap">
+      <main class="sheet-wrapper">
+        <!-- 完整跨边缘的半透明氧化牛皮修补胶带 -->
+        <div class="repair-tape-top" aria-hidden="true"></div>
+        <div class="repair-tape-side" aria-hidden="true"></div>
 
-      <!-- ============================================================
+        <!-- ============================================================
          物理真实做旧回形针（后半层：位于纸背、露出纸张上边缘顶部U形弯弧）
          ============================================================ -->
-      <svg class="realistic-paperclip-back" viewBox="0 0 60 120" aria-hidden="true">
-        <g filter="url(#oxidized-metal-rust)">
-          <!-- 后侧顶弯弧与外侧下弯段（压在纸张背面，仅顶部弧线露在纸上缘外） -->
-          <path
-            d="M 14 26 L 14 16 C 14 5, 44 5, 44 16 L 44 88 C 44 103, 16 103, 16 88 L 16 74"
-            fill="none"
-            stroke="#261D15"
-            stroke-width="4.2"
-            stroke-linecap="round" />
-          <path
-            d="M 14 26 L 14 16 C 14 5, 44 5, 44 16 L 44 88 C 44 103, 16 103, 16 88 L 16 74"
-            fill="none"
-            stroke="url(#aged-wire-base)"
-            stroke-width="3.4"
-            stroke-linecap="round" />
-          <path
-            d="M 14 26 L 14 16 C 14 5, 44 5, 44 16 L 44 88 C 44 103, 16 103, 16 88 L 16 74"
-            fill="none"
-            stroke="url(#aged-wire-specular)"
-            stroke-width="1.6"
-            stroke-linecap="round" />
-        </g>
-      </svg>
+        <svg class="realistic-paperclip-back" viewBox="0 0 60 120" aria-hidden="true">
+          <g filter="url(#oxidized-metal-rust)">
+            <!-- 后侧顶弯弧与外侧下弯段（压在纸张背面，仅顶部弧线露在纸上缘外） -->
+            <path
+              d="M 14 26 L 14 16 C 14 5, 44 5, 44 16 L 44 88 C 44 103, 16 103, 16 88 L 16 74"
+              fill="none"
+              stroke="#261D15"
+              stroke-width="4.2"
+              stroke-linecap="round" />
+            <path
+              d="M 14 26 L 14 16 C 14 5, 44 5, 44 16 L 44 88 C 44 103, 16 103, 16 88 L 16 74"
+              fill="none"
+              stroke="url(#aged-wire-base)"
+              stroke-width="3.4"
+              stroke-linecap="round" />
+            <path
+              d="M 14 26 L 14 16 C 14 5, 44 5, 44 16 L 44 88 C 44 103, 16 103, 16 88 L 16 74"
+              fill="none"
+              stroke="url(#aged-wire-specular)"
+              stroke-width="1.6"
+              stroke-linecap="round" />
+          </g>
+        </svg>
 
-      <!-- ============================================================
+        <!-- ============================================================
          物理真实做旧回形针（前半层：从纸张上边缘穿出，紧贴纸面并带有真实金属立体感与锈斑）
          ============================================================ -->
-      <svg class="realistic-paperclip-front" viewBox="0 0 60 120" aria-hidden="true">
-        <g filter="url(#oxidized-metal-rust)">
-          <!-- 底层金属暗色轮廓边缘 -->
-          <path
-            d="M 14 22 L 14 86 C 14 102, 44 102, 44 86 L 44 26 C 44 15, 22 15, 22 26 L 22 76 C 22 84, 36 84, 36 76 L 36 33"
-            fill="none"
-            stroke="#241A12"
-            stroke-width="4.2"
-            stroke-linecap="round" />
-          <!-- 中层旧化氧化钢丝本体 -->
-          <path
-            d="M 14 22 L 14 86 C 14 102, 44 102, 44 86 L 44 26 C 44 15, 22 15, 22 26 L 22 76 C 22 84, 36 84, 36 76 L 36 33"
-            fill="none"
-            stroke="url(#aged-wire-base)"
-            stroke-width="3.4"
-            stroke-linecap="round" />
-          <!-- 顶层圆柱高光棱线（被局部锈迹打断） -->
-          <path
-            d="M 14 22 L 14 86 C 14 102, 44 102, 44 86 L 44 26 C 44 15, 22 15, 22 26 L 22 76 C 22 84, 36 84, 36 76 L 36 33"
-            fill="none"
-            stroke="url(#aged-wire-specular)"
-            stroke-width="1.5"
-            stroke-linecap="round"
-            stroke-dasharray="14 4 22 5 11 3" />
-          <!-- 钢丝末端切口端面高光 -->
-          <circle cx="36" cy="33" r="1.4" fill="#3B2A1E" />
-        </g>
-      </svg>
+        <svg class="realistic-paperclip-front" viewBox="0 0 60 120" aria-hidden="true">
+          <g filter="url(#oxidized-metal-rust)">
+            <!-- 底层金属暗色轮廓边缘 -->
+            <path
+              d="M 14 22 L 14 86 C 14 102, 44 102, 44 86 L 44 26 C 44 15, 22 15, 22 26 L 22 76 C 22 84, 36 84, 36 76 L 36 33"
+              fill="none"
+              stroke="#241A12"
+              stroke-width="4.2"
+              stroke-linecap="round" />
+            <!-- 中层旧化氧化钢丝本体 -->
+            <path
+              d="M 14 22 L 14 86 C 14 102, 44 102, 44 86 L 44 26 C 44 15, 22 15, 22 26 L 22 76 C 22 84, 36 84, 36 76 L 36 33"
+              fill="none"
+              stroke="url(#aged-wire-base)"
+              stroke-width="3.4"
+              stroke-linecap="round" />
+            <!-- 顶层圆柱高光棱线（被局部锈迹打断） -->
+            <path
+              d="M 14 22 L 14 86 C 14 102, 44 102, 44 86 L 44 26 C 44 15, 22 15, 22 26 L 22 76 C 22 84, 36 84, 36 76 L 36 33"
+              fill="none"
+              stroke="url(#aged-wire-specular)"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-dasharray="14 4 22 5 11 3" />
+            <!-- 钢丝末端切口端面高光 -->
+            <circle cx="36" cy="33" r="1.4" fill="#3B2A1E" />
+          </g>
+        </svg>
 
-      <article class="paper-sheet">
-        <img
-          class="wyxjyzswgdqfzy"
-          src="https://365.kangwuyi.com/assets/stamp/wyxjyzswgdqfzy.png"
-          alt="wyxjyzswgdqfzy"
-          width="296"
-          height="932"
-          fetchpriority="high"
-          decoding="async" />
+        <article class="paper-sheet">
+          <img
+            class="wyxjyzswgdqfzy"
+            src="https://365.kangwuyi.com/assets/stamp/wyxjyzswgdqfzy.png"
+            alt="wyxjyzswgdqfzy"
+            width="296"
+            height="932"
+            fetchpriority="high"
+            decoding="async" />
 
-        <img
-          class="wyxjyzswgdqfzy-v2"
-          src="https://365.kangwuyi.com/assets/stamp/wyxjyzswgdqfzy-v2.png"
-          alt="wyxjyzswgdqfzy-v2"
-          width="1651"
-          height="526"
-          fetchpriority="high"
-          decoding="async" />
+          <img
+            class="wyxjyzswgdqfzy-v2"
+            src="https://365.kangwuyi.com/assets/stamp/wyxjyzswgdqfzy-v2.png"
+            alt="wyxjyzswgdqfzy-v2"
+            width="1651"
+            height="526"
+            fetchpriority="high"
+            decoding="async" />
 
-        <!-- 质感纹理层 -->
-        <div class="paper-grain"></div>
+          <!-- 质感纹理层 -->
+          <div class="paper-grain"></div>
 
-        <!-- 上部主水渍图层 -->
-        <img
-          class="realistic-water-stains realistic-water-stains-top"
-          src="https://365.kangwuyi.com/assets/images/stains/realistic-water-stains-top.svg"
-          alt=""
-          aria-hidden="true"
-          width="800"
-          height="1120"
-          decoding="async" />
-        <!-- 下部二次受潮渗入水渍图层 -->
-        <img
-          class="realistic-water-stains realistic-water-stains-bottom"
-          src="https://365.kangwuyi.com/assets/images/stains/realistic-water-stains-bottom.svg"
-          alt=""
-          aria-hidden="true"
-          width="800"
-          height="1120"
-          decoding="async" />
-        <!-- 独立墨滴与单点茶渍滴落 -->
-        <img
-          class="single-ink-drop"
-          src="https://365.kangwuyi.com/assets/images/stains/ink-drop-stain.svg"
-          alt=""
-          aria-hidden="true"
-          width="11"
-          height="16"
-          decoding="async" />
-        <!-- 回形针在纸张夹持处留下的局部接触锈渍与压凹暗影 -->
-        <img
-          class="paperclip-contact-rust"
-          src="https://365.kangwuyi.com/assets/images/tools/paperclip-contact-rust.svg"
-          alt=""
-          aria-hidden="true"
-          width="60"
-          height="120"
-          decoding="async" />
-        <!-- 清晰可见的陈年霉菌狐斑群（Foxing Spots） -->
-        <img
-          class="foxing-spots-svg"
-          src="https://365.kangwuyi.com/assets/images/stains/foxing-spots.svg"
-          alt=""
-          aria-hidden="true"
-          width="800"
-          height="1000"
-          decoding="async" />
+          <!-- 上部主水渍图层 -->
+          <img
+            class="realistic-water-stains realistic-water-stains-top"
+            src="https://365.kangwuyi.com/assets/images/stains/realistic-water-stains-top.svg"
+            alt=""
+            aria-hidden="true"
+            width="800"
+            height="1120"
+            decoding="async" />
+          <!-- 下部二次受潮渗入水渍图层 -->
+          <img
+            class="realistic-water-stains realistic-water-stains-bottom"
+            src="https://365.kangwuyi.com/assets/images/stains/realistic-water-stains-bottom.svg"
+            alt=""
+            aria-hidden="true"
+            width="800"
+            height="1120"
+            decoding="async" />
+          <!-- 独立墨滴与单点茶渍滴落 -->
+          <img
+            class="single-ink-drop"
+            src="https://365.kangwuyi.com/assets/images/stains/ink-drop-stain.svg"
+            alt=""
+            aria-hidden="true"
+            width="11"
+            height="16"
+            decoding="async" />
+          <!-- 回形针在纸张夹持处留下的局部接触锈渍与压凹暗影 -->
+          <img
+            class="paperclip-contact-rust"
+            src="https://365.kangwuyi.com/assets/images/tools/paperclip-contact-rust.svg"
+            alt=""
+            aria-hidden="true"
+            width="60"
+            height="120"
+            decoding="async" />
+          <!-- 清晰可见的陈年霉菌狐斑群（Foxing Spots） -->
+          <img
+            class="foxing-spots-svg"
+            src="https://365.kangwuyi.com/assets/images/stains/foxing-spots.svg"
+            alt=""
+            aria-hidden="true"
+            width="800"
+            height="1000"
+            decoding="async" />
 
-        <!-- 高对比度立体横贯信纸对折压痕 -->
-        <div class="fold-crease-primary"></div>
-        <div class="fold-crease-secondary"></div>
+          <!-- 高对比度立体横贯信纸对折压痕 -->
+          <div class="fold-crease-primary"></div>
+          <div class="fold-crease-secondary"></div>
 
-        <!-- 装订孔与右下撕裂缺角 -->
-        <div class="binder-hole top"></div>
-        <div class="binder-hole bottom"></div>
-        <div class="corner-tear"></div>
+          <!-- 装订孔与右下撕裂缺角 -->
+          <div class="binder-hole top"></div>
+          <div class="binder-hole bottom"></div>
+          <div class="corner-tear"></div>
 
-        <div class="content-layer">
-          <!-- 顶部档案编号 -->
-          <header>
-            <div class="doc-meta-top">
-              <span>ARCHIVE BULLETIN · NO. 2026-482</span>
-              <span>PUBLIC NOTICE</span>
-            </div>
-            <div class="doc-meta-sub">
-              <span>©知识共享：署名-非商业性使用-禁止演绎 · 协议</span>
-              <span class="curator-blue-note">✎ 归档核验：乙帙札记·已校（2026.12）</span>
-            </div>
+          <div class="content-layer">
+            <!-- 顶部档案编号 -->
+            <header>
+              <div class="doc-meta-top">
+                <span>ARCHIVE BULLETIN · NO. 2026-482</span>
+                <span>PUBLIC NOTICE</span>
+              </div>
+              <div class="doc-meta-sub">
+                <span>©知识共享：署名-非商业性使用-禁止演绎 · 协议</span>
+                <span class="curator-blue-note">✎ 归档核验：乙帙札记·已校（2026.12）</span>
+              </div>
 
-            <div class="header-block">
-              <span class="kicker-tag">编 者 附 记</span>
-              <h1 class="main-title">关于本站历次域名更迭轨迹记录汇编的通告</h1>
-              <p class="subtitle">
-                Verifiable Record of the Website’s Historical Domain Name Transitions &amp; Brief
-                Notes
+              <div class="header-block">
+                <span class="kicker-tag">编 者 附 记</span>
+                <h1 class="main-title">关于本站历次域名更迭轨迹记录汇编的通告</h1>
+                <p class="subtitle">
+                  Verifiable Record of the Website’s Historical Domain Name Transitions &amp; Brief
+                  Notes
+                </p>
+                <div class="curator-margin-mark" title="commits is 482">存照<br />No.482</div>
+              </div>
+            </header>
+
+            <!-- 公告正文 -->
+            <section class="article-body">
+              <div class="salutation">见字如晤：</div>
+
+              <p>
+                接触互联网络初始，同其他小孩子一样沉迷于传奇和魔兽世界等网络游戏，后又喜欢看新浪博客和百度贴吧，直到某一天知道有些人使用自己的自建网站，很是新奇。学习和效仿之下便有了此站点的开始。
               </p>
-              <div class="curator-margin-mark" title="commits is 482">存照<br />No.482</div>
-            </div>
-          </header>
+              <p>
+                在漫长的岁月里站点几经变更，数据丢失了大部分，每次都有一点像是一个新的开始。带着一点期望，又有一点失望。
+              </p>
 
-          <!-- 公告正文 -->
-          <section class="article-body">
-            <div class="salutation">见字如晤：</div>
+              <!-- 要目细则框（密集嵌入 11 处穿透式书蠹虫蛀孔与 2 处虫道） -->
+              <div class="notice-box">
+                <span class="worm-tunnel t1"></span>
+                <span class="worm-tunnel t2"></span>
+                <span class="wormhole w1"></span>
+                <span class="wormhole w2"></span>
+                <span class="wormhole w3"></span>
+                <span class="wormhole w4"></span>
+                <span class="wormhole w5"></span>
+                <span class="wormhole w6"></span>
+                <span class="wormhole w7"></span>
+                <span class="wormhole w8"></span>
+                <span class="wormhole w9"></span>
+                <span class="wormhole w10"></span>
+                <span class="wormhole w11"></span>
 
-            <p>
-              接触互联网络初始，同其他小孩子一样沉迷于传奇和魔兽世界等网络游戏，后又喜欢看新浪博客和百度贴吧，直到某一天知道有些人使用自己的自建网站，很是新奇。学习和效仿之下便有了此站点的开始。
-            </p>
-            <p>
-              在漫长的岁月里站点几经变更，数据丢失了大部分，每次都有一点像是一个新的开始。带着一点期望，又有一点失望。
-            </p>
-
-            <!-- 要目细则框（密集嵌入 11 处穿透式书蠹虫蛀孔与 2 处虫道） -->
-            <div class="notice-box">
-              <span class="worm-tunnel t1"></span>
-              <span class="worm-tunnel t2"></span>
-              <span class="wormhole w1"></span>
-              <span class="wormhole w2"></span>
-              <span class="wormhole w3"></span>
-              <span class="wormhole w4"></span>
-              <span class="wormhole w5"></span>
-              <span class="wormhole w6"></span>
-              <span class="wormhole w7"></span>
-              <span class="wormhole w8"></span>
-              <span class="wormhole w9"></span>
-              <span class="wormhole w10"></span>
-              <span class="wormhole w11"></span>
-
-              <div class="notice-box-title">更 迭 清 单</div>
-              <ul class="notice-list">
-                <li>
-                  <span class="item-index">壹 · 癸卯年十月十四</span>
-                  <span>
-                    本站域名更迭为<!--
+                <div class="notice-box-title">更 迭 清 单</div>
+                <ul class="notice-list">
+                  <li>
+                    <span class="item-index">壹 · 癸卯年十月十四</span>
+                    <span>
+                      本站域名更迭为<!--
   --><span class="note-domainname domain-style-1"
-                      >kangwuyi.com<img
-                        class="annotation-seal-lts-v1"
-                        src="https://365.kangwuyi.com/assets/stamp/copy/LTS-V1-kangwuyi-com.svg"
-                        alt="365.kangwuyi.com"
-                        width="380"
-                        height="110"
-                        loading="lazy"
-                        decoding="async" /></span
-                    ><!--
+                        >kangwuyi.com<img
+                          class="annotation-seal-lts-v1"
+                          src="https://365.kangwuyi.com/assets/stamp/copy/LTS-V1-kangwuyi-com.svg"
+                          alt="365.kangwuyi.com"
+                          width="380"
+                          height="110"
+                          loading="lazy"
+                          decoding="async" /></span
+                      ><!--
   -->，历次域名沿革均以此为准。
-                  </span>
-                  <p class="item-note">
-                    <svg class="note-stamp" role="img" aria-label="批注">
-                      <use href="#annotation-stamp"></use>
-                    </svg>
-                    <span class="annotation-faded">
-                      岁月悠悠，希望可以活到一百岁，年龄的五个阶段已过小半了，回头看时，自己一直在原地打转发呆打盹。
                     </span>
-                  </p>
-                </li>
-                <li>
-                  <span class="item-index">贰 · 庚子年五月廿三</span>
-                  <span>
-                    本站域名解析变更为<!--
+                    <p class="item-note">
+                      <svg class="note-stamp" role="img" aria-label="批注">
+                        <use href="#annotation-stamp"></use>
+                      </svg>
+                      <span class="annotation-faded">
+                        岁月悠悠，希望可以活到一百岁，年龄的五个阶段已过小半了，回头看时，自己一直在原地打转发呆打盹。
+                      </span>
+                    </p>
+                  </li>
+                  <li>
+                    <span class="item-index">贰 · 庚子年五月廿三</span>
+                    <span>
+                      本站域名解析变更为<!--
   --><span class="note-domainname domain-style-2">kangjian.xyz</span><!--
   -->，旧域停止承载主站服务。
-                  </span>
-                </li>
-                <li>
-                  <span class="item-index">叁 · 丁酉年正月廿四</span>
-                  <span>
-                    旧印封泥，自此改镌新印<!--
+                    </span>
+                  </li>
+                  <li>
+                    <span class="item-index">叁 · 丁酉年正月廿四</span>
+                    <span>
+                      旧印封泥，自此改镌新印<!--
   --><span class="note-domainname domain-style-3">kangkk.cn</span><!--
   -->钤记全卷。
-                  </span>
-                  <p class="item-note">
-                    <svg class="note-stamp" role="img" aria-label="批注">
-                      <use href="#annotation-stamp"></use>
-                    </svg>
-                    <span class="annotation-faded">
-                      Apr 9, 2017 在过去的一段时间里我思考为什么崇尚极简。
                     </span>
-                  </p>
-                </li>
-                <li>
-                  <span class="item-index">肆 · 丙申年冬月十六</span>
-                  <span>
-                    本站主解析记录已切换至<!--
+                    <p class="item-note">
+                      <svg class="note-stamp" role="img" aria-label="批注">
+                        <use href="#annotation-stamp"></use>
+                      </svg>
+                      <span class="annotation-faded">
+                        Apr 9, 2017 在过去的一段时间里我思考为什么崇尚极简。
+                      </span>
+                    </p>
+                  </li>
+                  <li>
+                    <span class="item-index">肆 · 丙申年冬月十六</span>
+                    <span>
+                      本站主解析记录已切换至<!--
   --><span class="note-domainname domain-style-4">kangkk.com</span><!--
   -->，全站数据与历史索引部分丢失。
-                  </span>
-                  <p class="item-note">
-                    <svg class="note-stamp" role="img" aria-label="批注">
-                      <use href="#annotation-stamp"></use>
-                    </svg>
-                    <span class="annotation-faded">
-                      愿生活，不只是颠沛流离和辗转漂泊<!--
-                      --><svg
-                        class="date-stamp"
-                        viewBox="0 0 100 22"
-                        role="img"
-                        aria-label="Feb 22, 2017 日期印章">
-                        <g filter="url(#ink-distress)">
-                          <path d="M2 3 98 2 97 19 3 20Z" fill="currentColor" />
-                        </g>
-                        <path
-                          d="M5 5 95 4.5 94.5 16.5 5.5 17Z"
-                          fill="none"
-                          stroke="#fff"
-                          stroke-opacity=".48"
-                          stroke-width=".7" />
-                        <text
-                          x="50"
-                          y="14"
-                          fill="#fff"
-                          font-family="Courier New, monospace"
-                          font-size="12"
-                          font-weight="700"
-                          text-anchor="middle">
-                          Feb 22, 2017
-                        </text></svg
-                      >。<!--
-                      -->大约六七年时间断断续续更换换了十几个域名，有记录的不少，略过的更多。这次从&nbsp;<strong>kangcafe</strong>&nbsp;变更为&nbsp;<strong>kangkk</strong>，其实更多的是在想更换新的生活，总想着从新开始，然而然并软。
                     </span>
-                  </p>
-                </li>
-                <li>
-                  <span class="item-index">伍 · 丙申年六月廿五</span>
-                  <span>
-                    旧档易号，自此改署<!--
+                    <p class="item-note">
+                      <svg class="note-stamp" role="img" aria-label="批注">
+                        <use href="#annotation-stamp"></use>
+                      </svg>
+                      <span class="annotation-faded">
+                        愿生活，不只是颠沛流离和辗转漂泊<!--
+                      --><svg
+                          class="date-stamp"
+                          viewBox="0 0 100 22"
+                          role="img"
+                          aria-label="Feb 22, 2017 日期印章">
+                          <g filter="url(#ink-distress)">
+                            <path d="M2 3 98 2 97 19 3 20Z" fill="currentColor" />
+                          </g>
+                          <path
+                            d="M5 5 95 4.5 94.5 16.5 5.5 17Z"
+                            fill="none"
+                            stroke="#fff"
+                            stroke-opacity=".48"
+                            stroke-width=".7" />
+                          <text
+                            x="50"
+                            y="14"
+                            fill="#fff"
+                            font-family="Courier New, monospace"
+                            font-size="12"
+                            font-weight="700"
+                            text-anchor="middle">
+                            Feb 22, 2017
+                          </text></svg
+                        >。<!--
+                      -->大约六七年时间断断续续更换换了十几个域名，有记录的不少，略过的更多。这次从&nbsp;<strong>kangcafe</strong>&nbsp;变更为&nbsp;<strong>kangkk</strong>，其实更多的是在想更换新的生活，总想着从新开始，然而然并软。
+                      </span>
+                    </p>
+                  </li>
+                  <li>
+                    <span class="item-index">伍 · 丙申年六月廿五</span>
+                    <span>
+                      旧档易号，自此改署<!--
   --><span class="note-domainname domain-style-5">kangcafe.com</span><!--
   -->续编全卷。
-                  </span>
-                </li>
-                <li>
-                  <span class="item-index">陆 · 乙未年七月初七</span>
-                  <span>
-                    本站启用<!--
-  --><span aria-hidden="true" class="note-domainname domain-style-6"
-                      >kahn<span class="redacted-blocks">1990</span>.com</span
-                    ><!--
-  -->对外运行，原用域名同步退居备查。
-                  </span>
-                  <p class="item-note">
-                    <svg class="note-stamp" role="img" aria-label="批注">
-                      <use href="#annotation-stamp"></use>
-                    </svg>
-                    <span class="annotation-faded">
-                      喜欢闭着眼睛走路，短短四十步心扑扑跳，永远不知道下一步会走到哪里。
                     </span>
-                  </p>
-                </li>
-                <li>
-                  <span class="item-index">柒 · 甲午年三月二十</span>
-                  <span>
-                    正式迁址<!--
+                  </li>
+                  <li>
+                    <span class="item-index">陆 · 乙未年七月初七</span>
+                    <span>
+                      本站启用<!--
+  --><span aria-hidden="true" class="note-domainname domain-style-6"
+                        >kahn<span class="redacted-blocks">1990</span>.com</span
+                      ><!--
+  -->对外运行，原用域名同步退居备查。
+                    </span>
+                    <p class="item-note">
+                      <svg class="note-stamp" role="img" aria-label="批注">
+                        <use href="#annotation-stamp"></use>
+                      </svg>
+                      <span class="annotation-faded">
+                        喜欢闭着眼睛走路，短短四十步心扑扑跳，永远不知道下一步会走到哪里。
+                      </span>
+                    </p>
+                  </li>
+                  <li>
+                    <span class="item-index">柒 · 甲午年三月二十</span>
+                    <span>
+                      正式迁址<!--
   --><span class="note-domainname domain-style-7">woo1314.com</span><!--
   -->承续旧档。
-                  </span>
-                </li>
-                <li>
-                  <span class="item-index">捌 · 癸巳年三月初十</span>
-                  <span>
-                    本站自此改署域名<!--
+                    </span>
+                  </li>
+                  <li>
+                    <span class="item-index">捌 · 癸巳年三月初十</span>
+                    <span>
+                      本站自此改署域名<!--
   --><span class="note-domainname domain-style-8">kangjian.org.cn</span><!--
   -->运行，承接前期文录。
-                  </span>
-                </li>
-                <li>
-                  <span class="item-index" title="旧档散佚确期无觅">
-                    玖 · <span class="note-notdate">旧档无觅</span>
-                  </span>
-                  <span>
-                    迁转之际曾启用<!--
+                    </span>
+                  </li>
+                  <li>
+                    <span class="item-index" title="旧档散佚确期无觅">
+                      玖 · <span class="note-notdate">旧档无觅</span>
+                    </span>
+                    <span>
+                      迁转之际曾启用<!--
   --><span class="note-domainname domain-style-9">kangjian.net.cn</span><!--
   -->承载内容，原域录存备查。
-                  </span>
-                </li>
-                <li>
-                  <span class="item-index"> 拾 · <span class="note-notdate">岁时失考</span> </span>
-                  <span>
-                    早期更迭本站主址为<!--
+                    </span>
+                  </li>
+                  <li>
+                    <span class="item-index">
+                      拾 · <span class="note-notdate">岁时失考</span>
+                    </span>
+                    <span>
+                      早期更迭本站主址为<!--
   --><span class="note-domainname domain-style-10">kang.cool</span><!--
   -->对外运行，旧迹谨录于此。
-                  </span>
-                </li>
-                <li>
-                  <span class="item-index">拾壹 · 辛卯十月廿一</span>
-                  <span>
-                    经核验归档，本站肇始即启用<!--
+                    </span>
+                  </li>
+                  <li>
+                    <span class="item-index">拾壹 · 辛卯十月廿一</span>
+                    <span>
+                      经核验归档，本站肇始即启用<!--
   --><span class="note-domainname domain-style-11">yoogc.com</span><!--
   -->正式建站上线，特此录存备查。
-                  </span>
-                </li>
-              </ul>
-            </div>
+                    </span>
+                  </li>
+                </ul>
+              </div>
 
-            <p class="content-reminders">
-              浮生几渡，唯愿安常。倘有未尽事宜，请径询<span class="content-reminders-name"
-                >此间主人<!--  --><img
-                  class="content-reminders-seal-kangjian"
-                  src="https://365.kangwuyi.com/assets/stamp/kangjian-v2.png"
-                  alt="康健印章"
-                  width="483"
-                  height="931"
-                  loading="lazy"
-                  decoding="async" /></span
-              >。特此布告，咸使闻知。
+              <p class="content-reminders">
+                浮生几渡，唯愿安常。倘有未尽事宜，请径询<span class="content-reminders-name"
+                  >此间主人<!--  --><img
+                    class="content-reminders-seal-kangjian"
+                    src="https://365.kangwuyi.com/assets/stamp/kangjian-v2.png"
+                    alt="康健印章"
+                    width="483"
+                    height="931"
+                    loading="lazy"
+                    decoding="async" /></span
+                >。特此布告，咸使闻知。
 
-              <img
-                class="content-reminders-seal-kangwuyi"
-                src="https://365.kangwuyi.com/assets/stamp/kangwuyi.png"
-                alt="康五一印章"
-                width="792"
-                height="842"
-                loading="lazy"
-                decoding="async" />
-            </p>
-            <div class="content-reminder-stamps">
-              <a href="https://kangwuyi.com">
                 <img
-                  src="https://365.kangwuyi.com/assets/stamp/wuyizhiyin.png"
-                  alt="跳转至主站"
-                  width="200"
-                  height="200"
+                  class="content-reminders-seal-kangwuyi"
+                  src="https://365.kangwuyi.com/assets/stamp/kangwuyi.png"
+                  alt="康五一印章"
+                  width="792"
+                  height="842"
                   loading="lazy"
                   decoding="async" />
-              </a>
-              <a href="https://365.kangwuyi.com">
+              </p>
+              <div class="content-reminder-stamps">
+                <a href="https://kangwuyi.com">
+                  <img
+                    src="https://365.kangwuyi.com/assets/stamp/wuyizhiyin.png"
+                    alt="跳转至主站"
+                    width="200"
+                    height="200"
+                    loading="lazy"
+                    decoding="async" />
+                </a>
+                <a href="https://365.kangwuyi.com">
+                  <img
+                    src="https://365.kangwuyi.com/assets/stamp/kangkang-black.webp"
+                    alt="跳转至主页"
+                    width="704"
+                    height="1408"
+                    loading="lazy"
+                    decoding="async" />
+                </a>
+                <a href="https://365.kangwuyi.com/legacy/index.html">
+                  <img
+                    src="https://365.kangwuyi.com/assets/stamp/365-v3.svg"
+                    alt="跳转至归档"
+                    width="300"
+                    height="300"
+                    loading="lazy"
+                    decoding="async" />
+                </a>
+                <a
+                  href="https://kangwuyi.notion.site/1fcf4cc399b7442b96e2e9df35e0374b?v=d143ac63ea444485996a359b4e8b896c">
+                  <img
+                    src="https://365.kangwuyi.com/assets/stamp/wuyixianju.png"
+                    alt="跳转至观影"
+                    width="839"
+                    height="822"
+                    loading="lazy"
+                    decoding="async" />
+                </a>
+              </div>
+            </section>
+
+            <!-- 落款与印章 -->
+            <footer class="footer-signoff">
+              <div class="archive-note">
+                ※ 备注：本页面由
+                <span class="archive-note-gemini">Google Gemini 4 Hydrogen</span>
+                迭代生成 &amp;
+                <span class="archive-note-copilot">Microsoft GitHub Copilot</span>
+                推理修订 &amp;
+                <span class="archive-note-doubao">ByteDance Doubao Seed 2.2 preview</span>
+                提供情绪价值。
+              </div>
+
+              <div class="signature-block">
                 <img
-                  src="https://365.kangwuyi.com/assets/stamp/kangkang-black.webp"
-                  alt="跳转至主页"
-                  width="704"
-                  height="1408"
+                  class="vintage-seal"
+                  src="https://365.kangwuyi.com/assets/stamp/wuyicangben-v1.svg"
+                  alt="康五一藏书章"
+                  width="100"
+                  height="100"
                   loading="lazy"
                   decoding="async" />
-              </a>
-              <a href="https://365.kangwuyi.com/legacy/index.html">
                 <img
-                  src="https://365.kangwuyi.com/assets/stamp/365-v3.svg"
-                  alt="跳转至归档"
-                  width="300"
-                  height="300"
+                  class="winter-seal"
+                  src="https://365.kangwuyi.com/assets/stamp/date/2026-12-v1.svg"
+                  alt="丙午冬月印章"
+                  width="30"
+                  height="56"
                   loading="lazy"
                   decoding="async" />
-              </a>
-              <a
-                href="https://kangwuyi.notion.site/1fcf4cc399b7442b96e2e9df35e0374b?v=d143ac63ea444485996a359b4e8b896c">
-                <img
-                  src="https://365.kangwuyi.com/assets/stamp/wuyixianju.png"
-                  alt="跳转至观影"
-                  width="839"
-                  height="822"
-                  loading="lazy"
-                  decoding="async" />
-              </a>
-            </div>
-          </section>
 
-          <!-- 落款与印章 -->
-          <footer class="footer-signoff">
-            <div class="archive-note">
-              ※ 备注：本页面由
-              <span class="archive-note-gemini">Google Gemini 4 Hydrogen</span>
-              迭代生成 &amp;
-              <span class="archive-note-copilot">Microsoft GitHub Copilot</span>
-              推理修订 &amp;
-              <span class="archive-note-doubao">ByteDance Doubao Seed 2.2 preview</span>
-              提供情绪价值。
-            </div>
-
-            <div class="signature-block">
-              <img
-                class="vintage-seal"
-                src="https://365.kangwuyi.com/assets/stamp/wuyicangben-v1.svg"
-                alt="康五一藏书章"
-                width="100"
-                height="100"
-                loading="lazy"
-                decoding="async" />
-              <img
-                class="winter-seal"
-                src="https://365.kangwuyi.com/assets/stamp/date/2026-12-v1.svg"
-                alt="丙午冬月印章"
-                width="30"
-                height="56"
-                loading="lazy"
-                decoding="async" />
-
-              <div class="org-name">云端某处 康五一 谨启</div>
-              <div class="sign-date">丙午年 仲冬十七</div>
-            </div>
-          </footer>
-        </div>
-      </article>
-    </main>
+                <div class="org-name">云端某处 康五一 谨启</div>
+                <div class="sign-date">丙午年 仲冬十七</div>
+              </div>
+            </footer>
+          </div>
+        </article>
+      </main>
+    </div>
   </body>
 </html>
