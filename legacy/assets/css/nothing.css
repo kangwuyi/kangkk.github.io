@@ -189,6 +189,10 @@ a {
   fill: currentColor;
   overflow: hidden;
 }
+.article-grid .icon {
+  width: 15px;
+  height: 15px;
+}
 
 .newspaper-sheet {
   width: 100%;
