@@ -1,12 +1,13 @@
 <aside class="journal-code-assets" aria-label="日记物料标识">
   <div class="journal-code-assets__meta">
     <strong class="journal-code-assets__heading">頁麵物料標識</strong>
-    <span class="journal-code-assets__title">標題: <%= journal.title %></span>
+    <span class="journal-code-assets__title"
+      >標題:
+      <%= journal.title %></span
+    >
     <span class="journal-code-assets__hash">
       哈希:
-      <span
-        class="journal-code-assets__hash-value"
-        title="完整 MD5：<%= journal.pageFullHash %>"
+      <span class="journal-code-assets__hash-value" title="完整 MD5：<%= journal.pageFullHash %>"
         ><%= journal.pageHash %></span
       >
     </span>
@@ -16,12 +17,13 @@
       <%- journal.barcodeSvg %>
     </div>
     <span class="journal-code-assets__sequence">
-      <span class="journal-code-assets__sequence-label">ID&nbsp;&nbsp;&nbsp;</span><%= journal.sequenceId %>
+      <span class="journal-code-assets__sequence-label">ID&nbsp;&nbsp;&nbsp;</span
+      ><%= journal.sequenceId %>
     </span>
   </div>
   <div
     class="journal-code-assets__qrcode"
-    title="https://365.kangwuyi.com/tools/blog/dist/<%- journal.journalFileName %>">
+    title="https://365.kangwuyi.com/legacy/dist/<%- journal.journalFileName %>">
     <%- journal.qrCodeSvg %>
   </div>
 </aside>

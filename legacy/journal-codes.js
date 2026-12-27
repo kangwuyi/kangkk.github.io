@@ -2,7 +2,7 @@ const bwipjs = require('bwip-js');
 const QRCode = require('qrcode');
 const crypto = require('node:crypto');
 
-const PUBLIC_JOURNAL_BASE_URL = 'https://365.kangwuyi.com/tools/blog/dist/';
+const PUBLIC_JOURNAL_BASE_URL = 'https://365.kangwuyi.com/legacy/dist/';
 
 function createSequenceId(index) {
   if (!Number.isInteger(index) || index < 1 || index > 9999999999) {
