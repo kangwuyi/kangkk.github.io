@@ -14,6 +14,20 @@
     <script src="assets/lib/iconfont/font_4065255_s9ik94d734f.js" type="text/javascript"></script>
   </head>
   <body>
+    <svg class="svg-defs" aria-hidden="true">
+      <defs>
+        <!-- 10. 朱砂印章油墨斑驳残缺 -->
+        <filter id="ink-distress" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.46"
+            numOctaves="3"
+            seed="21"
+            result="inkNoise"></feTurbulence>
+          <feDisplacementMap in="SourceGraphic" in2="inkNoise" scale="2.8"></feDisplacementMap>
+        </filter>
+      </defs>
+    </svg>
     <main class="newspaper-sheet">
       <header class="newspaper-header">
         <div class="meta-bar">
@@ -504,8 +518,70 @@
           Vultr，中间穿插着也是使用过其他厂商的云服务器。现使用阿里云服务器并备案。
         </p>
         <p>
-          关于域名，十几年间陆陆续续改过很多域名，已不具备留存和怀念记录价值，现域名应该会长久使用。吧。大概就是“人老了，就要怀旧”的意思，不怎么喜欢换来换去了。会以
-          kangkk.com、kangkk.cn 使用为主，其他如 kangjian.xyz 等为辅。
+          关于域名，十余年间陆陆续续改过了很多域名，已不具备多少留存和怀念的记录价值，现域名应该会长久使用...吧。大概就是“人类年纪大了，<!-- 
+           -->就要开始怀旧”这种底层基因所要表达出来的的意思，不怎么喜欢换来换去了。会以
+          kangkk.com、kangkk.cn 使用为主，其他如 kangjian.xyz 等为辅。<!-- 
+           --><svg
+            class="date-stamp"
+            viewBox="0 0 100 22"
+            role="img"
+            aria-label="Feb 22, 2017 日期印章">
+            <g filter="url(#ink-distress)">
+              <path d="M2 3 98 2 97 19 3 20Z" fill="currentColor"></path>
+            </g>
+            <path
+              d="M5 5 95 4.5 94.5 16.5 5.5 17Z"
+              fill="none"
+              stroke="#fff"
+              stroke-opacity=".48"
+              stroke-width=".7"></path>
+            <text
+              x="50"
+              y="14"
+              fill="#fff"
+              font-family="Courier New, monospace"
+              font-size="12"
+              font-weight="700"
+              text-anchor="middle">
+              Feb 22, 2017
+            </text>
+          </svg>
+        </p>
+        <p>
+          这绝对应该是最后一次更换域名了吧。<!-- 
+           --><svg
+            class="date-stamp"
+            viewBox="0 0 100 22"
+            role="img"
+            aria-label="Feb 22, 2017 日期印章">
+            <g filter="url(#ink-distress)">
+              <path d="M2 3 98 2 97 19 3 20Z" fill="currentColor"></path>
+            </g>
+            <path
+              d="M5 5 95 4.5 94.5 16.5 5.5 17Z"
+              fill="none"
+              stroke="#fff"
+              stroke-opacity=".48"
+              stroke-width=".7"></path>
+            <text
+              x="50"
+              y="14"
+              fill="#fff"
+              font-family="Courier New, monospace"
+              font-size="12"
+              font-weight="700"
+              text-anchor="middle">
+              November 26, 2023
+            </text>
+          </svg>
+        </p>
+        <p>
+          于2026年12月修订此页面。故事回首，感慨良多。心有余，而力不足，气之长短不在一时际遇，然叵测难预人心。以待后续，万物生长。
+
+          <img
+            class="date-seal-2026-12"
+            src="https://365.kangwuyi.com/assets/stamp/date/2026-12-v2.png"
+            alt="" />
         </p>
       </div>
     </main>

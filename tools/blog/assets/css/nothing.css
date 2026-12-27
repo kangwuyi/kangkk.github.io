@@ -354,6 +354,15 @@ body {
   font-size: 12px;
   margin-top: 20px;
 }
+.last-letter {
+  margin-top: 20px;
+  font-size: 14px;
+}
+.last-letter p {
+  line-height: 20px;
+  position: relative;
+  margin-bottom: 10px;
+}
 
 /* 基础紧凑无线框样式 */
 .compact-borderless-table {
@@ -400,6 +409,7 @@ body {
   left: 30px;
   width: 50px;
   z-index: -1;
+  transform: translate(-1px, 5px) rotate(6deg);
 }
 .huangxuanyue {
   position: absolute;
@@ -408,6 +418,7 @@ body {
   width: 50px;
   z-index: -1;
   opacity: 0.4;
+  transform: translate(-1px, 5px) rotate(16deg);
 }
 .liruichu {
   position: absolute;
@@ -415,6 +426,7 @@ body {
   left: 70%;
   width: 60px;
   z-index: -1;
+  transform: translate(-1px, 5px) rotate(6deg);
 }
 .lanqian {
   position: absolute;
@@ -422,6 +434,7 @@ body {
   left: 30px;
   width: 50px;
   z-index: -1;
+  transform: translate(-1px, 5px) rotate(-6deg);
 }
 .date-seal-2023-11 {
   position: absolute;
@@ -430,6 +443,7 @@ body {
   width: 100px;
   z-index: -1;
   opacity: 0.5;
+  transform: translate(-5px, -5px) rotate(10deg);
 }
 .date-seal-2021-08 {
   position: absolute;
@@ -438,6 +452,7 @@ body {
   width: 50px;
   z-index: -1;
   opacity: 0.3;
+  transform: translate(1px, 9px) rotate(-7deg);
 }
 .date-seal-2018-03 {
   position: absolute;
@@ -446,4 +461,25 @@ body {
   width: 50px;
   z-index: -1;
   opacity: 0.4;
+  transform: translate(-1px, 5px) rotate(6deg);
+}
+.date-seal-2026-12 {
+  position: absolute;
+  bottom: -10px;
+  right: -30px;
+  width: 60px;
+  z-index: -1;
+  opacity: 0.8;
+  transform: translate(-1px, 5px) rotate(-10deg);
+}
+.date-stamp {
+  display: inline-block;
+  width: 70px;
+  height: 14px;
+  margin: 0 2px;
+  color: #2b547e;
+  vertical-align: middle;
+  opacity: 0.88;
+  transform: rotate(-1deg);
+  mix-blend-mode: multiply;
 }
