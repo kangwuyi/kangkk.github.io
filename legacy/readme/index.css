@@ -665,7 +665,6 @@ body {
 }
 
 .todo-item input[type="checkbox"]:checked + .card-shadow-shell .article-card {
-  background: var(--paper-aged);
   opacity: 0.78;
 }
 
