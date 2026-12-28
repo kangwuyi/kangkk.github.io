@@ -246,6 +246,24 @@
         background: rgba(255, 255, 255, 0.15);
         border-radius: 4px;
       }
+      /* SVG 渲染引擎样式 */
+      .hwrap svg {
+        display: block;
+      }
+      .svg-cell {
+        cursor: pointer;
+        transition: opacity 0.12s;
+      }
+      .svg-cell:hover {
+        stroke: rgba(255, 255, 255, 0.8);
+        stroke-width: 1.5;
+      }
+      .svg-lbl {
+        fill: var(--mut);
+        font: 10px monospace;
+        user-select: none;
+      }
+      /* DOM 渲染引擎样式 */
       .hboard {
         display: inline-flex;
         flex-direction: column;
@@ -353,7 +371,7 @@
           </div>
           <p class="sub">跨平台 4 年期代码提交与开源贡献档案</p>
         </div>
-        <div class="pill">2023 — 2026 · 4 YEARS ARCHIVE</div>
+        <div class="pill" id="engine-badge">2023 — 2026 · ARCHIVE</div>
       </header>
       <section class="stats">
         <div class="scard">
@@ -375,6 +393,11 @@
       <main class="stack" id="stack"></main>
     </div>
     <div id="tip"></div>
+
+    <!-- 渲染引擎二选一：引入哪个文件即使用哪种方式渲染 -->
+    <!-- <script src="./heatmap/svg-chart.js"></script> -->
+    <script src="./heatmap/dom-chart.js"></script>
+
     <script src="./heatmap/heatmap.js"></script>
     <script>
       renderCommitPulse({
@@ -382,6 +405,7 @@
         tooltipId: "tip",
         totalId: "tot",
         activeId: "active-cnt",
+        engineBadgeId: "engine-badge",
         ghUser: "kangwuyi", // 填入 GitHub 用户名即启用在线接口，留空保持空白
         giteaJson: "./heatmap/gitea.json",
         showMonths: true, // true = 展示顶部月份 (Jan-Dec)，false = 关闭

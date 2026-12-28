@@ -1,8 +1,6 @@
 (function (global) {
   const YEARS = new Array(2026, 2025, 2024, 2023);
   const LEVELS = new Array(0, 1, 2, 3, 4);
-  const MONTHS = new Array('Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec');
-  const WKDAYS = new Array('', 'Mon', '', 'Wed', '', 'Fri', '');
 
   function el(tag, cls, text) {
     const node = document.createElement(tag);
@@ -11,74 +9,15 @@
     return node;
   }
 
-  function buildYearGrid(yr, pid, dataMap, opts, tip) {
-    const board = el('div', 'hboard');
-    const jan1 = new Date(yr, 0, 1);
-    const offset = jan1.getDay();
-    const days = yr % 4 === 0 ? 366 : 365;
-    const totalCols = Math.ceil((offset + days) / 7);
-
-    if (opts.showMonths) {
-      const mRow = el('div', 'months');
-      if (opts.showWeekdays) mRow.style.paddingLeft = '30px';
-      let lastMonth = -1;
-      for (let c = 0; c < totalCols; c++) {
-        const sp = el('span');
-        const dayIdx = c * 7 - offset;
-        const d = new Date(yr, 0, 1 + Math.max(0, dayIdx));
-        if (d.getFullYear() === yr && d.getMonth() !== lastMonth) {
-          sp.textContent = MONTHS[d.getMonth()];
-          lastMonth = d.getMonth();
-        }
-        mRow.appendChild(sp);
-      }
-      board.appendChild(mRow);
-    }
-
-    const body = el('div', 'hbody');
-    if (opts.showWeekdays) {
-      const wCol = el('div', 'wkdays');
-      wCol.style.width = '22px';
-      WKDAYS.forEach(w => wCol.appendChild(el('span', '', w)));
-      body.appendChild(wCol);
-    }
-
-    const grid = el('div', 'grid');
-    for (let p = 0; p < offset; p++) grid.appendChild(el('div', 'cell pad'));
-
-    let yrTotal = 0;
-    for (let i = 0; i < days; i++) {
-      const d = new Date(yr, 0, 1 + i);
-      const ds = yr + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-      let c = 0, l = 0;
-      if (dataMap && dataMap[ds]) {
-        c = dataMap[ds].count || 0;
-        l = dataMap[ds].level != null ? dataMap[ds].level : (c === 0 ? 0 : c <= 2 ? 1 : c <= 5 ? 2 : c <= 9 ? 3 : 4);
-      }
-      yrTotal += c;
-
-      const cell = el('div', 'cell');
-      cell.style.background = 'var(--' + pid + '-' + l + ')';
-      cell.onmouseenter = () => {
-        const r = cell.getBoundingClientRect();
-        tip.textContent = c + ' commits on ' + ds;
-        tip.style.left = (r.left + 6) + 'px';
-        tip.style.top = r.top + 'px';
-        tip.style.opacity = 1;
-      };
-      cell.onmouseleave = () => { tip.style.opacity = 0; };
-      grid.appendChild(cell);
-    }
-
-    body.appendChild(grid);
-    board.appendChild(body);
-    return { board, yrTotal };
-  }
-
   async function renderCommitPulse(userOpts) {
     const opts = Object.assign({ showMonths: true, showWeekdays: true, ghUser: '', giteaJson: './gitea.json' }, userOpts);
     const stk = document.getElementById(opts.containerId);
     const tip = document.getElementById(opts.tooltipId);
+
+    if (opts.engineBadgeId && global.HEATMAP_ENGINE_NAME) {
+      document.getElementById(opts.engineBadgeId).textContent = '2023 — 2026 · ' + global.HEATMAP_ENGINE_NAME;
+    }
+
     const platforms = new Array(
       { id: 'gh', ab: 'GH', cl: '#39d353', t: 'GitHub Public', h: (opts.ghUser ? '@' + opts.ghUser : '@username') + ' · github.com', f: '数据源：github-contributions-api' },
       { id: 'gt', ab: 'GT', cl: '#fbbf24', t: 'Gitea Self-Hosted', h: '@username · git.internal.dev', f: '数据源：' + opts.giteaJson },
@@ -119,10 +58,10 @@
         const yb = el('div', 'yblk'), ytp = el('div', 'ytop'), yc = el('span', 'ycnt');
         ytp.append(el('span', 'ytag', y), yc); yb.appendChild(ytp);
         const hw = el('div', 'hwrap');
-        const res = buildYearGrid(y, p.id, m, opts, tip);
+        const res = global.createYearHeatmapNode(y, p.id, m, opts, tip);
         let ytot = res.yrTotal;
         if (tots[p.id] && tots[p.id][y] != null) ytot = tots[p.id][y];
-        hw.appendChild(res.board); yb.appendChild(hw); yl.appendChild(yb);
+        hw.appendChild(res.node); yb.appendChild(hw); yl.appendChild(yb);
         yc.textContent = ytot.toLocaleString() + ' commits';
         ptot += ytot;
       });
