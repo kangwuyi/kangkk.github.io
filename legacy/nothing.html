@@ -7,14 +7,13 @@
     <meta name="robots" content="noarchive" />
     <title>是日平淡 别无他事</title>
     <link href="https://365.kangwuyi.com/favicon.ico" type="image/x-icon" rel="shortcut icon" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-    <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/modern-normalize.min.css" />
+    <link rel="stylesheet" href="/assets/libs/modern-normalize.min.css" />
     <link rel="stylesheet" href="./assets/css/nothing.css" />
     <link rel="stylesheet" href="./templates/journal-footer.css" />
     <script src="assets/lib/iconfont/font_4065255_s9ik94d734f.js" type="text/javascript"></script>
   </head>
   <body>
-    <footer class="body-header">
+    <footer class="body-header body-header--iframe">
       <div class="header-iframe">
         <iframe src="./header.html" title="网站页头"></iframe>
       </div>
@@ -608,11 +607,35 @@
 
     <footer class="poem-footer" style="margin-bottom: 20px">
       <div class="footer-iframe">
-        <iframe src="https://365.kangwuyi.com/footer.html" title="网站页脚"></iframe>
+        <iframe src="../footer.html" title="网站页脚"></iframe>
       </div>
     </footer>
 
     <script>
+      const headerFrame = document.querySelector(".header-iframe iframe");
+      const headerOrigin = new URL(headerFrame.src, window.location.href).origin;
+
+      window.addEventListener("message", (event) => {
+        if (
+          event.origin !== headerOrigin ||
+          event.source !== headerFrame.contentWindow ||
+          event.data?.type !== "site-header:resize"
+        ) {
+          return;
+        }
+
+        const height = event.data.height;
+        if (typeof height !== "number" || !Number.isFinite(height) || height <= 0) {
+          return;
+        }
+
+        headerFrame.style.height = `${Math.ceil(height)}px`;
+      });
+
+      headerFrame.addEventListener("load", () => {
+        headerFrame.contentWindow.postMessage({ type: "site-header:request-height" }, headerOrigin);
+      });
+
       (() => {
         const footerFrame = document.querySelector(".poem-footer .footer-iframe iframe");
         const footerOrigin = new URL(footerFrame.src, window.location.href).origin;
