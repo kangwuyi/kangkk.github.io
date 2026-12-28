@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Commit Pulse — 多平台 4 年合并贡献图</title>
+    <link rel="stylesheet" href="./assets//styles/heatmap.css" />
+    <style>
+      /* 合并图例专属多色块样式 */
+      .m-leg {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .m-item {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 12px;
+        color: var(--sub);
+      }
+      .m-dot {
+        width: 11px;
+        height: 11px;
+        border-radius: 2px;
+        display: inline-block;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div>
+          <div class="brand">
+            <span class="dot"></span>
+            <h1 id="page-title">Commit Pulse · Merged</h1>
+          </div>
+          <p class="sub" id="page-desc">
+            2023 — 2026 跨平台年度合并贡献热力图（单日多平台自动分色拼合）
+          </p>
+        </div>
+        <div class="pill" id="engine-badge">2023 — 2026 · MERGED SVG</div>
+      </header>
+      <section class="stats">
+        <div class="scard">
+          <div class="slbl">4-Year Merged Commits</div>
+          <div class="sval" id="tot">0</div>
+          <div class="smeta">所有平台累计提交总和</div>
+        </div>
+        <div class="scard">
+          <div class="slbl">Multi-Platform Days</div>
+          <div class="sval" id="overlap-cnt">0 Days</div>
+          <div class="smeta">单日多平台同时提交天数</div>
+        </div>
+        <div class="scard">
+          <div class="slbl">Active Sources</div>
+          <div class="sval" id="active-cnt">0 / 3</div>
+          <div class="smeta">GitHub · Gitea · GitLab</div>
+        </div>
+      </section>
+      <main class="stack" id="stack"></main>
+    </div>
+    <div id="tip"></div>
+
+    <script src="./heatmap/merged-svg-chart.js"></script>
+    <script src="./heatmap/merged-heatmap.js"></script>
+    <script>
+      renderMergedPulse({
+        containerId: "stack",
+        tooltipId: "tip",
+        totalId: "tot",
+        overlapId: "overlap-cnt",
+        activeId: "active-cnt",
+        years: [2023, 2024, 2025, 2026],
+
+        // GitHub 配置（填入用户名启用在线拉取，留空为空白）
+        ghUser: "kangwuyi",
+        ghTitle: "GitHub",
+        ghIcon: "./heatmap/github.svg",
+
+        // Gitea 配置（读取本地 JSON）
+        giteaTitle: "Gitea",
+        giteaIcon: "./heatmap/gitea.svg",
+        giteaJson: "./heatmap/gitea.json",
+
+        // GitLab 配置（默认空数据）
+        gitlabTitle: "GitLab",
+        gitlabIcon: "./heatmap/gitlab.svg",
+        gitlabJson: "",
+
+        showMonths: true,
+        showWeekdays: true,
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,139 @@
+(function (global) {
+  const DEFAULT_OPTS = {
+    containerId: 'stack',
+    tooltipId: 'tip',
+    totalId: 'tot',
+    overlapId: 'overlap-cnt',
+    activeId: 'active-cnt',
+    years: [],
+    ghUser: '', ghTitle: 'GitHub', ghIcon: './icons/github.svg',
+    ghApiHost: 'github-contributions-api' + '.jogruber.de',
+    giteaTitle: 'Gitea', giteaIcon: './icons/gitea.svg', giteaJson: './gitea.json',
+    gitlabTitle: 'GitLab', gitlabIcon: './icons/gitlab.svg', gitlabJson: '',
+    showMonths: true,
+    showWeekdays: true
+  };
+
+  // 创建普通 DOM 节点辅助函数
+  function el(tag, cls, text) {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+
+  // 安全拉取本地 JSON 数据
+  async function fetchJson(url) {
+    if (!url) return null;
+    try {
+      const r = await fetch(url + '?t=' + Date.now());
+      return r.ok ? await r.json() : null;
+    } catch (e) { return null; }
+  }
+
+  async function renderMergedPulse(userOpts) {
+    const opts = Object.assign({}, DEFAULT_OPTS, userOpts);
+    const stk = document.getElementById(opts.containerId);
+    const tip = document.getElementById(opts.tooltipId);
+    if (!stk) return;
+    stk.innerHTML = '';
+
+    const platforms = [
+      { id: 'gh', name: opts.ghTitle, icon: opts.ghIcon },
+      { id: 'gt', name: opts.giteaTitle, icon: opts.giteaIcon },
+      { id: 'gl', name: opts.gitlabTitle, icon: opts.gitlabIcon }
+    ];
+
+    // 1. 并行加载三平台数据（默认均为空）
+    const maps = {};
+    if (opts.ghUser && opts.ghApiHost) {
+      try {
+        const q = opts.years.map(y => 'y=' + y).join('&');
+        const res = await fetch('https://' + opts.ghApiHost + '/v4/' + opts.ghUser + '?' + q);
+        if (res.ok) {
+          const d = await res.json();
+          maps.gh = {};
+          d.contributions.forEach(x => maps.gh[x.date] = x);
+        }
+      } catch (e) { }
+    }
+    maps.gt = await fetchJson(opts.giteaJson);
+    maps.gl = await fetchJson(opts.gitlabJson);
+
+    const loadedCount = platforms.filter(p => maps[p.id]).length;
+
+    // 2. 构建合并总卡片
+    const card = el('article', 'card');
+    const head = el('div', 'chead');
+    const rinfo = el('div', 'rinfo');
+
+    // 头部展示三个平台的本地 SVG 图标组
+    platforms.forEach(p => {
+      const ic = el('div', 'icon');
+      if (p.icon) {
+        const img = el('img');
+        img.src = p.icon; img.alt = p.name; img.width = 18; img.height = 18;
+        ic.appendChild(img);
+      }
+      rinfo.appendChild(ic);
+    });
+
+    const meta = el('div');
+    const title = el('div', 'rtitle', 'All Platforms Merged ');
+    title.appendChild(el('span', 'badge', loadedCount ? loadedCount + ' Active' : 'Empty'));
+    meta.append(title, el('div', 'handle', '单日多平台提交自动按左/中/右分色拼合'));
+    rinfo.appendChild(meta);
+
+    const cstats = el('div', 'cstats');
+    const totStrong = el('strong', '', '0');
+    cstats.append(totStrong, el('span', '', 'combined commits'));
+    head.append(rinfo, cstats);
+    card.appendChild(head);
+
+    // 3. 按年份渲染 4 张合并热力图
+    const ylist = el('div', 'ylist');
+    let grandTotal = 0, totalOverlap = 0;
+
+    opts.years.forEach(y => {
+      const yblk = el('div', 'yblk');
+      const ytop = el('div', 'ytop');
+      const ycnt = el('span', 'ycnt');
+      ytop.append(el('span', 'ytag', y), ycnt);
+      yblk.appendChild(ytop);
+
+      const hwrap = el('div', 'hwrap');
+      const res = global.createMergedYearSvg(y, platforms, maps, opts, tip);
+      hwrap.appendChild(res.svg);
+      yblk.appendChild(hwrap);
+      ylist.appendChild(yblk);
+
+      ycnt.textContent = res.yrTotal.toLocaleString() + ' commits';
+      grandTotal += res.yrTotal;
+      totalOverlap += res.overlapDays;
+    });
+    card.appendChild(ylist);
+
+    // 4. 底部三平台色彩图例说明
+    const foot = el('div', 'cfoot');
+    const leg = el('div', 'm-leg');
+    platforms.forEach(p => {
+      const item = el('span', 'm-item');
+      const dot = el('i', 'm-dot');
+      dot.style.background = 'var(--' + p.id + '-3)';
+      item.append(dot, document.createTextNode(p.name));
+      leg.appendChild(item);
+    });
+    foot.append(el('span', '', '色阶深度随当日各平台提交次数自动变化'), leg);
+    card.appendChild(foot);
+
+    stk.appendChild(card);
+
+    // 5. 更新顶部汇总指标
+    totStrong.textContent = grandTotal.toLocaleString();
+    if (opts.totalId) document.getElementById(opts.totalId).textContent = grandTotal.toLocaleString();
+    if (opts.overlapId) document.getElementById(opts.overlapId).textContent = totalOverlap + ' Days';
+    if (opts.activeId) document.getElementById(opts.activeId).textContent = loadedCount + ' / ' + platforms.length;
+  }
+
+  global.renderMergedPulse = renderMergedPulse;
+})(window);
