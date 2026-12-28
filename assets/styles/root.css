@@ -1,0 +1,87 @@
+:root {
+  /* === GitHub 浅色主题 === */
+  --gh-text-primary: #1f2328; /* 主文字 */
+  --gh-text-heavy: #000000; /* 或用 GitHub 高对比黑 #0e1116 */
+  --gh-text-secondary: #59636e; /* 次要文字 */
+  --gh-brand-black: #24292f; /* 品牌/图标黑 */
+
+  /* === custom === */
+  --header-border-color: var(--gh-text-primary);
+  --footer-border-color: var(--gh-text-primary);
+
+  /* === 通用基础方案 === */
+  /* 1. 通用无衬线（适合正文、UI、数据展示，最稳妥） */
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Helvetica Neue",
+    Arial, sans-serif;
+
+  /* 2. 文学/衬线体（适合诗歌、长文阅读、古典/出版质感） */
+  --font-serif:
+    "New York", Georgia, "Times New Roman", "Songti SC", "SimSun",
+    "Noto Serif CJK SC", "Source Han Serif SC", serif;
+
+  /* 3. 楷体/手写韵味（适合引文、题跋、印章旁注） */
+  --font-kai: "Kaiti SC", "STKaiti", "KaiTi", "BiauKai", "AR PL UKai CN", serif;
+
+  /* 4. 等宽字体（适合代码、时间戳、数字编号） */
+  --font-mono:
+    ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono",
+    "PingFang SC", "Microsoft YaHei", monospace;
+
+  /* 5. Header 导航与品牌识别（利落、高识别度、字重支持好） */
+  --font-header:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+
+  /* 6. Footer 常规信息与链接（紧凑、克制、小字号清晰） */
+  --font-footer:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC",
+    "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+
+  /* 7. Footer 元数据 / 年份 / 备案号 / 落款编号（对齐感强、克制冷静） */
+  --font-footer-meta:
+    ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "PingFang SC",
+    "Microsoft YaHei", monospace;
+}
+
+body {
+  font-size: 14px;
+  font-weight: normal;
+}
+
+a {
+  color: var(--gh-text-primary);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+a:hover {
+  color: var(--gh-text-heavy);
+}
+.kwy-beian {
+  color: #002fa7;
+  font-weight: 700;
+}
+.kwy-themetxt {
+  color: #b57170;
+  font-weight: 700;
+}
+.kwy-orcid {
+  color: #4682b4;
+  font-weight: 700;
+}
+.kwy-weblink {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: #68757b;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.kwy-weblink svg {
+  width: 1em;
+  height: 1em;
+  flex: none;
+  fill: currentColor;
+}
