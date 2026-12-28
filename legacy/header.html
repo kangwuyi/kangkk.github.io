@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <!-- 给 <iframe> 内嵌子页面写 <meta>，核心目标是：编码不乱码、
+      视口不双缩放、不被搜索引擎单独收录成孤立页、安全策略（Referer / CSP）不冲突。 -->
+    <!-- 1. 基础编码与响应式 -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- 2. 主题色与暗色模式（方便跟随父页/系统） -->
+    <meta name="color-scheme" content="light dark" />
+
+    <!-- 3. 检索控制：通常子页不建议单独进搜索结果，按需切换 -->
+    <meta name="robots" content="noindex, nofollow" />
+
+    <!-- 4. 引用来源控制：避免泄漏子页内部路径给第三方 -->
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+    <!-- 5. 缓存控制（仅在强需求静态子页时用，动态页更建议走 HTTP 头） -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+
+    <!-- 6. 仅兼容旧版/特殊容器时再加 -->
+    <meta name="format-detection" content="telephone=no, email=no, address=no" />
+
+    <link rel="stylesheet" href="/assets/libs/modern-normalize.min.css" />
+    <link rel="stylesheet" href="/assets/styles/root.css" />
+
+    <style type="text/css">
+      /* body header */
+      .body-header {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        height: 20px;
+        border-bottom: 2px dashed var(--bg-desk);
+        margin-bottom: 20px;
+        padding: 0 10px;
+      }
+
+      .body-header a {
+        text-decoration: none;
+        color: var(--bg-desk);
+        font-size: 14px;
+        line-height: 14px;
+        text-transform: uppercase;
+        font-family: "Courier New", "Courier", "Liberation Mono", "DejaVu Sans Mono", monospace;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="site-header">
+      <a href="https://kangwuyi.com/">kangwuyi</a>
+      <a href="https://365.kangwuyi.com/">365</a>
+      <a href="https://365.kangwuyi.com/legacy">legacy</a>
+      <a
+        href="https://kangwuyi.notion.site/1fcf4cc399b7442b96e2e9df35e0374b?v=d143ac63ea444485996a359b4e8b896c"
+        >Notion</a
+      >
+      <!-- split line -->
+      <a style="margin-left: auto" href="https://365.kangwuyi.com/legacy/about.html">about</a>
+      <a href="https://365.kangwuyi.com/legacy/readme.html">readme</a>
+      <a href="https://365.kangwuyi.com/legacy/dist/index.html">Index</a>
+    </div>
+    <script>
+      (() => {
+        const footer = document.querySelector(".site-header");
+        if (!footer || window.parent === window) return;
+
+        const sendFooterSize = () => {
+          const { width, height } = footer.getBoundingClientRect();
+          // The parent must validate event.origin and event.source before applying these dimensions.
+          window.parent.postMessage(
+            {
+              type: "site-header:resize",
+              width: Math.ceil(width),
+              height: Math.ceil(height),
+            },
+            "*"
+          );
+        };
+
+        new ResizeObserver(sendFooterSize).observe(footer);
+        window.addEventListener("message", (event) => {
+          if (event.source !== window.parent || event.data?.type !== "site-header:request-height") {
+            return;
+          }
+
+          sendFooterSize();
+        });
+
+        sendFooterSize();
+      })();
+    </script>
+  </body>
+</html>
