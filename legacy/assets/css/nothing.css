@@ -421,7 +421,7 @@ a {
 }
 .liruichu {
   position: absolute;
-  bottom: -3px;
+  top: -10px;
   left: 70%;
   width: 60px;
   z-index: -1;
@@ -490,7 +490,12 @@ a {
   transform: rotate(-1deg);
   mix-blend-mode: multiply;
 }
-
+.tag .tag-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 5px;
+  font-size: 14px;
+}
 .tag .seal-intj {
   position: absolute;
   right: 60px;
