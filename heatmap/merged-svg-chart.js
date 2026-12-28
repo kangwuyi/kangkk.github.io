@@ -3,22 +3,13 @@
   const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const WKDAYS = ['', 'Mon', '', 'Wed', '', 'Fri', ''];
 
-  // 创建 SVG 节点辅助函数
   function svgEl(tag, attrs) {
     const node = document.createElementNS(NS, tag);
     for (const k in attrs) node.setAttribute(k, attrs[k]);
     return node;
   }
 
-  /**
-   * 绘制单年合并贡献图（支持单日 1/2/3 个平台横向均分拼接）
-   * @param {number} yr - 年份
-   * @param {Array} platforms - 平台配置列表 [{id, name}, ...]
-   * @param {Object} maps - 各平台按日期索引的数据 { gh: {...}, gt: {...}, gl: {...} }
-   * @param {Object} opts - 坐标轴配置
-   * @param {HTMLElement} tip - 悬浮提示 DOM
-   */
-  function createMergedYearSvg(yr, platforms, maps, opts, tip) {
+  function createMergedYearNode(yr, platforms, maps, opts, tip) {
     const size = 12, gap = 4, step = size + gap;
     const padLeft = opts.showWeekdays ? 30 : 2;
     const padTop = opts.showMonths ? 18 : 2;
@@ -33,7 +24,6 @@
     const defs = svgEl('defs', {});
     svg.appendChild(defs);
 
-    // 绘制顶部月份标签
     if (opts.showMonths) {
       let lastMonth = -1;
       for (let c = 0; c < cols; c++) {
@@ -47,7 +37,6 @@
       }
     }
 
-    // 绘制左侧星期标签
     if (opts.showWeekdays) {
       WKDAYS.forEach((w, r) => {
         if (!w) return;
@@ -66,7 +55,6 @@
       const d = new Date(yr, 0, 1 + i);
       const ds = yr + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 
-      // 收集当天有提交的平台列表
       const active = [];
       let daySum = 0;
       platforms.forEach(p => {
@@ -85,14 +73,11 @@
       const g = svgEl('g', { class: 'svg-cell' });
 
       if (active.length === 0) {
-        // 无提交：渲染默认浅灰底色方块
         g.appendChild(svgEl('rect', { x, y, width: size, height: size, rx: 3, ry: 3, fill: 'var(--gh-0)' }));
       } else if (active.length === 1) {
-        // 单平台提交：渲染完整单色圆角方块
         const a = active[0];
         g.appendChild(svgEl('rect', { x, y, width: size, height: size, rx: 3, ry: 3, fill: 'var(--' + a.id + '-' + a.level + ')' }));
       } else {
-        // 2 个或 3 个平台同时提交：使用 clipPath 保持外框圆角，内部按平台数量横向均分（左/右 或 左/中/右）
         const clipId = 'cp-' + ds;
         const cp = svgEl('clipPath', { id: clipId });
         cp.appendChild(svgEl('rect', { x, y, width: size, height: size, rx: 3, ry: 3 }));
@@ -104,7 +89,7 @@
           inner.appendChild(svgEl('rect', {
             x: x + k * segW,
             y: y,
-            width: segW + 0.2, // 微量重叠消除子像素抗锯齿白缝
+            width: segW + 0.2,
             height: size,
             fill: 'var(--' + a.id + '-' + a.level + ')'
           }));
@@ -112,7 +97,6 @@
         g.appendChild(inner);
       }
 
-      // 悬浮提示：列出当天总提交及各平台明细
       const tipText = active.length
         ? ds + ' · 共 ' + daySum + ' commits (' + active.map(a => a.name + ':' + a.count).join(', ') + ')'
         : '0 commits on ' + ds;
@@ -128,8 +112,9 @@
       svg.appendChild(g);
     }
 
-    return { svg, yrTotal, overlapDays };
+    return { node: svg, yrTotal, overlapDays };
   }
 
-  global.createMergedYearSvg = createMergedYearSvg;
+  global.createMergedYearNode = createMergedYearNode;
+  global.MERGED_ENGINE_NAME = 'MERGED SVG';
 })(window);

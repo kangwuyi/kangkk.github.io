@@ -5,6 +5,7 @@
     totalId: 'tot',
     overlapId: 'overlap-cnt',
     activeId: 'active-cnt',
+    engineBadgeId: 'engine-badge',
     years: [],
     ghUser: '', ghTitle: 'GitHub', ghIcon: './icons/github.svg',
     ghApiHost: 'github-contributions-api' + '.jogruber.de',
@@ -14,7 +15,6 @@
     showWeekdays: true
   };
 
-  // 创建普通 DOM 节点辅助函数
   function el(tag, cls, text) {
     const node = document.createElement(tag);
     if (cls) node.className = cls;
@@ -22,7 +22,6 @@
     return node;
   }
 
-  // 安全拉取本地 JSON 数据
   async function fetchJson(url) {
     if (!url) return null;
     try {
@@ -38,13 +37,20 @@
     if (!stk) return;
     stk.innerHTML = '';
 
+    if (opts.engineBadgeId && global.MERGED_ENGINE_NAME) {
+      const badgeEl = document.getElementById(opts.engineBadgeId);
+      if (badgeEl) {
+        const span = opts.years[opts.years.length - 1] + ' — ' + opts.years[0];
+        badgeEl.textContent = span + ' · ' + global.MERGED_ENGINE_NAME;
+      }
+    }
+
     const platforms = [
       { id: 'gh', name: opts.ghTitle, icon: opts.ghIcon },
       { id: 'gt', name: opts.giteaTitle, icon: opts.giteaIcon },
       { id: 'gl', name: opts.gitlabTitle, icon: opts.gitlabIcon }
     ];
 
-    // 1. 并行加载三平台数据（默认均为空）
     const maps = {};
     if (opts.ghUser && opts.ghApiHost) {
       try {
@@ -62,12 +68,10 @@
 
     const loadedCount = platforms.filter(p => maps[p.id]).length;
 
-    // 2. 构建合并总卡片
     const card = el('article', 'card');
     const head = el('div', 'chead');
     const rinfo = el('div', 'rinfo');
 
-    // 头部展示三个平台的本地 SVG 图标组
     platforms.forEach(p => {
       const ic = el('div', 'icon');
       if (p.icon) {
@@ -90,7 +94,6 @@
     head.append(rinfo, cstats);
     card.appendChild(head);
 
-    // 3. 按年份渲染 4 张合并热力图
     const ylist = el('div', 'ylist');
     let grandTotal = 0, totalOverlap = 0;
 
@@ -102,8 +105,8 @@
       yblk.appendChild(ytop);
 
       const hwrap = el('div', 'hwrap');
-      const res = global.createMergedYearSvg(y, platforms, maps, opts, tip);
-      hwrap.appendChild(res.svg);
+      const res = global.createMergedYearNode(y, platforms, maps, opts, tip);
+      hwrap.appendChild(res.node);
       yblk.appendChild(hwrap);
       ylist.appendChild(yblk);
 
@@ -113,7 +116,6 @@
     });
     card.appendChild(ylist);
 
-    // 4. 底部三平台色彩图例说明
     const foot = el('div', 'cfoot');
     const leg = el('div', 'm-leg');
     platforms.forEach(p => {
@@ -128,7 +130,6 @@
 
     stk.appendChild(card);
 
-    // 5. 更新顶部汇总指标
     totStrong.textContent = grandTotal.toLocaleString();
     if (opts.totalId) document.getElementById(opts.totalId).textContent = grandTotal.toLocaleString();
     if (opts.overlapId) document.getElementById(opts.overlapId).textContent = totalOverlap + ' Days';
