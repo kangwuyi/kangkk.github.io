@@ -1,9 +1,37 @@
 <!doctype html>
 <html lang="zh-CN">
   <head>
+    <!-- 给 <iframe> 内嵌子页面写 <meta>，核心目标是：编码不乱码、
+      视口不双缩放、不被搜索引擎单独收录成孤立页、安全策略（Referer / CSP）不冲突。 -->
+    <!-- 1. 基础编码与响应式 -->
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="stylesheet" href="./assets/styles/footer.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- 2. 主题色与暗色模式（方便跟随父页/系统） -->
+    <meta name="color-scheme" content="light dark" />
+
+    <!-- 3. 检索控制：通常子页不建议单独进搜索结果，按需切换 -->
+    <meta name="robots" content="noindex, nofollow" />
+
+    <!-- 4. 引用来源控制：避免泄漏子页内部路径给第三方 -->
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+    <!-- 5. 缓存控制（仅在强需求静态子页时用，动态页更建议走 HTTP 头） -->
+    <meta
+      http-equiv="Cache-Control"
+      content="no-cache, no-store, must-revalidate" />
+
+    <!-- 6. 仅兼容旧版/特殊容器时再加 -->
+    <meta
+      name="format-detection"
+      content="telephone=no, email=no, address=no" />
+
+    <link
+      rel="stylesheet"
+      href="https://365.kangwuyi.com/assets/libs/modern-normalize.min.css" />
+    <link
+      rel="stylesheet"
+      href="https://365.kangwuyi.com/assets/styles/footer.css" />
   </head>
   <body>
     <footer class="site-footer">
