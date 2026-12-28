@@ -1090,11 +1090,11 @@ body {
 }
 .content-reminder-stamps a:nth-child(2) img {
   transform: translate(1px, -1px) rotate(1.5deg);
-  border-radius: 5px;
+  border-radius: 40%;
 }
 .content-reminder-stamps a:nth-child(2) img:hover {
-  outline: 2px solid black;
-  border-radius: 5px;
+  outline: 2px solid rgb(76, 94, 197);
+  border-radius: 40%;
 }
 .content-reminder-stamps a:nth-child(3) img {
   transform: translate(-1px, 3px) rotate(9deg);
