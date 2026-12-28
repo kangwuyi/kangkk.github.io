@@ -61,6 +61,47 @@ a {
 a:hover {
   color: var(--gh-text-heavy);
 }
+
+.kwy-kangjian {
+  color: #293744;
+  position: relative;
+  display: inline-block;
+  z-index: 0;
+  font-weight: 800;
+  white-space: nowrap;
+  font-family: "Trebuchet MS", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+}
+.kwy-kangjian::after {
+  position: absolute;
+  right: -3px;
+  bottom: 0.05em;
+  left: -3px;
+  z-index: -1;
+  height: 0.38em;
+  transform: rotate(-2deg);
+  border-radius: 8px 13px 5px 10px;
+  background: var(--yellow);
+  content: "";
+}
+.kwy-zhongguobeifang {
+  color: #c00;
+  font-weight: 600;
+}
+
+.kwy-haligong {
+  color: #ea760a;
+  font-weight: 600;
+}
+
+.kwy-tongdun {
+  color: #2fb2ab;
+  font-weight: 600;
+}
+
+.kwy-qihu360 {
+  color: #1bb954;
+  font-weight: 600;
+}
 .kwy-beian {
   color: #002fa7;
   font-weight: 700;
