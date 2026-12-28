@@ -108,13 +108,13 @@
         min-height: 24px;
       }
 
-      .site-footer a:focus-visible {
+      .inside-iframe-footer a:focus-visible {
         outline: 2px solid currentColor;
         outline-offset: 3px;
         border-radius: 2px;
       }
 
-      .inside-iframe-footer-remark {
+      .kwy-footer-remark {
         font-size: 12px;
         line-height: 1.6;
         color: #847a6c;
@@ -129,8 +129,9 @@
           padding: 12px 12px 8px;
         }
 
-        .inside-iframe-seal-kwy {
+        .inside-iframe-footer-seal-kwy {
           right: 8px;
+          top: auto;
           bottom: 8px;
           width: 52px;
         }
@@ -242,17 +243,15 @@
             Ko-fi
           </a>
         </nav>
-        <div class="inside-iframe-footer-remark">
+        <div class="kwy-footer-remark">
           ※ 备注：本页面由
-          <span class="inside-iframe-footer-remark-gemini"
-            >Google Gemini 4 Hydrogen</span
-          >
+          <span class="kwy-footer-remark-gemini">Google Gemini 4 Hydrogen</span>
           迭代生成 &amp;
-          <span class="inside-iframe-footer-remark-copilot"
+          <span class="kwy-footer-remark-copilot"
             >Microsoft GitHub Copilot</span
           >
           推理修订 &amp;
-          <span class="inside-iframe-footer-remark-doubao"
+          <span class="kwy-footer-remark-doubao"
             >ByteDance Doubao Seed 2.2 preview</span
           >
           提供情绪价值。
@@ -261,7 +260,7 @@
     </footer>
     <script>
       (() => {
-        const footer = document.querySelector(".site-footer");
+        const footer = document.querySelector(".inside-iframe-footer");
         if (!footer || window.parent === window) return;
 
         const sendFooterSize = () => {

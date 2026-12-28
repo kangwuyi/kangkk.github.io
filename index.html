@@ -303,7 +303,7 @@
 
       footerFrame.addEventListener("load", () => {
         const footer =
-          footerFrame.contentDocument?.querySelector(".site-footer");
+          footerFrame.contentDocument?.querySelector(".inside-iframe-footer");
         if (!footer) return;
 
         const resizeFooterFrame = () => {

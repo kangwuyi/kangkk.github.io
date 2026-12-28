@@ -131,26 +131,26 @@ a:hover {
   flex: none;
   fill: currentColor;
 }
-.footer-remark {
+.kwy-footer-remark {
   font-size: 12px;
 }
-.footer-remark-gemini,
-.footer-remark-copilot,
-.footer-remark-doubao {
+.kwy-footer-remark-gemini,
+.kwy-footer-remark-copilot,
+.kwy-footer-remark-doubao {
   display: inline;
   overflow-wrap: break-word;
   text-wrap: balance; /* 现代浏览器自动平衡上下两行长度 */
   font-weight: 500;
 }
-.footer-remark-gemini {
+.kwy-footer-remark-gemini {
   color: brown;
 }
-.footer-remark-copilot {
+.kwy-footer-remark-copilot {
   color: cadetblue;
   overflow-wrap: anywhere;
   word-break: break-all;
 }
-.footer-remark-doubao {
+.kwy-footer-remark-doubao {
   color: forestgreen;
   overflow-wrap: anywhere;
   word-break: break-all;
