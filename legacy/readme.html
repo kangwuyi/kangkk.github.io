@@ -3,86 +3,90 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>THE ARCHIVE GAZETTE // ORGANIC TORN PAPER</title>
+    <meta http-equiv="X-UA-Compatible" content="chrome=1" />
+    <meta name="robots" content="noarchive" />
+    <title>是日平淡 别无他事</title>
+    <link href="https://365.kangwuyi.com/favicon.ico" type="image/x-icon" rel="shortcut icon" />
+    <link rel="stylesheet" href="/assets/libs/modern-normalize.min.css" />
+    <link rel="stylesheet" href="/assets/styles/root.css" />
+    <link rel="stylesheet" href="./assets/css/header.css" />
     <link rel="stylesheet" href="./readme/index.css" />
     <!-- 主网页 index.html 的 <head> 中 -->
     <!-- <link rel="preload" href="/assets/child-a.css" as="style"> -->
   </head>
   <body>
-    <div class="body-header">
-      <a href="https://kangwuyi.com/">kangwuyi</a>
-      <a href="https://365.kangwuyi.com/">365</a>
-      <a href="https://365.kangwuyi.com/legacy">legacy</a>
-      <a
-        href="https://kangwuyi.notion.site/1fcf4cc399b7442b96e2e9df35e0374b?v=d143ac63ea444485996a359b4e8b896c"
-        >Notion</a
-      >
-      <!-- split line -->
-      <a style="margin-left: auto" href="https://365.kangwuyi.com/legacy/nothing.html">nothing</a>
-      <a href="https://365.kangwuyi.com/legacy/about.html">about</a>
-      <a href="https://365.kangwuyi.com/legacy/dist/index.html">Index</a>
-    </div>
-    <!-- 极淡微颗粒层 -->
-    <svg class="grain-micro" xmlns="http://www.w3.org/2000/svg">
-      <filter id="warm-white-grain-1">
-        <feTurbulence
-          type="fractalNoise"
-          baseFrequency="0.88"
-          numOctaves="4"
-          stitchTiles="stitch" />
-        <feColorMatrix type="saturate" values="0" />
-      </filter>
-      <rect width="100%" height="100%" filter="url(#warm-white-grain-1)" />
-    </svg>
-
-    <!-- 细腻棉纸纤维交错层 -->
-    <svg class="grain-fiber" xmlns="http://www.w3.org/2000/svg">
-      <filter id="warm-white-grain-2">
-        <feTurbulence type="turbulence" baseFrequency="1.85" numOctaves="2" stitchTiles="stitch" />
-        <feColorMatrix type="saturate" values="0" />
-      </filter>
-      <rect width="100%" height="100%" filter="url(#warm-white-grain-2)" />
-    </svg>
-
     <div class="body-wrap">
-      <div class="sheet-wrapper">
-        <div class="washi-tape tape-left" aria-hidden="true"></div>
-        <div class="washi-tape tape-center" aria-hidden="true"></div>
-        <div class="washi-tape tape-right" aria-hidden="true"></div>
+      <header class="body-header body-header--iframe">
+        <div class="header-iframe">
+          <iframe src="./header.html" title="网站页头"></iframe>
+        </div>
+      </header>
+      <!-- 极淡微颗粒层 -->
+      <svg class="grain-micro" xmlns="http://www.w3.org/2000/svg">
+        <filter id="warm-white-grain-1">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.88"
+            numOctaves="4"
+            stitchTiles="stitch" />
+          <feColorMatrix type="saturate" values="0" />
+        </filter>
+        <rect width="100%" height="100%" filter="url(#warm-white-grain-1)" />
+      </svg>
 
-        <div class="torn-underlayer" aria-hidden="true"></div>
-        <div class="rip-patch-tape" aria-hidden="true"></div>
+      <!-- 细腻棉纸纤维交错层 -->
+      <svg class="grain-fiber" xmlns="http://www.w3.org/2000/svg">
+        <filter id="warm-white-grain-2">
+          <feTurbulence
+            type="turbulence"
+            baseFrequency="1.85"
+            numOctaves="2"
+            stitchTiles="stitch" />
+          <feColorMatrix type="saturate" values="0" />
+        </filter>
+        <rect width="100%" height="100%" filter="url(#warm-white-grain-2)" />
+      </svg>
 
-        <main class="editorial-sheet">
-          <div class="top-press-rule" aria-hidden="true"></div>
-          <div class="coffee-ring" aria-hidden="true"></div>
+      <div class="sheet-body">
+        <div class="sheet-wrapper">
+          <div class="washi-tape tape-left" aria-hidden="true"></div>
+          <div class="washi-tape tape-center" aria-hidden="true"></div>
+          <div class="washi-tape tape-right" aria-hidden="true"></div>
 
-          <static-part src="./readme/header.html" css="./readme/index.css"></static-part>
+          <div class="torn-underlayer" aria-hidden="true"></div>
+          <div class="rip-patch-tape" aria-hidden="true"></div>
 
-          <div class="stick-wrap">
-            <!-- 高反差黑底红边通栏 -->
-            <div class="headline-strip">
-              <h2>重要待办清单置顶</h2>
-              <span class="badge-pill">【留存备忘】</span>
+          <main class="editorial-sheet">
+            <div class="top-press-rule" aria-hidden="true"></div>
+            <div class="coffee-ring" aria-hidden="true"></div>
+
+            <static-part src="./readme/header.html" css="./readme/index.css"></static-part>
+
+            <div class="stick-wrap">
+              <!-- 高反差黑底红边通栏 -->
+              <div class="headline-strip">
+                <h2>重要待办清单置顶</h2>
+                <span class="badge-pill">【留存备忘】</span>
+              </div>
+
+              <static-part src="./readme/stick.html" css="./readme/index.css"></static-part>
             </div>
 
-            <static-part src="./readme/stick.html" css="./readme/index.css"></static-part>
-          </div>
+            <!-- 贯穿版面的中缝横向撕裂破口 -->
+            <div class="horizontal-rip" aria-hidden="true"></div>
 
-          <!-- 贯穿版面的中缝横向撕裂破口 -->
-          <div class="horizontal-rip" aria-hidden="true"></div>
+            <!-- 三栏编辑部非对称网格 -->
+            <div class="columns-grid">
+              <static-part src="./readme/middle-left.html" css="./readme/index.css"></static-part>
 
-          <!-- 三栏编辑部非对称网格 -->
-          <div class="columns-grid">
-            <static-part src="./readme/middle-left.html" css="./readme/index.css"></static-part>
+              <static-part src="./readme/middle-center.html" css="./readme/index.css"></static-part>
 
-            <static-part src="./readme/middle-center.html" css="./readme/index.css"></static-part>
+              <static-part src="./readme/middle-right.html" css="./readme/index.css"></static-part>
+            </div>
 
-            <static-part src="./readme/middle-right.html" css="./readme/index.css"></static-part>
-          </div>
-
-          <static-part src="./readme/footer.html" css="./readme/index.css"></static-part>
-        </main>
+            <static-part src="./readme/footer.html" css="./readme/index.css"></static-part>
+          </main>
+        </div>
       </div>
     </div>
     <script src="./readme/static-part.js"></script>
