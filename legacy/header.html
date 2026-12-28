@@ -26,10 +26,36 @@
 
     <link rel="stylesheet" href="/assets/libs/modern-normalize.min.css" />
     <link rel="stylesheet" href="/assets/styles/root.css" />
-    <link rel="stylesheet" href="./assets/css/header.css" />
+
+    <style type="text/css">
+      body {
+        overflow: hidden;
+      }
+      /* body header */
+      .inside-iframe-header {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        height: 20px;
+        border-bottom: 2px dashed var(--gh-text-primary);
+        margin-bottom: 20px;
+      }
+
+      .inside-iframe-header a {
+        text-decoration: none;
+        color: var(--gh-text-primary);
+        font-size: 14px;
+        line-height: 14px;
+        text-transform: uppercase;
+        font-family: "Courier New", "Courier", "Liberation Mono", "DejaVu Sans Mono", monospace;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+      }
+    </style>
   </head>
   <body>
-    <div class="body-header">
+    <div class="inside-iframe-header">
       <a href="https://kangwuyi.com/" target="_top">kangwuyi</a>
       <a href="https://365.kangwuyi.com/" target="_top">365</a>
       <a href="/legacy/index.html" target="_top">legacy</a>
