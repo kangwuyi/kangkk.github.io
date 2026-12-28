@@ -1,28 +1,28 @@
 :root {
-  --bg: #09090b;
-  --card: #121215;
-  --hover: #16161a;
-  --yr: rgba(255, 255, 255, 0.02);
-  --bd: rgba(255, 255, 255, 0.08);
-  --bdh: rgba(255, 255, 255, 0.16);
-  --tx: #fafafa;
-  --sub: #a1a1aa;
-  --mut: #52525b;
-  --gh-0: #1c1c21;
-  --gh-1: #0e4429;
-  --gh-2: #006d32;
-  --gh-3: #26a641;
-  --gh-4: #39d353;
-  --gt-0: #1c1c21;
-  --gt-1: #4a2508;
-  --gt-2: #85420e;
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --hover: #ffffff;
+  --yr: #f1f5f9;
+  --bd: rgba(15, 23, 42, 0.08);
+  --bdh: rgba(15, 23, 42, 0.18);
+  --tx: #0f172a;
+  --sub: #475569;
+  --mut: #94a3b8;
+  --gh-0: #e2e8f0;
+  --gh-1: #9be9a8;
+  --gh-2: #40c463;
+  --gh-3: #30a14e;
+  --gh-4: #216e39;
+  --gt-0: #e2e8f0;
+  --gt-1: #fde68a;
+  --gt-2: #fbbf24;
   --gt-3: #d97706;
-  --gt-4: #fbbf24;
-  --gl-0: #1c1c21;
-  --gl-1: #2e1065;
-  --gl-2: #5b21b6;
-  --gl-3: #8b5cf6;
-  --gl-4: #c4b5fd;
+  --gt-4: #92400e;
+  --gl-0: #e2e8f0;
+  --gl-1: #ddd6fe;
+  --gl-2: #a78bfa;
+  --gl-3: #7c3aed;
+  --gl-4: #4c1d95;
 }
 
 * {
@@ -53,8 +53,8 @@ body::before {
   pointer-events: none;
   background: radial-gradient(
     circle,
-    rgba(57, 211, 83, 0.08),
-    rgba(139, 92, 246, 0.04) 45%,
+    rgba(33, 110, 57, 0.06),
+    rgba(124, 58, 237, 0.04) 45%,
     transparent 70%
   );
 }
@@ -85,8 +85,8 @@ header {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: #39d353;
-  box-shadow: 0 0 12px #39d353;
+  background: #216e39;
+  box-shadow: 0 0 10px rgba(33, 110, 57, 0.4);
 }
 h1 {
   font-size: 24px;
@@ -105,6 +105,7 @@ h1 {
   border-radius: 999px;
   font: 12px monospace;
   color: var(--sub);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }
 
 .stats {
@@ -119,10 +120,12 @@ h1 {
   border-radius: 16px;
   padding: 20px 24px;
   transition: 0.2s;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
 }
 .scard:hover {
   border-color: var(--bdh);
   transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
 }
 .slbl {
   font-size: 12px;
@@ -153,10 +156,12 @@ h1 {
   border-radius: 20px;
   padding: 24px 28px;
   transition: 0.25s;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
 }
 .card:hover {
   background: var(--hover);
   border-color: var(--bdh);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
 }
 
 .chead {
@@ -178,7 +183,7 @@ h1 {
   border-radius: 10px;
   display: grid;
   place-items: center;
-  background: rgba(255, 255, 255, 0.04);
+  background: #f8fafc;
   border: 1px solid var(--bd);
   font: 700 13px monospace;
 }
@@ -193,8 +198,9 @@ h1 {
   font-size: 11px;
   padding: 2px 8px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
+  background: #f1f5f9;
   color: var(--sub);
+  font-weight: 500;
 }
 .handle {
   font-size: 13px;
@@ -221,7 +227,7 @@ h1 {
 }
 .yblk {
   background: var(--yr);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(15, 23, 42, 0.05);
   border-radius: 14px;
   padding: 14px 16px;
 }
@@ -246,7 +252,7 @@ h1 {
   height: 4px;
 }
 .hwrap::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(15, 23, 42, 0.15);
   border-radius: 4px;
 }
 
@@ -259,7 +265,7 @@ h1 {
   transition: opacity 0.12s;
 }
 .svg-cell:hover {
-  stroke: rgba(255, 255, 255, 0.8);
+  stroke: rgba(15, 23, 42, 0.65);
   stroke-width: 1.5;
 }
 .svg-lbl {
@@ -322,7 +328,7 @@ h1 {
 }
 .cell:hover {
   transform: scale(1.28);
-  outline: 1.5px solid rgba(255, 255, 255, 0.75);
+  outline: 1.5px solid rgba(15, 23, 42, 0.65);
 }
 
 .cfoot {
@@ -346,9 +352,9 @@ h1 {
 
 #tip {
   position: fixed;
-  background: #27272a;
-  color: #fafafa;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: #0f172a;
+  color: #f8fafc;
+  border: 1px solid rgba(15, 23, 42, 0.15);
   padding: 6px 10px;
   border-radius: 8px;
   font: 12px monospace;
@@ -357,6 +363,7 @@ h1 {
   transform: translate(-50%, -120%);
   transition: opacity 0.15s;
   z-index: 100;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18);
 }
 
 @media (max-width: 768px) {

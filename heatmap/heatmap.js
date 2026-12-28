@@ -9,33 +9,28 @@
     pageDesc: '跨平台 4 年期代码提交与开源贡献档案',
     years: new Array(2026, 2025, 2024, 2023),
 
-    // GitHub 平台配置
     showGithub: true,
     ghUser: '',
     ghDomain: 'github.com',
     ghTitle: 'GitHub Public',
-    ghAbbr: 'GH',
-    ghColor: '#39d353',
+    ghIcon: './heatmap/github.svg',
     ghDesc: '数据源：github-contributions-api',
     ghApiHost: 'github-contributions-api' + '.jogruber.de',
 
-    // Gitea 平台配置（默认读取本地 JSON）
     showGitea: true,
     giteaUser: '',
     giteaDomain: 'git.internal.dev',
     giteaTitle: 'Gitea Self-Hosted',
-    giteaAbbr: 'GT',
-    giteaColor: '#fbbf24',
+    giteaIcon: './heatmap/gitea.svg',
     giteaDesc: '数据源：./gitea.json',
-    giteaJson: './gitea.json',
+    giteaJson: './heatmap/gitea.json',
 
     // GitLab 平台配置（默认空数据）
     showGitlab: true,
     gitlabUser: '',
     gitlabDomain: 'gitlab.com',
     gitlabTitle: 'GitLab / Archive',
-    gitlabAbbr: 'GL',
-    gitlabColor: '#c4b5fd',
+    gitlabIcon: './heatmap/gitlab.svg',
     gitlabDesc: '默认空数据',
     gitlabJson: '',
 
@@ -78,21 +73,21 @@
     const platforms = new Array();
     if (opts.showGithub) {
       platforms.push({
-        id: 'gh', ab: opts.ghAbbr, cl: opts.ghColor, t: opts.ghTitle,
+        id: 'gh', ic: opts.ghIcon, t: opts.ghTitle,
         h: (opts.ghUser ? '@' + opts.ghUser : '@username') + ' · ' + opts.ghDomain,
         f: opts.ghDesc, mode: 'Live API'
       });
     }
     if (opts.showGitea) {
       platforms.push({
-        id: 'gt', ab: opts.giteaAbbr, cl: opts.giteaColor, t: opts.giteaTitle,
+        id: 'gt', ic: opts.giteaIcon, t: opts.giteaTitle,
         h: (opts.giteaUser ? '@' + opts.giteaUser : '@username') + ' · ' + opts.giteaDomain,
         f: opts.giteaDesc, mode: 'JSON'
       });
     }
     if (opts.showGitlab) {
       platforms.push({
-        id: 'gl', ab: opts.gitlabAbbr, cl: opts.gitlabColor, t: opts.gitlabTitle,
+        id: 'gl', ic: opts.gitlabIcon, t: opts.gitlabTitle,
         h: (opts.gitlabUser ? '@' + opts.gitlabUser : '@username') + ' · ' + opts.gitlabDomain,
         f: opts.gitlabDesc, mode: 'JSON'
       });
@@ -129,7 +124,16 @@
       const m = maps[p.id];
       if (m) loaded++;
       const art = el('article', 'card'), hd = el('div', 'chead'), ri = el('div', 'rinfo');
-      const ic = el('div', 'icon', p.ab); ic.style.color = p.cl;
+      const ic = el('div', 'icon');
+      if (p.ic) {
+        const img = el('img');
+        img.src = p.ic;
+        img.alt = p.t;
+        img.width = 18;
+        img.height = 18;
+        img.style.display = 'block';
+        ic.appendChild(img);
+      }
       const mt = el('div'), rt = el('div', 'rtitle', p.t + ' ');
       rt.appendChild(el('span', 'badge', m ? p.mode : 'Empty'));
       mt.append(rt, el('div', 'handle', p.h)); ri.append(ic, mt);
