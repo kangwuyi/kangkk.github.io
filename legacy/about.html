@@ -269,7 +269,61 @@
           </svg>
           <article class="paper-sheet">
             <!-- 图钉 -->
-            <span class="paper-pin"></span>
+            <span class="paper-pin">
+              <svg
+                width="64"
+                height="64"
+                viewBox="0 0 64 64"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <filter id="brass-shadow" x="-20%" y="-20%" width="150%" height="150%">
+                    <feDropShadow
+                      dx="3"
+                      dy="5"
+                      stdDeviation="2.5"
+                      flood-color="#241909"
+                      flood-opacity="0.32"></feDropShadow>
+                  </filter>
+                  <radialGradient id="brass-grad" cx="35%" cy="30%" r="70%">
+                    <stop offset="0%" stop-color="#FFFBEB"></stop>
+                    <stop offset="25%" stop-color="#FCD34D"></stop>
+                    <stop offset="65%" stop-color="#B45309"></stop>
+                    <stop offset="90%" stop-color="#78350F"></stop>
+                    <stop offset="100%" stop-color="#451A03"></stop>
+                  </radialGradient>
+                  <linearGradient
+                    id="brass-rim"
+                    x1="16"
+                    y1="16"
+                    x2="48"
+                    y2="48"
+                    gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FEF3C7"></stop>
+                    <stop offset="50%" stop-color="#D97706"></stop>
+                    <stop offset="100%" stop-color="#78350F"></stop>
+                  </linearGradient>
+                </defs>
+                <g filter="url(#brass-shadow)">
+                  <circle cx="32" cy="32" r="16" fill="url(#brass-rim)"></circle>
+                  <circle cx="32" cy="32" r="14.2" fill="url(#brass-grad)"></circle>
+                  <circle
+                    cx="32"
+                    cy="32"
+                    r="11.5"
+                    stroke="#451A03"
+                    stroke-opacity="0.25"
+                    stroke-width="0.7"
+                    stroke-dasharray="2 1.5"></circle>
+                  <path
+                    d="M22 25C24.5 20.5 30 18.5 35.5 19.5"
+                    stroke="#FFFFFF"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-opacity="0.65"></path>
+                </g>
+              </svg>
+            </span>
             <!-- 便签贴 -->
             <a
               class="paper-bookmark"
