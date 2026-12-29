@@ -1,9 +1,9 @@
 @font-face {
   font-family: "JPScript";
-  src: url("https://365.kangwuyi.com/assets/fonts/pirate/JPScript-Regular.woff2")
-    format("woff2");
+  src: url("https://365.kangwuyi.com/assets/fonts/pirate/JPScript-Regular.woff2") format("woff2");
   font-style: normal;
   font-weight: 400;
+  /* 推荐：极短阻塞期（约100ms），若未加载完立即显示系统字体，加载完后再替换 */
   font-display: swap;
 }
 
@@ -52,10 +52,7 @@ body.archive-page {
   min-height: calc(100vh - 38px);
   min-height: calc(100svh - 38px);
   grid-template-areas: "navigation message brand";
-  grid-template-columns: minmax(140px, 200px) minmax(0, 1fr) minmax(
-      170px,
-      230px
-    );
+  grid-template-columns: minmax(140px, 200px) minmax(0, 1fr) minmax(170px, 230px);
   align-items: start;
   align-content: start;
   gap: clamp(20px, 2.8vw, 44px);
@@ -178,8 +175,9 @@ body.archive-page {
 
 #page-title {
   font-family: "JPScript", var(--font-serif);
-  background: url("https://365.kangwuyi.com/assets/images/test.svg") bottom /
-    cover no-repeat;
+  /* 高度 100% 贴合容器，宽度按比例自适应，底部居中对齐 */
+  background: url(https://365.kangwuyi.com/assets/images/test.svg) center bottom / auto 100%
+    no-repeat;
 }
 
 .description {

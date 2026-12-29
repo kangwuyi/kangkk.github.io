@@ -23,6 +23,19 @@
     <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/modern-normalize.min.css" />
     <link rel="stylesheet" href="https://365.kangwuyi.com/assets/styles/root.css" />
     <link rel="stylesheet" href="<%= archive.assetPrefix %>assets/css/archive.css" />
+    <!-- crossorigin 属性即使同源也必须加上，否则会导致字体被重复下载两次 -->
+    <link
+      rel="preload"
+      href="https://365.kangwuyi.com/assets/fonts/pirate/JPScript-Regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin />
+    <link
+      rel="preload"
+      href="https://365.kangwuyi.com/assets/fonts/pirate/founders-grotesk-text-regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin />
   </head>
   <body class="archive-page">
     <%
