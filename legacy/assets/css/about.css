@@ -155,7 +155,7 @@ body {
   overflow: hidden;
   z-index: 1;
 }
-.paper-pin {
+.paper-bookmark {
   position: absolute;
   z-index: 10;
   display: block;
@@ -166,12 +166,12 @@ body {
   height: 129.2px;
   transform: rotate(84deg);
 }
-.paper-pin-img {
+.paper-bookmark-img {
   display: block;
   width: 100%;
   height: 100%;
 }
-.paper-pin-txt {
+.paper-bookmark-txt {
   position: absolute;
   top: 0;
   left: 0;
