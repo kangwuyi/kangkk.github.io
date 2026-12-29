@@ -15,12 +15,6 @@
   </head>
   <body>
     <div class="body-wrap">
-      <header class="body-header body-header--iframe">
-        <div class="header-iframe">
-          <iframe src="./header.html" title="网站页头"></iframe>
-        </div>
-      </header>
-
       <!-- 零 JS 纯矢量质感与物理做旧滤镜库 -->
       <svg class="svg-defs" aria-hidden="true">
         <defs>
@@ -268,6 +262,28 @@
             </g>
           </svg>
           <article class="paper-sheet">
+            <!-- 中式古籍包角（适合文学/诗集/札记页面）可直接放入 position: relative 的卡片或页面容器内 -->
+            <svg
+              class="book-corner-ornament"
+              width="44"
+              height="44"
+              viewBox="0 0 44 44"
+              fill="none"
+              xmlns="http://w3.org">
+              <!-- 护角三角形底衬 -->
+              <!-- <path d="M44 4V44H4L44 4Z" fill="#B91C1C" fill-opacity="0.01" /> -->
+              <!-- 外沿双线框 -->
+              <path d="M42 8V42H8" stroke="#B91C1C" stroke-width="1.2" stroke-opacity="0.75" />
+              <path d="M39 14V39H14" stroke="#B91C1C" stroke-width="0.6" stroke-opacity="0.45" />
+              <!-- 古典回纹细节 -->
+              <path
+                d="M39 24H31V31H24V39"
+                stroke="#B91C1C"
+                stroke-width="0.9"
+                stroke-opacity="0.65" />
+              <circle cx="34.5" cy="34.5" r="1.2" fill="#B91C1C" fill-opacity="0.7" />
+            </svg>
+
             <!-- 图钉 -->
             <span class="paper-pin">
               <svg
@@ -733,67 +749,6 @@
           </article>
         </main>
       </div>
-
-      <footer class="body-footer" style="margin-bottom: 20px">
-        <div class="footer-iframe">
-          <iframe src="../footer.html" title="网站页脚" loading="lazy"></iframe>
-        </div>
-      </footer>
     </div>
-
-    <script>
-      const headerFrame = document.querySelector(".header-iframe iframe");
-      const headerOrigin = new URL(headerFrame.src, window.location.href).origin;
-
-      window.addEventListener("message", (event) => {
-        if (
-          event.origin !== headerOrigin ||
-          event.source !== headerFrame.contentWindow ||
-          event.data?.type !== "site-header:resize"
-        ) {
-          return;
-        }
-
-        const height = event.data.height;
-        if (typeof height !== "number" || !Number.isFinite(height) || height <= 0) {
-          return;
-        }
-
-        headerFrame.style.height = `${Math.ceil(height)}px`;
-      });
-
-      headerFrame.addEventListener("load", () => {
-        headerFrame.contentWindow.postMessage({ type: "site-header:request-height" }, headerOrigin);
-      });
-
-      (() => {
-        const footerFrame = document.querySelector(".body-footer .footer-iframe iframe");
-        const footerOrigin = new URL(footerFrame.src, window.location.href).origin;
-
-        window.addEventListener("message", (event) => {
-          if (
-            event.origin !== footerOrigin ||
-            event.source !== footerFrame.contentWindow ||
-            event.data?.type !== "site-footer:resize"
-          ) {
-            return;
-          }
-
-          const height = event.data.height;
-          if (typeof height !== "number" || !Number.isFinite(height) || height <= 0) {
-            return;
-          }
-
-          footerFrame.style.height = `${Math.ceil(height)}px`;
-        });
-
-        footerFrame.addEventListener("load", () => {
-          footerFrame.contentWindow.postMessage(
-            { type: "site-footer:request-height" },
-            footerOrigin
-          );
-        });
-      })();
-    </script>
   </body>
 </html>

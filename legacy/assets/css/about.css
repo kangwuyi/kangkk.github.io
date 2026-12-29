@@ -166,6 +166,15 @@ body {
   width: 40px;
   height: 40px;
 }
+.book-corner-ornament {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 20;
+  width: 34px;
+  height: 34px;
+}
 .paper-pin svg {
   width: 100%;
   height: 100%;
@@ -201,6 +210,12 @@ body {
   text-orientation: sideways;
   letter-spacing: 2px;
   color: firebrick;
+  transition: color 0.25s ease;
+}
+/* 悬停整个书签链接时，文字变为朱砂红 */
+.paper-bookmark:hover .paper-bookmark-txt,
+.paper-bookmark:focus-visible .paper-bookmark-txt {
+  color: #7f1d1d;
 }
 .wyxjyzswgdqfzy {
   position: absolute;
