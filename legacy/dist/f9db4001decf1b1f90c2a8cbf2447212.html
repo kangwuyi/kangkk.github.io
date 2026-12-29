@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+  <!-- 1. 字符编码：必须放在 <head> 最前面，防止中文乱码 -->
+  <meta charset="UTF-8" />
+  <!-- 2. 移动端视口适配：确保手机浏览器正常缩放，不会出现页面过小 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- 3. 页面描述（SEO 核心）：显示在 Google/百度搜索结果标题下方的摘要（建议 120～150 字符内） -->
+  <meta name="description" content="This is 365.kangwuyi.com." />
+  <!-- 4. 作者信息 -->
+  <meta name="author" content="Jian Kang (KK)" />
+  <!-- 5. 浏览器顶栏主题色（移动端 Safari / Chrome 顶部状态栏配色，可按你的页面背景色调整） -->
+  <meta name="theme-color" content="#FAF8F7" />
+  <!-- 禁止搜索引擎收录 -->
+  <meta name="robots" content="noindex, nofollow" />
+  <!-- 防止页面防盗链导致外链图片加载失败 -->
+  <meta name="referrer" content="no-referrer-when-downgrade" />
+  <title>json_parse</title>
+  <!-- 1. 若资源在独立子域名（365.kangwuyi.com），提前建立 DNS + TLS 连接 -->
+  <link rel="preconnect" href="https://365.kangwuyi.com" crossorigin />
+  <!-- 2. 紧跟其后同步加载基准重置样式（置于 archive.css 等业务样式之前） -->
+  <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/modern-normalize.min.css" />
+  <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/github-markdown.min.css" />
+  <link rel="stylesheet" href="../assets/css/journal.css" />
+  <link rel="stylesheet" href="../assets/css/iframe.css" />
+  <style>
+    .page__waterChestnut-container code {
+      color: #c7254e;
+      background-color: #f9f2f4;
+      padding: 0 4px;
+      border-radius: 3px;
+      overflow-wrap: anywhere;
+    }
+
+    .page__waterChestnut-container {
+      font-family: Baskerville, "Goudy Old Style", "Palatino", "Book Antiqua", serif;
+      padding: 50px;
+      margin-bottom: 50px;
+      background: #fff;
+      position: relative;
+      /* box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2); */
+      border-left: 1px solid;
+      border-right: 1px solid;
+      border-image: linear-gradient(
+          180deg,
+          transparent 0%,
+          transparent 30%,
+          rgba(0, 0, 0, 0.1) 100%
+        )
+        1 1 1 1;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    .page__waterChestnut-container::before,
+    .page__waterChestnut-container::after {
+      content: "";
+      position: absolute;
+      z-index: -2;
+      bottom: 15px;
+      left: 10px;
+      width: 50%;
+      height: 20%;
+      box-shadow: 0 15px 10px rgba(0, 0, 0, 0.7);
+      transform: rotate(-3deg);
+    }
+
+    .page__waterChestnut-container::after {
+      right: 10px;
+      left: auto;
+      -webkit-transform: rotate(3deg);
+      transform: rotate(3deg);
+    }
+
+    .poem-entry {
+      max-width: 900px;
+    }
+
+    .page__waterChestnut-container pre {
+      padding: 20px;
+      position: relative;
+      box-sizing: content-box;
+      display: block;
+      line-height: 1.42857143;
+      word-break: break-all;
+      word-wrap: break-word;
+      border-radius: 0.4em;
+      overflow-x: hidden;
+      font-size: 10pt;
+      white-space: pre;
+      box-shadow: 0 12px 20px -10px rgba(81, 64, 49, 0.6);
+      color: #87968e;
+      /* background: #fff2e3; */
+      text-align: center;
+      width: 700px;
+      margin: 50px auto;
+      z-index: 100;
+      perspective: 700px;
+      backface-visibility: hidden;
+      border: none;
+    }
+
+    .page__waterChestnut-container code {
+      overflow-y: auto;
+      color: #c7254e;
+      background-color: #f9f2f4;
+      padding: 0 4px;
+      border-radius: 3px;
+    }
+
+    .page__waterChestnut-container code.text {
+      white-space: break-spaces;
+      word-break: break-all;
+    }
+
+    @media (max-width: 600px) {
+      .page__waterChestnut-container {
+        padding: 28px 20px;
+        margin: 28px auto 36px;
+      }
+
+      .page__waterChestnut-container pre {
+        margin-bottom: 32px;
+        padding: 16px;
+        font-size: 9pt;
+      }
+    }
+  </style>
+</head>
+
+  <body>
+<!-- inter html -->
+    <div class="wrap">
+      <div class="wrap-dot" aria-hidden="true"></div>
+
+      <header class="journal-topbar">
+        <a class="journal-back" href="index.html">
+          <img src="https://365.kangwuyi.com/assets/images/gohome-v1.svg" alt="" />
+        </a>
+        <p class="journal-wordmark">
+          <span>日</span> /
+          月
+        </p>
+        <img
+          class="hero-kangkang"
+          src="https://365.kangwuyi.com/assets/stamp/kangkang-black.webp"
+          data-cubox-image-id="1222674c9e98f1e5c3e917e332f692cf"
+          data-cubox-image-index="1"
+          data-cubox-image-load="false" />
+      </header>
+
+      <main class="journal-layout">
+        <aside class="journal-aside" aria-label="Journal">
+          <img
+            class="hero-wuyizhiyin"
+            src="https://365.kangwuyi.com/assets/stamp/wuyizhiyin.png"
+            data-cubox-image-id="ef03b3aaad473c8a2e45ab74bbe3f8e4"
+            data-cubox-image-index="0"
+            data-cubox-image-load="false" />
+        </aside>
+
+        <article class="journal-entry">
+          <header class="journal-entry-header">
+            <h1 class="md-title">
+              json_parse
+              <img
+                class="md-title-img"
+                src="https://365.kangwuyi.com/legacy/assets/images/red-bow.png"
+                alt="" />
+            </h1>
+          </header>
+          <div class="md-content markdown-body"><pre><code class="language-js">define(function (require, exports, module) {
+  &quot;use strict&quot;;
+
+  var at,     // The index of the current character
+    ch,     // The current character
+    escapee = {
+      &#39;&quot;&#39;: &#39;&quot;&#39;,
+      &#39;\\&#39;: &#39;\\&#39;,
+      &#39;/&#39;: &#39;/&#39;,
+      b: &#39;\b&#39;,
+      f: &#39;\f&#39;,
+      n: &#39;\n&#39;,
+      r: &#39;\r&#39;,
+      t: &#39;\t&#39;
+    },
+    text,
+
+    error = function (m) {
+
+      // Call error when something is wrong.
+
+      throw {
+        name: &#39;SyntaxError&#39;,
+        message: m,
+        at: at,
+        text: text
+      };
+    },
+
+    next = function (c) {
+
+      // If a c parameter is provided, verify that it matches the current character.
+
+      if (c &amp;&amp; c !== ch) {
+        error(&quot;Expected &#39;&quot; + c + &quot;&#39; instead of &#39;&quot; + ch + &quot;&#39;&quot;);
+      }
+
+      // Get the next character. When there are no more characters,
+      // return the empty string.
+
+      ch = text.charAt(at);
+      at += 1;
+      return ch;
+    },
+
+    number = function () {
+
+      // Parse a number value.
+
+      var number,
+        string = &#39;&#39;;
+
+      if (ch === &#39;-&#39;) {
+        string = &#39;-&#39;;
+        next(&#39;-&#39;);
+      }
+      while (ch &gt;= &#39;0&#39; &amp;&amp; ch &lt;= &#39;9&#39;) {
+        string += ch;
+        next();
+      }
+      if (ch === &#39;.&#39;) {
+        string += &#39;.&#39;;
+        while (next() &amp;&amp; ch &gt;= &#39;0&#39; &amp;&amp; ch &lt;= &#39;9&#39;) {
+          string += ch;
+        }
+      }
+      if (ch === &#39;e&#39; || ch === &#39;E&#39;) {
+        string += ch;
+        next();
+        if (ch === &#39;-&#39; || ch === &#39;+&#39;) {
+          string += ch;
+          next();
+        }
+        while (ch &gt;= &#39;0&#39; &amp;&amp; ch &lt;= &#39;9&#39;) {
+          string += ch;
+          next();
+        }
+      }
+      number = +string;
+      if (isNaN(number)) {
+        error(&quot;Bad number&quot;);
+      } else {
+        return number;
+      }
+    },
+
+    string = function () {
+
+      // Parse a string value.
+
+      var hex,
+        i,
+        string = &#39;&#39;,
+        uffff;
+
+      // When parsing for string values, we must look for &quot; and \ characters.
+
+      if (ch === &#39;&quot;&#39;) {
+        while (next()) {
+          if (ch === &#39;&quot;&#39;) {
+            next();
+            return string;
+          } else if (ch === &#39;\\&#39;) {
+            next();
+            if (ch === &#39;u&#39;) {
+              uffff = 0;
+              for (i = 0; i &lt; 4; i += 1) {
+                hex = parseInt(next(), 16);
+                if (!isFinite(hex)) {
+                  break;
+                }
+                uffff = uffff * 16 + hex;
+              }
+              string += String.fromCharCode(uffff);
+            } else if (typeof escapee[ch] === &#39;string&#39;) {
+              string += escapee[ch];
+            } else {
+              break;
+            }
+          } else if (ch == &quot;\n&quot; || ch == &quot;\r&quot;) {
+            break;
+          } else {
+            string += ch;
+          }
+        }
+      }
+      error(&quot;Bad string&quot;);
+    },
+
+    white = function () {
+
+      // Skip whitespace.
+
+      while (ch &amp;&amp; ch &lt;= &#39; &#39;) {
+        next();
+      }
+    },
+
+    word = function () {
+
+      // true, false, or null.
+
+      switch (ch) {
+        case &#39;t&#39;:
+          next(&#39;t&#39;);
+          next(&#39;r&#39;);
+          next(&#39;u&#39;);
+          next(&#39;e&#39;);
+          return true;
+        case &#39;f&#39;:
+          next(&#39;f&#39;);
+          next(&#39;a&#39;);
+          next(&#39;l&#39;);
+          next(&#39;s&#39;);
+          next(&#39;e&#39;);
+          return false;
+        case &#39;n&#39;:
+          next(&#39;n&#39;);
+          next(&#39;u&#39;);
+          next(&#39;l&#39;);
+          next(&#39;l&#39;);
+          return null;
+      }
+      error(&quot;Unexpected &#39;&quot; + ch + &quot;&#39;&quot;);
+    },
+
+    value,  // Place holder for the value function.
+
+    array = function () {
+
+      // Parse an array value.
+
+      var array = [];
+
+      if (ch === &#39;[&#39;) {
+        next(&#39;[&#39;);
+        white();
+        if (ch === &#39;]&#39;) {
+          next(&#39;]&#39;);
+          return array;   // empty array
+        }
+        while (ch) {
+          array.push(value());
+          white();
+          if (ch === &#39;]&#39;) {
+            next(&#39;]&#39;);
+            return array;
+          }
+          next(&#39;,&#39;);
+          white();
+        }
+      }
+      error(&quot;Bad array&quot;);
+    },
+
+    object = function () {
+
+      // Parse an object value.
+
+      var key,
+        object = {};
+
+      if (ch === &#39;{&#39;) {
+        next(&#39;{&#39;);
+        white();
+        if (ch === &#39;}&#39;) {
+          next(&#39;}&#39;);
+          return object;   // empty object
+        }
+        while (ch) {
+          key = string();
+          white();
+          next(&#39;:&#39;);
+          if (Object.hasOwnProperty.call(object, key)) {
+            error(&#39;Duplicate key &quot;&#39; + key + &#39;&quot;&#39;);
+          }
+          object[key] = value();
+          white();
+          if (ch === &#39;}&#39;) {
+            next(&#39;}&#39;);
+            return object;
+          }
+          next(&#39;,&#39;);
+          white();
+        }
+      }
+      error(&quot;Bad object&quot;);
+    };
+
+  value = function () {
+
+    // Parse a JSON value. It could be an object, an array, a string, a number,
+    // or a word.
+
+    white();
+    switch (ch) {
+      case &#39;{&#39;:
+        return object();
+      case &#39;[&#39;:
+        return array();
+      case &#39;&quot;&#39;:
+        return string();
+      case &#39;-&#39;:
+        return number();
+      default:
+        return ch &gt;= &#39;0&#39; &amp;&amp; ch &lt;= &#39;9&#39; ? number() : word();
+    }
+  };
+
+  // Return the json_parse function. It will have access to all of the above
+  // functions and variables.
+
+  return function (source, reviver) {
+    var result;
+
+    text = source;
+    at = 0;
+    ch = &#39; &#39;;
+    result = value();
+    white();
+    if (ch) {
+      error(&quot;Syntax error&quot;);
+    }
+
+    // If there is a reviver function, we recursively walk the new structure,
+    // passing each name/value pair to the reviver function for possible
+    // transformation, starting with a temporary root object that holds the result
+    // in an empty key. If there is not a reviver function, we simply return the
+    // result.
+
+    return typeof reviver === &#39;function&#39; ? function walk(holder, key) {
+      var k, v, value = holder[key];
+      if (value &amp;&amp; typeof value === &#39;object&#39;) {
+        for (k in value) {
+          if (Object.hasOwnProperty.call(value, k)) {
+            v = walk(value, k);
+            if (v !== undefined) {
+              value[k] = v;
+            } else {
+              delete value[k];
+            }
+          }
+        }
+      }
+      return reviver.call(holder, key, value);
+    }({ &#39;&#39;: result }, &#39;&#39;) : result;
+  };
+});
+</code></pre>
+</div>
+        </article>
+      </main>
+      <div class="githubchart-wrap">
+        <img src="https://kangwuyi.github.io/githubchart-api/githubchart-green.svg" alt="" />
+      </div>
+      <div class="journal-qrcode-wrap">
+        <aside class="journal-code-assets" aria-label="日记物料标识">
+  <div class="journal-code-assets__meta">
+    <strong class="journal-code-assets__heading">頁麵物料標識</strong>
+    <span class="journal-code-assets__title"
+      >標題:
+      json_parse</span
+    >
+    <span class="journal-code-assets__hash">
+      哈希:
+      <span class="journal-code-assets__hash-value" title="完整 MD5：71E9996359A261B170D0A80BE73272B8"
+        >71E99963</span
+      >
+    </span>
+  </div>
+  <div class="journal-code-assets__barcode">
+    <div class="journal-code-assets__barcode-svg">
+      <svg viewBox="0 0 90 35" width="135" height="36" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+<path stroke="#000000" stroke-width="2" d="M1 35L1 0M12 35L12 0M15 35L15 0M19 35L19 0M23 35L23 0M26 35L26 0M30 35L30 0M34 35L34 0M37 35L37 0M41 35L41 0M45 35L45 0M48 35L48 0M52 35L52 0M56 35L56 0M67 35L67 0M78 35L78 0M89 35L89 0" />
+<path stroke="#000000" stroke-width="1" d="M3.50 35L3.50 0M70.50 35L70.50 0M75.50 35L75.50 0M86.50 35L86.50 0" />
+<path stroke="#000000" stroke-width="3" d="M7.50 35L7.50 0M59.50 35L59.50 0M63.50 35L63.50 0M83.50 35L83.50 0" />
+</svg>
+
+    </div>
+    <span class="journal-code-assets__sequence">
+      <span class="journal-code-assets__sequence-label">ID&nbsp;&nbsp;&nbsp;</span
+      >0000000053
+    </span>
+  </div>
+  <div
+    class="journal-code-assets__qrcode"
+    title="https://365.kangwuyi.com/legacy/dist/f9db4001decf1b1f90c2a8cbf2447212.html">
+    <svg xmlns="http://www.w3.org/2000/svg" width="54" height="54" viewBox="0 0 37 37" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h37v37H0z"/><path stroke="#000000" d="M0 0.5h7m3 0h2m2 0h2m1 0h1m6 0h1m1 0h1m3 0h7M0 1.5h1m5 0h1m11 0h1m1 0h1m1 0h1m2 0h4m1 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h1m6 0h2m1 0h1m1 0h2m2 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h2m1 0h1m4 0h6m2 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m1 0h7m2 0h1m1 0h3m1 0h4m1 0h1m1 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m1 0h4m4 0h2m3 0h1m5 0h1m2 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h2m1 0h4m1 0h3m1 0h3m5 0h1M0 8.5h1m1 0h5m2 0h1m2 0h1m3 0h1m4 0h6m3 0h5M0 9.5h2m1 0h2m3 0h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m7 0h2m3 0h1m1 0h1M0 10.5h1m2 0h1m2 0h2m1 0h11m1 0h2m1 0h4m2 0h1m1 0h1m2 0h2M4 11.5h2m2 0h3m3 0h2m3 0h3m4 0h1m2 0h1m6 0h1M0 12.5h2m1 0h2m1 0h1m1 0h2m1 0h1m2 0h4m1 0h1m2 0h1m1 0h4m2 0h7M2 13.5h2m1 0h1m3 0h2m2 0h1m5 0h2m2 0h1m2 0h1m1 0h2m5 0h1M1 14.5h1m2 0h4m2 0h4m1 0h1m2 0h1m1 0h1m4 0h1m1 0h2m1 0h4m2 0h1M0 15.5h3m5 0h1m2 0h4m4 0h2m1 0h2m2 0h2m1 0h4m3 0h1M0 16.5h1m2 0h1m2 0h1m2 0h1m2 0h4m2 0h2m1 0h1m1 0h1m1 0h6m1 0h1m1 0h1m1 0h1M0 17.5h1m1 0h3m4 0h2m2 0h4m4 0h4m6 0h1m3 0h1M0 18.5h7m5 0h1m8 0h4m1 0h6m1 0h1m1 0h2M0 19.5h1m1 0h3m2 0h1m2 0h1m3 0h1m1 0h1m1 0h1m2 0h2m3 0h1m9 0h1M1 20.5h4m1 0h1m2 0h1m2 0h1m4 0h2m3 0h1m1 0h4m2 0h1m1 0h3M7 21.5h4m1 0h2m2 0h4m3 0h1m2 0h1m1 0h2m3 0h1m1 0h1M2 22.5h1m1 0h1m1 0h1m4 0h5m1 0h1m2 0h1m4 0h1m1 0h7m2 0h1M1 23.5h1m12 0h5m2 0h1m1 0h2m6 0h2m3 0h1M0 24.5h1m5 0h1m2 0h1m2 0h2m1 0h2m2 0h1m1 0h1m3 0h2m3 0h3m1 0h1m1 0h1M0 25.5h2m2 0h1m3 0h3m1 0h2m1 0h1m1 0h2m2 0h3m1 0h1m2 0h2M0 26.5h1m1 0h1m1 0h5m1 0h1m3 0h4m2 0h1m1 0h3m2 0h1m1 0h2m1 0h1m2 0h2M0 27.5h1m3 0h1m2 0h3m3 0h1m1 0h1m3 0h1m1 0h2m3 0h2m1 0h3M0 28.5h1m2 0h1m1 0h2m2 0h3m1 0h1m1 0h1m1 0h1m1 0h2m1 0h14M8 29.5h1m1 0h1m2 0h2m1 0h1m1 0h3m2 0h1m3 0h2m3 0h2m1 0h1M0 30.5h7m2 0h1m2 0h5m1 0h1m1 0h3m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1M0 31.5h1m5 0h1m1 0h3m3 0h2m3 0h1m1 0h3m4 0h1m3 0h2m2 0h1M0 32.5h1m1 0h3m1 0h1m1 0h4m1 0h1m4 0h1m1 0h2m1 0h1m3 0h6m1 0h3M0 33.5h1m1 0h3m1 0h1m1 0h2m1 0h2m2 0h2m3 0h3m1 0h5m1 0h1m1 0h2m1 0h1M0 34.5h1m1 0h3m1 0h1m1 0h4m1 0h1m3 0h1m2 0h2m2 0h1m3 0h1m5 0h1m1 0h1M0 35.5h1m5 0h1m2 0h2m2 0h2m1 0h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h1m3 0h1m3 0h1M0 36.5h7m1 0h1m1 0h5m1 0h4m2 0h1m1 0h2m1 0h1m1 0h2m1 0h5"/></svg>
+
+  </div>
+</aside>
+
+      </div>
+      <footer class="body-footer">
+  <div class="footer-iframe">
+    <iframe src="https://365.kangwuyi.com/footer.html" title="网站页脚"></iframe>
+  </div>
+</footer>
+
+<script>
+  (() => {
+    const footerFrame = document.querySelector(".body-footer .footer-iframe iframe");
+    const footerOrigin = new URL(footerFrame.src, window.location.href).origin;
+
+    window.addEventListener("message", (event) => {
+      if (
+        event.origin !== footerOrigin ||
+        event.source !== footerFrame.contentWindow ||
+        event.data?.type !== "body-footer:resize"
+      ) {
+        return;
+      }
+
+      const height = event.data.height;
+      if (typeof height !== "number" || !Number.isFinite(height) || height <= 0) {
+        return;
+      }
+
+      footerFrame.style.height = `${Math.ceil(height)}px`;
+    });
+
+    footerFrame.addEventListener("load", () => {
+      footerFrame.contentWindow.postMessage({ type: "body-footer:request-height" }, footerOrigin);
+    });
+  })();
+</script>
+
+    </div>
+  </body>
+</html>

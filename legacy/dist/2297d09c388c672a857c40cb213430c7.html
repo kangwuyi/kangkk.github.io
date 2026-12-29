@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+  <!-- 1. 字符编码：必须放在 <head> 最前面，防止中文乱码 -->
+  <meta charset="UTF-8" />
+  <!-- 2. 移动端视口适配：确保手机浏览器正常缩放，不会出现页面过小 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- 3. 页面描述（SEO 核心）：显示在 Google/百度搜索结果标题下方的摘要（建议 120～150 字符内） -->
+  <meta name="description" content="This is 365.kangwuyi.com." />
+  <!-- 4. 作者信息 -->
+  <meta name="author" content="Jian Kang (KK)" />
+  <!-- 5. 浏览器顶栏主题色（移动端 Safari / Chrome 顶部状态栏配色，可按你的页面背景色调整） -->
+  <meta name="theme-color" content="#FAF8F7" />
+  <!-- 禁止搜索引擎收录 -->
+  <meta name="robots" content="noindex, nofollow" />
+  <!-- 防止页面防盗链导致外链图片加载失败 -->
+  <meta name="referrer" content="no-referrer-when-downgrade" />
+  <title>meta标签</title>
+  <!-- 1. 若资源在独立子域名（365.kangwuyi.com），提前建立 DNS + TLS 连接 -->
+  <link rel="preconnect" href="https://365.kangwuyi.com" crossorigin />
+  <!-- 2. 紧跟其后同步加载基准重置样式（置于 archive.css 等业务样式之前） -->
+  <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/modern-normalize.min.css" />
+  <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/github-markdown.min.css" />
+  <link rel="stylesheet" href="../assets/css/journal.css" />
+  <link rel="stylesheet" href="../assets/css/iframe.css" />
+  <style>
+    .page__waterChestnut-container code {
+      color: #c7254e;
+      background-color: #f9f2f4;
+      padding: 0 4px;
+      border-radius: 3px;
+      overflow-wrap: anywhere;
+    }
+
+    .page__waterChestnut-container {
+      font-family: Baskerville, "Goudy Old Style", "Palatino", "Book Antiqua", serif;
+      padding: 50px;
+      margin-bottom: 50px;
+      background: #fff;
+      position: relative;
+      /* box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2); */
+      border-left: 1px solid;
+      border-right: 1px solid;
+      border-image: linear-gradient(
+          180deg,
+          transparent 0%,
+          transparent 30%,
+          rgba(0, 0, 0, 0.1) 100%
+        )
+        1 1 1 1;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    .page__waterChestnut-container::before,
+    .page__waterChestnut-container::after {
+      content: "";
+      position: absolute;
+      z-index: -2;
+      bottom: 15px;
+      left: 10px;
+      width: 50%;
+      height: 20%;
+      box-shadow: 0 15px 10px rgba(0, 0, 0, 0.7);
+      transform: rotate(-3deg);
+    }
+
+    .page__waterChestnut-container::after {
+      right: 10px;
+      left: auto;
+      -webkit-transform: rotate(3deg);
+      transform: rotate(3deg);
+    }
+
+    .poem-entry {
+      max-width: 900px;
+    }
+
+    .page__waterChestnut-container pre {
+      padding: 20px;
+      position: relative;
+      box-sizing: content-box;
+      display: block;
+      line-height: 1.42857143;
+      word-break: break-all;
+      word-wrap: break-word;
+      border-radius: 0.4em;
+      overflow-x: hidden;
+      font-size: 10pt;
+      white-space: pre;
+      box-shadow: 0 12px 20px -10px rgba(81, 64, 49, 0.6);
+      color: #87968e;
+      /* background: #fff2e3; */
+      text-align: center;
+      width: 700px;
+      margin: 50px auto;
+      z-index: 100;
+      perspective: 700px;
+      backface-visibility: hidden;
+      border: none;
+    }
+
+    .page__waterChestnut-container code {
+      overflow-y: auto;
+      color: #c7254e;
+      background-color: #f9f2f4;
+      padding: 0 4px;
+      border-radius: 3px;
+    }
+
+    .page__waterChestnut-container code.text {
+      white-space: break-spaces;
+      word-break: break-all;
+    }
+
+    @media (max-width: 600px) {
+      .page__waterChestnut-container {
+        padding: 28px 20px;
+        margin: 28px auto 36px;
+      }
+
+      .page__waterChestnut-container pre {
+        margin-bottom: 32px;
+        padding: 16px;
+        font-size: 9pt;
+      }
+    }
+  </style>
+</head>
+
+  <body>
+<!-- inter html -->
+    <div class="wrap">
+      <div class="wrap-dot" aria-hidden="true"></div>
+
+      <header class="journal-topbar">
+        <a class="journal-back" href="index.html">
+          <img src="https://365.kangwuyi.com/assets/images/gohome-v1.svg" alt="" />
+        </a>
+        <p class="journal-wordmark">
+          <span>日</span> /
+          月
+        </p>
+        <img
+          class="hero-kangkang"
+          src="https://365.kangwuyi.com/assets/stamp/kangkang-black.webp"
+          data-cubox-image-id="1222674c9e98f1e5c3e917e332f692cf"
+          data-cubox-image-index="1"
+          data-cubox-image-load="false" />
+      </header>
+
+      <main class="journal-layout">
+        <aside class="journal-aside" aria-label="Journal">
+          <img
+            class="hero-wuyizhiyin"
+            src="https://365.kangwuyi.com/assets/stamp/wuyizhiyin.png"
+            data-cubox-image-id="ef03b3aaad473c8a2e45ab74bbe3f8e4"
+            data-cubox-image-index="0"
+            data-cubox-image-load="false" />
+        </aside>
+
+        <article class="journal-entry">
+          <header class="journal-entry-header">
+            <h1 class="md-title">
+              meta标签
+              <img
+                class="md-title-img"
+                src="https://365.kangwuyi.com/legacy/assets/images/red-bow.png"
+                alt="" />
+            </h1>
+          </header>
+          <div class="md-content markdown-body"><h1>meta标签</h1>
+<h1>meta（meta-information）</h1>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>形式</td>
+<td><code>&lt;meta http-equiv=&quot;...&quot; content=&quot;...&quot;&gt; or &lt;meta name=&quot;...&quot; content=&quot;...&quot;&gt;</code></td>
+</tr>
+<tr>
+<td>支持</td>
+<td>H3+ / e2+ / N2+ / Fx1+ / Op6+ / Ch1+ / Sa1+</td>
+</tr>
+<tr>
+<td>标签省略</td>
+<td>开始标签：必须，结束标签：无</td>
+</tr>
+</tbody></table>
+<h2>属性</h2>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>意义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>name=name</td>
+<td>H2+/e2+/N2+。指定名字。</td>
+</tr>
+<tr>
+<td>http-equiv=http-equiv</td>
+<td>H2+/e2+/N2+。指定HTTP头部信息名。</td>
+</tr>
+<tr>
+<td>content=content</td>
+<td>H2+/e2+/N2+。指定内容，HTML4.01 中为必须属性。</td>
+</tr>
+<tr>
+<td>scheme=scheme</td>
+<td>H4+。设定解释 content 时的提示信息。基本不使用。</td>
+</tr>
+<tr>
+<td>dir=dir</td>
+<td>H4+/e5+。指定文字显示的方向。</td>
+</tr>
+<tr>
+<td>lang=lang</td>
+<td>H4+/e4+。指定语言种类。</td>
+</tr>
+<tr>
+<td>title=title</td>
+<td>e4+。指定标题。</td>
+</tr>
+</tbody></table>
+<h3>文字编码</h3>
+<p>声明文档的文字编码，不设定的话有可能显示成乱码。</p>
+<pre><code class="language-html">&lt;meta http-equiv=&quot;Content-Type&quot; content=&quot;text/html; charset=UTF-8&quot;&gt;
+</code></pre>
+<h3>脚本语言</h3>
+<p>设定文档的脚本语言。HTML4.01 中强烈推荐设定，HTML5 中默认为 text/javascript ，如果使用 JavaScript 的话不需要设定。</p>
+<pre><code class="language-html">&lt;meta http-equiv=&quot;Content-Script-Type&quot; content=&quot;text/javascript&quot;&gt;
+</code></pre>
+<h3>样式表语言</h3>
+<p>设定文档的样式表语言。HTML4.01 中强烈推荐设定，HTML5 中默认为 text/css ，如果使用 css 的话不需要设定。</p>
+<pre><code class="language-html">&lt;meta http-equiv=&quot;Content-Style-Type&quot; content=&quot;text/css&quot;&gt;
+</code></pre>
+<h3>文档的作者</h3>
+<p>注明文档的作者。画面上没有变化。</p>
+<pre><code class="language-html">&lt;meta name=&quot;Author&quot; content=&quot;mmkguanli&quot;&gt;
+</code></pre>
+<h3>文档的关键词</h3>
+<p>指定关于此文档的关键词。有些搜索引擎以这些关键词来搜索和排序结果。</p>
+<pre><code class="language-html">&lt;meta name=&quot;Keywords&quot; content=&quot;HTML,CGI,JavaScript&quot;&gt;
+</code></pre>
+<h3>网页描述</h3>
+<p>设定关于此文档的网页描述。这些信息可能会出现在搜索引擎的搜索结果中。</p>
+<pre><code class="language-html">&lt;meta name=&quot;Description&quot; content=&quot;HTML标签&quot;&gt;
+</code></pre>
+<h3>页面刷新</h3>
+<p>比如可以让页面每隔10秒钟刷新一次。这种功能叫 Client Pull。</p>
+<pre><code class="language-html">&lt;meta http-equiv=&quot;Refresh&quot; content=&quot;10&quot;&gt;
+</code></pre>
+<h3>自动跳转到其他页面</h3>
+<p>比如可以设定10秒后跳转到指定的URL。</p>
+<pre><code class="language-html">&lt;meta http-equiv=&quot;Refresh&quot; content=&quot;10;URL=http://www.monmonkey.com/&quot;&gt;
+</code></pre>
+<h3>缓存的有效期</h3>
+<p>设定缓存的有效期，超过时间的话，缓存里的关于此网页的内容将过期而无法使用。如果指定过去的时间，则此网页无法使用缓存。</p>
+<h3>缓存控制</h3>
+<p>设定此网页无法被存入缓存，每次打开此页面都需要重新读取。</p>
+<pre><code class="language-html">&lt;meta http-equiv=&quot;Pragma&quot; content=&quot;no-cache&quot;&gt;
+&lt;meta http-equiv=&quot;Cache-Control&quot; content=&quot;no-cache&quot;&gt;
+&lt;meta http-equiv=&quot;Expires&quot; content=&quot;0&quot;&gt;
+</code></pre>
+<h3>搜索引擎机器人的控制</h3>
+<p>可以设定对 Google 等搜索机器人的信息。index 为允许搜索、noindex 为禁止搜索、follow 为允许搜索链接目标、nofollow 为禁止搜索链接目标。</p>
+<pre><code class="language-html">&lt;meta name=&quot;robots&quot; content=&quot;noindex,nofollow&quot;&gt;
+</code></pre>
+<h3>过度效果</h3>
+<p>设定网页跳转时的视觉效果。</p>
+<pre><code class="language-html">&lt;meta http-equiv=&quot;Page-Enter&quot; content=&quot;blendTrans(Duration=0.8)&quot;&gt;
+</code></pre>
+<h3>使图像工具条无效</h3>
+<p>使IE6.0 中支持的图像工具条无效。（就是鼠标移到图像上会显示打印、保存等按钮的工具条）</p>
+<pre><code class="language-html">&lt;meta http-equiv=&quot;imagetoolbar&quot; content=&quot;no&quot;&gt;
+</code></pre>
+<h3>编辑器</h3>
+<p>注明用来制作此网页的HTML编辑器。</p>
+<pre><code class="language-html">&lt;meta http-equiv=&quot;Generator&quot; content=&quot;Simple HTML Editor V2.5&quot;&gt;
+</code></pre>
+<h2>参考</h2>
+<ul>
+<li><a href="http://www.iana.org/assignments/character-sets">http://www.iana.org/assignments/character-sets</a></li>
+</ul>
+</div>
+        </article>
+      </main>
+      <div class="githubchart-wrap">
+        <img src="https://kangwuyi.github.io/githubchart-api/githubchart-green.svg" alt="" />
+      </div>
+      <div class="journal-qrcode-wrap">
+        <aside class="journal-code-assets" aria-label="日记物料标识">
+  <div class="journal-code-assets__meta">
+    <strong class="journal-code-assets__heading">頁麵物料標識</strong>
+    <span class="journal-code-assets__title"
+      >標題:
+      meta标签</span
+    >
+    <span class="journal-code-assets__hash">
+      哈希:
+      <span class="journal-code-assets__hash-value" title="完整 MD5：E1FDAE0BAE8FFDDA34837BA05FDA71EC"
+        >E1FDAE0B</span
+      >
+    </span>
+  </div>
+  <div class="journal-code-assets__barcode">
+    <div class="journal-code-assets__barcode-svg">
+      <svg viewBox="0 0 90 35" width="135" height="36" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+<path stroke="#000000" stroke-width="2" d="M1 35L1 0M12 35L12 0M15 35L15 0M19 35L19 0M23 35L23 0M26 35L26 0M30 35L30 0M34 35L34 0M37 35L37 0M41 35L41 0M45 35L45 0M48 35L48 0M52 35L52 0M56 35L56 0M75 35L75 0M78 35L78 0M89 35L89 0" />
+<path stroke="#000000" stroke-width="1" d="M3.50 35L3.50 0M59.50 35L59.50 0M62.50 35L62.50 0M66.50 35L66.50 0M86.50 35L86.50 0" />
+<path stroke="#000000" stroke-width="3" d="M7.50 35L7.50 0M71.50 35L71.50 0M83.50 35L83.50 0" />
+</svg>
+
+    </div>
+    <span class="journal-code-assets__sequence">
+      <span class="journal-code-assets__sequence-label">ID&nbsp;&nbsp;&nbsp;</span
+      >0000000009
+    </span>
+  </div>
+  <div
+    class="journal-code-assets__qrcode"
+    title="https://365.kangwuyi.com/legacy/dist/2297d09c388c672a857c40cb213430c7.html">
+    <svg xmlns="http://www.w3.org/2000/svg" width="54" height="54" viewBox="0 0 37 37" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h37v37H0z"/><path stroke="#000000" d="M0 0.5h7m2 0h2m1 0h3m2 0h1m6 0h1m1 0h1m3 0h7M0 1.5h1m5 0h1m5 0h2m2 0h1m1 0h1m1 0h1m1 0h2m1 0h3m2 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m1 0h2m2 0h1m8 0h2m3 0h3m1 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h2m3 0h5m4 0h6m2 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m1 0h1m4 0h1m1 0h1m1 0h1m1 0h2m2 0h2m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m1 0h1m3 0h2m2 0h2m3 0h2m4 0h1m2 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h2m1 0h1m2 0h5m1 0h1m7 0h1M0 8.5h1m1 0h5m2 0h1m1 0h6m4 0h3m1 0h2m1 0h1m1 0h5M2 9.5h3m6 0h1m1 0h3m2 0h1m1 0h1m1 0h1m1 0h1m4 0h1m3 0h1m1 0h1M0 10.5h2m1 0h2m1 0h7m1 0h6m1 0h2m1 0h5m1 0h3m1 0h3M2 11.5h1m1 0h1m3 0h6m1 0h1m3 0h3m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1m2 0h1M1 12.5h1m3 0h2m2 0h1m1 0h1m2 0h2m1 0h1m1 0h1m2 0h1m1 0h4m2 0h3m1 0h3M1 13.5h2m2 0h1m1 0h2m1 0h1m1 0h2m2 0h1m2 0h2m2 0h1m2 0h1m1 0h2M2 14.5h3m1 0h1m2 0h1m1 0h1m1 0h4m1 0h1m1 0h3m2 0h1m1 0h2m1 0h4m1 0h2M0 15.5h2m1 0h1m1 0h1m3 0h3m1 0h2m1 0h1m2 0h2m2 0h1m2 0h2m3 0h2m2 0h2M0 16.5h1m1 0h1m2 0h4m5 0h2m2 0h2m3 0h1m1 0h3m1 0h4m1 0h1M0 17.5h2m1 0h1m3 0h1m1 0h3m2 0h3m4 0h2m1 0h1m3 0h1m4 0h1m1 0h1M0 18.5h1m3 0h1m1 0h3m2 0h1m1 0h1m7 0h3m2 0h5m1 0h1m1 0h3M1 19.5h1m1 0h2m2 0h4m2 0h2m1 0h1m1 0h1m2 0h4m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1M0 20.5h2m1 0h1m2 0h1m1 0h1m1 0h2m4 0h3m3 0h6m2 0h1m1 0h1m1 0h1M4 21.5h1m2 0h2m3 0h1m4 0h3m3 0h1m2 0h1m1 0h2m3 0h1m1 0h1M4 22.5h1m1 0h1m1 0h2m3 0h5m2 0h2m3 0h1m1 0h2m1 0h4m2 0h1M0 23.5h3m1 0h1m2 0h5m1 0h3m1 0h2m3 0h3m4 0h4m3 0h1M2 24.5h1m1 0h4m1 0h1m1 0h2m3 0h1m2 0h2m3 0h1m3 0h1m1 0h3m1 0h1m1 0h1M0 25.5h2m2 0h1m4 0h1m1 0h2m2 0h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h1m3 0h2M0 26.5h1m1 0h1m3 0h2m1 0h1m1 0h1m2 0h4m1 0h2m1 0h1m4 0h7m1 0h2M0 27.5h1m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m1 0h1m4 0h3m3 0h5m2 0h1m1 0h2M0 28.5h1m5 0h8m1 0h4m1 0h1m1 0h1m1 0h9m1 0h2M8 29.5h1m2 0h2m1 0h1m4 0h3m1 0h1m3 0h2m3 0h2m1 0h1M0 30.5h7m2 0h1m1 0h1m2 0h2m2 0h1m1 0h2m2 0h1m3 0h1m1 0h1m1 0h1m1 0h1m1 0h1M0 31.5h1m5 0h1m1 0h1m1 0h2m2 0h1m4 0h1m2 0h2m4 0h1m3 0h2m2 0h1M0 32.5h1m1 0h3m1 0h1m1 0h2m1 0h1m3 0h1m2 0h1m1 0h4m3 0h6m1 0h3M0 33.5h1m1 0h3m1 0h1m1 0h3m1 0h5m2 0h1m1 0h2m2 0h4m1 0h1m1 0h4M0 34.5h1m1 0h3m1 0h1m1 0h1m8 0h5m1 0h2m3 0h1m4 0h1m2 0h1M0 35.5h1m5 0h1m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1m2 0h2m1 0h1m1 0h1m1 0h1m3 0h1m3 0h1M0 36.5h7m1 0h1m5 0h1m1 0h3m3 0h4m1 0h1m2 0h1m1 0h5"/></svg>
+
+  </div>
+</aside>
+
+      </div>
+      <footer class="body-footer">
+  <div class="footer-iframe">
+    <iframe src="https://365.kangwuyi.com/footer.html" title="网站页脚"></iframe>
+  </div>
+</footer>
+
+<script>
+  (() => {
+    const footerFrame = document.querySelector(".body-footer .footer-iframe iframe");
+    const footerOrigin = new URL(footerFrame.src, window.location.href).origin;
+
+    window.addEventListener("message", (event) => {
+      if (
+        event.origin !== footerOrigin ||
+        event.source !== footerFrame.contentWindow ||
+        event.data?.type !== "body-footer:resize"
+      ) {
+        return;
+      }
+
+      const height = event.data.height;
+      if (typeof height !== "number" || !Number.isFinite(height) || height <= 0) {
+        return;
+      }
+
+      footerFrame.style.height = `${Math.ceil(height)}px`;
+    });
+
+    footerFrame.addEventListener("load", () => {
+      footerFrame.contentWindow.postMessage({ type: "body-footer:request-height" }, footerOrigin);
+    });
+  })();
+</script>
+
+    </div>
+  </body>
+</html>
