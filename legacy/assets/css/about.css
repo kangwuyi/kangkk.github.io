@@ -155,6 +155,38 @@ body {
   overflow: hidden;
   z-index: 1;
 }
+.paper-pin {
+  position: absolute;
+  z-index: 10;
+  display: block;
+  filter: drop-shadow(1px -2px 2px rgba(42, 25, 18, 0.35));
+  top: -35px;
+  right: 64px;
+  width: 65.2px;
+  height: 129.2px;
+  transform: rotate(84deg);
+}
+.paper-pin-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.paper-pin-txt {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-size: 16px;
+  font-weight: 600;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  writing-mode: sideways-lr;
+  text-orientation: sideways;
+  letter-spacing: 2px;
+  color: firebrick;
+}
 .wyxjyzswgdqfzy {
   position: absolute;
   top: 280px;
