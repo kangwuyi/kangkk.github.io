@@ -118,7 +118,24 @@
         max-width: 430px;
         text-align: right;
       }
+      .inside-iframe-links {
+        display: inline-flex;
+        align-items: center;
+        justify-content: end;
+        gap: 10px;
+        width: 100%;
+      }
 
+      .inside-iframe-links a {
+        text-decoration: none;
+        line-height: 1.4;
+        text-transform: uppercase;
+        font-family:
+          "Courier New", "Courier", "Liberation Mono", "DejaVu Sans Mono",
+          monospace;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+      }
       @media (max-width: 640px) {
         .inside-iframe-footer {
           grid-template-columns: minmax(0, 1fr);
@@ -162,6 +179,27 @@
         </p>
       </div>
       <div class="inside-iframe-footer-meta">
+        <div class="inside-iframe-links">
+          <a href="https://365.kangwuyi.com/" target="_top">365</a>
+          <a href="https://365.kangwuyi.com/legacy/index.html" target="_top"
+            >legacy</a
+          >
+          <!-- split line -->
+          <a href="https://365.kangwuyi.com/legacy/about.html" target="_top"
+            >about</a
+          >
+          <a href="https://365.kangwuyi.com/legacy/readme.html" target="_top"
+            >readme</a
+          >
+          <a href="https://365.kangwuyi.com/legacy/nothing.html" target="_top"
+            >nothing</a
+          >
+          <a
+            href="https://365.kangwuyi.com/legacy/dist/index.html"
+            target="_top"
+            >Index</a
+          >
+        </div>
         <p>
           Living in China. ➤
           <a
