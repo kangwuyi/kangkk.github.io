@@ -180,6 +180,7 @@ body {
 }
 
 .newspaper-sheet {
+  position: relative;
   width: 100%;
   max-width: 720px;
   padding: 22px 26px 36px;
@@ -206,6 +207,7 @@ body {
 }
 
 .newspaper-header {
+  position: relative;
   border-bottom: 3px solid var(--line-color);
   padding-bottom: 5px;
 }
@@ -241,6 +243,7 @@ body {
 
 /* 3. 主视觉黑白图片与摄影师署名（底部无分割线） */
 .hero-figure {
+  position: relative;
   margin-bottom: 16px;
   margin-top: 20px;
 }
@@ -506,4 +509,32 @@ body {
 } */
 .svg-defs {
   display: none;
+}
+.newspaper-sheet-menu {
+  position: absolute;
+  top: 0;
+  left: -85px;
+  display: flex;
+  flex-direction: column;
+  width: 85px;
+  overflow: hidden;
+  border-right: 2px dashed var(--gh-text-primary);
+  padding-right: 10px;
+  gap: 5px;
+  justify-content: end;
+}
+.newspaper-sheet-menu a {
+  text-align: right;
+  text-decoration: none;
+  color: var(--gh-text-primary);
+  font-size: 14px;
+  line-height: 14px;
+  text-transform: uppercase;
+  font-family: "Courier New", "Courier", "Liberation Mono", "DejaVu Sans Mono", monospace;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.newspaper-sheet-menu a:hover {
+  color: var(--link-hover);
 }
