@@ -16,11 +16,6 @@
   </head>
   <body>
     <div class="body-wrap">
-      <header class="body-header body-header--iframe">
-        <div class="header-iframe">
-          <iframe src="./header.html" title="网站页头"></iframe>
-        </div>
-      </header>
       <!-- 极淡微颗粒层 -->
       <svg class="grain-micro" xmlns="http://www.w3.org/2000/svg">
         <filter id="warm-white-grain-1">
@@ -84,16 +79,14 @@
               <static-part src="./readme/middle-right.html" css="./readme/index.css"></static-part>
             </div>
 
-            <static-part src="./readme/footer.html" css="./readme/index.css"></static-part>
+            <footer class="body-footer" style="margin-top: 40px">
+              <div class="footer-iframe">
+                <iframe src="../footer.html" title="网站页脚"></iframe>
+              </div>
+            </footer>
           </main>
         </div>
       </div>
-
-      <footer class="body-footer" style="margin-bottom: 20px">
-        <div class="footer-iframe">
-          <iframe src="../footer.html" title="网站页脚"></iframe>
-        </div>
-      </footer>
     </div>
     <script src="./readme/static-part.js"></script>
   </body>
