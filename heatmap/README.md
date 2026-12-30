@@ -47,7 +47,10 @@ commit-pulse/
 | :------------------- | :--------- | :------------------------- | :---------------------------------------------------------- |
 | `pageTitle`          | `string`   | `'Commit Pulse'`           | 页面主标题                                                  |
 | `pageDesc`           | `string`   | `'跨平台 4 年期...'`       | 页面副标题描述                                              |
-| `years`              | `number[]` | `[2026, 2025, 2024, 2023]` | 需要展示的年份列表（按展示顺序排列）                        |
+| `years`              | `number[]` | `[2026, 2025, 2024, 2023]` | 默认年份列表（按展示顺序排列；未单独配置平台年份时使用）    |
+| `githubYears`         | `number[]` | `years`                     | GitHub 单独展示的年份列表                                   |
+| `giteaYears`          | `number[]` | `years`                     | Gitea 单独展示的年份列表                                    |
+| `gitlabYears`         | `number[]` | `years`                     | GitLab 单独展示的年份列表                                   |
 | `showMonths`         | `boolean`  | `true`                     | 是否在热力图顶部显示月份坐标轴（`Jan`–`Dec`）               |
 | `showWeekdays`       | `boolean`  | `true`                     | 是否在热力图左侧显示星期坐标轴（`Mon` / `Wed` / `Fri`）     |
 | `showGithub`         | `boolean`  | `true`                     | 是否显示 GitHub 平台卡片                                    |

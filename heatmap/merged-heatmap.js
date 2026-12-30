@@ -37,24 +37,37 @@
     if (!stk) return;
     stk.innerHTML = '';
 
-    if (opts.engineBadgeId && global.MERGED_ENGINE_NAME) {
-      const badgeEl = document.getElementById(opts.engineBadgeId);
-      if (badgeEl) {
-        const span = opts.years[opts.years.length - 1] + ' — ' + opts.years[0];
-        badgeEl.textContent = span + ' · ' + global.MERGED_ENGINE_NAME;
-      }
-    }
-
     const platforms = [
       { id: 'gh', name: opts.ghTitle, icon: opts.ghIcon },
       { id: 'gt', name: opts.giteaTitle, icon: opts.giteaIcon },
       { id: 'gl', name: opts.gitlabTitle, icon: opts.gitlabIcon }
     ];
 
+    const yearOptions = { gh: 'githubYears', gt: 'giteaYears', gl: 'gitlabYears' };
+    const yearsByPlatform = {};
+    const years = new Array();
+    platforms.forEach(p => {
+      const configuredYears = opts[yearOptions[p.id]];
+      yearsByPlatform[p.id] = Array.isArray(configuredYears) && configuredYears.length
+        ? configuredYears
+        : opts.years;
+      yearsByPlatform[p.id].forEach(y => {
+        if (!years.includes(y)) years.push(y);
+      });
+    });
+
+    if (opts.engineBadgeId && global.MERGED_ENGINE_NAME) {
+      const badgeEl = document.getElementById(opts.engineBadgeId);
+      if (badgeEl && years.length) {
+        const span = Math.min(...years) + ' — ' + Math.max(...years);
+        badgeEl.textContent = span + ' · ' + global.MERGED_ENGINE_NAME;
+      }
+    }
+
     const maps = {};
     if (opts.ghUser && opts.ghApiHost) {
       try {
-        const q = opts.years.map(y => 'y=' + y).join('&');
+        const q = yearsByPlatform.gh.map(y => 'y=' + y).join('&');
         const res = await fetch('https://' + opts.ghApiHost + '/v4/' + opts.ghUser + '?' + q);
         if (res.ok) {
           const d = await res.json();
@@ -97,7 +110,7 @@
     const ylist = el('div', 'ylist');
     let grandTotal = 0, totalOverlap = 0;
 
-    opts.years.forEach(y => {
+    years.forEach(y => {
       const yblk = el('div', 'yblk');
       const ytop = el('div', 'ytop');
       const ycnt = el('span', 'ycnt');
@@ -105,7 +118,11 @@
       yblk.appendChild(ytop);
 
       const hwrap = el('div', 'hwrap');
-      const res = global.createMergedYearNode(y, platforms, maps, opts, tip);
+      const yearMaps = {};
+      platforms.forEach(p => {
+        if (yearsByPlatform[p.id].includes(y)) yearMaps[p.id] = maps[p.id];
+      });
+      const res = global.createMergedYearNode(y, platforms, yearMaps, opts, tip);
       hwrap.appendChild(res.node);
       yblk.appendChild(hwrap);
       ylist.appendChild(yblk);

@@ -62,14 +62,6 @@
     if (!stk) return;
     stk.innerHTML = '';
 
-    if (opts.engineBadgeId && global.HEATMAP_ENGINE_NAME) {
-      const badgeEl = document.getElementById(opts.engineBadgeId);
-      if (badgeEl) {
-        const spanLabel = years[years.length - 1] + ' — ' + years[0];
-        badgeEl.textContent = spanLabel + ' · ' + global.HEATMAP_ENGINE_NAME;
-      }
-    }
-
     const platforms = new Array();
     if (opts.showGithub) {
       platforms.push({
@@ -93,10 +85,31 @@
       });
     }
 
+    const yearOptions = { gh: 'githubYears', gt: 'giteaYears', gl: 'gitlabYears' };
+    const yearsByPlatform = {};
+    const displayedYears = new Array();
+    platforms.forEach(p => {
+      const configuredYears = opts[yearOptions[p.id]];
+      yearsByPlatform[p.id] = Array.isArray(configuredYears) && configuredYears.length
+        ? configuredYears
+        : years;
+      yearsByPlatform[p.id].forEach(y => {
+        if (!displayedYears.includes(y)) displayedYears.push(y);
+      });
+    });
+
+    if (opts.engineBadgeId && global.HEATMAP_ENGINE_NAME) {
+      const badgeEl = document.getElementById(opts.engineBadgeId);
+      if (badgeEl && displayedYears.length) {
+        const spanLabel = Math.min(...displayedYears) + ' — ' + Math.max(...displayedYears);
+        badgeEl.textContent = spanLabel + ' · ' + global.HEATMAP_ENGINE_NAME;
+      }
+    }
+
     const maps = {}, tots = {};
     if (opts.showGithub && opts.ghUser && opts.ghApiHost) {
       try {
-        const query = years.map(y => 'y=' + y).join('&');
+        const query = yearsByPlatform.gh.map(y => 'y=' + y).join('&');
         const res = await fetch('https://' + opts.ghApiHost + '/v4/' + opts.ghUser + '?' + query);
         if (res.ok) {
           const d = await res.json();
@@ -142,9 +155,7 @@
       st.append(ps, period);
       hd.append(ri, st); art.appendChild(hd);
 
-      const platformYears = p.id === 'gl' && Array.isArray(opts.gitlabYears) && opts.gitlabYears.length
-        ? opts.gitlabYears
-        : years;
+      const platformYears = yearsByPlatform[p.id];
       period.textContent = 'commits across ' + platformYears.length + ' years';
       const yl = el('div', 'ylist');
       let ptot = 0;
