@@ -166,10 +166,12 @@ body {
 }
 
 .tab-panel[hidden],
+#platform-status[hidden],
 #merged-status[hidden] {
   display: none;
 }
 
+#platform-status:not([hidden]),
 #merged-status:not([hidden]) {
   margin: -4px 0 16px;
 }
@@ -222,6 +224,117 @@ body {
 
 .stack {
   gap: 24px;
+}
+
+.chart-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.chart-skeleton[hidden] {
+  display: none;
+}
+
+.chart-skeleton-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.chart-skeleton-head,
+.chart-skeleton-heading,
+.chart-skeleton-year-head {
+  display: flex;
+  align-items: center;
+}
+
+.chart-skeleton-head {
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.chart-skeleton-heading {
+  gap: 12px;
+}
+
+.chart-skeleton-icon {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border: 1px solid var(--bd);
+  border-radius: 10px;
+  background: var(--yr);
+}
+
+.chart-skeleton-copy {
+  display: grid;
+  gap: 6px;
+}
+
+.chart-skeleton-line,
+.chart-skeleton-grid {
+  background: linear-gradient(90deg, var(--yr), #e2e8f0 50%, var(--yr));
+  background-size: 200% 100%;
+  animation: chart-skeleton-shimmer 1.25s ease-in-out infinite;
+}
+
+.chart-skeleton-line {
+  display: block;
+  height: 10px;
+  border-radius: 999px;
+}
+
+.chart-skeleton-title {
+  width: 160px;
+  height: 14px;
+}
+
+.chart-skeleton-detail {
+  width: 112px;
+}
+
+.chart-skeleton-count {
+  width: 64px;
+  height: 20px;
+}
+
+.chart-skeleton-years {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chart-skeleton-year {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--yr);
+}
+
+.chart-skeleton-year-head {
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.chart-skeleton-year-label {
+  width: 44px;
+}
+
+.chart-skeleton-year-total {
+  width: 88px;
+}
+
+.chart-skeleton-grid {
+  height: 128px;
+  border-radius: 6px;
+}
+
+@keyframes chart-skeleton-shimmer {
+  to {
+    background-position-x: -200%;
+  }
 }
 
 .ylist {
@@ -590,6 +703,11 @@ body {
   *::after {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .chart-skeleton-line,
+  .chart-skeleton-grid {
+    animation: none;
   }
 }
 .footer-iframe {

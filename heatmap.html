@@ -82,6 +82,12 @@
                 <div class="smeta">GitHub · Gitea · GitLab</div>
               </div>
             </section>
+            <p class="sub" id="platform-status" role="status" hidden></p>
+            <div
+              class="chart-skeleton"
+              id="platform-skeleton"
+              aria-hidden="true"
+              hidden></div>
             <div class="stack" id="platform-stack"></div>
           </div>
 
@@ -111,6 +117,11 @@
               </div>
             </section>
             <p class="sub" id="merged-status" role="status" hidden></p>
+            <div
+              class="chart-skeleton"
+              id="merged-skeleton"
+              aria-hidden="true"
+              hidden></div>
             <div class="stack" id="merged-stack"></div>
           </div>
         </section>
@@ -242,6 +253,53 @@
       const contributionYears = [2026, 2025, 2024, 2023];
       const mergedYears = [2026, 2025, 2024, 2023, 2022, 2021];
 
+      function renderChartSkeleton(container, yearCounts) {
+        const createNode = (tag, className) => {
+          const node = document.createElement(tag);
+          node.className = className;
+          return node;
+        };
+        const fragment = document.createDocumentFragment();
+
+        yearCounts.forEach((yearCount) => {
+          const card = createNode("article", "card chart-skeleton-card");
+          const header = createNode("div", "chart-skeleton-head");
+          const heading = createNode("div", "chart-skeleton-heading");
+          const copy = createNode("div", "chart-skeleton-copy");
+          heading.append(
+            createNode("span", "chart-skeleton-icon"),
+            copy,
+          );
+          copy.append(
+            createNode("span", "chart-skeleton-line chart-skeleton-title"),
+            createNode("span", "chart-skeleton-line chart-skeleton-detail"),
+          );
+          header.append(
+            heading,
+            createNode("span", "chart-skeleton-line chart-skeleton-count"),
+          );
+
+          const years = createNode("div", "chart-skeleton-years");
+          for (let index = 0; index < yearCount; index++) {
+            const year = createNode("div", "chart-skeleton-year");
+            const yearHeader = createNode("div", "chart-skeleton-year-head");
+            yearHeader.append(
+              createNode("span", "chart-skeleton-line chart-skeleton-year-label"),
+              createNode("span", "chart-skeleton-line chart-skeleton-year-total"),
+            );
+            year.append(
+              yearHeader,
+              createNode("div", "chart-skeleton-grid"),
+            );
+            years.appendChild(year);
+          }
+          card.append(header, years);
+          fragment.appendChild(card);
+        });
+
+        container.replaceChildren(fragment);
+      }
+
       const platformOptions = {
         containerId: "platform-stack",
         tooltipId: "tip",
@@ -275,12 +333,29 @@
       let platformRenderPromise;
       function loadPlatformView() {
         if (platformRenderPromise) return;
-        platformRenderPromise = renderCommitPulse(platformOptions).catch(
-          (error) => {
+        const status = document.getElementById("platform-status");
+        const skeleton = document.getElementById("platform-skeleton");
+        if (!skeleton.firstElementChild) {
+          renderChartSkeleton(skeleton, [
+            platformOptions.githubYears.length,
+            platformOptions.giteaYears.length,
+            platformOptions.gitlabYears.length,
+          ]);
+        }
+        skeleton.hidden = false;
+        status.textContent = "正在加载平台贡献图…";
+        status.hidden = false;
+        platformRenderPromise = renderCommitPulse(platformOptions)
+          .then(() => {
+            skeleton.hidden = true;
+            status.hidden = true;
+          })
+          .catch((error) => {
             platformRenderPromise = null;
+            skeleton.hidden = true;
+            status.textContent = "平台贡献图加载失败，请重试。";
             console.error("Failed to render platform contributions:", error);
-          },
-        );
+          });
       }
 
       const mergedOptions = {
@@ -312,14 +387,21 @@
         if (mergedRenderPromise) return;
 
         const status = document.getElementById("merged-status");
+        const skeleton = document.getElementById("merged-skeleton");
+        if (!skeleton.firstElementChild) {
+          renderChartSkeleton(skeleton, [mergedYears.length]);
+        }
+        skeleton.hidden = false;
         status.textContent = "正在加载合并贡献图…";
         status.hidden = false;
         mergedRenderPromise = renderMergedPulse(mergedOptions)
           .then(() => {
+            skeleton.hidden = true;
             status.hidden = true;
           })
           .catch((error) => {
             mergedRenderPromise = null;
+            skeleton.hidden = true;
             status.textContent = "合并贡献图加载失败，请重试。";
             console.error("Failed to render merged contributions:", error);
           });
