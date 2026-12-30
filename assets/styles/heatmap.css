@@ -121,11 +121,12 @@ body {
 .git-panel {
   max-width: 950px;
   border-right: 2px dashed var(--gh-text-primary);
+  padding: 10px 10px 10px 0;
+}
+.wiki-panel {
+  padding: 10px 0 10px 10px;
 }
 
-.card {
-  padding: 10px;
-}
 .panel-heading {
   display: flex;
   align-items: center;
@@ -683,9 +684,11 @@ body {
   .stats {
     grid-template-columns: minmax(0, 1fr);
   }
-
-  .card {
-    padding: 18px;
+  .git-panel {
+    padding: 18px 18px 18px 0;
+  }
+  .wiki-panel {
+    padding: 18px 0 18px 18px;
   }
 }
 
