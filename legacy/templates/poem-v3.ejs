@@ -2,6 +2,18 @@
 <html lang="en">
   <%- include('journal-header', { journal: journal }) %>
   <style type="text/css">
+    .poem-v3-body {
+      padding: 0px;
+      margin: 0px;
+      outline: 0;
+      vertical-align: baseline;
+      background: rgba(0, 0, 0, 0);
+      background-image: url(https://365.kangwuyi.com/legacy/assets/images/poem/poem-v3-bg-base.webp);
+      cursor: default;
+    }
+    .wrap {
+      background: transparent !important;
+    }
     .poem-v3-title {
       margin-bottom: 40px;
       text-align: center;
@@ -27,7 +39,7 @@
       column-gap: 80px;
     }
   </style>
-  <body>
+  <body class="poem-v3-body">
     <div class="wrap">
       <header class="journal-topbar">
         <a class="journal-back" href="<%= journal.archiveUrl %>">
