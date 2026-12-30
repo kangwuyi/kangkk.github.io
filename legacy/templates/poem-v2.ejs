@@ -102,8 +102,6 @@
     }
     .poem-v2-md-content {
       position: relative;
-      writing-mode: vertical-rl;
-      /* text-orientation: sideways; */
       box-sizing: border-box;
       padding: 0 40px;
       font-size: 18px;
@@ -111,11 +109,30 @@
       line-height: 1.77;
       letter-spacing: 0.05em;
       z-index: 1;
-      column-count: 2;
-      column-width: 15em;
-      column-gap: 80px;
       width: 100%;
       margin-bottom: 80px;
+    }
+
+    .vertical-container {
+      /* 关键 1：外层保持默认水平流，用 row-reverse 实现从右向左排列，超宽自动向下换行 */
+      /* 因为外层是正常水平文档流，浏览器能 100% 准确计算换行后的总高度，彻底解决底部重叠！ */
+      display: flex;
+      flex-direction: row-reverse; /* 从右向左排 */
+      flex-wrap: wrap; /* 排满横向宽度后，自动向下折行 */
+      justify-content: flex-start; /* 靠右对齐 */
+      align-items: flex-start;
+      row-gap: 80px; /* 上下各排之间的间距 */
+      column-gap: 1.5em; /* 同一排内各段落之间的左右间距 */
+      width: 100%;
+    }
+
+    /* 关键 2：只让里面的每个独立内容块（段落、标题、列表）进入竖排模式，并定死高度 500px */
+    .vertical-container > * {
+      writing-mode: vertical-rl;
+      height: 500px; /* 严格定死每栏（每排）高度为 500px */
+      width: max-content; /* 每个段落根据自身字数，从右向左撑开自己需要的宽度 */
+      max-width: 100%; /* 防止单个超长段落超出屏幕宽度 */
+      margin: 0;
     }
     .poem-v2-md-content p {
       text-indent: 1em;
@@ -163,43 +180,17 @@
           <header class="poem-v2-entry-header">
             <h1 class="poem-v2-md-title">《<%= journal.title %>》</h1>
           </header>
-          <div class="poem-v2-md-content"><%- journal.content %></div>
+          <div class="poem-v2-md-content">
+            <div class="vertical-container">
+              <%- journal.content %>
+            </div>
+          </div>
         </article>
       </main>
       <div class="journal-qrcode-wrap">
         <%- include('journal-qrcode', { journal: journal }) %>
       </div>
       <%- include('journal-footer') %>
-      <script>
-        (() => {
-          const entry = document.querySelector(".journal-entry");
-          const content = document.querySelector(".poem-v2-md-content");
-          if (!entry || !content) {
-            throw new Error("poem-v2 content container is missing");
-          }
-
-          const fitEntryToContent = () => {
-            const entryRect = entry.getBoundingClientRect();
-            const contentRect = content.getBoundingClientRect();
-            const contentStyle = getComputedStyle(content);
-            const entryStyle = getComputedStyle(entry);
-            const requiredHeight =
-              contentRect.top -
-              entryRect.top +
-              content.scrollHeight +
-              parseFloat(contentStyle.marginBottom) +
-              parseFloat(entryStyle.paddingBottom) +
-              parseFloat(entryStyle.borderBottomWidth);
-
-            entry.style.minHeight = `${Math.ceil(requiredHeight)}px`;
-          };
-
-          fitEntryToContent();
-          new ResizeObserver(fitEntryToContent).observe(content);
-          window.addEventListener("resize", fitEntryToContent);
-          document.fonts?.ready.then(fitEntryToContent);
-        })();
-      </script>
     </div>
   </body>
 </html>
