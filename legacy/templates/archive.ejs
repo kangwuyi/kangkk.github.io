@@ -48,31 +48,46 @@
     %>
     <main class="page">
       <nav class="navigation" aria-label="Main navigation">
-        <svg class="menu-mark" viewBox="0 0 16 14" aria-hidden="true">
-          <use
-            href="<%= archive.assetPrefix %>assets/images/menu-mark.svg#menu-mark"
-            width="100%"
-            height="100%" />
-        </svg>
-        <div>
-          <p class="menu-title">Menu</p>
-          <div class="menu-links">
-            <% archive.categories.forEach(function(category) { %>
-            <% if (archive.currentCategorySlug === category.slug) { %>
-            <a class="call-link" href="<%= category.href %>">
-              <%= category.name %>
-              <svg viewBox="0 0 12 12" aria-hidden="true">
-                <use
-                  href="<%= archive.assetPrefix %>assets/images/external-link.svg#external-link"
-                  width="100%"
-                  height="100%" />
-              </svg>
-            </a>
-            <% } else { %>
-            <a href="<%= category.href %>"><%= category.name %></a>
-            <% } %>
-            <% }); %>
+        <div class="menu-base">
+          <svg class="menu-mark" viewBox="0 0 16 14" aria-hidden="true">
+            <use
+              href="<%= archive.assetPrefix %>assets/images/menu-mark.svg#menu-mark"
+              width="100%"
+              height="100%" />
+          </svg>
+          <div>
+            <p class="menu-title">Menu</p>
+            <div class="menu-links">
+              <% archive.categories.forEach(function(category) { %>
+              <% if (archive.currentCategorySlug === category.slug) { %>
+              <a class="call-link" href="<%= category.href %>">
+                <%= category.name %>
+                <svg viewBox="0 0 12 12" aria-hidden="true">
+                  <use
+                    href="<%= archive.assetPrefix %>assets/images/external-link.svg#external-link"
+                    width="100%"
+                    height="100%" />
+                </svg>
+              </a>
+              <% } else { %>
+              <a href="<%= category.href %>"><%= category.name %></a>
+              <% } %>
+              <% }); %>
+            </div>
           </div>
+        </div>
+
+        <a
+          class="menu-notion"
+          href="https://kangwuyi.notion.site/1fcf4cc399b7442b96e2e9df35e0374b?v=d143ac63ea444485996a359b4e8b896c">
+          <img src="https://365.kangwuyi.com/assets/stamp/tools/notion.svg" alt="notion" />
+        </a>
+
+        <div class="sheet-menu">
+          <a href="/legacy/index.html">legacy</a>
+          <a href="/legacy/about.html">about</a>
+          <a href="https://365.kangwuyi.com/heatmap.html">readme</a>
+          <a href="/legacy/nothing.html">nothing</a>
         </div>
       </nav>
 
@@ -88,8 +103,14 @@
               width="100%"
               height="100%" />
           </svg>
-          <p>Creative agency based in<br />Normandy &amp; California</p>
-          <p class="phone"><span>•</span> +33 6 22 25 78 97</p>
+          <p>
+            The main webpage is in<!-- 
+             --><br /><!-- 
+              --><a href="https://kangwuyi.com/">kangwuyi</a> &amp;
+            <a href="https://365.kangwuyi.com/">365</a>
+          </p>
+          <p class="phone"><span>•</span> +q319 0503</p>
+          <p class="phone"><span>•</span> net@kangwuyi.com</p>
         </aside>
 
         <aside class="brand-2th" aria-label="Bruno creative agency">
