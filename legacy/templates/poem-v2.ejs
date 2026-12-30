@@ -170,6 +170,36 @@
         <%- include('journal-qrcode', { journal: journal }) %>
       </div>
       <%- include('journal-footer') %>
+      <script>
+        (() => {
+          const entry = document.querySelector(".journal-entry");
+          const content = document.querySelector(".poem-v2-md-content");
+          if (!entry || !content) {
+            throw new Error("poem-v2 content container is missing");
+          }
+
+          const fitEntryToContent = () => {
+            const entryRect = entry.getBoundingClientRect();
+            const contentRect = content.getBoundingClientRect();
+            const contentStyle = getComputedStyle(content);
+            const entryStyle = getComputedStyle(entry);
+            const requiredHeight =
+              contentRect.top -
+              entryRect.top +
+              content.scrollHeight +
+              parseFloat(contentStyle.marginBottom) +
+              parseFloat(entryStyle.paddingBottom) +
+              parseFloat(entryStyle.borderBottomWidth);
+
+            entry.style.minHeight = `${Math.ceil(requiredHeight)}px`;
+          };
+
+          fitEntryToContent();
+          new ResizeObserver(fitEntryToContent).observe(content);
+          window.addEventListener("resize", fitEntryToContent);
+          document.fonts?.ready.then(fitEntryToContent);
+        })();
+      </script>
     </div>
   </body>
 </html>
