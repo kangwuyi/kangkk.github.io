@@ -221,8 +221,16 @@
         </aside>
       </main>
     </div>
-    <div class="footer-iframe">
-      <iframe src="./footer.html" title="网站页脚" frameborder="0"></iframe>
+    <div class="footer-iframe" aria-busy="true">
+      <div class="footer-skeleton" role="status" aria-label="正在加载网站页脚">
+        <span class="footer-skeleton-line"></span>
+        <span class="footer-skeleton-line"></span>
+        <span class="footer-skeleton-line"></span>
+      </div>
+      <iframe
+        src="./footer.html"
+        title="网站页脚"
+        height="196"></iframe>
     </div>
     <div id="tip" role="tooltip" aria-live="polite"></div>
 
@@ -360,20 +368,55 @@
     </script>
     <script>
       const footerFrame = document.querySelector(".footer-iframe iframe");
+      const footerWrapper = footerFrame.parentElement;
+      let footerInitialized = false;
 
-      footerFrame.addEventListener("load", () => {
+      function setFooterHeight(height) {
+        if (!Number.isFinite(height) || height <= 0) return;
+
+        footerFrame.style.height = `${Math.ceil(height)}px`;
+        footerWrapper.classList.add("is-ready");
+        footerWrapper.setAttribute("aria-busy", "false");
+      }
+
+      window.addEventListener("message", (event) => {
+        if (
+          event.source !== footerFrame.contentWindow ||
+          event.origin !== window.location.origin ||
+          event.data?.type !== "site-footer:resize"
+        ) {
+          return;
+        }
+        setFooterHeight(event.data.height);
+      });
+
+      function initializeFooter() {
+        if (footerInitialized) return;
+
         const footer = footerFrame.contentDocument?.querySelector(
           ".inside-iframe-footer",
         );
-        if (!footer) return;
+        if (!footer) {
+          const skeleton = footerWrapper.querySelector(".footer-skeleton");
+          skeleton.textContent = "页脚暂时无法加载";
+          skeleton.setAttribute("aria-label", "页脚暂时无法加载");
+          footerWrapper.classList.add("is-error");
+          footerWrapper.setAttribute("aria-busy", "false");
+          console.error("The footer iframe did not contain its expected footer.");
+          footerInitialized = true;
+          return;
+        }
 
-        const resizeFooterFrame = () => {
-          footerFrame.style.height = `${Math.ceil(footer.getBoundingClientRect().height)}px`;
-        };
+        footerInitialized = true;
+        setFooterHeight(footer.getBoundingClientRect().height);
+      }
 
-        resizeFooterFrame();
-        new ResizeObserver(resizeFooterFrame).observe(footer);
-      });
+      footerFrame.addEventListener("load", initializeFooter, { once: true });
+      if (
+        footerFrame.contentDocument?.querySelector(".inside-iframe-footer")
+      ) {
+        initializeFooter();
+      }
     </script>
   </body>
 </html>
