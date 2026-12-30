@@ -20,7 +20,11 @@
           </div>
           <p class="sub">Git 多平台与 MediaWiki 历年贡献档案</p>
         </div>
-        <div class="pill">CONTRIBUTION ARCHIVE</div>
+        <nav class="header-menu" aria-label="站点导航">
+          <a href="https://kangwuyi.com">kangwuyi</a>
+          <a href="https://365.kangwuyi.com">365</a>
+          <a href="https://365.kangwuyi.com/legacy">legacy</a>
+        </nav>
       </header>
 
       <main class="dashboard">
@@ -238,10 +242,7 @@
         <span class="footer-skeleton-line"></span>
         <span class="footer-skeleton-line"></span>
       </div>
-      <iframe
-        src="./footer.html"
-        title="网站页脚"
-        height="196"></iframe>
+      <iframe src="./footer.html" title="网站页脚" height="196"></iframe>
     </div>
     <div id="tip" role="tooltip" aria-live="polite"></div>
 
@@ -266,10 +267,7 @@
           const header = createNode("div", "chart-skeleton-head");
           const heading = createNode("div", "chart-skeleton-heading");
           const copy = createNode("div", "chart-skeleton-copy");
-          heading.append(
-            createNode("span", "chart-skeleton-icon"),
-            copy,
-          );
+          heading.append(createNode("span", "chart-skeleton-icon"), copy);
           copy.append(
             createNode("span", "chart-skeleton-line chart-skeleton-title"),
             createNode("span", "chart-skeleton-line chart-skeleton-detail"),
@@ -284,13 +282,16 @@
             const year = createNode("div", "chart-skeleton-year");
             const yearHeader = createNode("div", "chart-skeleton-year-head");
             yearHeader.append(
-              createNode("span", "chart-skeleton-line chart-skeleton-year-label"),
-              createNode("span", "chart-skeleton-line chart-skeleton-year-total"),
+              createNode(
+                "span",
+                "chart-skeleton-line chart-skeleton-year-label",
+              ),
+              createNode(
+                "span",
+                "chart-skeleton-line chart-skeleton-year-total",
+              ),
             );
-            year.append(
-              yearHeader,
-              createNode("div", "chart-skeleton-grid"),
-            );
+            year.append(yearHeader, createNode("div", "chart-skeleton-grid"));
             years.appendChild(year);
           }
           card.append(header, years);
@@ -484,7 +485,9 @@
           skeleton.setAttribute("aria-label", "页脚暂时无法加载");
           footerWrapper.classList.add("is-error");
           footerWrapper.setAttribute("aria-busy", "false");
-          console.error("The footer iframe did not contain its expected footer.");
+          console.error(
+            "The footer iframe did not contain its expected footer.",
+          );
           footerInitialized = true;
           return;
         }
@@ -494,9 +497,7 @@
       }
 
       footerFrame.addEventListener("load", initializeFooter, { once: true });
-      if (
-        footerFrame.contentDocument?.querySelector(".inside-iframe-footer")
-      ) {
+      if (footerFrame.contentDocument?.querySelector(".inside-iframe-footer")) {
         initializeFooter();
       }
     </script>

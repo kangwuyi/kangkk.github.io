@@ -83,18 +83,28 @@ body {
   font-size: 13px;
 }
 
-.pill {
-  padding: 6px 14px;
-  border: 1px solid var(--bd);
-  border-radius: 5px;
-  background: var(--card);
-  box-shadow: 0 1px 2px rgb(15 23 42 / 4%);
+.header-menu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
   color: var(--sub);
-  font:
-    12px ui-monospace,
-    SFMono-Regular,
-    Menlo,
-    monospace;
+}
+
+.header-menu a {
+  text-decoration: none;
+  color: var(--gh-text-primary);
+  font-size: 14px;
+  line-height: 14px;
+  text-transform: uppercase;
+  font-family:
+    "Courier New", "Courier", "Liberation Mono", "DejaVu Sans Mono", monospace;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.header-menu a:hover {
+  color: var(--link-hover);
 }
 
 .dashboard {
