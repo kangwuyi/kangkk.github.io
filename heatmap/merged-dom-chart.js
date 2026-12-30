@@ -87,11 +87,23 @@
       } else if (active.length === 1) {
         cell.style.background = 'var(--' + active[0].id + '-' + active[0].level + ')';
       } else {
-        // 2 个或 3 个平台同时提交：按 flex: 1 横向等分（左/右 或 左/中/右）
-        active.forEach(a => {
+        const clipPaths = active.length === 2
+          ? [
+              'polygon(0 0, 100% 0, 0 100%)',
+              'polygon(100% 0, 100% 100%, 0 100%)'
+            ]
+          : [
+              'polygon(0 0, 55% 0, 55% 100%, 0 100%)',
+              'polygon(55% 0, 100% 0, 100% 50%, 55% 50%)',
+              'polygon(55% 50%, 100% 50%, 100% 100%, 55% 100%)'
+            ];
+        cell.style.position = 'relative';
+        cell.style.overflow = 'hidden';
+        active.forEach((a, index) => {
           const seg = el('span');
-          seg.style.flex = '1';
-          seg.style.height = '100%';
+          seg.style.position = 'absolute';
+          seg.style.inset = '0';
+          seg.style.clipPath = clipPaths[index];
           seg.style.background = 'var(--' + a.id + '-' + a.level + ')';
           cell.appendChild(seg);
         });
