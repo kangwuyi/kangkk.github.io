@@ -137,9 +137,14 @@
     const leg = el('div', 'm-leg');
     platforms.forEach(p => {
       const item = el('span', 'm-item');
-      const dot = el('i', 'm-dot');
-      dot.style.background = 'var(--' + p.id + '-3)';
-      item.append(dot, document.createTextNode(p.name));
+      const scale = el('span', 'm-scale');
+      scale.title = '提交次数由少到多';
+      for (let level = 0; level <= 4; level++) {
+        const swatch = el('i', 'm-dot');
+        swatch.style.background = 'var(--' + p.id + '-' + level + ')';
+        scale.appendChild(swatch);
+      }
+      item.append(document.createTextNode(p.name + ':'), scale);
       leg.appendChild(item);
     });
     foot.append(el('span', '', '色阶深度随当日各平台提交次数自动变化'), leg);
