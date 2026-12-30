@@ -1,6 +1,30 @@
 <!DOCTYPE html>
 <html lang="en">
   <%- include('journal-header', { journal: journal }) %>
+  <style type="text/css">
+    .poem-v3-title {
+      margin-bottom: 40px;
+      text-align: center;
+      font-weight: 500;
+      line-height: 1.74;
+      font-size: 24px;
+      letter-spacing: 3.6px;
+    }
+    .poem-v3-content {
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: 1.12px;
+      margin: 0px 20px;
+      position: relative;
+      transform: translateX(-50%);
+      left: 50%;
+      top: 0px;
+      width: 650px;
+      height: 650px;
+      line-height: 2.65;
+      writing-mode: vertical-rl;
+    }
+  </style>
   <body>
     <div class="wrap">
       <header class="journal-topbar">
@@ -31,11 +55,11 @@
 
         <article class="journal-entry">
           <header class="journal-entry-header">
-            <h1 class="md-title">
+            <h1 class="poem-v3-title">
               <%= journal.title %>
             </h1>
           </header>
-          <div class="md-content markdown-body"><%- journal.content %></div>
+          <div class="poem-v3-content"><%- journal.content %></div>
         </article>
       </main>
       <div class="journal-qrcode-wrap">
