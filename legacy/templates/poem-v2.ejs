@@ -1,14 +1,145 @@
 <!DOCTYPE html>
 <html lang="en">
   <%- include('journal-header', { journal: journal }) %>
+  <style type="text/css">
+    .kwy-links-v2 {
+      writing-mode: vertical-rl;
+      transform: rotate(-45deg);
+      position: fixed;
+      left: 20px;
+      top: 20px;
+      color: #d60d21;
+      text-align: left;
+      letter-spacing: 0.125em;
+      z-index: 10;
+      left: 40px;
+      top: 30px;
+      font-size: 24px;
+      line-height: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      transition: opacity 0.3s ease;
+      opacity: 1;
+    }
+    .kwy-links-v2 a {
+      position: relative;
+      text-decoration: none;
+      color: #d60d21;
+    }
+    .kwy-links-v2 a:hover {
+      opacity: 0.6;
+    }
+    .kwy-links-v3 {
+      position: fixed;
+      right: 30px;
+      bottom: 30px;
+      width: 156px;
+      height: 156px;
+      z-index: 999;
+    }
+    .kwy-links-v3 .bg {
+      transition: all 2s ease;
+      position: absolute;
+      left: 0;
+      top: 0;
+      background: url(https://365.kangwuyi.com/legacy/assets/images/poem/poem-v2-bg_circle.png)
+        no-repeat left top;
+      background-size: 156px 156px;
+      width: 156px;
+      height: 156px;
+      animation: spin 10s linear infinite;
+    }
+    .kwy-links-v3 p {
+      position: relative;
+      width: 156px;
+      height: 156px;
+      font-size: 19px;
+      line-height: 1.55;
+      display: block;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+    .kwy-links-v3 a {
+      transform: rotate(15deg);
+      display: block;
+      text-decoration: none;
+      transition: opacity 0.3s ease;
+      padding: 30px 0;
+      width: 156px;
+    }
+    .kwy-links-v3 a:hover {
+      opacity: 0.6;
+    }
+
+    @keyframes spin {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+    .poem-v2-md-title {
+      position: relative;
+      writing-mode: vertical-rl;
+      box-sizing: border-box;
+      margin: 0 auto 0 auto;
+      padding: 0;
+      line-height: 1;
+      text-align: center;
+      letter-spacing: 0.125em;
+      color: #192336;
+      display: inline-block;
+      z-index: 1;
+      width: 30px;
+      height: 615px;
+      font-size: 30px;
+    }
+    .poem-v2-entry-header {
+      text-align: center;
+    }
+    .poem-v2-md-content {
+      position: relative;
+      writing-mode: vertical-rl;
+      /* text-orientation: sideways; */
+      box-sizing: border-box;
+      padding: 0 40px;
+      height: 363px;
+      font-size: 18px;
+      text-align: justify;
+      line-height: 1.77;
+      letter-spacing: 0.05em;
+      z-index: 1;
+      column-count: 2;
+      column-width: 15em;
+      column-gap: 80px;
+      width: 100%;
+      margin-bottom: 80px;
+    }
+    .poem-v2-md-content p {
+      text-indent: 1em;
+    }
+  </style>
   <body>
     <div class="wrap">
+      <div class="kwy-links-v2">
+        <a href="">kangwuyi</a>
+        <a href="" style="text-orientation: upright">365</a>
+        <a href="">legacy</a>
+      </div>
+      <div class="kwy-links-v3">
+        <div class="bg"></div>
+        <p>
+          <a href="https://365.kangwuyi.com/legacy/dist/index.html"
+            >此处返回<br />上一页<br />Index<span> / </span>Menu</a
+          >
+        </p>
+      </div>
       <header class="journal-topbar">
-        <a class="journal-back" href="<%= journal.archiveUrl %>">
-          <img src="https://365.kangwuyi.com/assets/images/gohome-v1.svg" alt="" />
-        </a>
-        <p class="journal-wordmark">
-          <span><%= currentOrdinalDay %></span> /
+        <p class="journal-wordmark" style="margin-left: auto">
+          <span style="color: #d60d21; font-weight: bold"><%= currentOrdinalDay %></span> /
           <%= currentShortMonth %>
         </p>
         <img
@@ -30,12 +161,10 @@
         </aside>
 
         <article class="journal-entry">
-          <header class="journal-entry-header">
-            <h1 class="md-title">
-              <%= journal.title %>
-            </h1>
+          <header class="poem-v2-entry-header">
+            <h1 class="poem-v2-md-title">《<%= journal.title %>》</h1>
           </header>
-          <div class="md-content markdown-body"><%- journal.content %></div>
+          <div class="poem-v2-md-content"><%- journal.content %></div>
         </article>
       </main>
       <div class="journal-qrcode-wrap">
