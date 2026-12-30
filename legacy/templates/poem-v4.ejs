@@ -1,8 +1,112 @@
 <!DOCTYPE html>
 <html lang="en">
   <%- include('journal-header', { journal: journal }) %>
-  <body>
+  <style>
+    .blob-wrapper {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      width: 200px;
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .blob-wrapper span {
+      position: relative;
+      z-index: 1;
+      color: #fff;
+      writing-mode: vertical-rl;
+      font-size: 24px;
+      letter-spacing: 0.2em;
+      font-family: serif;
+    }
+    .poem-v4-body {
+      padding: 0px;
+      margin: 0px;
+      background-color: #e2e2e2;
+      background-image: url(https://365.kangwuyi.com/legacy/assets/images/poem/poem-v4-bg-base.webp);
+      font-size: 15px;
+      line-height: 1em;
+      overflow: hidden;
+      cursor: default;
+    }
+    .wrap {
+      background: transparent !important;
+    }
+    .poem-v4-entry {
+      letter-spacing: normal;
+      margin-left: 220px;
+      margin-bottom: auto;
+      width: 841px;
+      height: 430px;
+      margin-top: 132px;
+      writing-mode: vertical-rl;
+      background-image: url(https://365.kangwuyi.com/legacy/assets/images/poem/poem-v4-baseline.png);
+      background-repeat: no-repeat;
+    }
+    .poem-v4-entry-header {
+      margin-left: 61px;
+      width: 30px;
+      height: 100%;
+    }
+    .poem-v4-entry-header * {
+      line-height: 30px;
+      font-size: 1.4em;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+    }
+    .poem-v4-content {
+      margin-left: 0px;
+      margin-top: 2px;
+      display: block;
+      color: #333;
+    }
+    .poem-v4-content * {
+      font-weight: normal !important;
+      margin: 0;
+      padding: 0;
+    }
+    .poem-v4-content h1 {
+      line-height: 30px;
+      font-size: 1.4em;
+      letter-spacing: 0.1em;
+    }
+    .poem-v4-content h2 {
+      line-height: 30px;
+      font-size: 1.2em;
+      letter-spacing: 0.1em;
+    }
+    .poem-v4-content h3 {
+      line-height: 30px;
+      font-size: 1.2em;
+      letter-spacing: 0.1em;
+    }
+    .poem-v4-content p {
+      margin: 0 30px auto 30px;
+      font-size: 15px;
+      height: 430px;
+      letter-spacing: 0.15em;
+      line-height: 2em;
+    }
+    .poem-v4-content li {
+      font-size: 12px;
+      line-height: 2.5em;
+      letter-spacing: 0.09em;
+      margin: 0 20px auto 20px;
+      height: 430px;
+    }
+  </style>
+  <body class="poem-v4-body">
     <div class="wrap">
+      <div class="blob-wrapper">
+        <canvas
+          id="pebbleCanvas"
+          width="200"
+          height="200"
+          style="position: absolute; inset: 0"></canvas>
+        <span> 首页 </span>
+      </div>
       <header class="journal-topbar">
         <a class="journal-back" href="<%= journal.archiveUrl %>">
           <img src="https://365.kangwuyi.com/assets/images/gohome-v1.svg" alt="" />
@@ -29,13 +133,13 @@
             data-cubox-image-load="false" />
         </aside>
 
-        <article class="journal-entry">
-          <header class="journal-entry-header">
+        <article class="poem-v4-entry">
+          <header class="poem-v4-entry-header">
             <h1 class="md-title">
               <%= journal.title %>
             </h1>
           </header>
-          <div class="md-content markdown-body"><%- journal.content %></div>
+          <div class="poem-v4-content"><%- journal.content %></div>
         </article>
       </main>
       <div class="journal-qrcode-wrap">
@@ -43,5 +147,47 @@
       </div>
       <%- include('journal-footer') %>
     </div>
+
+    <script>
+      const canvas = document.getElementById("pebbleCanvas");
+      const ctx = canvas.getContext("2d");
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 2;
+      const baseRadius = 72; // 基础半径
+      let phase = 0;
+
+      function drawOrganicBlob() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.beginPath();
+
+        const points = 120; // 采样点越多边缘越平滑
+        for (let i = 0; i <= points; i++) {
+          const angle = (i / points) * Math.PI * 2;
+          // 叠加不同频率的正弦波制造不规则鹅卵石起伏
+          const wave1 = Math.sin(angle * 2 + phase) * 4.5;
+          const wave2 = Math.cos(angle * 3 - phase * 0.8) * 3.5;
+          const wave3 = Math.sin(angle * 5 + phase * 1.2) * 1.5;
+          const r = baseRadius + wave1 + wave2 + wave3;
+
+          const x = cx + Math.cos(angle) * r;
+          const y = cy + Math.sin(angle) * r;
+
+          if (i === 0) {
+            ctx.moveTo(x, y);
+          } else {
+            ctx.lineTo(x, y);
+          }
+        }
+
+        ctx.closePath();
+        ctx.fillStyle = "#080808"; // 墨黑色填充
+        ctx.fill();
+
+        phase += 0.015; // 控制蠕动呼吸的速度
+        requestAnimationFrame(drawOrganicBlob);
+      }
+
+      drawOrganicBlob();
+    </script>
   </body>
 </html>
