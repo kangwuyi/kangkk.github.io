@@ -3,6 +3,10 @@
   const MONTHS = new Array('Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec');
   const WKDAYS = new Array('', 'Mon', '', 'Wed', '', 'Fri', '');
 
+  function levelForCount(count) {
+    return count === 0 ? 0 : count <= 2 ? 1 : count <= 5 ? 2 : count <= 9 ? 3 : 4;
+  }
+
   function svgEl(tag, attrs) {
     const node = document.createElementNS(NS, tag);
     for (const k in attrs) node.setAttribute(k, attrs[k]);
@@ -54,9 +58,13 @@
       const ds = yr + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 
       let c = 0, l = 0;
-      if (dataMap && dataMap[ds]) {
-        c = dataMap[ds].count || 0;
-        l = dataMap[ds].level != null ? dataMap[ds].level : (c === 0 ? 0 : c <= 2 ? 1 : c <= 5 ? 2 : c <= 9 ? 3 : 4);
+      const record = dataMap && dataMap[ds];
+      if (typeof record === 'number') {
+        c = record;
+        l = levelForCount(c);
+      } else if (record) {
+        c = record.count || 0;
+        l = record.level != null ? record.level : levelForCount(c);
       }
       yrTotal += c;
 

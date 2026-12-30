@@ -10,6 +10,10 @@
     return node;
   }
 
+  function levelForCount(count) {
+    return count <= 2 ? 1 : count <= 5 ? 2 : count <= 9 ? 3 : 4;
+  }
+
   /**
    * 使用原生 DOM 绘制单年合并贡献图（支持单日 1/2/3 个平台横向均分拼接）
    */
@@ -62,9 +66,9 @@
       let daySum = 0;
       platforms.forEach(p => {
         const rec = maps[p.id] && maps[p.id][ds];
-        const c = rec ? (rec.count || 0) : 0;
+        const c = typeof rec === 'number' ? rec : (rec ? (rec.count || 0) : 0);
         if (c > 0) {
-          const l = rec.level != null ? rec.level : (c <= 2 ? 1 : c <= 5 ? 2 : c <= 9 ? 3 : 4);
+          const l = typeof rec === 'number' || rec.level == null ? levelForCount(c) : rec.level;
           active.push({ id: p.id, name: p.name, count: c, level: l });
           daySum += c;
         }

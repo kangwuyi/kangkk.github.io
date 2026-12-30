@@ -138,12 +138,17 @@
       rt.appendChild(el('span', 'badge', m ? p.mode : 'Empty'));
       mt.append(rt, el('div', 'handle', p.h)); ri.append(ic, mt);
       const st = el('div', 'cstats'), ps = el('strong', '', '0');
-      st.append(ps, el('span', '', 'commits across ' + years.length + ' years'));
+      const period = el('span', '', '');
+      st.append(ps, period);
       hd.append(ri, st); art.appendChild(hd);
 
+      const platformYears = p.id === 'gl' && Array.isArray(opts.gitlabYears) && opts.gitlabYears.length
+        ? opts.gitlabYears
+        : years;
+      period.textContent = 'commits across ' + platformYears.length + ' years';
       const yl = el('div', 'ylist');
       let ptot = 0;
-      years.forEach(y => {
+      platformYears.forEach(y => {
         const yb = el('div', 'yblk'), ytp = el('div', 'ytop'), yc = el('span', 'ycnt');
         ytp.append(el('span', 'ytag', y), yc); yb.appendChild(ytp);
         const hw = el('div', 'hwrap');
