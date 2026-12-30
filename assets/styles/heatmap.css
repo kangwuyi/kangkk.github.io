@@ -109,7 +109,7 @@ body {
 
 .dashboard {
   display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(320px, 0.85fr);
+  grid-template-columns: minmax(0, 950px) minmax(320px, 1fr);
   align-items: start;
   gap: 0;
 }
