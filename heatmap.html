@@ -221,6 +221,9 @@
         </aside>
       </main>
     </div>
+    <div class="footer-iframe">
+      <iframe src="./footer.html" title="网站页脚" frameborder="0"></iframe>
+    </div>
     <div id="tip" role="tooltip" aria-live="polite"></div>
 
     <script src="./heatmap/svg-chart.js"></script>
@@ -264,10 +267,12 @@
       let platformRenderPromise;
       function loadPlatformView() {
         if (platformRenderPromise) return;
-        platformRenderPromise = renderCommitPulse(platformOptions).catch((error) => {
-          platformRenderPromise = null;
-          console.error("Failed to render platform contributions:", error);
-        });
+        platformRenderPromise = renderCommitPulse(platformOptions).catch(
+          (error) => {
+            platformRenderPromise = null;
+            console.error("Failed to render platform contributions:", error);
+          },
+        );
       }
 
       const mergedOptions = {
@@ -351,6 +356,23 @@
         const url = new URL(image.dataset.src);
         url.searchParams.set("t", cacheBust);
         image.src = url.toString();
+      });
+    </script>
+    <script>
+      const footerFrame = document.querySelector(".footer-iframe iframe");
+
+      footerFrame.addEventListener("load", () => {
+        const footer = footerFrame.contentDocument?.querySelector(
+          ".inside-iframe-footer",
+        );
+        if (!footer) return;
+
+        const resizeFooterFrame = () => {
+          footerFrame.style.height = `${Math.ceil(footer.getBoundingClientRect().height)}px`;
+        };
+
+        resizeFooterFrame();
+        new ResizeObserver(resizeFooterFrame).observe(footer);
       });
     </script>
   </body>
