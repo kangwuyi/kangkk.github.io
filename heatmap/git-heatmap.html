@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Commit Pulse — 多平台 4 年 Git 贡献图</title>
-    <link rel="stylesheet" href="./assets/styles/heatmap.css" />
+    <link rel="stylesheet" href="../assets/styles/heatmap.css" />
   </head>
   <body>
     <div class="wrap">
@@ -40,9 +40,9 @@
     <div id="tip"></div>
 
     <!-- 渲染引擎二选一 -->
-    <script src="./heatmap/svg-chart.js"></script>
+    <script src="./svg-chart.js"></script>
     <!-- <script src="./heatmap/dom-chart.js"></script> -->
-    <script src="./heatmap/heatmap.js"></script>
+    <script src="./heatmap.js"></script>
     <script>
       renderCommitPulse({
         containerId: "stack",
@@ -56,7 +56,7 @@
         ghUser: "kangwuyi",
         ghDomain: "github.com",
         ghTitle: "GitHub Public",
-        ghIcon: "./heatmap/github.svg",
+        ghIcon: "./github.svg",
         ghDesc: "开源仓库与公开项目提交记录 · github-contributions-api",
 
         giteaUser: "kangwuyi",
@@ -64,12 +64,12 @@
         giteaTitle: "Gitea Self-Hosted",
         giteaIcon: "./heatmap/gitea.svg",
         giteaDesc: "自托管私有实验室与日常开发归档 · ./gitea.json",
-        giteaJson: "./heatmap/gitea.json",
+        giteaJson: "./gitea.json",
 
         gitlabUser: "kangwuyi",
         gitlabDomain: "gitlab.com",
         gitlabTitle: "GitLab / Archive",
-        gitlabIcon: "./heatmap/gitlab.svg",
+        gitlabIcon: "./gitlab.svg",
         gitlabDesc: "镜像仓库与历史备份归档 · 默认空数据",
 
         showMonths: true,

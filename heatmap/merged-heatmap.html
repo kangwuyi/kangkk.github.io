@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Commit Pulse — 多平台 4 年合并贡献图</title>
-    <link rel="stylesheet" href="./assets//styles/heatmap.css" />
+    <link rel="stylesheet" href="../assets/styles/heatmap.css" />
     <style>
       /* 合并图例专属多色块样式 */
       .m-leg {
@@ -63,9 +63,9 @@
     </div>
     <div id="tip"></div>
 
-    <!-- <script src="./heatmap/merged-svg-chart.js"></script> -->
-    <script src="./heatmap/merged-dom-chart.js"></script>
-    <script src="./heatmap/merged-heatmap.js"></script>
+    <!-- <script src="./merged-svg-chart.js"></script> -->
+    <script src="./merged-dom-chart.js"></script>
+    <script src="./merged-heatmap.js"></script>
     <script>
       renderMergedPulse({
         containerId: "stack",
@@ -78,16 +78,16 @@
         // GitHub 配置（填入用户名启用在线拉取，留空为空白）
         ghUser: "kangwuyi",
         ghTitle: "GitHub",
-        ghIcon: "./heatmap/github.svg",
+        ghIcon: "./github.svg",
 
         // Gitea 配置（读取本地 JSON）
         giteaTitle: "Gitea",
-        giteaIcon: "./heatmap/gitea.svg",
-        giteaJson: "./heatmap/gitea.json",
+        giteaIcon: "./gitea.svg",
+        giteaJson: "./gitea.json",
 
         // GitLab 配置（默认空数据）
         gitlabTitle: "GitLab",
-        gitlabIcon: "./heatmap/gitlab.svg",
+        gitlabIcon: "./gitlab.svg",
         gitlabJson: "",
 
         showMonths: true,
