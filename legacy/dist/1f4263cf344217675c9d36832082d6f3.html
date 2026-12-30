@@ -15,12 +15,14 @@
   <meta name="robots" content="noindex, nofollow" />
   <!-- 防止页面防盗链导致外链图片加载失败 -->
   <meta name="referrer" content="no-referrer-when-downgrade" />
+  <link rel="icon" href="https://365.kangwuyi.com/favicon.ico" type="image/x-icon" />
   <title>命运的捉弄</title>
   <!-- 1. 若资源在独立子域名（365.kangwuyi.com），提前建立 DNS + TLS 连接 -->
   <link rel="preconnect" href="https://365.kangwuyi.com" crossorigin />
   <!-- 2. 紧跟其后同步加载基准重置样式（置于 archive.css 等业务样式之前） -->
   <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/modern-normalize.min.css" />
   <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/github-markdown.min.css" />
+  <link rel="stylesheet" href="https://365.kangwuyi.com/assets/styles/root.css" />
   <link rel="stylesheet" href="../assets/css/journal.css" />
   <link rel="stylesheet" href="../assets/css/iframe.css" />
   <style>
@@ -127,11 +129,112 @@
   </style>
 </head>
 
-  <body>
+  <style>
+    .blob-wrapper {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      width: 200px;
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .blob-wrapper span {
+      position: relative;
+      z-index: 1;
+      color: #fff;
+      writing-mode: vertical-rl;
+      font-size: 24px;
+      letter-spacing: 0.2em;
+      font-family: serif;
+    }
+    .poem-v4-body {
+      padding: 0px;
+      margin: 0px;
+      background-color: #e2e2e2;
+      background-image: url(https://365.kangwuyi.com/legacy/assets/images/poem/poem-v4-bg-base.webp);
+      font-size: 15px;
+      line-height: 1em;
+      cursor: default;
+    }
+    .wrap {
+      background: transparent !important;
+    }
+    .poem-v4-entry {
+      letter-spacing: normal;
+      margin-left: 220px;
+      margin-bottom: auto;
+      width: 841px;
+      height: 430px;
+      margin-top: 132px;
+      writing-mode: vertical-rl;
+      background-image: url(https://365.kangwuyi.com/legacy/assets/images/poem/poem-v4-baseline.png);
+      background-repeat: no-repeat;
+    }
+    .poem-v4-entry-header {
+      margin-left: 61px;
+      width: 30px;
+      height: 100%;
+    }
+    .poem-v4-entry-header * {
+      line-height: 30px;
+      font-size: 1.4em;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+    }
+    .poem-v4-content {
+      margin-left: 0px;
+      margin-top: 2px;
+      display: block;
+      color: #333;
+    }
+    .poem-v4-content * {
+      font-weight: normal !important;
+      margin: 0;
+      padding: 0;
+    }
+    .poem-v4-content h1 {
+      line-height: 30px;
+      font-size: 1.4em;
+      letter-spacing: 0.1em;
+    }
+    .poem-v4-content h2 {
+      line-height: 30px;
+      font-size: 1.2em;
+      letter-spacing: 0.1em;
+    }
+    .poem-v4-content h3 {
+      line-height: 30px;
+      font-size: 1.2em;
+      letter-spacing: 0.1em;
+    }
+    .poem-v4-content p {
+      margin: 0 30px auto 30px;
+      font-size: 15px;
+      height: 430px;
+      letter-spacing: 0.15em;
+      line-height: 2em;
+    }
+    .poem-v4-content li {
+      font-size: 12px;
+      line-height: 2.5em;
+      letter-spacing: 0.09em;
+      margin: 0 20px auto 20px;
+      height: 430px;
+    }
+  </style>
+  <body class="poem-v4-body">
 <!-- inter html -->
     <div class="wrap">
-      <div class="wrap-dot" aria-hidden="true"></div>
-
+      <div class="blob-wrapper">
+        <canvas
+          id="pebbleCanvas"
+          width="200"
+          height="200"
+          style="position: absolute; inset: 0"></canvas>
+        <span> 首页 </span>
+      </div>
       <header class="journal-topbar">
         <a class="journal-back" href="index.html">
           <img src="https://365.kangwuyi.com/assets/images/gohome-v1.svg" alt="" />
@@ -142,7 +245,7 @@
         </p>
         <img
           class="hero-kangkang"
-          src="https://365.kangwuyi.com/assets/stamp/kangkang-black.webp"
+          src="https://365.kangwuyi.com/assets/stamp/kangkang-v2.png"
           data-cubox-image-id="1222674c9e98f1e5c3e917e332f692cf"
           data-cubox-image-index="1"
           data-cubox-image-load="false" />
@@ -158,44 +261,37 @@
             data-cubox-image-load="false" />
         </aside>
 
-        <article class="journal-entry">
-          <header class="journal-entry-header">
+        <article class="poem-v4-entry">
+          <header class="poem-v4-entry-header">
             <h1 class="md-title">
               命运的捉弄
-              <img
-                class="md-title-img"
-                src="https://365.kangwuyi.com/legacy/assets/images/red-bow.png"
-                alt="" />
             </h1>
           </header>
-          <div class="md-content markdown-body"><!-- kk-show true kk-show stop -->
+          <div class="poem-v4-content"><!-- kk-show true kk-show stop -->
 <!-- kk-mtime 2009-07-02 kk-mtime stop -->
-<h1>命运的捉弄</h1>
-<pre><code>上天把你送到我面前 
-我祈祷 
-在可能相见的最后一天 
-直到你真的出现 
-我不知所措 
-所有的话都埋藏 
-几句简单的问候 
-彼此都带着失望离散 
-把握 
-当所想的真实出现 
-又有谁可以完美的对待 
-彼此失望湮灭想念 
-也许从此不再 
-牵挂与惦记依然是记忆深处的留念 
-也许还会可以 
-却不知道下一次会在哪里相遇 
-而等待永远是最残酷的期盼 
+<!-- kk-template poem-v4 kk-template stop --><h1>命运的捉弄</h1>
+<pre><code>上天把你送到我面前
+我祈祷
+在可能相见的最后一天
+直到你真的出现
+我不知所措
+所有的话都埋藏
+几句简单的问候
+彼此都带着失望离散
+把握
+当所想的真实出现
+又有谁可以完美的对待
+彼此失望湮灭想念
+也许从此不再
+牵挂与惦记依然是记忆深处的留念
+也许还会可以
+却不知道下一次会在哪里相遇
+而等待永远是最残酷的期盼
 </code></pre>
 <p><em>2009年07月02日.初夏</em></p>
 </div>
         </article>
       </main>
-      <div class="githubchart-wrap">
-        <img src="https://kangwuyi.github.io/githubchart-api/githubchart-green.svg" alt="" />
-      </div>
       <div class="journal-qrcode-wrap">
         <aside class="journal-code-assets" aria-label="日记物料标识">
   <div class="journal-code-assets__meta">
@@ -206,8 +302,8 @@
     >
     <span class="journal-code-assets__hash">
       哈希:
-      <span class="journal-code-assets__hash-value" title="完整 MD5：55F597E15C003EA3B130BF9B57D1116A"
-        >55F597E1</span
+      <span class="journal-code-assets__hash-value" title="完整 MD5：0C6206CE0FC575E55673A0C3B416CCDC"
+        >0C6206CE</span
       >
     </span>
   </div>
@@ -270,5 +366,47 @@
 </script>
 
     </div>
+
+    <script>
+      const canvas = document.getElementById("pebbleCanvas");
+      const ctx = canvas.getContext("2d");
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 2;
+      const baseRadius = 72; // 基础半径
+      let phase = 0;
+
+      function drawOrganicBlob() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.beginPath();
+
+        const points = 120; // 采样点越多边缘越平滑
+        for (let i = 0; i <= points; i++) {
+          const angle = (i / points) * Math.PI * 2;
+          // 叠加不同频率的正弦波制造不规则鹅卵石起伏
+          const wave1 = Math.sin(angle * 2 + phase) * 4.5;
+          const wave2 = Math.cos(angle * 3 - phase * 0.8) * 3.5;
+          const wave3 = Math.sin(angle * 5 + phase * 1.2) * 1.5;
+          const r = baseRadius + wave1 + wave2 + wave3;
+
+          const x = cx + Math.cos(angle) * r;
+          const y = cy + Math.sin(angle) * r;
+
+          if (i === 0) {
+            ctx.moveTo(x, y);
+          } else {
+            ctx.lineTo(x, y);
+          }
+        }
+
+        ctx.closePath();
+        ctx.fillStyle = "#080808"; // 墨黑色填充
+        ctx.fill();
+
+        phase += 0.015; // 控制蠕动呼吸的速度
+        requestAnimationFrame(drawOrganicBlob);
+      }
+
+      drawOrganicBlob();
+    </script>
   </body>
 </html>

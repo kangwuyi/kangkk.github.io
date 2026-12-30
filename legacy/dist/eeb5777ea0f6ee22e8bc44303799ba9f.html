@@ -16,51 +16,81 @@
     <!-- 防止页面防盗链导致外链图片加载失败 -->
     <meta name="referrer" content="no-referrer-when-downgrade" />
     <title>kangwuyi</title>
+    <link rel="icon" href="https://365.kangwuyi.com/favicon.ico" type="image/x-icon" />
     <!-- 1. 若资源在独立子域名（365.kangwuyi.com），提前建立 DNS + TLS 连接 -->
     <link rel="preconnect" href="https://365.kangwuyi.com" crossorigin />
     <!-- 2. 紧跟其后同步加载基准重置样式（置于 archive.css 等业务样式之前） -->
     <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/modern-normalize.min.css" />
+    <link rel="stylesheet" href="https://365.kangwuyi.com/assets/styles/root.css" />
     <link rel="stylesheet" href="../assets/css/archive.css" />
+    <!-- crossorigin 属性即使同源也必须加上，否则会导致字体被重复下载两次 -->
+    <link
+      rel="preload"
+      href="https://365.kangwuyi.com/assets/fonts/pirate/JPScript-Regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin />
+    <link
+      rel="preload"
+      href="https://365.kangwuyi.com/assets/fonts/pirate/founders-grotesk-text-regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin />
   </head>
-  <body>
+  <body class="archive-page">
     
     <main class="page">
       <nav class="navigation" aria-label="Main navigation">
-        <svg class="menu-mark" viewBox="0 0 16 14" aria-hidden="true">
-          <use
-            href="../assets/images/menu-mark.svg#menu-mark"
-            width="100%"
-            height="100%" />
-        </svg>
-        <div>
-          <p class="menu-title">Menu</p>
-          <div class="menu-links">
-            
-            
-            <a href="c2fa466d4e8dc6f0cde23ab00181a3c8.html">candies</a>
-            
-            
-            
-            <a class="call-link" href="eeb5777ea0f6ee22e8bc44303799ba9f.html">
-              chestnut
-              <svg viewBox="0 0 12 12" aria-hidden="true">
-                <use
-                  href="../assets/images/external-link.svg#external-link"
-                  width="100%"
-                  height="100%" />
-              </svg>
-            </a>
-            
-            
-            
-            <a href="b146666260aabfa0120063317c908a76.html">longan</a>
-            
-            
-            
-            <a href="dccefdcd9222dd1c20f8de6b4407bfa8.html">waterChestnut</a>
-            
-            
+        <div class="menu-base">
+          <svg class="menu-mark" viewBox="0 0 16 14" aria-hidden="true">
+            <use
+              href="../assets/images/menu-mark.svg#menu-mark"
+              width="100%"
+              height="100%" />
+          </svg>
+          <div>
+            <p class="menu-title">Menu</p>
+            <div class="menu-links">
+              
+              
+              <a href="c2fa466d4e8dc6f0cde23ab00181a3c8.html">candies</a>
+              
+              
+              
+              <a class="call-link" href="eeb5777ea0f6ee22e8bc44303799ba9f.html">
+                chestnut
+                <svg viewBox="0 0 12 12" aria-hidden="true">
+                  <use
+                    href="../assets/images/external-link.svg#external-link"
+                    width="100%"
+                    height="100%" />
+                </svg>
+              </a>
+              
+              
+              
+              <a href="b146666260aabfa0120063317c908a76.html">longan</a>
+              
+              
+              
+              <a href="dccefdcd9222dd1c20f8de6b4407bfa8.html">waterChestnut</a>
+              
+              
+            </div>
           </div>
+        </div>
+
+        <a
+          class="menu-notion"
+          href="https://kangwuyi.notion.site/1fcf4cc399b7442b96e2e9df35e0374b?v=d143ac63ea444485996a359b4e8b896c">
+          <img src="https://365.kangwuyi.com/assets/stamp/tools/notion.svg" alt="notion" />
+        </a>
+
+        <div class="sheet-menu">
+          <a href="/legacy/index.html">legacy</a>
+          <a href="/legacy/about.html">about</a>
+          <a href="https://365.kangwuyi.com/heatmap.html">readme</a>
+          <a href="/legacy/nothing.html">nothing</a>
         </div>
       </nav>
 
@@ -76,18 +106,24 @@
               width="100%"
               height="100%" />
           </svg>
-          <p>Creative agency based in<br />Normandy &amp; California</p>
-          <p class="phone"><span>•</span> +33 6 22 25 78 97</p>
+          <p>
+            The main webpage is in<!-- 
+             --><br /><!-- 
+              --><a href="https://kangwuyi.com/">kangwuyi</a> &amp;
+            <a href="https://365.kangwuyi.com/">365</a>
+          </p>
+          <p class="phone"><span>•</span> +q319 0503</p>
+          <p class="phone"><span>•</span> 3.14@kangwuyi.com</p>
         </aside>
 
         <aside class="brand-2th" aria-label="Bruno creative agency">
           <svg
             class="car-art"
-            viewBox="0 0 240 210"
+            viewBox="0 0 194 200"
             role="img"
             aria-label="Illustration of a small vintage rally car">
             <use
-              href="../assets/images/car-art.svg#car-art"
+              href="../assets/images/car-art.svg?v=4#car-art"
               width="100%"
               height="100%" />
           </svg>
@@ -106,7 +142,7 @@
           class="title-lists">
           
           <div class="title-item">
-            <a href="1a6da68b78110743ec392fac7e770916.html" style="--pebble-radius: 46% 65% 57% 50% / 40% 50% 53% 52%;">
+            <a href="1a6da68b78110743ec392fac7e770916.html" style="--pebble-radius: 48% 47% 49% 68% / 42% 40% 67% 58%;">
               2023年度
             </a>
           </div>

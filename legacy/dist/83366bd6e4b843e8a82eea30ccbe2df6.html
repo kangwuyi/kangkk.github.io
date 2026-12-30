@@ -15,12 +15,14 @@
   <meta name="robots" content="noindex, nofollow" />
   <!-- 防止页面防盗链导致外链图片加载失败 -->
   <meta name="referrer" content="no-referrer-when-downgrade" />
+  <link rel="icon" href="https://365.kangwuyi.com/favicon.ico" type="image/x-icon" />
   <title>当我们回首张望</title>
   <!-- 1. 若资源在独立子域名（365.kangwuyi.com），提前建立 DNS + TLS 连接 -->
   <link rel="preconnect" href="https://365.kangwuyi.com" crossorigin />
   <!-- 2. 紧跟其后同步加载基准重置样式（置于 archive.css 等业务样式之前） -->
   <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/modern-normalize.min.css" />
   <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/github-markdown.min.css" />
+  <link rel="stylesheet" href="https://365.kangwuyi.com/assets/styles/root.css" />
   <link rel="stylesheet" href="../assets/css/journal.css" />
   <link rel="stylesheet" href="../assets/css/iframe.css" />
   <style>
@@ -127,22 +129,167 @@
   </style>
 </head>
 
+  <style type="text/css">
+    .kwy-links-v2 {
+      writing-mode: vertical-rl;
+      transform: rotate(-45deg);
+      position: fixed;
+      left: 20px;
+      top: 20px;
+      color: #d60d21;
+      text-align: left;
+      letter-spacing: 0.125em;
+      z-index: 10;
+      left: 40px;
+      top: 30px;
+      font-size: 24px;
+      line-height: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      transition: opacity 0.3s ease;
+      opacity: 1;
+    }
+    .kwy-links-v2 a {
+      position: relative;
+      text-decoration: none;
+      color: #d60d21;
+    }
+    .kwy-links-v2 a:hover {
+      opacity: 0.6;
+    }
+    .kwy-links-v3 {
+      position: fixed;
+      right: 30px;
+      bottom: 30px;
+      width: 156px;
+      height: 156px;
+      z-index: 999;
+    }
+    .kwy-links-v3 .bg {
+      transition: all 2s ease;
+      position: absolute;
+      left: 0;
+      top: 0;
+      background: url(https://365.kangwuyi.com/legacy/assets/images/poem/poem-v2-bg_circle.png)
+        no-repeat left top;
+      background-size: 156px 156px;
+      width: 156px;
+      height: 156px;
+      animation: spin 10s linear infinite;
+    }
+    .kwy-links-v3 p {
+      position: relative;
+      width: 156px;
+      height: 156px;
+      font-size: 19px;
+      line-height: 1.55;
+      display: block;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+    .kwy-links-v3 a {
+      transform: rotate(15deg);
+      display: block;
+      text-decoration: none;
+      transition: opacity 0.3s ease;
+      padding: 30px 0;
+      width: 156px;
+    }
+    .kwy-links-v3 a:hover {
+      opacity: 0.6;
+    }
+
+    @keyframes spin {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+    .poem-v2-md-title {
+      position: relative;
+      writing-mode: vertical-rl;
+      box-sizing: border-box;
+      margin: 0 auto 0 auto;
+      padding: 0;
+      line-height: 1;
+      text-align: center;
+      letter-spacing: 0.125em;
+      color: #192336;
+      display: inline-block;
+      z-index: 1;
+      width: 30px;
+      height: 615px;
+      font-size: 30px;
+    }
+    .poem-v2-entry-header {
+      text-align: center;
+    }
+    .poem-v2-md-content {
+      position: relative;
+      box-sizing: border-box;
+      padding: 0 40px;
+      font-size: 18px;
+      text-align: justify;
+      line-height: 1.77;
+      letter-spacing: 0.05em;
+      z-index: 1;
+      width: 100%;
+      margin-bottom: 80px;
+    }
+
+    .vertical-container {
+      /* 关键 1：外层保持默认水平流，用 row-reverse 实现从右向左排列，超宽自动向下换行 */
+      /* 因为外层是正常水平文档流，浏览器能 100% 准确计算换行后的总高度，彻底解决底部重叠！ */
+      display: flex;
+      flex-direction: row-reverse; /* 从右向左排 */
+      flex-wrap: wrap; /* 排满横向宽度后，自动向下折行 */
+      justify-content: flex-start; /* 靠右对齐 */
+      align-items: flex-start;
+      row-gap: 80px; /* 上下各排之间的间距 */
+      column-gap: 1.5em; /* 同一排内各段落之间的左右间距 */
+      width: 100%;
+    }
+
+    /* 关键 2：只让里面的每个独立内容块（段落、标题、列表）进入竖排模式，并定死高度 500px */
+    .vertical-container > * {
+      writing-mode: vertical-rl;
+      height: 500px; /* 严格定死每栏（每排）高度为 500px */
+      width: max-content; /* 每个段落根据自身字数，从右向左撑开自己需要的宽度 */
+      max-width: 100%; /* 防止单个超长段落超出屏幕宽度 */
+      margin: 0;
+    }
+    .poem-v2-md-content p {
+      text-indent: 1em;
+    }
+  </style>
   <body>
 <!-- inter html -->
     <div class="wrap">
-      <div class="wrap-dot" aria-hidden="true"></div>
-
+      <div class="kwy-links-v2">
+        <a href="">kangwuyi</a>
+        <a href="" style="text-orientation: upright">365</a>
+        <a href="">legacy</a>
+      </div>
+      <div class="kwy-links-v3">
+        <div class="bg"></div>
+        <p>
+          <a href="https://365.kangwuyi.com/legacy/dist/index.html"
+            >此处返回<br />上一页<br />Index<span> / </span>Menu</a
+          >
+        </p>
+      </div>
       <header class="journal-topbar">
-        <a class="journal-back" href="index.html">
-          <img src="https://365.kangwuyi.com/assets/images/gohome-v1.svg" alt="" />
-        </a>
-        <p class="journal-wordmark">
-          <span>日</span> /
+        <p class="journal-wordmark" style="margin-left: auto">
+          <span style="color: #d60d21; font-weight: bold">日</span> /
           月
         </p>
         <img
           class="hero-kangkang"
-          src="https://365.kangwuyi.com/assets/stamp/kangkang-black.webp"
+          src="https://365.kangwuyi.com/assets/stamp/kangkang-v2.png"
           data-cubox-image-id="1222674c9e98f1e5c3e917e332f692cf"
           data-cubox-image-index="1"
           data-cubox-image-load="false" />
@@ -159,18 +306,14 @@
         </aside>
 
         <article class="journal-entry">
-          <header class="journal-entry-header">
-            <h1 class="md-title">
-              当我们回首张望
-              <img
-                class="md-title-img"
-                src="https://365.kangwuyi.com/legacy/assets/images/red-bow.png"
-                alt="" />
-            </h1>
+          <header class="poem-v2-entry-header">
+            <h1 class="poem-v2-md-title">《当我们回首张望》</h1>
           </header>
-          <div class="md-content markdown-body"><!-- kk-show true kk-show stop -->
+          <div class="poem-v2-md-content">
+            <div class="vertical-container">
+              <!-- kk-show true kk-show stop -->
 <!-- kk-mtime 2010-12-02 kk-mtime stop -->
-<h1>当我们回首张望</h1>
+<!-- kk-template poem-v2 kk-template stop --><h1>当我们回首张望</h1>
 <pre>
   <code class="text">当我们回首张望,看到的是一连串的挫折与辛苦,狼藉不堪的记忆与前所未有的羞辱,我们又会怎么做呢?
 
@@ -185,14 +328,12 @@
 当冷漠地风吹偏轨迹,平静无声的海面只留下了我们寂寞的依旧在重复着自己的惊慌失措.
 
 时间慢慢走过,在夕阳里,我们是被遗弃的如同在黑暗中呜咽的小孩,一步步,渐行渐远...</code>
-</pre>
-<p><em>2010年12月02日</em></p>
-</div>
+</pre><p><em>2010年12月02日</em></p>
+
+            </div>
+          </div>
         </article>
       </main>
-      <div class="githubchart-wrap">
-        <img src="https://kangwuyi.github.io/githubchart-api/githubchart-green.svg" alt="" />
-      </div>
       <div class="journal-qrcode-wrap">
         <aside class="journal-code-assets" aria-label="日记物料标识">
   <div class="journal-code-assets__meta">
@@ -203,8 +344,8 @@
     >
     <span class="journal-code-assets__hash">
       哈希:
-      <span class="journal-code-assets__hash-value" title="完整 MD5：463293741FDB976EC94C4C15AB78E160"
-        >46329374</span
+      <span class="journal-code-assets__hash-value" title="完整 MD5：99558334C2C9F94C8221617720955F29"
+        >99558334</span
       >
     </span>
   </div>

@@ -15,12 +15,14 @@
   <meta name="robots" content="noindex, nofollow" />
   <!-- 防止页面防盗链导致外链图片加载失败 -->
   <meta name="referrer" content="no-referrer-when-downgrade" />
+  <link rel="icon" href="https://365.kangwuyi.com/favicon.ico" type="image/x-icon" />
   <title>看不见的绳索</title>
   <!-- 1. 若资源在独立子域名（365.kangwuyi.com），提前建立 DNS + TLS 连接 -->
   <link rel="preconnect" href="https://365.kangwuyi.com" crossorigin />
   <!-- 2. 紧跟其后同步加载基准重置样式（置于 archive.css 等业务样式之前） -->
   <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/modern-normalize.min.css" />
   <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/github-markdown.min.css" />
+  <link rel="stylesheet" href="https://365.kangwuyi.com/assets/styles/root.css" />
   <link rel="stylesheet" href="../assets/css/journal.css" />
   <link rel="stylesheet" href="../assets/css/iframe.css" />
   <style>
@@ -127,11 +129,47 @@
   </style>
 </head>
 
-  <body>
+  <style type="text/css">
+    .poem-v3-body {
+      padding: 0px;
+      margin: 0px;
+      outline: 0;
+      vertical-align: baseline;
+      background: rgba(0, 0, 0, 0);
+      background-image: url(https://365.kangwuyi.com/legacy/assets/images/poem/poem-v3-bg-base.webp);
+      cursor: default;
+    }
+    .wrap {
+      background: transparent !important;
+    }
+    .poem-v3-title {
+      margin-bottom: 40px;
+      text-align: center;
+      font-weight: 500;
+      line-height: 1.74;
+      font-size: 24px;
+      letter-spacing: 3.6px;
+    }
+    .poem-v3-content {
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: 1.12px;
+      margin: 0px 20px;
+      position: relative;
+      transform: translateX(-50%);
+      left: 50%;
+      top: 0px;
+      width: 650px;
+      height: 650px;
+      line-height: 2.65;
+      writing-mode: vertical-rl;
+      column-width: 15em;
+      column-gap: 80px;
+    }
+  </style>
+  <body class="poem-v3-body">
 <!-- inter html -->
     <div class="wrap">
-      <div class="wrap-dot" aria-hidden="true"></div>
-
       <header class="journal-topbar">
         <a class="journal-back" href="index.html">
           <img src="https://365.kangwuyi.com/assets/images/gohome-v1.svg" alt="" />
@@ -142,7 +180,7 @@
         </p>
         <img
           class="hero-kangkang"
-          src="https://365.kangwuyi.com/assets/stamp/kangkang-black.webp"
+          src="https://365.kangwuyi.com/assets/stamp/kangkang-v2.png"
           data-cubox-image-id="1222674c9e98f1e5c3e917e332f692cf"
           data-cubox-image-index="1"
           data-cubox-image-load="false" />
@@ -160,17 +198,13 @@
 
         <article class="journal-entry">
           <header class="journal-entry-header">
-            <h1 class="md-title">
+            <h1 class="poem-v3-title">
               看不见的绳索
-              <img
-                class="md-title-img"
-                src="https://365.kangwuyi.com/legacy/assets/images/red-bow.png"
-                alt="" />
             </h1>
           </header>
-          <div class="md-content markdown-body"><!-- kk-show true kk-show stop -->
+          <div class="poem-v3-content"><!-- kk-show true kk-show stop -->
 <!-- kk-mtime 2011-04-13 kk-mtime stop -->
-<h1>看不见的绳索</h1>
+<!-- kk-template poem-v3 kk-template stop --><h1>看不见的绳索</h1>
 <pre>
   <code class="text">清凉的秋风吹落了一地的红叶，随着脚步踩碎的不只是干枯的叶子，还有我们不愿回旋的记忆。
 
@@ -193,9 +227,6 @@
 </div>
         </article>
       </main>
-      <div class="githubchart-wrap">
-        <img src="https://kangwuyi.github.io/githubchart-api/githubchart-green.svg" alt="" />
-      </div>
       <div class="journal-qrcode-wrap">
         <aside class="journal-code-assets" aria-label="日记物料标识">
   <div class="journal-code-assets__meta">
@@ -206,8 +237,8 @@
     >
     <span class="journal-code-assets__hash">
       哈希:
-      <span class="journal-code-assets__hash-value" title="完整 MD5：F27E573D77A40795CAF60ECD1253F60D"
-        >F27E573D</span
+      <span class="journal-code-assets__hash-value" title="完整 MD5：BD4D04F03B76B6032D37DB16F4707724"
+        >BD4D04F0</span
       >
     </span>
   </div>
@@ -269,5 +300,35 @@
 </script>
 
     </div>
+    <script>
+      (() => {
+        const entry = document.querySelector(".journal-entry");
+        const content = document.querySelector(".poem-v3-content");
+        if (!entry || !content) {
+          throw new Error("poem-v3 content container is missing");
+        }
+
+        const fitEntryToContent = () => {
+          const entryRect = entry.getBoundingClientRect();
+          const contentRect = content.getBoundingClientRect();
+          const contentStyle = getComputedStyle(content);
+          const entryStyle = getComputedStyle(entry);
+          const requiredHeight =
+            contentRect.top -
+            entryRect.top +
+            content.scrollHeight +
+            parseFloat(contentStyle.marginBottom) +
+            parseFloat(entryStyle.paddingBottom) +
+            parseFloat(entryStyle.borderBottomWidth);
+
+          entry.style.minHeight = `${Math.ceil(requiredHeight)}px`;
+        };
+
+        fitEntryToContent();
+        new ResizeObserver(fitEntryToContent).observe(content);
+        window.addEventListener("resize", fitEntryToContent);
+        document.fonts?.ready.then(fitEntryToContent);
+      })();
+    </script>
   </body>
 </html>
