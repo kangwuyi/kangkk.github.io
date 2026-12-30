@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="chrome=1" />
+    <meta name="robots" content="noarchive" />
+    <title>今日事后日做</title>
+    <link href="https://365.kangwuyi.com/favicon.ico" type="image/x-icon" rel="shortcut icon" />
+    <link rel="stylesheet" href="/assets/libs/modern-normalize.min.css" />
+    <link rel="stylesheet" href="/assets/styles/root.css" />
+    <link rel="stylesheet" href="./assets/css/iframe.css" />
+    <link rel="stylesheet" href="./readme/index.css" />
+    <!-- 主网页 index.html 的 <head> 中 -->
+    <!-- <link rel="preload" href="/assets/child-a.css" as="style"> -->
+  </head>
+  <body>
+    <div class="body-wrap">
+      <!-- 极淡微颗粒层 -->
+      <svg class="grain-micro" xmlns="http://www.w3.org/2000/svg">
+        <filter id="warm-white-grain-1">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.88"
+            numOctaves="4"
+            stitchTiles="stitch" />
+          <feColorMatrix type="saturate" values="0" />
+        </filter>
+        <rect width="100%" height="100%" filter="url(#warm-white-grain-1)" />
+      </svg>
+
+      <!-- 细腻棉纸纤维交错层 -->
+      <svg class="grain-fiber" xmlns="http://www.w3.org/2000/svg">
+        <filter id="warm-white-grain-2">
+          <feTurbulence
+            type="turbulence"
+            baseFrequency="1.85"
+            numOctaves="2"
+            stitchTiles="stitch" />
+          <feColorMatrix type="saturate" values="0" />
+        </filter>
+        <rect width="100%" height="100%" filter="url(#warm-white-grain-2)" />
+      </svg>
+
+      <div class="sheet-body">
+        <div class="sheet-wrapper">
+          <div class="washi-tape tape-left" aria-hidden="true"></div>
+          <div class="washi-tape tape-center" aria-hidden="true"></div>
+          <div class="washi-tape tape-right" aria-hidden="true"></div>
+
+          <div class="torn-underlayer" aria-hidden="true"></div>
+          <div class="rip-patch-tape" aria-hidden="true"></div>
+
+          <main class="editorial-sheet">
+            <div class="top-press-rule" aria-hidden="true"></div>
+            <div class="coffee-ring" aria-hidden="true"></div>
+
+            <static-part src="./readme/header.html" css="./readme/index.css"></static-part>
+
+            <div class="stick-wrap">
+              <!-- 高反差黑底红边通栏 -->
+              <div class="headline-strip">
+                <h2>重要待办清单置顶</h2>
+                <span class="badge-pill">【留存备忘】</span>
+              </div>
+
+              <static-part src="./readme/stick.html" css="./readme/index.css"></static-part>
+            </div>
+
+            <!-- 贯穿版面的中缝横向撕裂破口 -->
+            <div class="horizontal-rip" aria-hidden="true"></div>
+
+            <!-- 三栏编辑部非对称网格 -->
+            <div class="columns-grid">
+              <static-part src="./readme/middle-left.html" css="./readme/index.css"></static-part>
+
+              <static-part src="./readme/middle-center.html" css="./readme/index.css"></static-part>
+
+              <static-part src="./readme/middle-right.html" css="./readme/index.css"></static-part>
+            </div>
+
+            <footer class="body-footer" style="margin-top: 40px">
+              <div class="footer-iframe">
+                <iframe src="../footer.html" title="网站页脚"></iframe>
+              </div>
+            </footer>
+          </main>
+        </div>
+      </div>
+    </div>
+    <script src="./readme/static-part.js"></script>
+  </body>
+</html>
