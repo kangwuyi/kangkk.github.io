@@ -32,7 +32,7 @@
       "slug": "sample-life-diary",
       "title": "Sample Life Diary",
       "category": "life",
-      "content": "<!-- kk-template poem-1th kk-template stop --><h1>Sample Life Diary</h1><p>Example content lets you inspect the journal template without building the Markdown archive.</p>"
+      "content": "<!-- kk-template poem-v1 kk-template stop --><h1>Sample Life Diary</h1><p>Example content lets you inspect the journal template without building the Markdown archive.</p>"
     },
     {
       "slug": "sample-note",
