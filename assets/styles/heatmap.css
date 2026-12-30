@@ -109,7 +109,7 @@ body {
 
 .dashboard {
   display: grid;
-  grid-template-columns: minmax(0, 915px) minmax(320px, 1fr);
+  grid-template-columns: minmax(0, min(915px, 58.333333%)) minmax(0, 1fr);
   align-items: start;
   gap: 0;
 }
@@ -676,6 +676,25 @@ body {
   min-height: 139px;
 }
 
+@media (max-width: 914px) {
+  .dashboard {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .git-panel,
+  .wiki-panel {
+    padding: 18px 0;
+  }
+
+  .git-panel {
+    border-right: 0;
+    border-bottom: 2px dashed var(--gh-text-primary);
+  }
+
+  .wiki-panel {
+    padding-left: 0;
+  }
+}
+
 @media (max-width: 768px) {
   .dashboard {
     grid-template-columns: minmax(0, 1fr);
@@ -684,11 +703,9 @@ body {
   .stats {
     grid-template-columns: minmax(0, 1fr);
   }
-  .git-panel {
-    padding: 18px 18px 18px 0;
-  }
+  .git-panel,
   .wiki-panel {
-    padding: 18px 0 18px 18px;
+    padding: 18px 0;
   }
 }
 
