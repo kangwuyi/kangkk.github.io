@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Git 多平台与 MediaWiki 历年贡献热力图">
+    <title>Commit Pulse · Contributions</title>
+    <link rel="stylesheet" href="./assets/styles/heatmap.css">
+  </head>
+  <body>
+    <div class="wrap heatmap-page">
+      <header class="page-header">
+        <div>
+          <div class="brand">
+            <span class="dot"></span>
+            <h1>Commit Pulse</h1>
+          </div>
+          <p class="sub">Git 多平台与 MediaWiki 历年贡献档案</p>
+        </div>
+        <div class="pill">CONTRIBUTION ARCHIVE</div>
+      </header>
+
+      <main class="dashboard">
+        <section class="card git-panel" aria-labelledby="git-heading">
+          <div class="panel-heading">
+            <div>
+              <h2 id="git-heading">Git Contributions</h2>
+              <p class="sub">GitHub · Gitea · GitLab</p>
+            </div>
+            <div class="tabs" role="tablist" aria-label="Git 贡献图展示方式">
+              <button
+                class="tab"
+                id="platforms-tab"
+                type="button"
+                role="tab"
+                aria-selected="true"
+                aria-controls="platforms-panel"
+                tabindex="0"
+              >
+                按平台
+              </button>
+              <button
+                class="tab"
+                id="merged-tab"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="merged-panel"
+                tabindex="-1"
+              >
+                合并展示
+              </button>
+            </div>
+          </div>
+
+          <div
+            id="platforms-panel"
+            class="tab-panel"
+            role="tabpanel"
+            aria-labelledby="platforms-tab"
+          >
+            <div class="pill engine-badge" id="platform-engine">2023 — 2026 · SVG</div>
+            <section class="stats" aria-label="Git 多平台统计">
+              <div class="scard">
+                <div class="slbl">4-Year Total Commits</div>
+                <div class="sval" id="platform-total">0</div>
+                <div class="smeta">跨平台累计提交</div>
+              </div>
+              <div class="scard">
+                <div class="slbl">Annual Span</div>
+                <div class="sval">4 Years</div>
+                <div class="smeta">每年独立完整热力图</div>
+              </div>
+              <div class="scard">
+                <div class="slbl">Active Platforms</div>
+                <div class="sval" id="platform-active">0 / 3</div>
+                <div class="smeta">GitHub · Gitea · GitLab</div>
+              </div>
+            </section>
+            <div class="stack" id="platform-stack"></div>
+          </div>
+
+          <div
+            id="merged-panel"
+            class="tab-panel"
+            role="tabpanel"
+            aria-labelledby="merged-tab"
+            hidden
+          >
+            <div class="pill engine-badge" id="merged-engine">2023 — 2026 · MERGED</div>
+            <section class="stats" aria-label="Git 合并统计">
+              <div class="scard">
+                <div class="slbl">4-Year Merged Commits</div>
+                <div class="sval" id="merged-total">0</div>
+                <div class="smeta">所有平台累计提交总和</div>
+              </div>
+              <div class="scard">
+                <div class="slbl">Multi-Platform Days</div>
+                <div class="sval" id="overlap-count">0 Days</div>
+                <div class="smeta">单日多平台同时提交天数</div>
+              </div>
+              <div class="scard">
+                <div class="slbl">Active Sources</div>
+                <div class="sval" id="merged-active">0 / 3</div>
+                <div class="smeta">GitHub · Gitea · GitLab</div>
+              </div>
+            </section>
+            <div class="stack" id="merged-stack"></div>
+          </div>
+        </section>
+
+        <aside class="card wiki-panel" aria-labelledby="wiki-heading">
+          <div class="panel-heading">
+            <div>
+              <h2 id="wiki-heading">MediaWiki Contributions</h2>
+              <p class="sub">历年编辑贡献热力图</p>
+            </div>
+            <span class="pill">2020 — 2026</span>
+          </div>
+          <div class="wiki-years">
+            <article class="wiki-year">
+              <h3>2026</h3>
+              <div class="wiki-chart wiki-chart-remote">
+                <img
+                  class="wiki-image"
+                  src="about:blank"
+                  data-daily-cache-bust
+                  data-src="https://kangwuyi.github.io/mediawikichart-api/chart.svg"
+                  width="771"
+                  height="139"
+                  alt="MediaWiki 2026 年贡献热力图"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+            </article>
+            <article class="wiki-year">
+              <h3>2025</h3>
+              <div class="wiki-chart">
+                <img class="wiki-image" src="./heatmap/mediawiki/2025.svg" width="771" height="139" alt="MediaWiki 2025 年贡献热力图" loading="lazy" decoding="async">
+              </div>
+            </article>
+            <article class="wiki-year">
+              <h3>2024</h3>
+              <div class="wiki-chart">
+                <img class="wiki-image" src="./heatmap/mediawiki/2024.svg" width="771" height="139" alt="MediaWiki 2024 年贡献热力图" loading="lazy" decoding="async">
+              </div>
+            </article>
+            <article class="wiki-year">
+              <h3>2023</h3>
+              <div class="wiki-chart">
+                <img class="wiki-image" src="./heatmap/mediawiki/2023.svg" width="771" height="139" alt="MediaWiki 2023 年贡献热力图" loading="lazy" decoding="async">
+              </div>
+            </article>
+            <article class="wiki-year">
+              <h3>2022</h3>
+              <div class="wiki-chart">
+                <img class="wiki-image" src="./heatmap/mediawiki/2022.svg" width="771" height="139" alt="MediaWiki 2022 年贡献热力图" loading="lazy" decoding="async">
+              </div>
+            </article>
+            <article class="wiki-year">
+              <h3>2021</h3>
+              <div class="wiki-chart">
+                <img class="wiki-image" src="./heatmap/mediawiki/2021.svg" width="771" height="139" alt="MediaWiki 2021 年贡献热力图" loading="lazy" decoding="async">
+              </div>
+            </article>
+            <article class="wiki-year">
+              <h3>2020</h3>
+              <div class="wiki-chart">
+                <img class="wiki-image" src="./heatmap/mediawiki/2020.svg" width="771" height="139" alt="MediaWiki 2020 年贡献热力图" loading="lazy" decoding="async">
+              </div>
+            </article>
+          </div>
+        </aside>
+      </main>
+    </div>
+    <div id="tip" role="tooltip" aria-live="polite"></div>
+
+    <script src="./heatmap/svg-chart.js"></script>
+    <script src="./heatmap/heatmap.js"></script>
+    <script src="./heatmap/merged-dom-chart.js"></script>
+    <script src="./heatmap/merged-heatmap.js"></script>
+    <script>
+      const contributionYears = [2026, 2025, 2024, 2023];
+
+      renderCommitPulse({
+        containerId: "platform-stack",
+        tooltipId: "tip",
+        totalId: "platform-total",
+        activeId: "platform-active",
+        engineBadgeId: "platform-engine",
+        pageTitle: "Commit Pulse",
+        pageDesc: "Git 多平台与 MediaWiki 历年贡献档案",
+        years: contributionYears,
+        ghUser: "kangwuyi",
+        ghTitle: "GitHub Public",
+        ghIcon: "./heatmap/github.svg",
+        giteaUser: "kangwuyi",
+        giteaDomain: "192.168.51.4",
+        giteaTitle: "Gitea Self-Hosted",
+        giteaIcon: "./heatmap/gitea.svg",
+        giteaJson: "./heatmap/gitea.json",
+        gitlabUser: "kangwuyi",
+        gitlabDomain: "gitlab.com",
+        gitlabTitle: "GitLab / Archive",
+        gitlabIcon: "./heatmap/gitlab.svg",
+        showMonths: true,
+        showWeekdays: true,
+      });
+
+      renderMergedPulse({
+        containerId: "merged-stack",
+        tooltipId: "tip",
+        totalId: "merged-total",
+        overlapId: "overlap-count",
+        activeId: "merged-active",
+        engineBadgeId: "merged-engine",
+        years: contributionYears,
+        ghUser: "kangwuyi",
+        ghTitle: "GitHub",
+        ghIcon: "./heatmap/github.svg",
+        giteaTitle: "Gitea",
+        giteaIcon: "./heatmap/gitea.svg",
+        giteaJson: "./heatmap/gitea.json",
+        gitlabTitle: "GitLab",
+        gitlabIcon: "./heatmap/gitlab.svg",
+        showMonths: true,
+        showWeekdays: true,
+      });
+
+      const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+      const panels = tabs.map((tab) =>
+        document.getElementById(tab.getAttribute("aria-controls")),
+      );
+
+      function selectTab(index, moveFocus = false) {
+        tabs.forEach((tab, tabIndex) => {
+          const selected = tabIndex === index;
+          tab.setAttribute("aria-selected", String(selected));
+          tab.tabIndex = selected ? 0 : -1;
+          panels[tabIndex].hidden = !selected;
+        });
+        if (moveFocus) tabs[index].focus();
+      }
+
+      tabs.forEach((tab, index) => {
+        tab.addEventListener("click", () => selectTab(index));
+        tab.addEventListener("keydown", (event) => {
+          let nextIndex = index;
+          if (event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
+          else if (event.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
+          else if (event.key === "Home") nextIndex = 0;
+          else if (event.key === "End") nextIndex = tabs.length - 1;
+          else return;
+          event.preventDefault();
+          selectTab(nextIndex, true);
+        });
+      });
+
+      const cacheBust = Date.now();
+      document.querySelectorAll("[data-daily-cache-bust]").forEach((image) => {
+        const url = new URL(image.dataset.src);
+        url.searchParams.set("t", cacheBust);
+        image.src = url.toString();
+      });
+    </script>
+  </body>
+</html>
