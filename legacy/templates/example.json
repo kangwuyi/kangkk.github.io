@@ -50,7 +50,7 @@
       "slug": "sample-pebble-002",
       "title": "响应式字体 002",
       "category": "life",
-      "content": "<h1>响应式字体 002</h1><p>Example entry 002 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+      "content": "<!-- kk-template poem-v2 kk-template stop --><h1>响应式字体 002</h1><p>Example entry 002 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
     },
     {
       "slug": "sample-pebble-003",
@@ -68,7 +68,7 @@
       "slug": "sample-pebble-005",
       "title": "视口缩放 005 · 标签云适配测试",
       "category": "life",
-      "content": "<h1>视口缩放 005 · 标签云适配测试</h1><p>Example entry 005 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+      "content": "<!-- kk-template poem-v3 kk-template stop --><h1>视口缩放 005 · 标签云适配测试</h1><p>Example entry 005 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
     },
     {
       "slug": "sample-pebble-006",
@@ -86,7 +86,7 @@
       "slug": "sample-pebble-008",
       "title": "长标题测试 008",
       "category": "life",
-      "content": "<h1>长标题测试 008</h1><p>Example entry 008 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+      "content": "<!-- kk-template poem-v4 kk-template stop --><h1>长标题测试 008</h1><p>Example entry 008 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
     },
     {
       "slug": "sample-pebble-009",
@@ -104,7 +104,7 @@
       "slug": "sample-pebble-011",
       "title": "布局平衡 011",
       "category": "life",
-      "content": "<h1>布局平衡 011</h1><p>Example entry 011 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+      "content": "<!-- kk-template poem-v5 kk-template stop --><h1>布局平衡 011</h1><p>Example entry 011 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
     },
     {
       "slug": "sample-pebble-012",
@@ -122,7 +122,7 @@
       "slug": "sample-pebble-014",
       "title": "响应式字体 014",
       "category": "life",
-      "content": "<h1>响应式字体 014</h1><p>Example entry 014 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
+      "content": "<!-- kk-template poem-v6 kk-template stop --><h1>响应式字体 014</h1><p>Example entry 014 for pebble-shape randomness, responsive type, and wrapping tests.</p>"
     },
     {
       "slug": "sample-pebble-015",
