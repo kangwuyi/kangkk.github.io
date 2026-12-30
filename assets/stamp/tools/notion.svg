@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <!-- 模拟印泥斑驳与边缘残缺的复古滤镜 -->
+    <filter id="vintage-stamp" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.12" numOctaves="3" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G" result="displaced" />
+      <feColorMatrix in="noise" type="matrix" values="
+        0 0 0 0 0
+        0 0 0 0 0
+        0 0 0 0 0
+        0 0 0 1.4 -0.35" result="specks" />
+      <feComposite in="displaced" in2="specks" operator="out" />
+    </filter>
+  </defs>
+
+  <g filter="url(#vintage-stamp)">
+    <!-- 印章外框（朱砂红底） -->
+    <rect x="8" y="8" width="104" height="104" rx="10" fill="#B8332A" />
+    <!-- 内部白线边框 -->
+    <rect x="14" y="14" width="92" height="92" rx="6" fill="none" stroke="#FAF6F0" stroke-width="2.5" />
+
+    <!-- Notion 经典 3D 立方体轮廓（白文） -->
+    <g transform="translate(26, 22) scale(0.68)">
+      <!-- 顶面 -->
+      <path d="M16 14 L52 4 L88 14 L52 24 Z" fill="none" stroke="#FAF6F0" stroke-width="5" stroke-linejoin="round" />
+      <!-- 左侧面 -->
+      <path d="M16 14 L16 68 L52 80 L52 24 Z" fill="none" stroke="#FAF6F0" stroke-width="5" stroke-linejoin="round" />
+      <!-- 右侧面（内嵌 N 字） -->
+      <path d="M52 24 L88 14 L88 68 L52 80 Z" fill="#FAF6F0" />
+      <path d="M62 64 V34 L78 58 V28" fill="none" stroke="#B8332A" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    <!-- 底部印文：NOTION -->
+    <text x="60" y="96" font-family="'Georgia', 'Times New Roman', serif" font-size="14" font-weight="bold" letter-spacing="3.5" fill="#FAF6F0" text-anchor="middle">NOTION</text>
+  </g>
+</svg>
