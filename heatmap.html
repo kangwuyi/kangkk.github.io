@@ -62,14 +62,14 @@
             <div class="pill engine-badge" id="platform-engine">2023 — 2026 · SVG</div>
             <section class="stats" aria-label="Git 多平台统计">
               <div class="scard">
-                <div class="slbl">4-Year Total Commits</div>
+                <div class="slbl">Multi-Year Total Commits</div>
                 <div class="sval" id="platform-total">0</div>
-                <div class="smeta">跨平台累计提交</div>
+                <div class="smeta">GitHub / Gitea：2023–2026 · GitLab：2021–2023</div>
               </div>
               <div class="scard">
                 <div class="slbl">Annual Span</div>
-                <div class="sval">4 Years</div>
-                <div class="smeta">每年独立完整热力图</div>
+                <div class="sval">4 / 3 Years</div>
+                <div class="smeta">GitHub / Gitea · GitLab</div>
               </div>
               <div class="scard">
                 <div class="slbl">Active Platforms</div>
@@ -87,12 +87,12 @@
             aria-labelledby="merged-tab"
             hidden
           >
-            <div class="pill engine-badge" id="merged-engine">2023 — 2026 · MERGED</div>
+            <div class="pill engine-badge" id="merged-engine">2021 — 2026 · MERGED</div>
             <section class="stats" aria-label="Git 合并统计">
               <div class="scard">
-                <div class="slbl">4-Year Merged Commits</div>
+                <div class="slbl">6-Year Merged Commits</div>
                 <div class="sval" id="merged-total">0</div>
-                <div class="smeta">所有平台累计提交总和</div>
+                <div class="smeta">2021–2026 跨平台累计提交</div>
               </div>
               <div class="scard">
                 <div class="slbl">Multi-Platform Days</div>
@@ -123,7 +123,7 @@
               <div class="wiki-chart wiki-chart-remote">
                 <img
                   class="wiki-image"
-                  src="about:blank"
+                  src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
                   data-daily-cache-bust
                   data-src="https://kangwuyi.github.io/mediawikichart-api/chart.svg"
                   width="771"
@@ -182,6 +182,7 @@
     <script src="./heatmap/merged-heatmap.js"></script>
     <script>
       const contributionYears = [2026, 2025, 2024, 2023];
+      const mergedYears = [2026, 2025, 2024, 2023, 2022, 2021];
 
       renderCommitPulse({
         containerId: "platform-stack",
@@ -192,6 +193,9 @@
         pageTitle: "Commit Pulse",
         pageDesc: "Git 多平台与 MediaWiki 历年贡献档案",
         years: contributionYears,
+        githubYears: contributionYears,
+        giteaYears: contributionYears,
+        gitlabYears: [2023, 2022, 2021],
         ghUser: "kangwuyi",
         ghTitle: "GitHub Public",
         ghIcon: "./heatmap/github.svg",
@@ -204,6 +208,8 @@
         gitlabDomain: "gitlab.com",
         gitlabTitle: "GitLab / Archive",
         gitlabIcon: "./heatmap/gitlab.svg",
+        gitlabDesc: "镜像仓库与历史备份归档 · ./heatmap/gitlab.json",
+        gitlabJson: "./heatmap/gitlab.json",
         showMonths: true,
         showWeekdays: true,
       });
@@ -215,7 +221,9 @@
         overlapId: "overlap-count",
         activeId: "merged-active",
         engineBadgeId: "merged-engine",
-        years: contributionYears,
+        years: mergedYears,
+        githubYears: contributionYears,
+        giteaYears: contributionYears,
         ghUser: "kangwuyi",
         ghTitle: "GitHub",
         ghIcon: "./heatmap/github.svg",
@@ -224,6 +232,8 @@
         giteaJson: "./heatmap/gitea.json",
         gitlabTitle: "GitLab",
         gitlabIcon: "./heatmap/gitlab.svg",
+        gitlabJson: "./heatmap/gitlab.json",
+        gitlabYears: [2023, 2022, 2021],
         showMonths: true,
         showWeekdays: true,
       });
