@@ -119,6 +119,7 @@ body {
   min-width: 0;
 }
 .git-panel {
+  max-width: 950px;
   border-right: 2px dashed var(--gh-text-primary);
 }
 
