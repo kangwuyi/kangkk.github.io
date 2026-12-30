@@ -8,21 +8,21 @@
   --tx: var(--gh-text-primary, #0f172a);
   --sub: var(--gh-text-secondary, #475569);
   --mut: #94a3b8;
-  --gh-0: #e2e8f0;
+  --gh-0: #ebedf0;
   --gh-1: #9be9a8;
   --gh-2: #40c463;
   --gh-3: #30a14e;
   --gh-4: #216e39;
-  --gt-0: #e2e8f0;
-  --gt-1: #fde68a;
-  --gt-2: #fbbf24;
-  --gt-3: #d97706;
-  --gt-4: #92400e;
-  --gl-0: #e2e8f0;
-  --gl-1: #ddd6fe;
-  --gl-2: #a78bfa;
-  --gl-3: #7c3aed;
-  --gl-4: #4c1d95;
+  --gt-0: #ebedf0;
+  --gt-1: #fed7aa;
+  --gt-2: #fb923c;
+  --gt-3: #ea580c;
+  --gt-4: #c2410c;
+  --gl-0: #ebedf0;
+  --gl-1: #bae6fd;
+  --gl-2: #38bdf8;
+  --gl-3: #0284c7;
+  --gl-4: #0369a1;
 }
 
 body {
@@ -109,7 +109,11 @@ body::before {
   background: var(--card);
   box-shadow: 0 1px 2px rgb(15 23 42 / 4%);
   color: var(--sub);
-  font: 12px ui-monospace, SFMono-Regular, Menlo, monospace;
+  font:
+    12px ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
 }
 
 .dashboard {
@@ -287,7 +291,11 @@ body::before {
   border: 1px solid var(--bd);
   border-radius: 10px;
   background: #f8fafc;
-  font: 700 13px ui-monospace, SFMono-Regular, Menlo, monospace;
+  font:
+    700 13px ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
 }
 
 .rtitle {
@@ -309,7 +317,11 @@ body::before {
 
 .handle {
   color: var(--sub);
-  font: 13px ui-monospace, SFMono-Regular, Menlo, monospace;
+  font:
+    13px ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
 }
 
 .cstats {
@@ -344,7 +356,11 @@ body::before {
   display: flex;
   justify-content: space-between;
   margin-bottom: 10px;
-  font: 12px ui-monospace, SFMono-Regular, Menlo, monospace;
+  font:
+    12px ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
 }
 
 .ytag {
@@ -392,7 +408,11 @@ body::before {
 
 .svg-lbl {
   fill: var(--mut);
-  font: 10px ui-monospace, SFMono-Regular, Menlo, monospace;
+  font:
+    10px ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
   user-select: none;
 }
 
@@ -409,7 +429,11 @@ body::before {
   gap: 4px;
   height: 14px;
   color: var(--mut);
-  font: 10px ui-monospace, SFMono-Regular, Menlo, monospace;
+  font:
+    10px ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
   line-height: 14px;
 }
 
@@ -432,7 +456,11 @@ body::before {
 
 .wkdays {
   color: var(--mut);
-  font: 10px ui-monospace, SFMono-Regular, Menlo, monospace;
+  font:
+    10px ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
   line-height: 12px;
   text-align: right;
   user-select: none;
@@ -509,7 +537,11 @@ body::before {
   background: #0f172a;
   box-shadow: 0 8px 20px rgb(15 23 42 / 18%);
   color: #f8fafc;
-  font: 12px ui-monospace, SFMono-Regular, Menlo, monospace;
+  font:
+    12px ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.15s;
@@ -529,7 +561,11 @@ body::before {
 
 .wiki-year h3 {
   margin-bottom: 8px;
-  font: 600 12px ui-monospace, SFMono-Regular, Menlo, monospace;
+  font:
+    600 12px ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
 }
 
 .wiki-image {
