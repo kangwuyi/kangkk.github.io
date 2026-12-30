@@ -175,9 +175,7 @@ body.archive-page {
 
 #page-title {
   font-family: "JPScript", var(--font-serif);
-  /* 高度 100% 贴合容器，宽度按比例自适应，底部居中对齐 */
-  background: url(https://365.kangwuyi.com/assets/images/test.svg) center bottom / auto 100%
-    no-repeat;
+  /* background: url(/assets/images/archive-title-bg.svg) 0 0 / 100% 100% no-repeat; */
 }
 
 .description {
