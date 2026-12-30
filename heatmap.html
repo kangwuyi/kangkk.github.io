@@ -36,9 +36,9 @@
                 id="platforms-tab"
                 type="button"
                 role="tab"
-                aria-selected="true"
+                aria-selected="false"
                 aria-controls="platforms-panel"
-                tabindex="0">
+                tabindex="-1">
                 按平台
               </button>
               <button
@@ -46,9 +46,9 @@
                 id="merged-tab"
                 type="button"
                 role="tab"
-                aria-selected="false"
+                aria-selected="true"
                 aria-controls="merged-panel"
-                tabindex="-1">
+                tabindex="0">
                 合并展示
               </button>
             </div>
@@ -58,7 +58,8 @@
             id="platforms-panel"
             class="tab-panel"
             role="tabpanel"
-            aria-labelledby="platforms-tab">
+            aria-labelledby="platforms-tab"
+            hidden>
             <div class="pill engine-badge" id="platform-engine">
               2023 — 2026 · SVG
             </div>
@@ -88,8 +89,7 @@
             id="merged-panel"
             class="tab-panel"
             role="tabpanel"
-            aria-labelledby="merged-tab"
-            hidden>
+            aria-labelledby="merged-tab">
             <div class="pill engine-badge" id="merged-engine">
               2021 — 2026 · MERGED
             </div>
@@ -231,7 +231,7 @@
       const contributionYears = [2026, 2025, 2024, 2023];
       const mergedYears = [2026, 2025, 2024, 2023, 2022, 2021];
 
-      renderCommitPulse({
+      const platformOptions = {
         containerId: "platform-stack",
         tooltipId: "tip",
         totalId: "platform-total",
@@ -259,7 +259,16 @@
         gitlabJson: "./heatmap/gitlab.json",
         showMonths: true,
         showWeekdays: true,
-      });
+      };
+
+      let platformRenderPromise;
+      function loadPlatformView() {
+        if (platformRenderPromise) return;
+        platformRenderPromise = renderCommitPulse(platformOptions).catch((error) => {
+          platformRenderPromise = null;
+          console.error("Failed to render platform contributions:", error);
+        });
+      }
 
       const mergedOptions = {
         containerId: "merged-stack",
@@ -316,6 +325,7 @@
           panels[tabIndex].hidden = !selected;
         });
         if (moveFocus) tabs[index].focus();
+        if (index === 0) loadPlatformView();
         if (index === 1) loadMergedView();
       }
 
@@ -333,6 +343,8 @@
           selectTab(nextIndex, true);
         });
       });
+
+      selectTab(1);
 
       const cacheBust = Date.now();
       document.querySelectorAll("[data-daily-cache-bust]").forEach((image) => {
