@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>雨后与旧信 —— 日晷诗盘</title>
+    <style>
+      /* =========================================
+   纯白日晷诗盘色彩与字体系统（零 JS 纯 CSS）
+   ========================================= */
+      :root {
+        --bg-pure: #ffffff; /* 绝对纯白画布 */
+        --ink-black: #111111; /* 铅印黑墨 */
+        --ink-mid: #5e5e5e; /* 次级灰 */
+        --ink-muted: #a6a6a6; /* 刻度浅灰 */
+        --dial-line: #ececec; /* 极细几何日晷轨道线 */
+        --shadow-hand: #d6d6d6; /* 旋转晷影指针浅灰 */
+
+        --font-serif:
+          "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", "SimSun", Georgia,
+          serif;
+        --font-sans: "Helvetica Neue", Helvetica, Arial, "PingFang SC", sans-serif;
+      }
+
+      /* =========================================
+   基础重置与纯白全屏呈现
+   ========================================= */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        background-color: var(--bg-pure);
+        color: var(--ink-black);
+        font-family: var(--font-serif);
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        overflow-x: hidden;
+      }
+
+      /* =========================================
+   主画布容器
+   ========================================= */
+      .sundial-gallery {
+        max-width: 1180px;
+        min-height: 100vh;
+        margin: 0 auto;
+        padding: 2.75rem 3.5rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      /* =========================================
+   顶部极简坐标栏
+   ========================================= */
+      .astral-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.72rem;
+        letter-spacing: 0.18em;
+        color: var(--ink-muted);
+      }
+
+      .coord-tag {
+        font-family: var(--font-sans);
+        letter-spacing: 0.16em;
+      }
+
+      /* =========================================
+   核心日晷诗盘舞台（放射状方位布局）
+   ========================================= */
+      .sundial-stage {
+        position: relative;
+        width: 100%;
+        min-height: 640px;
+        margin: 2rem 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      /* 背景同心圆轨道与子午线 */
+      .dial-geometry {
+        position: absolute;
+        width: 560px;
+        height: 560px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        pointer-events: none;
+      }
+
+      .orbit-outer {
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        border: 0.5px solid var(--dial-line);
+      }
+
+      .orbit-inner {
+        position: absolute;
+        width: 240px;
+        height: 240px;
+        border-radius: 50%;
+        border: 0.5px dashed var(--dial-line);
+      }
+
+      .meridian-v {
+        position: absolute;
+        top: -30px;
+        bottom: -30px;
+        width: 0.5px;
+        background-color: var(--dial-line);
+      }
+
+      .meridian-h {
+        position: absolute;
+        left: -30px;
+        right: -30px;
+        height: 0.5px;
+        background-color: var(--dial-line);
+      }
+
+      /* 匀速缓慢旋转的极细时光晷影 */
+      .gnomon-shadow {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 280px;
+        height: 1px;
+        background: linear-gradient(
+          to right,
+          var(--ink-black) 0%,
+          var(--shadow-hand) 45%,
+          transparent 100%
+        );
+        transform-origin: 0% 50%;
+        animation: sweepShadow 90s linear infinite;
+        opacity: 0.45;
+      }
+
+      @keyframes sweepShadow {
+        from {
+          transform: rotate(-90deg);
+        }
+        to {
+          transform: rotate(270deg);
+        }
+      }
+
+      /* 圆心晷针：竖排诗题雕塑 */
+      .dial-center {
+        position: relative;
+        z-index: 10;
+        background-color: var(--bg-pure);
+        padding: 1.75rem 1.25rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.85rem;
+      }
+
+      .series-mark {
+        font-size: 0.68rem;
+        letter-spacing: 0.24em;
+        color: var(--ink-muted);
+      }
+
+      .poem-title {
+        writing-mode: vertical-rl;
+        text-orientation: upright;
+        font-size: 1.75rem;
+        font-weight: 600;
+        letter-spacing: 0.28em;
+        line-height: 1.2;
+        color: var(--ink-black);
+      }
+
+      /* =========================================
+   三方位散落诗节（西北 / 东北 / 正南）
+   ========================================= */
+      .dial-sector {
+        position: absolute;
+        z-index: 12;
+        background-color: rgba(255, 255, 255, 0.92);
+        padding: 1.25rem 1.5rem;
+        outline: none;
+        transition:
+          opacity 0.35s ease,
+          transform 0.35s ease;
+      }
+
+      .sector-nw {
+        top: 4%;
+        left: 4%;
+      }
+
+      .sector-ne {
+        top: 10%;
+        right: 4%;
+      }
+
+      .sector-s {
+        bottom: 2%;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      .sector-time {
+        display: block;
+        font-family: var(--font-sans);
+        font-size: 0.65rem;
+        letter-spacing: 0.2em;
+        color: var(--ink-muted);
+        margin-bottom: 0.85rem;
+        transition: color 0.25s ease;
+      }
+
+      .sector-verses {
+        font-size: 1rem;
+        line-height: 2.25;
+        letter-spacing: 0.09em;
+        color: var(--ink-black);
+      }
+
+      /* 空间聚焦交互：悬停任意方位诗节，其余两处柔和退淡 */
+      .sundial-stage:hover .dial-sector {
+        opacity: 0.32;
+      }
+
+      .sundial-stage .dial-sector:hover,
+      .sundial-stage .dial-sector:focus {
+        opacity: 1;
+      }
+
+      .dial-sector:hover .sector-time,
+      .dial-sector:focus .sector-time {
+        color: var(--ink-black);
+        font-weight: 600;
+      }
+
+      /* =========================================
+   底部极简翻页栏
+   ========================================= */
+      .astral-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 1.25rem;
+        border-top: 0.5px solid var(--dial-line);
+        font-size: 0.78rem;
+        letter-spacing: 0.14em;
+      }
+
+      .nav-link {
+        text-decoration: none;
+        color: var(--ink-mid);
+        transition: color 0.2s ease;
+      }
+
+      .nav-link:hover {
+        color: var(--ink-black);
+      }
+
+      .folio-code {
+        font-family: var(--font-sans);
+        font-size: 0.68rem;
+        letter-spacing: 0.22em;
+        color: var(--ink-muted);
+      }
+
+      /* =========================================
+   平板与移动端响应式适配（自动转为子午线垂直序列）
+   ========================================= */
+      @media (max-width: 960px) {
+        .sundial-gallery {
+          padding: 2rem 1.5rem;
+        }
+
+        .sundial-stage {
+          min-height: auto;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 2.75rem;
+          padding: 2.5rem 0 3.5rem;
+        }
+
+        .dial-geometry {
+          display: none;
+        }
+
+        .dial-center {
+          padding: 0 0 1.5rem;
+          border-bottom: 0.5px solid var(--dial-line);
+          width: 100%;
+          align-items: flex-start;
+        }
+
+        .poem-title {
+          writing-mode: horizontal-tb;
+          font-size: 1.65rem;
+          letter-spacing: 0.2em;
+        }
+
+        .dial-sector {
+          position: static;
+          padding: 0;
+          background: transparent;
+        }
+
+        .sector-s {
+          transform: none;
+        }
+
+        .sundial-stage:hover .dial-sector {
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sundial-gallery">
+      <!-- 顶部极简天文坐标栏 -->
+      <header class="astral-header">
+        <span class="coord-tag">SUNDIAL EDITION · NO. 030</span>
+        <span class="author-tag">林间 · 二〇二六年十二月</span>
+      </header>
+
+      <!-- 核心纯白日晷诗盘舞台 -->
+      <main class="sundial-stage">
+        <!-- 背景几何日晷轨道与缓慢扫过的时光晷影 -->
+        <div class="dial-geometry" aria-hidden="true">
+          <div class="orbit-outer"></div>
+          <div class="orbit-inner"></div>
+          <div class="meridian-v"></div>
+          <div class="meridian-h"></div>
+          <!-- 120秒匀速旋转的极细晷影指针 -->
+          <div class="gnomon-shadow"></div>
+        </div>
+
+        <!-- 圆心晷针：竖排诗题雕塑 -->
+        <div class="dial-center">
+          <span class="series-mark">昼夜集</span>
+          <h1 class="poem-title">雨后与旧信</h1>
+        </div>
+
+        <!-- 方位一（左上 · 黄昏）：第一节诗 -->
+        <article class="dial-sector sector-nw" tabindex="0">
+          <span class="sector-time">I · 酉时</span>
+          <div class="sector-verses">
+            <p>檐角的雨滴还在数着黄昏，</p>
+            <p>石阶微凉，苔藓刚刚苏醒。</p>
+            <p>风穿过空荡的长廊，</p>
+            <p>翻动桌上未曾寄出的信笺。</p>
+          </div>
+        </article>
+
+        <!-- 方位二（右上 · 蝉鸣）：第二节诗 -->
+        <article class="dial-sector sector-ne" tabindex="0">
+          <span class="sector-time">II · 午后</span>
+          <div class="sector-verses">
+            <p>纸页边缘泛起淡淡的潮气，</p>
+            <p>像某年夏天遗落的蝉鸣。</p>
+            <p>我们总在等一场彻底的放晴，</p>
+            <p>却忘了，云层本身就是天空的注脚。</p>
+          </div>
+        </article>
+
+        <!-- 方位三（正下 · 电车）：第三节诗 -->
+        <article class="dial-sector sector-s" tabindex="0">
+          <span class="sector-time">III · 亥时</span>
+          <div class="sector-verses">
+            <p>灯火一盏接一盏亮起，</p>
+            <p>远处传来末班电车的轻响。</p>
+            <p>把折痕重新抚平，</p>
+            <p>让所有的字句，都回到安静的地方。</p>
+          </div>
+        </article>
+      </main>
+
+      <!-- 底部极简翻页栏 -->
+      <footer class="astral-footer">
+        <a href="#prev" class="nav-link">← 上一篇 · 海风起时</a>
+        <span class="folio-code">30 / 36</span>
+        <a href="#next" class="nav-link">下一篇 · 冬日短章 →</a>
+      </footer>
+    </div>
+  </body>
+</html>

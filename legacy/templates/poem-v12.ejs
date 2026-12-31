@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>雨后与旧信 —— 日式纯白诗集</title>
+    <style>
+      /* =========================================
+   日本当代纯白诗集色彩与字体系统
+   ========================================= */
+      :root {
+        --bg-pure: #ffffff; /* 纯白画布 */
+        --ink-sumi: #171717; /* 温润松烟墨黑 */
+        --ink-secondary: #5e5e5e; /* 淡墨灰 */
+        --ink-muted: #a3a3a3; /* 银灰辅助文字 */
+        --line-ma: #e5e5e5; /* 极细分节丝线 */
+        --accent-red: #b82925; /* 微缩朱砂点（全页唯一色彩） */
+
+        --font-serif:
+          "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", "SimSun", Georgia,
+          serif;
+        --font-sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif;
+      }
+
+      /* =========================================
+   基础重置与纯白全屏呈现
+   ========================================= */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        background-color: var(--bg-pure);
+        color: var(--ink-sumi);
+        font-family: var(--font-serif);
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      /* =========================================
+   主画布容器
+   ========================================= */
+      .tokyo-canvas {
+        max-width: 880px;
+        min-height: 100vh;
+        margin: 0 auto;
+        padding: 3.25rem 4rem 2.75rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      /* =========================================
+   顶部极简页码坐标
+   ========================================= */
+      .tokyo-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.72rem;
+        letter-spacing: 0.22em;
+        color: var(--ink-muted);
+      }
+
+      .issue-en {
+        font-family: var(--font-sans);
+        letter-spacing: 0.16em;
+      }
+
+      /* =========================================
+   主体非对称余白舞台
+   ========================================= */
+      .tokyo-stage {
+        padding: 4.5rem 0 5.5rem;
+      }
+
+      /* 诗题行：左侧横排主标题 + 右侧竖排题签 */
+      .poem-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 4.5rem;
+      }
+
+      .poem-title {
+        font-size: clamp(2rem, 3.8vw, 2.5rem);
+        font-weight: 600;
+        letter-spacing: 0.28em;
+        line-height: 1.4;
+        color: var(--ink-sumi);
+        padding-top: 0.35rem;
+      }
+
+      /* 右侧竖排题签（日系现代诗集标志性元素） */
+      .vertical-colophon {
+        writing-mode: vertical-rl;
+        text-orientation: upright;
+        display: flex;
+        flex-direction: column;
+        gap: 0.85rem;
+        font-size: 0.78rem;
+        letter-spacing: 0.24em;
+        color: var(--ink-secondary);
+        padding-right: 0.25rem;
+      }
+
+      .series-v,
+      .date-v {
+        color: var(--ink-muted);
+        font-size: 0.72rem;
+      }
+
+      /* 正文阅读区：向右内缩 14% 留出呼吸左边白 */
+      .poem-verses {
+        padding-left: 14%;
+        font-size: 1.0625rem; /* 17px */
+        line-height: 2.45;
+        letter-spacing: 0.1em;
+        color: var(--ink-sumi);
+      }
+
+      .stanza {
+        padding: 0.25rem 0;
+      }
+
+      /* 日式“间（Ma）”短横呼吸停顿符 */
+      .ma-divider {
+        width: 18px;
+        height: 0.5px;
+        background-color: var(--line-ma);
+        margin: 2.25rem 0;
+      }
+
+      /* =========================================
+   底部极简翻页栏
+   ========================================= */
+      .tokyo-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 1.5rem;
+        border-top: 0.5px solid var(--line-ma);
+        font-size: 0.78rem;
+        letter-spacing: 0.14em;
+      }
+
+      .nav-link {
+        text-decoration: none;
+        color: var(--ink-secondary);
+        transition: color 0.2s ease;
+      }
+
+      .nav-link:hover {
+        color: var(--ink-sumi);
+      }
+
+      /* 底部正中 4px 朱砂圆点 */
+      .vermilion-dot {
+        display: inline-block;
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background-color: var(--accent-red);
+      }
+
+      /* =========================================
+   移动端响应式适配
+   ========================================= */
+      @media (max-width: 680px) {
+        .tokyo-canvas {
+          padding: 2rem 1.5rem;
+        }
+
+        .tokyo-stage {
+          padding: 3rem 0 4rem;
+        }
+
+        .poem-header {
+          margin-bottom: 3rem;
+        }
+
+        .poem-title {
+          font-size: 1.65rem;
+          letter-spacing: 0.2em;
+        }
+
+        .vertical-colophon {
+          font-size: 0.72rem;
+          gap: 0.6rem;
+        }
+
+        .poem-verses {
+          padding-left: 0;
+          font-size: 1rem;
+          line-height: 2.2;
+        }
+
+        .ma-divider {
+          margin: 1.85rem 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="tokyo-canvas">
+      <!-- 顶部极简页码坐标 -->
+      <header class="tokyo-header">
+        <span class="folio-num">一四</span>
+        <span class="issue-en">NO. 014 / 036</span>
+      </header>
+
+      <!-- 主体非对称余白舞台 -->
+      <main class="tokyo-stage">
+        <!-- 标题区：左侧宽字距横排诗题 + 右侧竖排题签（纵横对比） -->
+        <header class="poem-header">
+          <h1 class="poem-title">雨后与旧信</h1>
+
+          <aside class="vertical-colophon" aria-label="作品题签">
+            <span class="series-v">第一辑 · 昼夜集</span>
+            <span class="author-v">林间</span>
+            <time class="date-v" datetime="2026-12">二〇二六年十二月</time>
+          </aside>
+        </header>
+
+        <!-- 正文阅读区：左悬垂留白 + 极细短线分节 -->
+        <article class="poem-verses">
+          <section class="stanza">
+            <p>檐角的雨滴还在数着黄昏，</p>
+            <p>石阶微凉，苔藓刚刚苏醒。</p>
+            <p>风穿过空荡的长廊，</p>
+            <p>翻动桌上未曾寄出的信笺。</p>
+          </section>
+
+          <div class="ma-divider" aria-hidden="true"></div>
+
+          <section class="stanza">
+            <p>纸页边缘泛起淡淡的潮气，</p>
+            <p>像某年夏天遗落的蝉鸣。</p>
+            <p>我们总在等一场彻底的放晴，</p>
+            <p>却忘了，云层本身就是天空的注脚。</p>
+          </section>
+
+          <div class="ma-divider" aria-hidden="true"></div>
+
+          <section class="stanza">
+            <p>灯火一盏接一盏亮起，</p>
+            <p>远处传来末班电车的轻响。</p>
+            <p>把折痕重新抚平，</p>
+            <p>让所有的字句，都回到安静的地方。</p>
+          </section>
+        </article>
+      </main>
+
+      <!-- 底部极简翻页栏 -->
+      <footer class="tokyo-footer">
+        <a href="#prev" class="nav-link">← 上一篇 · 海风起时</a>
+        <span class="vermilion-dot" aria-hidden="true"></span>
+        <a href="#next" class="nav-link">下一篇 · 冬日短章 →</a>
+      </footer>
+    </div>
+  </body>
+</html>

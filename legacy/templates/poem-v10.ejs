@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>雨后与旧信 —— 德式功能主义诗刊</title>
+    <style>
+      /* =========================================
+   德国包豪斯/乌尔姆学派纯白色彩与字体系统
+   ========================================= */
+      :root {
+        --bg-pure: #ffffff; /* 纯白画布 */
+        --ink-black: #111111; /* 铅印黑墨 */
+        --ink-mid: #595959; /* 次级灰 */
+        --ink-muted: #999999; /* 辅助浅灰 */
+        --rule-strong: #111111; /* 结构主黑线 */
+        --rule-fine: #e5e5e5; /* 模块细分割线 */
+
+        --font-serif:
+          "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", "SimSun", Georgia,
+          serif;
+        --font-sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif;
+      }
+
+      /* =========================================
+   基础重置与纯白全屏呈现
+   ========================================= */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        background-color: var(--bg-pure);
+        color: var(--ink-black);
+        font-family: var(--font-serif);
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      /* =========================================
+   主画布容器
+   ========================================= */
+      .german-sheet {
+        max-width: 940px;
+        min-height: 100vh;
+        margin: 0 auto;
+        padding: 3rem 4rem 3rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      /* =========================================
+   乌尔姆设计学院经典：双行结构化页眉
+   ========================================= */
+      .ulm-header {
+        border-top: 2px solid var(--rule-strong);
+        border-bottom: 1px solid var(--rule-strong);
+        font-family: var(--font-sans);
+        font-size: 0.7rem;
+        letter-spacing: 0.16em;
+      }
+
+      .ulm-top-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.75rem 0;
+        border-bottom: 0.5px solid var(--rule-fine);
+        color: var(--ink-black);
+        font-weight: 600;
+      }
+
+      .ulm-sub-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.65rem 0;
+        color: var(--ink-muted);
+      }
+
+      /* =========================================
+   主体模块化网格（22% 坐标柱 + 78% 内容区）
+   ========================================= */
+      .bauhaus-grid {
+        padding: 4.5rem 0 5rem;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .grid-row {
+        display: grid;
+        grid-template-columns: 22% 78%;
+        align-items: baseline;
+      }
+
+      /* 标题行 */
+      .title-row {
+        padding-bottom: 3.75rem;
+        margin-bottom: 3.5rem;
+        border-bottom: 0.5px solid var(--rule-fine);
+      }
+
+      .index-tag {
+        font-family: var(--font-sans);
+        font-size: 0.68rem;
+        letter-spacing: 0.18em;
+        color: var(--ink-muted);
+      }
+
+      .poem-title {
+        font-size: clamp(2rem, 3.8vw, 2.5rem);
+        font-weight: 600;
+        letter-spacing: 0.22em;
+        line-height: 1.35;
+        color: var(--ink-black);
+        margin-bottom: 1rem;
+      }
+
+      .author-info {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-size: 0.85rem;
+        letter-spacing: 0.18em;
+        color: var(--ink-mid);
+      }
+
+      .dash {
+        color: var(--ink-muted);
+      }
+
+      /* 诗节模块化行 */
+      .stanza-row {
+        margin-bottom: 2.85rem;
+      }
+
+      .stanza-row:last-child {
+        margin-bottom: 0;
+      }
+
+      .stanza-num {
+        display: inline-block;
+        font-family: var(--font-sans);
+        font-size: 0.72rem;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        color: var(--ink-black);
+        padding-top: 0.35rem;
+        border-top: 1.5px solid var(--rule-strong);
+        width: 24px;
+      }
+
+      .verse-text {
+        font-size: 1.0625rem; /* 17px */
+        line-height: 2.4;
+        letter-spacing: 0.1em;
+        color: var(--ink-black);
+      }
+
+      /* =========================================
+   底部德式直角切分导航栏
+   ========================================= */
+      .ulm-footer {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        border-top: 1px solid var(--rule-strong);
+        font-size: 0.78rem;
+        letter-spacing: 0.14em;
+      }
+
+      .nav-cell {
+        padding: 1.25rem 0;
+        text-decoration: none;
+        color: var(--ink-mid);
+        transition: color 0.2s ease;
+      }
+
+      .nav-next {
+        text-align: right;
+        border-left: 0.5px solid var(--rule-fine);
+      }
+
+      .nav-cell:hover {
+        color: var(--ink-black);
+      }
+
+      /* =========================================
+   移动端响应式适配
+   ========================================= */
+      @media (max-width: 680px) {
+        .german-sheet {
+          padding: 2rem 1.5rem;
+        }
+
+        .bauhaus-grid {
+          padding: 3rem 0 3.5rem;
+        }
+
+        .grid-row {
+          grid-template-columns: 1fr;
+          gap: 0.85rem;
+        }
+
+        .title-row {
+          padding-bottom: 2.5rem;
+          margin-bottom: 2.5rem;
+        }
+
+        .poem-title {
+          font-size: 1.65rem;
+          letter-spacing: 0.18em;
+        }
+
+        .stanza-row {
+          margin-bottom: 2.35rem;
+        }
+
+        .verse-text {
+          font-size: 1rem;
+          line-height: 2.2;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="german-sheet">
+      <!-- 德式双行结构化页眉（乌尔姆设计学院经典网格比例） -->
+      <header class="ulm-header">
+        <div class="ulm-top-row">
+          <span class="pub-title">GEDICHTE · 现代诗选</span>
+          <span class="pub-code">ARCHIV 2026 / 04</span>
+        </div>
+        <div class="ulm-sub-row">
+          <span>第一辑 · 昼夜集</span>
+          <span>FOLIO 014 — 036</span>
+        </div>
+      </header>
+
+      <!-- 主体模块：左侧建筑坐标柱 + 右侧诗题与正文 -->
+      <main class="bauhaus-grid">
+        <!-- 诗题行：左侧留白坐标 + 右侧大号诗题 -->
+        <section class="grid-row title-row">
+          <div class="col-index">
+            <span class="index-tag">TITEL / 14</span>
+          </div>
+          <div class="col-content">
+            <h1 class="poem-title">雨后与旧信</h1>
+            <div class="author-info">
+              <span class="author">林间</span>
+              <span class="dash">—</span>
+              <time datetime="2026-12">二〇二六年十二月</time>
+            </div>
+          </div>
+        </section>
+
+        <!-- 第一节 -->
+        <article class="grid-row stanza-row">
+          <div class="col-index">
+            <span class="stanza-num">01</span>
+          </div>
+          <div class="col-content verse-text">
+            <p>檐角的雨滴还在数着黄昏，</p>
+            <p>石阶微凉，苔藓刚刚苏醒。</p>
+            <p>风穿过空荡的长廊，</p>
+            <p>翻动桌上未曾寄出的信笺。</p>
+          </div>
+        </article>
+
+        <!-- 第二节 -->
+        <article class="grid-row stanza-row">
+          <div class="col-index">
+            <span class="stanza-num">02</span>
+          </div>
+          <div class="col-content verse-text">
+            <p>纸页边缘泛起淡淡的潮气，</p>
+            <p>像某年夏天遗落的蝉鸣。</p>
+            <p>我们总在等一场彻底的放晴，</p>
+            <p>却忘了，云层本身就是天空的注脚。</p>
+          </div>
+        </article>
+
+        <!-- 第三节 -->
+        <article class="grid-row stanza-row">
+          <div class="col-index">
+            <span class="stanza-num">03</span>
+          </div>
+          <div class="col-content verse-text">
+            <p>灯火一盏接一盏亮起，</p>
+            <p>远处传来末班电车的轻响。</p>
+            <p>把折痕重新抚平，</p>
+            <p>让所有的字句，都回到安静的地方。</p>
+          </div>
+        </article>
+      </main>
+
+      <!-- 底部德式直角切分导航栏 -->
+      <footer class="ulm-footer">
+        <a href="#prev" class="nav-cell">← 上一篇：海风起时</a>
+        <a href="#next" class="nav-cell nav-next">下一篇：冬日短章 →</a>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>雨后与旧信 —— 空间诗学装置</title>
+    <style>
+      /* =========================================
+   纯白空间诗学装置色彩与字体系统
+   ========================================= */
+      :root {
+        --bg-pure: #ffffff; /* 绝对纯白展厅 */
+        --ink-black: #0a0a0a; /* 高对比度纯黑 */
+        --ink-ghost: #eaeaea; /* 巨型标题浅灰投影感 */
+        --ink-muted: #999999; /* 坐标与索引浅灰 */
+
+        --font-serif:
+          "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", "SimSun", Georgia,
+          serif;
+        --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      }
+
+      /* =========================================
+   基础重置与纯白全屏呈现
+   ========================================= */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        background-color: var(--bg-pure);
+        color: var(--ink-black);
+        font-family: var(--font-serif);
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+
+      /* =========================================
+   全屏纯白展厅容器
+   ========================================= */
+      .spatial-gallery {
+        position: relative;
+        min-height: 100vh;
+        width: 100%;
+        padding: 3rem 4rem;
+      }
+
+      /* =========================================
+   左下角固定锚点：超巨型垂直诗题雕塑
+   ========================================= */
+      .monument-title {
+        position: fixed;
+        bottom: 3rem;
+        left: 3.5rem;
+        z-index: 10;
+        pointer-events: none;
+        user-select: none;
+      }
+
+      .meta-badge {
+        font-family: var(--font-sans);
+        font-size: 0.68rem;
+        letter-spacing: 0.25em;
+        color: var(--ink-muted);
+        margin-bottom: 1.25rem;
+      }
+
+      .giant-title {
+        writing-mode: vertical-rl;
+        text-orientation: upright;
+        font-size: clamp(3.5rem, 7vw, 6.2rem);
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: 0.12em;
+        color: var(--ink-black);
+      }
+
+      /* =========================================
+   右上角极简翻页触发器
+   ========================================= */
+      .orbit-nav {
+        position: fixed;
+        top: 3rem;
+        right: 3.5rem;
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-family: var(--font-sans);
+        font-size: 0.7rem;
+        letter-spacing: 0.22em;
+      }
+
+      .orbit-btn {
+        text-decoration: none;
+        color: var(--ink-black);
+        padding: 0.4rem 0.6rem;
+        border: 1px solid transparent;
+        transition: border-color 0.25s ease;
+      }
+
+      .orbit-btn:hover {
+        border-color: var(--ink-black);
+      }
+
+      .orbit-slash {
+        color: var(--ink-muted);
+      }
+
+      /* =========================================
+   右侧散落诗行空间（打破所有常规网格对齐）
+   ========================================= */
+      .floating-verses {
+        margin-left: 26%;
+        padding: 4rem 0 8rem;
+        display: flex;
+        flex-direction: column;
+        gap: 7.5rem;
+      }
+
+      .verse-cluster {
+        position: relative;
+        font-size: 1.0625rem; /* 17px */
+        line-height: 2.5;
+        letter-spacing: 0.12em;
+        transition: opacity 0.4s ease;
+      }
+
+      /* 罗马数字浮水印标记 */
+      .cluster-mark {
+        display: block;
+        font-family: var(--font-sans);
+        font-size: 0.65rem;
+        letter-spacing: 0.25em;
+        color: var(--ink-muted);
+        margin-bottom: 1.25rem;
+      }
+
+      /* 每一诗节在画布上的独特空间落点 */
+      .cluster-a {
+        align-self: flex-start;
+        margin-left: 4%;
+      }
+
+      .cluster-b {
+        align-self: flex-end;
+        margin-right: 6%;
+      }
+
+      .cluster-c {
+        align-self: center;
+        margin-left: 10%;
+      }
+
+      /* 诗行内部的错落呼吸缩进（打破死板的左对齐） */
+      .verse-cluster p {
+        transition:
+          transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+          color 0.3s ease;
+      }
+
+      .line-2 {
+        padding-left: 2.5rem;
+      }
+
+      .line-3 {
+        padding-left: 1rem;
+      }
+
+      .line-4 {
+        padding-left: 4rem;
+      }
+
+      /* 纯 CSS 空间聚光灯交互：聚焦当前诗节，其余自动退远 */
+      .floating-verses:hover .verse-cluster {
+        opacity: 0.25;
+      }
+
+      .floating-verses .verse-cluster:hover {
+        opacity: 1;
+      }
+
+      .verse-cluster:hover p:hover {
+        transform: translateX(8px);
+      }
+
+      /* =========================================
+   平板与移动端响应式适配
+   ========================================= */
+      @media (max-width: 860px) {
+        .spatial-gallery {
+          padding: 2rem 1.5rem;
+        }
+
+        .monument-title {
+          position: static;
+          margin-bottom: 3.5rem;
+        }
+
+        .giant-title {
+          writing-mode: horizontal-tb;
+          font-size: 2.4rem;
+          letter-spacing: 0.16em;
+        }
+
+        .orbit-nav {
+          top: 2rem;
+          right: 1.5rem;
+        }
+
+        .floating-verses {
+          margin-left: 0;
+          padding: 1rem 0 4rem;
+          gap: 4.5rem;
+        }
+
+        .cluster-a,
+        .cluster-b,
+        .cluster-c {
+          align-self: flex-start;
+          margin-left: 0;
+          margin-right: 0;
+        }
+
+        .line-2 {
+          padding-left: 1.25rem;
+        }
+
+        .line-3 {
+          padding-left: 0.5rem;
+        }
+
+        .line-4 {
+          padding-left: 2rem;
+        }
+
+        .floating-verses:hover .verse-cluster {
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 全屏纯白艺术展厅 -->
+    <div class="spatial-gallery">
+      <!-- 左下角固定锚点：超巨型垂直诗题雕塑 -->
+      <aside class="monument-title">
+        <div class="meta-badge">014 / 林间 · 2026</div>
+        <h1 class="giant-title">雨后与旧信</h1>
+      </aside>
+
+      <!-- 右侧可自由呼吸的散落诗行空间 -->
+      <main class="floating-verses">
+        <!-- 第一幕：悬浮于左上空域 -->
+        <section class="verse-cluster cluster-a">
+          <span class="cluster-mark">I</span>
+          <p class="line-1">檐角的雨滴还在数着黄昏，</p>
+          <p class="line-2">石阶微凉，苔藓刚刚苏醒。</p>
+          <p class="line-3">风穿过空荡的长廊，</p>
+          <p class="line-4">翻动桌上未曾寄出的信笺。</p>
+        </section>
+
+        <!-- 第二幕：向右下大幅度漂移，制造空气感 -->
+        <section class="verse-cluster cluster-b">
+          <span class="cluster-mark">II</span>
+          <p class="line-1">纸页边缘泛起淡淡的潮气，</p>
+          <p class="line-2">像某年夏天遗落的蝉鸣。</p>
+          <p class="line-3">我们总在等一场彻底的放晴，</p>
+          <p class="line-4">却忘了，云层本身就是天空的注脚。</p>
+        </section>
+
+        <!-- 第三幕：收束于视口深处 -->
+        <section class="verse-cluster cluster-c">
+          <span class="cluster-mark">III</span>
+          <p class="line-1">灯火一盏接一盏亮起，</p>
+          <p class="line-2">远处传来末班电车的轻响。</p>
+          <p class="line-3">把折痕重新抚平，</p>
+          <p class="line-4">让所有的字句，都回到安静的地方。</p>
+        </section>
+      </main>
+
+      <!-- 右上角极简环形翻页触发器 -->
+      <nav class="orbit-nav" aria-label="篇章切换">
+        <a href="#prev" class="orbit-btn" title="上一篇：海风起时">PREV</a>
+        <span class="orbit-slash">/</span>
+        <a href="#next" class="orbit-btn" title="下一篇：冬日短章">NEXT</a>
+      </nav>
+    </div>
+  </body>
+</html>

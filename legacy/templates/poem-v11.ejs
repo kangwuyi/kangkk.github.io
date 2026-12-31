@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>雨后与旧信 —— 文学评注本</title>
+    <style>
+      /* =========================================
+   纯白文学评注本色彩与字体变量
+   ========================================= */
+      :root {
+        --bg-pure: #ffffff; /* 纯白画布 */
+        --ink-primary: #121212; /* 铅印黑墨 */
+        --ink-secondary: #555555; /* 题记与作者灰墨 */
+        --ink-note: #8c8c8c; /* 边栏批注浅灰 */
+        --rule-hair: #eaeaea; /* 极细发丝分割线 */
+
+        --font-serif:
+          "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", "SimSun", Georgia,
+          serif;
+        --font-sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif;
+      }
+
+      /* =========================================
+   基础重置与纯白视口
+   ========================================= */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        background-color: var(--bg-pure);
+        color: var(--ink-primary);
+        font-family: var(--font-serif);
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      /* =========================================
+   主页面容器
+   ========================================= */
+      .manuscript-page {
+        max-width: 960px;
+        min-height: 100vh;
+        margin: 0 auto;
+        padding: 3.25rem 4rem 3rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      /* =========================================
+   顶部出版物眉题
+   ========================================= */
+      .review-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 1.15rem;
+        border-bottom: 0.5px solid var(--rule-hair);
+        font-size: 0.72rem;
+        letter-spacing: 0.2em;
+        color: var(--ink-note);
+      }
+
+      .review-meta {
+        font-family: var(--font-sans);
+        letter-spacing: 0.14em;
+      }
+
+      /* =========================================
+   诗题与卷首题记区（Epigraph）
+   ========================================= */
+      .hero-head {
+        display: grid;
+        grid-template-columns: 62% 38%;
+        align-items: end;
+        padding: 4.5rem 0 4rem;
+        border-bottom: 0.5px solid var(--rule-hair);
+      }
+
+      .poem-tag {
+        display: block;
+        font-size: 0.72rem;
+        letter-spacing: 0.22em;
+        color: var(--ink-note);
+        margin-bottom: 0.85rem;
+      }
+
+      .poem-title {
+        font-size: 2rem;
+        font-weight: 600;
+        letter-spacing: 0.24em;
+        line-height: 1.35;
+        color: var(--ink-primary);
+        margin-bottom: 1rem;
+      }
+
+      .poem-author {
+        font-size: 0.85rem;
+        letter-spacing: 0.18em;
+        color: var(--ink-secondary);
+      }
+
+      /* 右侧题记引文 */
+      .poem-epigraph {
+        padding-left: 2rem;
+        border-left: 1px solid var(--ink-primary);
+        font-size: 0.85rem;
+        line-height: 1.85;
+        letter-spacing: 0.1em;
+        color: var(--ink-secondary);
+      }
+
+      /* =========================================
+   双轨正文：左侧主诗行 + 右侧边栏批注（Marginalia）
+   ========================================= */
+      .annotated-body {
+        padding: 4.5rem 0 5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 3.5rem;
+      }
+
+      .verse-block {
+        display: grid;
+        grid-template-columns: 62% 38%;
+        align-items: start;
+      }
+
+      /* 主诗行区 */
+      .main-verse {
+        padding-right: 3rem;
+        font-size: 1.0625rem; /* 17px */
+        line-height: 2.35;
+        letter-spacing: 0.09em;
+        color: var(--ink-primary);
+      }
+
+      /* 右侧边栏旁白注释（古典书籍 Marginalia 复刻） */
+      .marginal-note {
+        padding-left: 2rem;
+        padding-top: 0.35rem;
+        border-left: 0.5px solid var(--rule-hair);
+        font-size: 0.78rem;
+        line-height: 1.9;
+        letter-spacing: 0.08em;
+        color: var(--ink-note);
+        transition: color 0.25s ease;
+      }
+
+      .verse-block:hover .marginal-note {
+        color: var(--ink-secondary);
+      }
+
+      .note-num {
+        display: block;
+        font-family: var(--font-sans);
+        font-size: 0.65rem;
+        letter-spacing: 0.14em;
+        margin-bottom: 0.35rem;
+        color: var(--ink-note);
+      }
+
+      /* =========================================
+   底部极简翻页栏
+   ========================================= */
+      .review-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 1.5rem;
+        border-top: 0.5px solid var(--rule-hair);
+        font-size: 0.78rem;
+        letter-spacing: 0.15em;
+      }
+
+      .foot-link {
+        text-decoration: none;
+        color: var(--ink-secondary);
+        transition: color 0.2s ease;
+      }
+
+      .foot-link:hover {
+        color: var(--ink-primary);
+      }
+
+      .foot-mark {
+        font-size: 0.65rem;
+        color: var(--ink-note);
+        user-select: none;
+      }
+
+      /* =========================================
+   平板与移动端响应式适配
+   ========================================= */
+      @media (max-width: 768px) {
+        .manuscript-page {
+          padding: 2rem 1.5rem;
+        }
+
+        .hero-head {
+          grid-template-columns: 1fr;
+          gap: 2rem;
+          padding: 3rem 0 2.5rem;
+        }
+
+        .poem-title {
+          font-size: 1.6rem;
+        }
+
+        .annotated-body {
+          padding: 3rem 0 3.5rem;
+          gap: 2.75rem;
+        }
+
+        .verse-block {
+          grid-template-columns: 1fr;
+          gap: 1.15rem;
+        }
+
+        .main-verse {
+          padding-right: 0;
+          font-size: 1rem;
+          line-height: 2.15;
+        }
+
+        .marginal-note {
+          padding-left: 1rem;
+          font-size: 0.75rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="manuscript-page">
+      <!-- 顶部出版物眉题 -->
+      <header class="review-header">
+        <div class="review-title">现代诗选刊 · 评注本</div>
+        <div class="review-meta">VOL. IV &nbsp;/&nbsp; P. 014</div>
+      </header>
+
+      <!-- 诗题主标题区（宽留白 + 题记引语） -->
+      <section class="hero-head">
+        <div class="title-wrap">
+          <span class="poem-tag">第十四首</span>
+          <h1 class="poem-title">雨后与旧信</h1>
+          <p class="poem-author">林间 &nbsp;·&nbsp; 二〇二六年十二月</p>
+        </div>
+
+        <!-- 文学作品经典的题记（Epigraph） -->
+        <blockquote class="poem-epigraph">“凡未曾寄出的，都留在了时间里。”</blockquote>
+      </section>
+
+      <!-- 双轨正文：左侧诗歌正文 + 右侧边栏批注（Marginalia） -->
+      <main class="annotated-body">
+        <!-- 第一节与边栏注 -->
+        <section class="verse-block">
+          <div class="main-verse">
+            <p>檐角的雨滴还在数着黄昏，</p>
+            <p>石阶微凉，苔藓刚刚苏醒。</p>
+            <p>风穿过空荡的长廊，</p>
+            <p>翻动桌上未曾寄出的信笺。</p>
+          </div>
+          <aside class="marginal-note" aria-label="旁注一">
+            <span class="note-num">01</span>
+            <p>初稿作于冬至前夜，窗外骤雨初歇，廊下风声穿堂而过。</p>
+          </aside>
+        </section>
+
+        <!-- 第二节与边栏注 -->
+        <section class="verse-block">
+          <div class="main-verse">
+            <p>纸页边缘泛起淡淡的潮气，</p>
+            <p>像某年夏天遗落的蝉鸣。</p>
+            <p>我们总在等一场彻底的放晴，</p>
+            <p>却忘了，云层本身就是天空的注脚。</p>
+          </div>
+          <aside class="marginal-note" aria-label="旁注二">
+            <span class="note-num">02</span>
+            <p>由眼前的潮湿纸页转入季节记忆，“云层”喻指未竟之思。</p>
+          </aside>
+        </section>
+
+        <!-- 第三节与边栏注 -->
+        <section class="verse-block">
+          <div class="main-verse">
+            <p>灯火一盏接一盏亮起，</p>
+            <p>远处传来末班电车的轻响。</p>
+            <p>把折痕重新抚平，</p>
+            <p>让所有的字句，都回到安静的地方。</p>
+          </div>
+          <aside class="marginal-note" aria-label="旁注三">
+            <span class="note-num">03</span>
+            <p>暮色入夜，电车声由远及近又消散，全诗收束于静谧。</p>
+          </aside>
+        </section>
+      </main>
+
+      <!-- 底部极简篇章切换 -->
+      <footer class="review-footer">
+        <a href="#prev" class="foot-link">← 上一篇 · 海风起时</a>
+        <span class="foot-mark">＊</span>
+        <a href="#next" class="foot-link">下一篇 · 冬日短章 →</a>
+      </footer>
+    </div>
+  </body>
+</html>

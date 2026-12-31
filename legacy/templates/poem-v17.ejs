@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>雨后与旧信 —— 波尔图建筑手稿诗刊</title>
+    <style>
+      /* =========================================
+   葡萄牙波尔图建筑手稿纯白色彩与字体系统
+   ========================================= */
+      :root {
+        --bg-pure: #ffffff; /* 纯白抹灰墙面画布 */
+        --ink-graphite: #1a1a1a; /* 2B 铅笔深石墨主墨 */
+        --ink-pencil: #686868; /* 绘图铅笔次级灰 */
+        --ink-trace: #a8a8a8; /* 硫酸纸浅灰标尺 */
+        --line-draft: #e6e6e6; /* 极细绘图辅助线 */
+
+        --font-serif:
+          "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", "SimSun", Georgia,
+          serif;
+        --font-sans: "Helvetica Neue", Helvetica, Arial, "PingFang SC", sans-serif;
+      }
+
+      /* =========================================
+   基础重置与纯白全屏呈现
+   ========================================= */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        background-color: var(--bg-pure);
+        color: var(--ink-graphite);
+        font-family: var(--font-serif);
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      /* =========================================
+   主画布容器
+   ========================================= */
+      .porto-canvas {
+        max-width: 1040px;
+        min-height: 100vh;
+        margin: 0 auto;
+        padding: 3rem 4.5rem 2.75rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      /* =========================================
+   顶部建筑图纸比例尺页眉
+   ========================================= */
+      .drafting-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 1.15rem;
+        border-bottom: 0.5px solid var(--line-draft);
+        font-size: 0.7rem;
+        letter-spacing: 0.18em;
+        color: var(--ink-trace);
+      }
+
+      .scale-left {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        font-family: var(--font-sans);
+        letter-spacing: 0.14em;
+      }
+
+      .scale-mark {
+        padding-left: 1.5rem;
+        border-left: 0.5px solid var(--line-draft);
+      }
+
+      /* =========================================
+   主体院落式阅读舞台（左沉右升的建筑空间感）
+   ========================================= */
+      .courtyard-stage {
+        display: grid;
+        grid-template-columns: 36% 64%;
+        padding: 5.5rem 0 6rem;
+        align-items: end; /* 标题块如低矮白墙沉稳座落于底部基准线 */
+      }
+
+      /* 左侧：白墙台基式诗题块 */
+      .wall-title-col {
+        padding-right: 3rem;
+        padding-bottom: 1.5rem;
+      }
+
+      .sketch-num {
+        display: block;
+        font-family: var(--font-sans);
+        font-size: 0.68rem;
+        letter-spacing: 0.2em;
+        color: var(--ink-trace);
+        margin-bottom: 1rem;
+      }
+
+      .poem-title {
+        font-size: 1.95rem;
+        font-weight: 600;
+        letter-spacing: 0.24em;
+        line-height: 1.4;
+        color: var(--ink-graphite);
+      }
+
+      /* 手稿铅笔细横线 */
+      .draft-rule {
+        width: 48px;
+        height: 0.5px;
+        background-color: var(--ink-graphite);
+        margin: 1.85rem 0 1.5rem;
+      }
+
+      .author-credits {
+        display: flex;
+        flex-direction: column;
+        gap: 0.45rem;
+        font-size: 0.85rem;
+        letter-spacing: 0.2em;
+        color: var(--ink-pencil);
+      }
+
+      .date {
+        font-size: 0.74rem;
+        color: var(--ink-trace);
+      }
+
+      /* 右侧：带标高刻度的光影诗节 */
+      .lightwell-verses {
+        padding-left: 4rem;
+        border-left: 0.5px solid var(--line-draft);
+        display: flex;
+        flex-direction: column;
+        gap: 3rem;
+      }
+
+      .stanza {
+        display: grid;
+        grid-template-columns: 54px 1fr;
+        align-items: baseline;
+        transition: transform 0.3s ease;
+      }
+
+      /* 第二节微幅向右推移，模拟建筑体块错动与光影折射 */
+      .stanza-offset {
+        padding-left: 2.25rem;
+      }
+
+      /* 建筑图纸标高刻度（+0.00 / +3.20 / +6.40） */
+      .elevation-tag {
+        font-family: var(--font-sans);
+        font-size: 0.64rem;
+        letter-spacing: 0.1em;
+        color: var(--ink-trace);
+        user-select: none;
+        transition: color 0.2s ease;
+      }
+
+      .stanza:hover .elevation-tag {
+        color: var(--ink-graphite);
+      }
+
+      .lines {
+        font-size: 1.0625rem; /* 17px */
+        line-height: 2.4;
+        letter-spacing: 0.1em;
+        color: var(--ink-graphite);
+      }
+
+      /* =========================================
+   底部图纸坐标翻页栏
+   ========================================= */
+      .drafting-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 1.4rem;
+        border-top: 0.5px solid var(--line-draft);
+        font-size: 0.78rem;
+        letter-spacing: 0.14em;
+      }
+
+      .nav-step {
+        text-decoration: none;
+        color: var(--ink-pencil);
+        transition: color 0.2s ease;
+      }
+
+      .nav-step:hover {
+        color: var(--ink-graphite);
+      }
+
+      /* 建筑图纸圆心基准符号 */
+      .coord-dot {
+        font-size: 0.72rem;
+        color: var(--ink-trace);
+        user-select: none;
+      }
+
+      /* =========================================
+   平板与移动端响应式适配
+   ========================================= */
+      @media (max-width: 768px) {
+        .porto-canvas {
+          padding: 2rem 1.5rem;
+        }
+
+        .courtyard-stage {
+          grid-template-columns: 1fr;
+          padding: 3rem 0 4rem;
+          align-items: start;
+        }
+
+        .wall-title-col {
+          padding-right: 0;
+          padding-bottom: 0;
+          margin-bottom: 3rem;
+        }
+
+        .poem-title {
+          font-size: 1.65rem;
+          letter-spacing: 0.18em;
+        }
+
+        .author-credits {
+          flex-direction: row;
+          align-items: center;
+          gap: 1rem;
+        }
+
+        .lightwell-verses {
+          padding-left: 0;
+          border-left: none;
+          gap: 2.35rem;
+        }
+
+        .stanza {
+          grid-template-columns: 44px 1fr;
+        }
+
+        .stanza-offset {
+          padding-left: 0;
+        }
+
+        .lines {
+          font-size: 1rem;
+          line-height: 2.2;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="porto-canvas">
+      <!-- 顶部图纸比例尺页眉 -->
+      <header class="drafting-header">
+        <div class="scale-left">
+          <span class="project-code">PORTO ARCHIVE · FOLIO 017</span>
+          <span class="scale-mark">ESC. 1:100</span>
+        </div>
+        <div class="scale-right">第一辑 · 昼夜集</div>
+      </header>
+
+      <!-- 主体建筑院落式阅读舞台 -->
+      <main class="courtyard-stage">
+        <!-- 左侧：如白色矮墙般沉稳的诗题与建筑落款块 -->
+        <section class="wall-title-col">
+          <div class="plinth-block">
+            <span class="sketch-num">N.º 017</span>
+            <h1 class="poem-title">雨后与旧信</h1>
+            <div class="draft-rule" aria-hidden="true"></div>
+            <div class="author-credits">
+              <span class="author">林间</span>
+              <time class="date" datetime="2026-12">二〇二六年十二月</time>
+            </div>
+          </div>
+        </section>
+
+        <!-- 右侧：穿过天井光影的阶梯诗节 -->
+        <article class="lightwell-verses">
+          <section class="stanza">
+            <span class="elevation-tag">+0.00</span>
+            <div class="lines">
+              <p>檐角的雨滴还在数着黄昏，</p>
+              <p>石阶微凉，苔藓刚刚苏醒。</p>
+              <p>风穿过空荡的长廊，</p>
+              <p>翻动桌上未曾寄出的信笺。</p>
+            </div>
+          </section>
+
+          <section class="stanza stanza-offset">
+            <span class="elevation-tag">+3.20</span>
+            <div class="lines">
+              <p>纸页边缘泛起淡淡的潮气，</p>
+              <p>像某年夏天遗落的蝉鸣。</p>
+              <p>我们总在等一场彻底的放晴，</p>
+              <p>却忘了，云层本身就是天空的注脚。</p>
+            </div>
+          </section>
+
+          <section class="stanza">
+            <span class="elevation-tag">+6.40</span>
+            <div class="lines">
+              <p>灯火一盏接一盏亮起，</p>
+              <p>远处传来末班电车的轻响。</p>
+              <p>把折痕重新抚平，</p>
+              <p>让所有的字句，都回到安静的地方。</p>
+            </div>
+          </section>
+        </article>
+      </main>
+
+      <!-- 底部图纸坐标翻页栏 -->
+      <footer class="drafting-footer">
+        <a href="#prev" class="nav-step">← 上一篇 · 海风起时</a>
+        <span class="coord-dot" aria-hidden="true">◎</span>
+        <a href="#next" class="nav-step">下一篇 · 冬日短章 →</a>
+      </footer>
+    </div>
+  </body>
+</html>

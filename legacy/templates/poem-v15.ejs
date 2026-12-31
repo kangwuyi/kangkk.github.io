@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>雨后与旧信 —— 构成主义先锋诗刊</title>
+    <style>
+      /* =========================================
+   俄罗斯先锋派构成主义纯白色彩与字体系统
+   ========================================= */
+      :root {
+        --bg-pure: #ffffff; /* 绝对纯白画布 */
+        --ink-black: #0d0d0d; /* 铅印浓黑墨 */
+        --ink-mid: #555555; /* 次级灰 */
+        --ink-muted: #999999; /* 辅助浅灰 */
+        --avant-red: #d62828; /* 构成主义先锋朱砂红（克制点缀） */
+        --rule-heavy: #0d0d0d; /* 建筑感粗黑结构线 */
+        --rule-hair: #e5e5e5; /* 辅助细分割线 */
+
+        --font-serif:
+          "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", "SimSun", Georgia,
+          serif;
+        --font-sans: "Helvetica Neue", Helvetica, Arial, "PingFang SC", sans-serif;
+      }
+
+      /* =========================================
+   基础重置与纯白全屏呈现
+   ========================================= */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        background-color: var(--bg-pure);
+        color: var(--ink-black);
+        font-family: var(--font-serif);
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      /* =========================================
+   主画布容器
+   ========================================= */
+      .constructivist-canvas {
+        max-width: 1020px;
+        min-height: 100vh;
+        margin: 0 auto;
+        padding: 3rem 4rem 2.75rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      /* =========================================
+   顶部结构坐标栏
+   ========================================= */
+      .avant-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 1rem;
+        border-bottom: 3px solid var(--rule-heavy);
+        font-family: var(--font-sans);
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        color: var(--ink-black);
+      }
+
+      .header-left {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      /* 构成主义经典红方块几何符号 */
+      .red-block {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        background-color: var(--avant-red);
+      }
+
+      .header-right {
+        font-weight: 400;
+        color: var(--ink-muted);
+      }
+
+      /* =========================================
+   主体构成主义力学舞台
+   ========================================= */
+      .dynamic-stage {
+        padding: 4.5rem 0 5.5rem;
+      }
+
+      /* 标题悬臂构图 */
+      .hero-cantilever {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        padding-bottom: 3.5rem;
+        margin-bottom: 4.5rem;
+        border-bottom: 0.5px solid var(--rule-hair);
+      }
+
+      .series-badge {
+        display: inline-block;
+        font-size: 0.72rem;
+        letter-spacing: 0.22em;
+        color: var(--avant-red);
+        font-weight: 600;
+        margin-bottom: 1rem;
+      }
+
+      .poem-title {
+        font-size: clamp(2.15rem, 4.2vw, 2.75rem);
+        font-weight: 700;
+        letter-spacing: 0.22em;
+        line-height: 1.25;
+        color: var(--ink-black);
+      }
+
+      .author-block {
+        text-align: right;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+      }
+
+      .heavy-dash {
+        width: 36px;
+        height: 3px;
+        background-color: var(--ink-black);
+        margin-bottom: 1rem;
+      }
+
+      .poem-author {
+        font-size: 0.95rem;
+        font-weight: 600;
+        letter-spacing: 0.2em;
+        color: var(--ink-black);
+        margin-bottom: 0.35rem;
+      }
+
+      .poem-date {
+        font-size: 0.75rem;
+        letter-spacing: 0.16em;
+        color: var(--ink-muted);
+      }
+
+      /* =========================================
+   三级阶梯式位移诗节（Staircase Typography）
+   ========================================= */
+      .staircase-verses {
+        display: flex;
+        flex-direction: column;
+        gap: 3.25rem;
+      }
+
+      .stanza {
+        display: grid;
+        grid-template-columns: 44px 1fr;
+        align-items: baseline;
+        max-width: 520px;
+      }
+
+      /* 三段式递进位移，形成强烈的几何阶梯动势 */
+      .step-1 {
+        margin-left: 0;
+      }
+
+      .step-2 {
+        margin-left: 22%;
+      }
+
+      .step-3 {
+        margin-left: 44%;
+      }
+
+      .step-index {
+        font-family: var(--font-sans);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        color: var(--avant-red);
+        padding-top: 0.3rem;
+        border-top: 1.5px solid var(--ink-black);
+        width: 22px;
+      }
+
+      .step-lines {
+        font-size: 1.0625rem; /* 17px */
+        line-height: 2.35;
+        letter-spacing: 0.1em;
+        color: var(--ink-black);
+      }
+
+      /* =========================================
+   底部硬朗几何翻页栏
+   ========================================= */
+      .avant-footer {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        border-top: 2px solid var(--rule-heavy);
+        padding-top: 1.25rem;
+        font-size: 0.78rem;
+        letter-spacing: 0.14em;
+      }
+
+      .nav-cell {
+        text-decoration: none;
+        color: var(--ink-mid);
+        transition: color 0.2s ease;
+      }
+
+      .nav-cell:hover {
+        color: var(--ink-black);
+      }
+
+      .nav-next {
+        text-align: right;
+      }
+
+      /* 构成主义几何圆点终止符 */
+      .geo-circle {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background-color: var(--avant-red);
+      }
+
+      /* =========================================
+   平板与移动端响应式适配
+   ========================================= */
+      @media (max-width: 820px) {
+        .constructivist-canvas {
+          padding: 2rem 1.5rem;
+        }
+
+        .dynamic-stage {
+          padding: 3rem 0 4rem;
+        }
+
+        .hero-cantilever {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 2rem;
+          padding-bottom: 2.5rem;
+          margin-bottom: 3rem;
+        }
+
+        .author-block {
+          align-items: flex-start;
+          text-align: left;
+        }
+
+        .poem-title {
+          font-size: 1.75rem;
+          letter-spacing: 0.18em;
+        }
+
+        .staircase-verses {
+          gap: 2.5rem;
+        }
+
+        .stanza {
+          max-width: 100%;
+          grid-template-columns: 36px 1fr;
+        }
+
+        .step-1 {
+          margin-left: 0;
+        }
+
+        .step-2 {
+          margin-left: 1.5rem;
+        }
+
+        .step-3 {
+          margin-left: 3rem;
+        }
+
+        .step-lines {
+          font-size: 1rem;
+          line-height: 2.15;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="constructivist-canvas">
+      <!-- 顶部结构坐标栏：工业粗黑线 + 构成主义红方块 -->
+      <header class="avant-header">
+        <div class="header-left">
+          <span class="red-block" aria-hidden="true"></span>
+          <span class="manifesto-tag">КОНСТРУКТИВИЗМ · 2026</span>
+        </div>
+        <div class="header-right">NO. 015 / 036</div>
+      </header>
+
+      <!-- 主体构成主义力学舞台 -->
+      <main class="dynamic-stage">
+        <!-- 标题区：左重右轻的不对称悬臂构图 -->
+        <header class="hero-cantilever">
+          <div class="title-axis">
+            <span class="series-badge">第一辑 · 昼夜集</span>
+            <h1 class="poem-title">雨后与旧信</h1>
+          </div>
+
+          <div class="author-block">
+            <div class="heavy-dash" aria-hidden="true"></div>
+            <p class="poem-author">林间</p>
+            <time class="poem-date" datetime="2026-12">二〇二六年十二月</time>
+          </div>
+        </header>
+
+        <!-- 正文阅读区：三级阶梯式位移诗节（Staircase Typography） -->
+        <article class="staircase-verses">
+          <!-- 第一阶梯：靠左起势 -->
+          <section class="stanza step-1">
+            <div class="step-index">01</div>
+            <div class="step-lines">
+              <p>檐角的雨滴还在数着黄昏，</p>
+              <p>石阶微凉，苔藓刚刚苏醒。</p>
+              <p>风穿过空荡的长廊，</p>
+              <p>翻动桌上未曾寄出的信笺。</p>
+            </div>
+          </section>
+
+          <!-- 第二阶梯：向中轴大跨度跃迁（构成主义动态张力） -->
+          <section class="stanza step-2">
+            <div class="step-index">02</div>
+            <div class="step-lines">
+              <p>纸页边缘泛起淡淡的潮气，</p>
+              <p>像某年夏天遗落的蝉鸣。</p>
+              <p>我们总在等一场彻底的放晴，</p>
+              <p>却忘了，云层本身就是天空的注脚。</p>
+            </div>
+          </section>
+
+          <!-- 第三阶梯：向右侧收束落定 -->
+          <section class="stanza step-3">
+            <div class="step-index">03</div>
+            <div class="step-lines">
+              <p>灯火一盏接一盏亮起，</p>
+              <p>远处传来末班电车的轻响。</p>
+              <p>把折痕重新抚平，</p>
+              <p>让所有的字句，都回到安静的地方。</p>
+            </div>
+          </section>
+        </article>
+      </main>
+
+      <!-- 底部硬朗几何翻页栏 -->
+      <footer class="avant-footer">
+        <a href="#prev" class="nav-cell nav-prev">← 上一篇 · 海风起时</a>
+        <div class="nav-center" aria-hidden="true">
+          <span class="geo-circle"></span>
+        </div>
+        <a href="#next" class="nav-cell nav-next">下一篇 · 冬日短章 →</a>
+      </footer>
+    </div>
+  </body>
+</html>
