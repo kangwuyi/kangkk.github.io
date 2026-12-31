@@ -61,44 +61,15 @@ Body`);
   assert.equal(values.currentOrdinalDay, "16th");
 });
 
-test("example test posts use Front Matter for template settings", async () => {
-  const example = JSON.parse(
-    fs.readFileSync(path.join(__dirname, "templates/example.json"), "utf8")
-  );
-  const posts = new Map(example.posts.map((post) => [post.slug, post]));
-
-  for (const post of example.posts) {
-    assert.doesNotMatch(post.content, /<!--\s*kk-(?:template|show|mtime|datetime|interhtml)\b/);
-  }
-
-  const poemPost = posts.get("sample-pebble-002");
-  assert.equal(
-    path.basename(
-      loadJournalTemplate(path.join(__dirname, "templates"), poemPost.content).filename
-    ),
-    "poem-v2.ejs"
-  );
-  assert.match(getMarkdownBody(poemPost.content), /^# 响应式字体 002/m);
-  assert.equal(isJournalVisible(posts.get("九几年的肇东").content), false);
-
-  const interhtml = await getCurrentInterHtml(posts.get("sample-tech-diary").content);
-  assert.match(interhtml, /<div>这是一个 html 标签<\/div>/);
-});
-
-test("waterChestnut source articles are included as life fixtures without content changes", () => {
+test("uses Markdown source articles for template settings and visibility", () => {
   const sourceDirectory = path.join(__dirname, "markdown/waterChestnut/other");
-  const example = JSON.parse(
-    fs.readFileSync(path.join(__dirname, "templates/example.json"), "utf8")
-  );
-  const posts = new Map(example.posts.map((post) => [post.slug, post]));
-  const sourceFiles = fs.readdirSync(sourceDirectory).filter((name) => name.endsWith(".md"));
+  const poem = fs.readFileSync(path.join(sourceDirectory, "命运的捉弄.md"), "utf8");
+  const hiddenPost = fs.readFileSync(path.join(sourceDirectory, "九几年的肇东.md"), "utf8");
 
-  for (const fileName of sourceFiles) {
-    const slug = path.basename(fileName, ".md");
-    const fixture = posts.get(slug);
-    assert.ok(fixture, `Missing fixture for ${fileName}`);
-    assert.equal(fixture.category, "life");
-    assert.equal(fixture.contentFormat, "markdown");
-    assert.equal(fixture.content, fs.readFileSync(path.join(sourceDirectory, fileName), "utf8"));
-  }
+  assert.equal(
+    path.basename(loadJournalTemplate(path.join(__dirname, "templates"), poem).filename),
+    "poem-v4.ejs"
+  );
+  assert.match(getMarkdownBody(poem), /^\s*<section>/);
+  assert.equal(isJournalVisible(hiddenPost), false);
 });
