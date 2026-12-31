@@ -60,3 +60,25 @@ Body`);
   assert.equal(values.currentShortMonth, 'Aug');
   assert.equal(values.currentOrdinalDay, '16th');
 });
+
+test('example test posts use Front Matter for template settings', async () => {
+  const example = JSON.parse(
+    fs.readFileSync(path.join(__dirname, 'templates/example.json'), 'utf8')
+  );
+  const posts = new Map(example.posts.map((post) => [post.slug, post]));
+
+  for (const post of example.posts) {
+    assert.doesNotMatch(post.content, /<!--\s*kk-(?:template|show|mtime|datetime|interhtml)\b/);
+  }
+
+  const poemPost = posts.get('sample-pebble-002');
+  assert.equal(
+    path.basename(loadJournalTemplate(path.join(__dirname, 'templates'), poemPost.content).filename),
+    'poem-v2.ejs'
+  );
+  assert.match(getMarkdownBody(poemPost.content), /^# 响应式字体 002/m);
+  assert.equal(isJournalVisible(posts.get('九几年的肇东').content), false);
+
+  const interhtml = await getCurrentInterHtml(posts.get('sample-tech-diary').content);
+  assert.match(interhtml, /<div>这是一个 html 标签<\/div>/);
+});
