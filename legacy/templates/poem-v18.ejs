@@ -1,9 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>雨后与旧信 —— 空间诗学装置</title>
+    <%- include('poem-header', { journal: journal }) %>
     <style>
       /* =========================================
    纯白空间诗学装置色彩与字体系统
@@ -176,6 +174,23 @@
         padding-left: 4rem;
       }
 
+      .line-5 {
+        padding-left: 2.5rem;
+      }
+
+      .line-6 {
+        padding-left: 5.5rem;
+      }
+
+      .line-7 {
+        padding-left: 4rem;
+      }
+      .line-8 {
+        padding-left: 7rem;
+      }
+      .line-9 {
+        padding-left: 5.5rem;
+      }
       /* 纯 CSS 空间聚光灯交互：聚焦当前诗节，其余自动退远 */
       .floating-verses:hover .verse-cluster {
         opacity: 0.25;
@@ -250,8 +265,8 @@
     <div class="spatial-gallery">
       <!-- 左下角固定锚点：超巨型垂直诗题雕塑 -->
       <aside class="monument-title">
-        <div class="meta-badge">014 / 林间 · 2026</div>
-        <h1 class="giant-title">雨后与旧信</h1>
+        <div class="meta-badge">014 / 五一 · 二月十六日</div>
+        <h1 class="giant-title">飘尘</h1>
       </aside>
 
       <!-- 右侧可自由呼吸的散落诗行空间 -->
@@ -259,28 +274,38 @@
         <!-- 第一幕：悬浮于左上空域 -->
         <section class="verse-cluster cluster-a">
           <span class="cluster-mark">I</span>
-          <p class="line-1">檐角的雨滴还在数着黄昏，</p>
-          <p class="line-2">石阶微凉，苔藓刚刚苏醒。</p>
-          <p class="line-3">风穿过空荡的长廊，</p>
-          <p class="line-4">翻动桌上未曾寄出的信笺。</p>
+          <p class="line-1">风中的飞尘，</p>
+          <p class="line-2">断想它的梦，</p>
+          <p class="line-3">梦中是桃园仙境：</p>
+          <p class="line-4">女织男耕，</p>
+          <p class="line-5">老怡童庆，</p>
+          <p class="line-6">没有烽燧的硝烟，</p>
+          <p class="line-7">没有勾心斗角的残破心灵</p>
         </section>
 
         <!-- 第二幕：向右下大幅度漂移，制造空气感 -->
         <section class="verse-cluster cluster-b">
           <span class="cluster-mark">II</span>
-          <p class="line-1">纸页边缘泛起淡淡的潮气，</p>
-          <p class="line-2">像某年夏天遗落的蝉鸣。</p>
-          <p class="line-3">我们总在等一场彻底的放晴，</p>
-          <p class="line-4">却忘了，云层本身就是天空的注脚。</p>
+          <p class="line-1">风中的飞尘，</p>
+          <p class="line-2">不甘微小而被遗忘，</p>
+          <p class="line-3">经历太多的人事：</p>
+          <p class="line-4">奸佞、忠义或是真情至死不渝。</p>
+          <p class="line-5">飞尘不禁辛酸，</p>
+          <p class="line-6">泪水飘洒尘世，</p>
+          <p class="line-7">又有谁知道</p>
+          <p class="line-8">天降的雨</p>
+          <p class="line-9">是飞尘的哭泣！</p>
         </section>
 
         <!-- 第三幕：收束于视口深处 -->
         <section class="verse-cluster cluster-c">
           <span class="cluster-mark">III</span>
-          <p class="line-1">灯火一盏接一盏亮起，</p>
-          <p class="line-2">远处传来末班电车的轻响。</p>
-          <p class="line-3">把折痕重新抚平，</p>
-          <p class="line-4">让所有的字句，都回到安静的地方。</p>
+          <p class="line-1">风中的飞尘</p>
+          <p class="line-2">没有可寻的踪迹，</p>
+          <p class="line-3">无从知晓起始，</p>
+          <p class="line-4">无法预知终极，</p>
+          <p class="line-5">漫无目的</p>
+          <p class="line-6">注定孤独今世</p>
         </section>
       </main>
 
@@ -290,6 +315,12 @@
         <span class="orbit-slash">/</span>
         <a href="#next" class="orbit-btn" title="下一篇：冬日短章">NEXT</a>
       </nav>
+
+      <!-- 底部极简翻页栏 -->
+      <div class="journal-qrcode-wrap">
+        <%- include('journal-qrcode', { journal: journal }) %>
+      </div>
+      <%- include('journal-footer') %>
     </div>
   </body>
 </html>
