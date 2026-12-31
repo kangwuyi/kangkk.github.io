@@ -68,8 +68,15 @@
       }
 
       .coord-tag {
+        display: inline-flex;
+        gap: 10px;
+      }
+      .coord-tag a {
         font-family: var(--font-sans);
-        letter-spacing: 0.16em;
+        font-size: 14px;
+        letter-spacing: 0.18em;
+        color: var(--ink-muted);
+        text-transform: uppercase;
       }
 
       /* =========================================
@@ -328,8 +335,11 @@
     <div class="sundial-gallery">
       <!-- 顶部极简天文坐标栏 -->
       <header class="astral-header">
-        <span class="coord-tag">SUNDIAL EDITION · NO. 030</span>
-        <span class="author-tag">林间 · 二〇二六年十二月</span>
+        <span class="coord-tag">
+          <a href="https://365.kangwuyi.com">365</a>•<a href="https://kangwuyi.com">kangwuyi</a>/
+          <a href="https://365.kangwuyi.com/legacy">legacy</a>
+        </span>
+        <span class="author-tag">五一 · 五月十七日</span>
       </header>
 
       <!-- 核心纯白日晷诗盘舞台 -->
@@ -384,11 +394,10 @@
       </main>
 
       <!-- 底部极简翻页栏 -->
-      <footer class="astral-footer">
-        <a href="#prev" class="nav-link">← 上一篇 · 海风起时</a>
-        <span class="folio-code">30 / 36</span>
-        <a href="#next" class="nav-link">下一篇 · 冬日短章 →</a>
-      </footer>
+      <div class="journal-qrcode-wrap">
+        <%- include('journal-qrcode', { journal: journal }) %>
+      </div>
+      <%- include('journal-footer') %>
     </div>
   </body>
 </html>
