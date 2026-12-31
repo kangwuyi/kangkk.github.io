@@ -21,6 +21,9 @@
       letter-spacing: 0.2em;
       font-family: serif;
     }
+    .journal-layout {
+      margin-bottom: 60px;
+    }
     .poem-v4-body {
       padding: 0px;
       margin: 0px;
@@ -30,17 +33,19 @@
       line-height: 1em;
       cursor: default;
     }
+    /* 外层信纸容器保持不变 */
     .poem-v4-entry {
       letter-spacing: normal;
       margin-left: 220px;
       margin-bottom: auto;
       width: 841px;
-      height: 860px;
+      height: 730px;
       margin-top: 132px;
       writing-mode: vertical-rl;
       background-image: url(https://365.kangwuyi.com/legacy/assets/images/poem/poem-v4-baseline.png);
       background-repeat: repeat-y;
     }
+    /* 标题栏：右侧留白与网格对齐 */
     .poem-v4-entry-header {
       margin-left: 61px;
       width: 30px;
@@ -53,16 +58,54 @@
       letter-spacing: 0.1em;
     }
     .poem-v4-content {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
       margin-left: 0px;
       margin-top: 2px;
       display: block;
       color: #333;
+
+      /* 1. 关键属性：禁止均分，先填满第一栏再流向第二栏 */
+      column-fill: auto;
+
+      /* 2. 必须锁定水平总宽度（决定第一栏能容纳多少列后才换行到第二栏） */
+      /* 计算公式：外层 841px - 标题占宽(30px + 61px) = 750px（可按网格 60px 倍数微调，如 720px = 12列） */
+      width: 720px;
+
+      /* 3. 保持上下双栏高度公式：(560 - 60) / 2 = 500px */
+      height: 560px;
       column-count: 2;
+      column-gap: 60px;
     }
+    /* 1. 彻底隐藏动态内容里夹杂的 <br>，消除多出来的空白列 */
+    .poem-v4-content br {
+      display: none;
+    }
+
     .poem-v4-content * {
       font-weight: normal !important;
+      font-style: normal !important;
       margin: 0;
       padding: 0;
+      break-inside: avoid;
+    }
+    /* 锁定每一列宽 60px（30px 字宽 + 30px 间距），确保上下栏严格对齐 */
+    .poem-v4-content p {
+      font-size: 15px;
+      line-height: 30px;
+      width: 30px;
+      margin: 0 0 0 30px;
+      height: 400px;
+      letter-spacing: 0.15em;
+    }
+
+    .poem-v4-content em {
+      font-size: 12px;
+      font-style: italic !important;
+    }
+    /* 日期前空出一整格（60px），保持网格对齐 */
+    .poem-v4-content p:last-of-type {
+      margin-right: 60px;
     }
     .poem-v4-content h1 {
       line-height: 30px;
@@ -78,13 +121,6 @@
       line-height: 30px;
       font-size: 1.2em;
       letter-spacing: 0.1em;
-    }
-    .poem-v4-content p {
-      margin: 0 30px auto 30px;
-      font-size: 15px;
-      height: 430px;
-      letter-spacing: 0.15em;
-      line-height: 2em;
     }
     .poem-v4-content li {
       font-size: 12px;
