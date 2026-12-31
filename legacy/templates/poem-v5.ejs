@@ -1,6 +1,237 @@
 <!DOCTYPE html>
 <html lang="en">
-  <%- include('journal-header', { journal: journal }) %>
+  <%- include('poem-header', { journal: journal }) %>
+  <style>
+    /* =========================================
+   纯白先锋画册色彩与字体变量
+   ========================================= */
+    :root {
+      --bg-white: #ffffff; /* 纯白画布 */
+      --ink-black: #0d0d0d; /* 极深黑墨 */
+      --ink-mid: #666666; /* 中性灰 */
+      --ink-light: #a3a3a3; /* 浅灰注释 */
+      --watermark-gray: #f5f5f5; /* 巨型背景数字极浅灰 */
+      --line-subtle: #e6e6e6; /* 细微参考线 */
+
+      --font-serif:
+        "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif;
+    }
+
+    /* =========================================
+   全局基础设置
+   ========================================= */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      background-color: var(--bg-white);
+      color: var(--ink-black);
+      font-family: var(--font-serif);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+
+    /* =========================================
+   画布容器与巨型水印数字
+   ========================================= */
+    .exhibition-canvas {
+      position: relative;
+      max-width: 1080px;
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 3rem 4.5rem 2.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Figma 经典视觉锚点：纯白底上的超巨型极浅灰索引数字 */
+    .bg-monolith-num {
+      position: fixed;
+      top: 6vh;
+      left: 6vw;
+      font-family: var(--font-sans);
+      font-size: clamp(14rem, 26vw, 24rem);
+      font-weight: 700;
+      line-height: 0.85;
+      letter-spacing: -0.04em;
+      color: var(--watermark-gray);
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+    }
+
+    /* =========================================
+   顶部极简坐标栏
+   ========================================= */
+    .top-index {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      color: var(--ink-light);
+    }
+
+    /* =========================================
+   非对称艺术舞台（核心结构）
+   ========================================= */
+    .asymmetric-stage {
+      position: relative;
+      z-index: 1;
+      padding: 5.5rem 0 6rem;
+    }
+
+    /* 标题区块：靠左悬停于巨型水印前方 */
+    .title-block {
+      margin-bottom: 4.5rem;
+    }
+
+    .poem-serial {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      color: var(--ink-light);
+      margin-bottom: 1.1rem;
+    }
+
+    .poem-title {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      line-height: 1.3;
+      color: var(--ink-black);
+      margin-bottom: 1.25rem;
+    }
+
+    .author-line {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      font-size: 0.875rem;
+      letter-spacing: 0.2em;
+      color: var(--ink-mid);
+    }
+
+    .dot {
+      color: var(--ink-light);
+    }
+
+    /* 正文舞台：整体向右深度缩进（34%），形成强烈负空间对比 */
+    .verse-stage {
+      display: flex;
+      align-items: stretch;
+      margin-left: 34%;
+    }
+
+    /* 左侧垂直引导细线 */
+    .vertical-guide {
+      width: 1px;
+      background-color: var(--line-subtle);
+      margin-right: 3rem;
+      flex-shrink: 0;
+    }
+
+    .poem-lines {
+      font-size: 1.0625rem; /* 17px */
+      line-height: 2.4;
+      letter-spacing: 0.1em;
+      color: var(--ink-black);
+    }
+
+    .stanza {
+      margin-bottom: 2.8rem;
+    }
+
+    .stanza:last-child {
+      margin-bottom: 0;
+    }
+
+    /* =========================================
+   底部极简页码与切换
+   ========================================= */
+    .bottom-bar {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1.5rem;
+      border-top: 0.5px solid var(--line-subtle);
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+    }
+
+    .turn-btn {
+      text-decoration: none;
+      color: var(--ink-mid);
+      transition: color 0.2s ease;
+    }
+
+    .turn-btn:hover {
+      color: var(--ink-black);
+    }
+
+    .page-fraction {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      color: var(--ink-light);
+    }
+
+    /* =========================================
+   移动端响应式适配
+   ========================================= */
+    @media (max-width: 768px) {
+      .exhibition-canvas {
+        padding: 2rem 1.5rem 2rem;
+      }
+
+      .bg-monolith-num {
+        top: 4rem;
+        left: 1rem;
+        font-size: 11rem;
+      }
+
+      .asymmetric-stage {
+        padding: 3.5rem 0 4.5rem;
+      }
+
+      .title-block {
+        margin-bottom: 3rem;
+      }
+
+      .poem-title {
+        letter-spacing: 0.18em;
+      }
+
+      .verse-stage {
+        margin-left: 1.25rem;
+      }
+
+      .vertical-guide {
+        margin-right: 1.5rem;
+      }
+
+      .poem-lines {
+        font-size: 1rem;
+        line-height: 2.15;
+      }
+    }
+  </style>
   <body>
     <div class="wrap">
       <header class="journal-topbar">
@@ -29,14 +260,28 @@
             data-cubox-image-load="false" />
         </aside>
 
-        <article class="journal-entry">
-          <header class="journal-entry-header">
-            <h1 class="md-title">
-              <%= journal.title %>
-            </h1>
+        <!-- 主体偏移构图 -->
+        <main class="asymmetric-stage">
+          <!-- 标题区：宽字距 + 左侧极细引导线 -->
+          <header class="title-block">
+            <span class="poem-serial">NO. 014</span>
+            <h1 class="poem-title"><%= journal.title %></h1>
+            <div class="author-line">
+              <span class="author-name">林间</span>
+              <span class="dot">·</span>
+              <time datetime="2026-12">二〇二六年十二月</time>
+            </div>
           </header>
-          <div class="md-content markdown-body"><%- journal.content %></div>
-        </article>
+
+          <!-- 诗行正文：向右大跨度偏移，留出左侧雕塑感空白 -->
+          <article class="verse-stage">
+            <div class="vertical-guide" aria-hidden="true"></div>
+
+            <div class="poem-lines">
+              <div class="md-content markdown-body"><%- journal.content %></div>
+            </div>
+          </article>
+        </main>
       </main>
       <div class="journal-qrcode-wrap">
         <%- include('journal-qrcode', { journal: journal }) %>
