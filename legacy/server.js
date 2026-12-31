@@ -21,8 +21,8 @@ const {
   createBarcodeSvg
 } = require('./journal-codes');
 
+const markdownDirectory = path.join(__dirname, 'markdown');
 const templatesDirectory = path.join(__dirname, 'templates');
-const examplePath = path.join(templatesDirectory, 'example.json');
 const archiveTemplatePath = path.join(templatesDirectory, 'archive.ejs');
 const staticDirectories = ['assets', 'static', 'lib', 'markdown'].map((directory) =>
   path.resolve(__dirname, directory)
@@ -47,6 +47,86 @@ function isWithinDirectory(directory, file) {
   return relative !== '' && relative !== '..' && !relative.startsWith(`..${path.sep}`) && !path.isAbsolute(relative);
 }
 
+function listMarkdownFiles(directory) {
+  return fs
+    .readdirSync(directory, { withFileTypes: true })
+    .filter((entry) => !entry.name.startsWith('.'))
+    .sort((left, right) => left.name.localeCompare(right.name))
+    .flatMap((entry) => {
+      const file = path.join(directory, entry.name);
+      if (entry.isDirectory()) return listMarkdownFiles(file);
+      return entry.isFile() && path.extname(entry.name).toLowerCase() === '.md' ? [file] : [];
+    });
+}
+
+function encodeUrlPath(filePath) {
+  return filePath
+    .split(path.sep)
+    .map((part) => encodeURIComponent(part))
+    .join('/');
+}
+
+function loadMarkdownData() {
+  const categories = fs
+    .readdirSync(markdownDirectory, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory() && !entry.name.startsWith('.'))
+    .sort((left, right) => left.name.localeCompare(right.name))
+    .map((entry) => ({
+      name: entry.name,
+      slug: entry.name
+    }));
+  const posts = categories.flatMap((category) =>
+    listMarkdownFiles(path.join(markdownDirectory, category.slug)).map((sourceFile) => ({
+      id: path.relative(markdownDirectory, sourceFile).split(path.sep).join('/'),
+      sourceFile,
+      title: path.basename(sourceFile, path.extname(sourceFile)),
+      category: category.slug,
+      content: fs.readFileSync(sourceFile, 'utf8'),
+      contentFormat: 'markdown'
+    }))
+  );
+
+  return { categories, posts };
+}
+
+function rewriteMarkdownReferences(content, sourceFile, posts) {
+  return content.replace(/(\b(?:href|src)\s*=\s*)(["'])(.*?)\2/gi, (match, attribute, quote, value) => {
+    if (/^(?:[a-z][a-z\d+.-]*:|\/\/|#)/i.test(value)) return match;
+
+    const suffixIndex = value.search(/[?#]/);
+    const referencePath = suffixIndex < 0 ? value : value.slice(0, suffixIndex);
+    const suffix = suffixIndex < 0 ? '' : value.slice(suffixIndex);
+    let decodedPath;
+    try {
+      decodedPath = decodeURIComponent(referencePath);
+    } catch {
+      return match;
+    }
+
+    const normalizedPath = decodedPath.replace(/\\/g, '/');
+    const projectPath = normalizedPath.replace(/^(?:\.\.\/|\.\/)+/, '').replace(/^\/+/, '');
+    if (['assets/', 'lib/', 'static/'].some((prefix) => projectPath.startsWith(prefix))) {
+      const target = path.resolve(__dirname, projectPath);
+      if (!isWithinDirectory(__dirname, target)) return match;
+      return `${attribute}${quote}/${encodeUrlPath(projectPath)}${suffix}${quote}`;
+    }
+
+    if (projectPath === 'index.html') return `${attribute}${quote}/${suffix}${quote}`;
+    if (path.extname(projectPath).toLowerCase() === '.md') {
+      const sourceTarget = path.resolve(path.dirname(sourceFile), decodedPath);
+      if (!isWithinDirectory(markdownDirectory, sourceTarget)) return match;
+      const id = path.relative(markdownDirectory, sourceTarget).split(path.sep).join('/');
+      if (!posts.some((post) => post.id === id && isJournalVisible(post.content))) return match;
+      return `${attribute}${quote}/journal.html?id=${encodeURIComponent(id)}${suffix}${quote}`;
+    }
+
+    const target = path.resolve(path.dirname(sourceFile), decodedPath);
+    if (!isWithinDirectory(markdownDirectory, target)) return match;
+    const relativePath = path.relative(markdownDirectory, target);
+    return `${attribute}${quote}/markdown/${encodeUrlPath(relativePath)}${suffix}${quote}`;
+  });
+}
+
 function resolveStaticAsset(pathname) {
   let relativePath;
   try {
@@ -68,21 +148,18 @@ function resolveStaticAsset(pathname) {
 }
 
 function renderArchive(url) {
-  const example = JSON.parse(fs.readFileSync(examplePath, 'utf8'));
-  if (!Array.isArray(example.categories) || !Array.isArray(example.posts)) {
-    throw new Error('example.json must define categories and posts arrays');
-  }
+  const { categories: sourceCategories, posts: sourcePosts } = loadMarkdownData();
 
-  const selectedCategory = example.categories.find(
+  const selectedCategory = sourceCategories.find(
     (category) => category.slug === url.searchParams.get('category')
   );
-  const categories = example.categories.map((category) => ({
+  const categories = sourceCategories.map((category) => ({
     name: category.name,
     slug: category.slug,
     href: `/?category=${encodeURIComponent(category.slug)}`
   }));
   const posts = selectedCategory
-    ? example.posts
+    ? sourcePosts
         .filter(
           (post) =>
             post.category === selectedCategory.slug &&
@@ -90,7 +167,7 @@ function renderArchive(url) {
         )
         .map((post) => ({
           title: post.title,
-          url: `/journal.html?id=${encodeURIComponent(post.slug)}`
+          url: `/journal.html?id=${encodeURIComponent(post.id)}`
         }))
     : categories.map((category) => ({
         title: category.name,
@@ -109,16 +186,13 @@ function renderArchive(url) {
 }
 
 async function renderJournal(url) {
-  const example = JSON.parse(fs.readFileSync(examplePath, 'utf8'));
-  if (!Array.isArray(example.posts)) {
-    throw new Error('example.json must define a posts array');
-  }
+  const { posts } = loadMarkdownData();
 
-  const post = example.posts.find((item) => item.slug === url.searchParams.get('id'));
+  const post = posts.find((item) => item.id === url.searchParams.get('id'));
   if (!post) return null;
   if (!isJournalVisible(post.content)) return null;
-  const visiblePosts = example.posts.filter((item) => isJournalVisible(item.content));
-  const postIndex = visiblePosts.findIndex((item) => item.slug === post.slug);
+  const visiblePosts = posts.filter((item) => isJournalVisible(item.content));
+  const postIndex = visiblePosts.findIndex((item) => item.id === post.id);
   const sequenceIndex = postIndex + 1;
   const sequenceSortId = String(sequenceIndex);
   const sequenceId = createSequenceId(sequenceIndex);
@@ -139,8 +213,7 @@ async function renderJournal(url) {
           assetPrefix: '',
           archiveUrl: '/',
           title: post.title,
-          content:
-            post.contentFormat === 'markdown' ? marked.parse(markdownBody) : markdownBody,
+          content: rewriteMarkdownReferences(marked.parse(markdownBody), post.sourceFile, posts),
           qrCodeSvg,
           barcodeSvg,
           sequenceId,
@@ -173,7 +246,7 @@ http.createServer(async (req, res) => {
 
     if (url.pathname === '/journal.html') {
       const journal = await renderJournal(url);
-      if (journal === null) return send(res, 404, 'text/plain; charset=utf-8', 'Example entry not found');
+      if (journal === null) return send(res, 404, 'text/plain; charset=utf-8', 'Markdown entry not found');
       return send(res, 200, 'text/html; charset=utf-8', journal);
     }
 
