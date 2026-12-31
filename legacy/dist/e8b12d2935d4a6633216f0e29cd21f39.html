@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
+    <head>
   <!-- 1. 字符编码：必须放在 <head> 最前面，防止中文乱码 -->
   <meta charset="UTF-8" />
   <!-- 2. 移动端视口适配：确保手机浏览器正常缩放，不会出现页面过小 -->
@@ -21,186 +22,345 @@
   <link rel="preconnect" href="https://365.kangwuyi.com" crossorigin />
   <!-- 2. 紧跟其后同步加载基准重置样式（置于 archive.css 等业务样式之前） -->
   <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/modern-normalize.min.css" />
-  <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/github-markdown.min.css" />
   <link rel="stylesheet" href="https://365.kangwuyi.com/assets/styles/root.css" />
-  <link rel="stylesheet" href="../assets/css/journal.css" />
-  <link rel="stylesheet" href="../assets/css/iframe.css" />
-  <style>
-    .page__waterChestnut-container code {
-      color: #c7254e;
-      background-color: #f9f2f4;
-      padding: 0 4px;
-      border-radius: 3px;
-      overflow-wrap: anywhere;
-    }
-
-    .page__waterChestnut-container {
-      font-family: Baskerville, "Goudy Old Style", "Palatino", "Book Antiqua", serif;
-      padding: 50px;
-      margin-bottom: 50px;
-      background: #fff;
-      position: relative;
-      /* box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2); */
-      border-left: 1px solid;
-      border-right: 1px solid;
-      border-image: linear-gradient(
-          180deg,
-          transparent 0%,
-          transparent 30%,
-          rgba(0, 0, 0, 0.1) 100%
-        )
-        1 1 1 1;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-    }
-
-    .page__waterChestnut-container::before,
-    .page__waterChestnut-container::after {
-      content: "";
-      position: absolute;
-      z-index: -2;
-      bottom: 15px;
-      left: 10px;
-      width: 50%;
-      height: 20%;
-      box-shadow: 0 15px 10px rgba(0, 0, 0, 0.7);
-      transform: rotate(-3deg);
-    }
-
-    .page__waterChestnut-container::after {
-      right: 10px;
-      left: auto;
-      -webkit-transform: rotate(3deg);
-      transform: rotate(3deg);
-    }
-
-    .poem-entry {
-      max-width: 900px;
-    }
-
-    .page__waterChestnut-container pre {
-      padding: 20px;
-      position: relative;
-      box-sizing: content-box;
-      display: block;
-      line-height: 1.42857143;
-      word-break: break-all;
-      word-wrap: break-word;
-      border-radius: 0.4em;
-      overflow-x: hidden;
-      font-size: 10pt;
-      white-space: pre;
-      box-shadow: 0 12px 20px -10px rgba(81, 64, 49, 0.6);
-      color: #87968e;
-      /* background: #fff2e3; */
-      text-align: center;
-      width: 700px;
-      margin: 50px auto;
-      z-index: 100;
-      perspective: 700px;
-      backface-visibility: hidden;
-      border: none;
-    }
-
-    .page__waterChestnut-container code {
-      overflow-y: auto;
-      color: #c7254e;
-      background-color: #f9f2f4;
-      padding: 0 4px;
-      border-radius: 3px;
-    }
-
-    .page__waterChestnut-container code.text {
-      white-space: break-spaces;
-      word-break: break-all;
-    }
-
-    @media (max-width: 600px) {
-      .page__waterChestnut-container {
-        padding: 28px 20px;
-        margin: 28px auto 36px;
-      }
-
-      .page__waterChestnut-container pre {
-        margin-bottom: 32px;
-        padding: 16px;
-        font-size: 9pt;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="../assets/css/pome-base.css" />
+  <link rel="stylesheet" href="../assets/css/footer-iframe.css" />
 </head>
 
+    <style>
+      /* =========================================
+   纯白百叶帘幕诗笺色彩与字体系统（零 JS 纯 CSS）
+   ========================================= */
+      :root {
+        --bg-pure: #ffffff; /* 绝对纯白画布 */
+        --ink-black: #0d0d0d; /* 拨开帘幕后的铅印黑墨 */
+        --ink-veil: #dfdfdf; /* 未拨开时的若隐若现银灰纱幕 */
+        --ink-muted: #a3a3a3; /* 序码与提示浅灰 */
+        --slat-line: #f0f0f0; /* 百叶帘条极细分隔线 */
+
+        --font-serif:
+          "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", "SimSun", Georgia,
+          serif;
+        --font-sans: "Helvetica Neue", Helvetica, Arial, "PingFang SC", sans-serif;
+      }
+
+      /* =========================================
+   基础重置与纯白全屏呈现
+   ========================================= */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        background-color: var(--bg-pure);
+        color: var(--ink-black);
+        font-family: var(--font-serif);
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      /* =========================================
+   主画布容器
+   ========================================= */
+      .louver-gallery {
+        max-width: 880px;
+        min-height: 100vh;
+        margin: 0 auto;
+        padding: 3.25rem 4rem 2.75rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      /* =========================================
+   顶部极简展签栏
+   ========================================= */
+      .louver-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        padding-bottom: 1.75rem;
+        border-bottom: 1px solid var(--ink-black);
+        margin-bottom: 3.5rem;
+      }
+
+      .header-meta {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-size: 0.74rem;
+        letter-spacing: 0.16em;
+        color: var(--ink-muted);
+      }
+
+      .code {
+        display: inline-flex;
+        gap: 10px;
+        font-family: var(--font-sans);
+        letter-spacing: 0.14em;
+      }
+
+      .poem-title {
+        font-size: 1.65rem;
+        font-weight: 600;
+        letter-spacing: 0.24em;
+        color: var(--ink-black);
+      }
+
+      /* =========================================
+   百叶窗帘幕诗行堆栈（逐行交互翻转显影）
+   ========================================= */
+      .louver-stack {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 4rem;
+      }
+
+      .louver-slat {
+        display: grid;
+        grid-template-columns: 56px 1fr;
+        align-items: baseline;
+        padding: 0.85rem 0;
+        border-bottom: 0.5px solid var(--slat-line);
+        cursor: pointer;
+        outline: none;
+        transition:
+          padding-left 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+          border-color 0.3s ease;
+      }
+
+      /* 节与节之间的呼吸空隙 */
+      .stanza-gap {
+        margin-bottom: 1.75rem;
+      }
+
+      .slat-num {
+        font-family: var(--font-sans);
+        font-size: 0.65rem;
+        letter-spacing: 0.16em;
+        color: var(--ink-muted);
+        transition: color 0.25s ease;
+      }
+
+      /* 初始状态：后续文字隐藏在银灰纱幕中，仅首字保持深黑清晰（构成首字藏头诗视觉） */
+      .slat-verse {
+        font-size: 1.08rem;
+        letter-spacing: 0.11em;
+        line-height: 1.8;
+        color: var(--ink-veil);
+        filter: blur(0.6px);
+        transition:
+          color 0.35s ease,
+          filter 0.35s ease,
+          letter-spacing 0.35s ease;
+      }
+
+      .lead-char {
+        color: var(--ink-black);
+        font-weight: 600;
+        filter: blur(0px);
+      }
+
+      /* 拨开帘幕状态（悬停、键盘聚焦或相邻行波纹联动） */
+      .louver-slat:hover,
+      .louver-slat:focus {
+        padding-left: 1.25rem;
+        border-bottom-color: var(--ink-black);
+      }
+
+      .louver-slat:hover .slat-num,
+      .louver-slat:focus .slat-num {
+        color: var(--ink-black);
+        font-weight: 600;
+      }
+
+      .louver-slat:hover .slat-verse,
+      .louver-slat:focus .slat-verse {
+        color: var(--ink-black);
+        filter: blur(0px);
+        letter-spacing: 0.14em;
+      }
+
+      /* 相邻下一行产生微妙的半透呼应（模拟百叶窗叶片联动） */
+      .louver-slat:hover + .louver-slat .slat-verse {
+        color: #888888;
+        filter: blur(0px);
+      }
+
+      /* =========================================
+   底部极简翻页栏
+   ========================================= */
+      .louver-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 1.35rem;
+        border-top: 0.5px solid var(--slat-line);
+        font-size: 0.78rem;
+        letter-spacing: 0.14em;
+      }
+
+      .nav-btn {
+        text-decoration: none;
+        color: var(--ink-muted);
+        transition: color 0.2s ease;
+      }
+
+      .nav-btn:hover {
+        color: var(--ink-black);
+      }
+
+      .hint-label {
+        font-family: var(--font-sans);
+        font-size: 0.68rem;
+        letter-spacing: 0.18em;
+        color: var(--ink-muted);
+      }
+
+      /* =========================================
+   移动端响应式适配
+   ========================================= */
+      @media (max-width: 680px) {
+        .louver-gallery {
+          padding: 2rem 1.5rem;
+        }
+
+        .louver-header {
+          flex-direction: column-reverse;
+          gap: 0.85rem;
+          margin-bottom: 2.5rem;
+        }
+
+        .poem-title {
+          font-size: 1.5rem;
+        }
+
+        .louver-slat {
+          grid-template-columns: 36px 1fr;
+          padding: 0.75rem 0;
+        }
+
+        .slat-verse {
+          font-size: 0.98rem;
+          letter-spacing: 0.08em;
+        }
+
+        .hint-label {
+          display: none;
+        }
+      }
+    </style>
+  </head>
   <body>
 <!-- inter html -->
-    <div class="wrap journal-wrap">
-      <div class="wrap-dot" aria-hidden="true"></div>
-
-      <header class="journal-topbar">
-        <a class="journal-back" href="index.html">
-          <img src="https://365.kangwuyi.com/assets/images/gohome-v1.svg" alt="" />
-        </a>
-        <p class="journal-wordmark">
-          <span>日</span> /
-          月
-        </p>
-        <img
-          class="hero-kangkang"
-          src="https://365.kangwuyi.com/assets/stamp/kangkang-v2.png"
-          data-cubox-image-id="1222674c9e98f1e5c3e917e332f692cf"
-          data-cubox-image-index="1"
-          data-cubox-image-load="false" />
+    <div class="louver-gallery">
+      <!-- 顶部极简展签栏 -->
+      <header class="louver-header">
+        <div class="header-meta">
+          <span class="code">
+            <a href="https://365.kangwuyi.com">365</a>•<a href="https://kangwuyi.com">kwy</a>/
+            <a href="https://365.kangwuyi.com/legacy/dist/index.html">index</a>
+          </span>
+          <span class="sep">/</span>
+          <span>五一 · 十二月十六日</span>
+        </div>
+        <h1 class="poem-title">仙狐</h1>
       </header>
 
-      <main class="journal-layout">
-        <aside class="journal-aside" aria-label="Journal">
-          <img
-            class="hero-wuyizhiyin"
-            src="https://365.kangwuyi.com/assets/stamp/wuyizhiyin.png"
-            data-cubox-image-id="ef03b3aaad473c8a2e45ab74bbe3f8e4"
-            data-cubox-image-index="0"
-            data-cubox-image-load="false" />
-        </aside>
+      <!-- 核心百叶窗帘幕诗行舞台（纯 CSS 悬停/聚焦逐行拨开） -->
+      <main class="louver-stack" aria-label="仙狐">
+        <!-- 第一节 -->
+        <div class="louver-slat" tabindex="0">
+          <span class="slat-num">01</span>
+          <p class="slat-verse"><span class="lead-char">往</span>事逾千年</p>
+        </div>
+        <div class="louver-slat" tabindex="0">
+          <span class="slat-num">02</span>
+          <p class="slat-verse"><span class="lead-char">曾</span>经的白狐已成仙</p>
+        </div>
+        <div class="louver-slat" tabindex="0">
+          <span class="slat-num">03</span>
+          <p class="slat-verse"><span class="lead-char">凄</span>清幽美的深山</p>
+        </div>
+        <div class="louver-slat stanza-gap" tabindex="0">
+          <span class="slat-num">04</span>
+          <p class="slat-verse"><span class="lead-char">凄</span>清的岁月在孤独修炼</p>
+        </div>
 
-        <article class="journal-entry">
-          <header class="journal-entry-header">
-            <h1 class="md-title">
-              仙狐（歌词白狐续）
-              <img
-                class="md-title-img"
-                src="https://365.kangwuyi.com/legacy/assets/images/red-bow.png"
-                alt="" />
-            </h1>
-          </header>
-          <div class="md-content markdown-body"><!-- kk-show true kk-show stop -->
-<!-- kk-mtime 2007-12-16 kk-mtime stop -->
-<h1>仙狐</h1>
-<h3>《白狐》这首歌真的好听</h3>
-<pre><code>往事逾千年  
-曾经的白狐已成仙  
-凄清幽美的深山  
-凄清的岁月在孤独修炼  
-偶尔想起人间事  
-已作古的记忆中他的背叛  
-心在滴血因为迷途的爱情茫然  
-当年我成全了走出命运的你  
-可是又有谁还牵挂昔日的愉欢  
-跳一支舞吧  
-曾经千年  
-誓言将最美的旋姿留在心间  
-世上不再那优美的幻舞  
-只有我意想的梦园  
-往事逾千年  
-曾经的白狐已成仙  
-凄清幽美的深山  
-凄清的岁月在孤独修炼  
-偶尔梦中记得人间  
-</code></pre>
-<p><em>2007年12月16日</em></p>
-</div>
-        </article>
+        <!-- 第二节 -->
+        <div class="louver-slat" tabindex="0">
+          <span class="slat-num">05</span>
+          <p class="slat-verse"><span class="lead-char">偶</span>尔想起人间事</p>
+        </div>
+        <div class="louver-slat" tabindex="0">
+          <span class="slat-num">06</span>
+          <p class="slat-verse"><span class="lead-char">已</span>作古的记忆中他的背叛</p>
+        </div>
+        <div class="louver-slat" tabindex="0">
+          <span class="slat-num">07</span>
+          <p class="slat-verse"><span class="lead-char">心</span>在滴血因为迷途的爱情茫然</p>
+        </div>
+        <div class="louver-slat" tabindex="0">
+          <span class="slat-num">08</span>
+          <p class="slat-verse"><span class="lead-char">当</span>年我成全了走出命运的你</p>
+        </div>
+        <div class="louver-slat stanza-gap" tabindex="0">
+          <span class="slat-num">08</span>
+          <p class="slat-verse"><span class="lead-char">可</span>是又有谁还牵挂昔日的愉欢</p>
+        </div>
+
+        <!-- 第三节 -->
+        <div class="louver-slat" tabindex="0">
+          <span class="slat-num">09</span>
+          <p class="slat-verse"><span class="lead-char">跳</span>一支舞吧</p>
+        </div>
+        <div class="louver-slat" tabindex="0">
+          <span class="slat-num">10</span>
+          <p class="slat-verse"><span class="lead-char">曾</span>经千年</p>
+        </div>
+        <div class="louver-slat" tabindex="0">
+          <span class="slat-num">11</span>
+          <p class="slat-verse"><span class="lead-char">誓</span>言将最美的旋姿留在心间</p>
+        </div>
+        <div class="louver-slat" tabindex="0">
+          <span class="slat-num">12</span>
+          <p class="slat-verse"><span class="lead-char">世</span>上不再那优美的幻舞</p>
+        </div>
+        <div class="louver-slat stanza-gap" tabindex="0">
+          <span class="slat-num">13</span>
+          <p class="slat-verse"><span class="lead-char">只</span>有我意想的梦园</p>
+        </div>
+
+        <!-- 第四节 -->
+        <div class="louver-slat" tabindex="0">
+          <span class="slat-num">14</span>
+          <p class="slat-verse"><span class="lead-char">往</span>事逾千年</p>
+        </div>
+        <div class="louver-slat" tabindex="0">
+          <span class="slat-num">15</span>
+          <p class="slat-verse"><span class="lead-char">曾</span>经的白狐已成仙</p>
+        </div>
+        <div class="louver-slat" tabindex="0">
+          <span class="slat-num">16</span>
+          <p class="slat-verse"><span class="lead-char">凄</span>清幽美的深山</p>
+        </div>
+        <div class="louver-slat" tabindex="0">
+          <span class="slat-num">17</span>
+          <p class="slat-verse"><span class="lead-char">凄</span>清的岁月在孤独修炼</p>
+        </div>
+        <div class="louver-slat" tabindex="0">
+          <span class="slat-num">18</span>
+          <p class="slat-verse"><span class="lead-char">偶</span>尔梦中记得人间</p>
+        </div>
       </main>
-      <div class="githubchart-wrap">
-        <img src="https://kangwuyi.github.io/githubchart-api/githubchart-green.svg" alt="" />
-      </div>
+
+      <!-- 底部极简翻页栏 -->
       <div class="journal-qrcode-wrap">
         <aside class="journal-code-assets" aria-label="日记物料标识">
   <div class="journal-code-assets__meta">
@@ -211,8 +371,8 @@
     >
     <span class="journal-code-assets__hash">
       哈希:
-      <span class="journal-code-assets__hash-value" title="完整 MD5：4DB6B4282EBDCDA1B65D721DB12FA5D9"
-        >4DB6B428</span
+      <span class="journal-code-assets__hash-value" title="完整 MD5：DD78302A967838D28A46EA2599CA35F6"
+        >DD78302A</span
       >
     </span>
   </div>

@@ -21,112 +21,9 @@
   <link rel="preconnect" href="https://365.kangwuyi.com" crossorigin />
   <!-- 2. 紧跟其后同步加载基准重置样式（置于 archive.css 等业务样式之前） -->
   <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/modern-normalize.min.css" />
-  <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/github-markdown.min.css" />
   <link rel="stylesheet" href="https://365.kangwuyi.com/assets/styles/root.css" />
-  <link rel="stylesheet" href="../assets/css/journal.css" />
-  <link rel="stylesheet" href="../assets/css/iframe.css" />
-  <style>
-    .page__waterChestnut-container code {
-      color: #c7254e;
-      background-color: #f9f2f4;
-      padding: 0 4px;
-      border-radius: 3px;
-      overflow-wrap: anywhere;
-    }
-
-    .page__waterChestnut-container {
-      font-family: Baskerville, "Goudy Old Style", "Palatino", "Book Antiqua", serif;
-      padding: 50px;
-      margin-bottom: 50px;
-      background: #fff;
-      position: relative;
-      /* box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2); */
-      border-left: 1px solid;
-      border-right: 1px solid;
-      border-image: linear-gradient(
-          180deg,
-          transparent 0%,
-          transparent 30%,
-          rgba(0, 0, 0, 0.1) 100%
-        )
-        1 1 1 1;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-    }
-
-    .page__waterChestnut-container::before,
-    .page__waterChestnut-container::after {
-      content: "";
-      position: absolute;
-      z-index: -2;
-      bottom: 15px;
-      left: 10px;
-      width: 50%;
-      height: 20%;
-      box-shadow: 0 15px 10px rgba(0, 0, 0, 0.7);
-      transform: rotate(-3deg);
-    }
-
-    .page__waterChestnut-container::after {
-      right: 10px;
-      left: auto;
-      -webkit-transform: rotate(3deg);
-      transform: rotate(3deg);
-    }
-
-    .poem-entry {
-      max-width: 900px;
-    }
-
-    .page__waterChestnut-container pre {
-      padding: 20px;
-      position: relative;
-      box-sizing: content-box;
-      display: block;
-      line-height: 1.42857143;
-      word-break: break-all;
-      word-wrap: break-word;
-      border-radius: 0.4em;
-      overflow-x: hidden;
-      font-size: 10pt;
-      white-space: pre;
-      box-shadow: 0 12px 20px -10px rgba(81, 64, 49, 0.6);
-      color: #87968e;
-      /* background: #fff2e3; */
-      text-align: center;
-      width: 700px;
-      margin: 50px auto;
-      z-index: 100;
-      perspective: 700px;
-      backface-visibility: hidden;
-      border: none;
-    }
-
-    .page__waterChestnut-container code {
-      overflow-y: auto;
-      color: #c7254e;
-      background-color: #f9f2f4;
-      padding: 0 4px;
-      border-radius: 3px;
-    }
-
-    .page__waterChestnut-container code.text {
-      white-space: break-spaces;
-      word-break: break-all;
-    }
-
-    @media (max-width: 600px) {
-      .page__waterChestnut-container {
-        padding: 28px 20px;
-        margin: 28px auto 36px;
-      }
-
-      .page__waterChestnut-container pre {
-        margin-bottom: 32px;
-        padding: 16px;
-        font-size: 9pt;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="../assets/css/pome-base.css" />
+  <link rel="stylesheet" href="../assets/css/footer-iframe.css" />
 </head>
 
   <style>
@@ -149,6 +46,9 @@
       letter-spacing: 0.2em;
       font-family: serif;
     }
+    .journal-layout {
+      margin-bottom: 60px;
+    }
     .poem-v4-body {
       padding: 0px;
       margin: 0px;
@@ -158,20 +58,19 @@
       line-height: 1em;
       cursor: default;
     }
-    .wrap {
-      background: transparent !important;
-    }
+    /* 外层信纸容器保持不变 */
     .poem-v4-entry {
       letter-spacing: normal;
       margin-left: 220px;
       margin-bottom: auto;
       width: 841px;
-      height: 430px;
+      height: 730px;
       margin-top: 132px;
       writing-mode: vertical-rl;
       background-image: url(https://365.kangwuyi.com/legacy/assets/images/poem/poem-v4-baseline.png);
-      background-repeat: no-repeat;
+      background-repeat: repeat-y;
     }
+    /* 标题栏：右侧留白与网格对齐 */
     .poem-v4-entry-header {
       margin-left: 61px;
       width: 30px;
@@ -184,15 +83,54 @@
       letter-spacing: 0.1em;
     }
     .poem-v4-content {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
       margin-left: 0px;
       margin-top: 2px;
       display: block;
       color: #333;
+
+      /* 1. 关键属性：禁止均分，先填满第一栏再流向第二栏 */
+      column-fill: auto;
+
+      /* 2. 必须锁定水平总宽度（决定第一栏能容纳多少列后才换行到第二栏） */
+      /* 计算公式：外层 841px - 标题占宽(30px + 61px) = 750px（可按网格 60px 倍数微调，如 720px = 12列） */
+      width: 720px;
+
+      /* 3. 保持上下双栏高度公式：(560 - 60) / 2 = 500px */
+      height: 560px;
+      column-count: 2;
+      column-gap: 60px;
     }
+    /* 1. 彻底隐藏动态内容里夹杂的 <br>，消除多出来的空白列 */
+    .poem-v4-content br {
+      display: none;
+    }
+
     .poem-v4-content * {
       font-weight: normal !important;
+      font-style: normal !important;
       margin: 0;
       padding: 0;
+      break-inside: avoid;
+    }
+    /* 锁定每一列宽 60px（30px 字宽 + 30px 间距），确保上下栏严格对齐 */
+    .poem-v4-content p {
+      font-size: 15px;
+      line-height: 30px;
+      width: 30px;
+      margin: 0 0 0 30px;
+      height: 400px;
+      letter-spacing: 0.15em;
+    }
+
+    .poem-v4-content em {
+      font-size: 12px;
+      font-style: italic !important;
+    }
+    /* 日期前空出一整格（60px），保持网格对齐 */
+    .poem-v4-content p:last-of-type {
+      margin-right: 60px;
     }
     .poem-v4-content h1 {
       line-height: 30px;
@@ -209,13 +147,6 @@
       font-size: 1.2em;
       letter-spacing: 0.1em;
     }
-    .poem-v4-content p {
-      margin: 0 30px auto 30px;
-      font-size: 15px;
-      height: 430px;
-      letter-spacing: 0.15em;
-      line-height: 2em;
-    }
     .poem-v4-content li {
       font-size: 12px;
       line-height: 2.5em;
@@ -226,7 +157,7 @@
   </style>
   <body class="poem-v4-body">
 <!-- inter html -->
-    <div class="wrap">
+    <div class="journal-wrapper">
       <div class="blob-wrapper">
         <canvas
           id="pebbleCanvas"

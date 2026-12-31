@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
+    <head>
   <!-- 1. 字符编码：必须放在 <head> 最前面，防止中文乱码 -->
   <meta charset="UTF-8" />
   <!-- 2. 移动端视口适配：确保手机浏览器正常缩放，不会出现页面过小 -->
@@ -21,190 +22,327 @@
   <link rel="preconnect" href="https://365.kangwuyi.com" crossorigin />
   <!-- 2. 紧跟其后同步加载基准重置样式（置于 archive.css 等业务样式之前） -->
   <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/modern-normalize.min.css" />
-  <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/github-markdown.min.css" />
   <link rel="stylesheet" href="https://365.kangwuyi.com/assets/styles/root.css" />
-  <link rel="stylesheet" href="../assets/css/journal.css" />
-  <link rel="stylesheet" href="../assets/css/iframe.css" />
-  <style>
-    .page__waterChestnut-container code {
-      color: #c7254e;
-      background-color: #f9f2f4;
-      padding: 0 4px;
-      border-radius: 3px;
-      overflow-wrap: anywhere;
-    }
-
-    .page__waterChestnut-container {
-      font-family: Baskerville, "Goudy Old Style", "Palatino", "Book Antiqua", serif;
-      padding: 50px;
-      margin-bottom: 50px;
-      background: #fff;
-      position: relative;
-      /* box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2); */
-      border-left: 1px solid;
-      border-right: 1px solid;
-      border-image: linear-gradient(
-          180deg,
-          transparent 0%,
-          transparent 30%,
-          rgba(0, 0, 0, 0.1) 100%
-        )
-        1 1 1 1;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-    }
-
-    .page__waterChestnut-container::before,
-    .page__waterChestnut-container::after {
-      content: "";
-      position: absolute;
-      z-index: -2;
-      bottom: 15px;
-      left: 10px;
-      width: 50%;
-      height: 20%;
-      box-shadow: 0 15px 10px rgba(0, 0, 0, 0.7);
-      transform: rotate(-3deg);
-    }
-
-    .page__waterChestnut-container::after {
-      right: 10px;
-      left: auto;
-      -webkit-transform: rotate(3deg);
-      transform: rotate(3deg);
-    }
-
-    .poem-entry {
-      max-width: 900px;
-    }
-
-    .page__waterChestnut-container pre {
-      padding: 20px;
-      position: relative;
-      box-sizing: content-box;
-      display: block;
-      line-height: 1.42857143;
-      word-break: break-all;
-      word-wrap: break-word;
-      border-radius: 0.4em;
-      overflow-x: hidden;
-      font-size: 10pt;
-      white-space: pre;
-      box-shadow: 0 12px 20px -10px rgba(81, 64, 49, 0.6);
-      color: #87968e;
-      /* background: #fff2e3; */
-      text-align: center;
-      width: 700px;
-      margin: 50px auto;
-      z-index: 100;
-      perspective: 700px;
-      backface-visibility: hidden;
-      border: none;
-    }
-
-    .page__waterChestnut-container code {
-      overflow-y: auto;
-      color: #c7254e;
-      background-color: #f9f2f4;
-      padding: 0 4px;
-      border-radius: 3px;
-    }
-
-    .page__waterChestnut-container code.text {
-      white-space: break-spaces;
-      word-break: break-all;
-    }
-
-    @media (max-width: 600px) {
-      .page__waterChestnut-container {
-        padding: 28px 20px;
-        margin: 28px auto 36px;
-      }
-
-      .page__waterChestnut-container pre {
-        margin-bottom: 32px;
-        padding: 16px;
-        font-size: 9pt;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="../assets/css/pome-base.css" />
+  <link rel="stylesheet" href="../assets/css/footer-iframe.css" />
 </head>
 
+    <style>
+      /* =========================================
+   纯白空间诗学装置色彩与字体系统
+   ========================================= */
+      :root {
+        --bg-pure: #ffffff; /* 绝对纯白展厅 */
+        --ink-black: #0a0a0a; /* 高对比度纯黑 */
+        --ink-ghost: #eaeaea; /* 巨型标题浅灰投影感 */
+        --ink-muted: #999999; /* 坐标与索引浅灰 */
+
+        --font-serif:
+          "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", "SimSun", Georgia,
+          serif;
+        --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      }
+
+      /* =========================================
+   基础重置与纯白全屏呈现
+   ========================================= */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        background-color: var(--bg-pure);
+        color: var(--ink-black);
+        font-family: var(--font-serif);
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+
+      /* =========================================
+   全屏纯白展厅容器
+   ========================================= */
+      .spatial-gallery {
+        position: relative;
+        min-height: 100vh;
+        width: 100%;
+        padding: 3rem 4rem;
+      }
+
+      /* =========================================
+   左下角固定锚点：超巨型垂直诗题雕塑
+   ========================================= */
+      .monument-title {
+        position: fixed;
+        bottom: 3rem;
+        left: 3.5rem;
+        z-index: 10;
+        pointer-events: none;
+        user-select: none;
+      }
+
+      .meta-badge {
+        font-family: var(--font-sans);
+        font-size: 0.68rem;
+        letter-spacing: 0.25em;
+        color: var(--ink-muted);
+        margin-bottom: 1.25rem;
+      }
+
+      .giant-title {
+        writing-mode: vertical-rl;
+        text-orientation: upright;
+        font-size: clamp(3.5rem, 7vw, 6.2rem);
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: 0.12em;
+        color: var(--ink-black);
+      }
+
+      /* =========================================
+   右上角极简翻页触发器
+   ========================================= */
+      .orbit-nav {
+        position: fixed;
+        top: 3rem;
+        right: 3.5rem;
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-family: var(--font-sans);
+        font-size: 0.7rem;
+        letter-spacing: 0.22em;
+      }
+
+      .orbit-btn {
+        text-decoration: none;
+        color: var(--ink-black);
+        padding: 0.4rem 0.6rem;
+        border: 1px solid transparent;
+        transition: border-color 0.25s ease;
+      }
+
+      .orbit-btn:hover {
+        border-color: var(--ink-black);
+      }
+
+      .orbit-slash {
+        color: var(--ink-muted);
+      }
+
+      /* =========================================
+   右侧散落诗行空间（打破所有常规网格对齐）
+   ========================================= */
+      .floating-verses {
+        margin-left: 26%;
+        padding: 4rem 0 8rem;
+        display: flex;
+        flex-direction: column;
+        gap: 7.5rem;
+      }
+
+      .verse-cluster {
+        position: relative;
+        font-size: 1.0625rem; /* 17px */
+        line-height: 2.5;
+        letter-spacing: 0.12em;
+        transition: opacity 0.4s ease;
+      }
+
+      /* 罗马数字浮水印标记 */
+      .cluster-mark {
+        display: block;
+        font-family: var(--font-sans);
+        font-size: 0.65rem;
+        letter-spacing: 0.25em;
+        color: var(--ink-muted);
+        margin-bottom: 1.25rem;
+      }
+
+      /* 每一诗节在画布上的独特空间落点 */
+      .cluster-a {
+        align-self: flex-start;
+        margin-left: 4%;
+      }
+
+      .cluster-b {
+        align-self: flex-end;
+        margin-right: 6%;
+      }
+
+      .cluster-c {
+        align-self: center;
+        margin-left: 10%;
+      }
+
+      /* 诗行内部的错落呼吸缩进（打破死板的左对齐） */
+      .verse-cluster p {
+        transition:
+          transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+          color 0.3s ease;
+      }
+
+      .line-2 {
+        padding-left: 2.5rem;
+      }
+
+      .line-3 {
+        padding-left: 1rem;
+      }
+
+      .line-4 {
+        padding-left: 4rem;
+      }
+
+      .line-5 {
+        padding-left: 2.5rem;
+      }
+
+      .line-6 {
+        padding-left: 5.5rem;
+      }
+
+      .line-7 {
+        padding-left: 4rem;
+      }
+      .line-8 {
+        padding-left: 7rem;
+      }
+      .line-9 {
+        padding-left: 5.5rem;
+      }
+      /* 纯 CSS 空间聚光灯交互：聚焦当前诗节，其余自动退远 */
+      .floating-verses:hover .verse-cluster {
+        opacity: 0.25;
+      }
+
+      .floating-verses .verse-cluster:hover {
+        opacity: 1;
+      }
+
+      .verse-cluster:hover p:hover {
+        transform: translateX(8px);
+      }
+
+      /* =========================================
+   平板与移动端响应式适配
+   ========================================= */
+      @media (max-width: 860px) {
+        .spatial-gallery {
+          padding: 2rem 1.5rem;
+        }
+
+        .monument-title {
+          position: static;
+          margin-bottom: 3.5rem;
+        }
+
+        .giant-title {
+          writing-mode: horizontal-tb;
+          font-size: 2.4rem;
+          letter-spacing: 0.16em;
+        }
+
+        .orbit-nav {
+          top: 2rem;
+          right: 1.5rem;
+        }
+
+        .floating-verses {
+          margin-left: 0;
+          padding: 1rem 0 4rem;
+          gap: 4.5rem;
+        }
+
+        .cluster-a,
+        .cluster-b,
+        .cluster-c {
+          align-self: flex-start;
+          margin-left: 0;
+          margin-right: 0;
+        }
+
+        .line-2 {
+          padding-left: 1.25rem;
+        }
+
+        .line-3 {
+          padding-left: 0.5rem;
+        }
+
+        .line-4 {
+          padding-left: 2rem;
+        }
+
+        .floating-verses:hover .verse-cluster {
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
   <body>
 <!-- inter html -->
-    <div class="wrap journal-wrap">
-      <div class="wrap-dot" aria-hidden="true"></div>
+    <!-- 全屏纯白艺术展厅 -->
+    <div class="spatial-gallery">
+      <!-- 左下角固定锚点：超巨型垂直诗题雕塑 -->
+      <aside class="monument-title">
+        <div class="meta-badge">014 / 五一 · 二月十六日</div>
+        <h1 class="giant-title">飘尘</h1>
+      </aside>
 
-      <header class="journal-topbar">
-        <a class="journal-back" href="index.html">
-          <img src="https://365.kangwuyi.com/assets/images/gohome-v1.svg" alt="" />
-        </a>
-        <p class="journal-wordmark">
-          <span>日</span> /
-          月
-        </p>
-        <img
-          class="hero-kangkang"
-          src="https://365.kangwuyi.com/assets/stamp/kangkang-v2.png"
-          data-cubox-image-id="1222674c9e98f1e5c3e917e332f692cf"
-          data-cubox-image-index="1"
-          data-cubox-image-load="false" />
-      </header>
+      <!-- 右侧可自由呼吸的散落诗行空间 -->
+      <main class="floating-verses">
+        <!-- 第一幕：悬浮于左上空域 -->
+        <section class="verse-cluster cluster-a">
+          <span class="cluster-mark">I</span>
+          <p class="line-1">风中的飞尘，</p>
+          <p class="line-2">断想它的梦，</p>
+          <p class="line-3">梦中是桃园仙境：</p>
+          <p class="line-4">女织男耕，</p>
+          <p class="line-5">老怡童庆，</p>
+          <p class="line-6">没有烽燧的硝烟，</p>
+          <p class="line-7">没有勾心斗角的残破心灵</p>
+        </section>
 
-      <main class="journal-layout">
-        <aside class="journal-aside" aria-label="Journal">
-          <img
-            class="hero-wuyizhiyin"
-            src="https://365.kangwuyi.com/assets/stamp/wuyizhiyin.png"
-            data-cubox-image-id="ef03b3aaad473c8a2e45ab74bbe3f8e4"
-            data-cubox-image-index="0"
-            data-cubox-image-load="false" />
-        </aside>
+        <!-- 第二幕：向右下大幅度漂移，制造空气感 -->
+        <section class="verse-cluster cluster-b">
+          <span class="cluster-mark">II</span>
+          <p class="line-1">风中的飞尘，</p>
+          <p class="line-2">不甘微小而被遗忘，</p>
+          <p class="line-3">经历太多的人事：</p>
+          <p class="line-4">奸佞、忠义或是真情至死不渝。</p>
+          <p class="line-5">飞尘不禁辛酸，</p>
+          <p class="line-6">泪水飘洒尘世，</p>
+          <p class="line-7">又有谁知道</p>
+          <p class="line-8">天降的雨</p>
+          <p class="line-9">是飞尘的哭泣！</p>
+        </section>
 
-        <article class="journal-entry">
-          <header class="journal-entry-header">
-            <h1 class="md-title">
-              飘尘
-              <img
-                class="md-title-img"
-                src="https://365.kangwuyi.com/legacy/assets/images/red-bow.png"
-                alt="" />
-            </h1>
-          </header>
-          <div class="md-content markdown-body"><!-- kk-show true kk-show stop -->
-<!-- kk-mtime 2006-02-16 kk-mtime stop -->
-<h1>飘尘</h1>
-<pre><code>风中的飞尘，
-断想它的梦，
-梦中是桃园仙境：
-女织男耕，
-老怡童庆，
-没有烽燧的硝烟，
-没有勾心斗角的残破心灵
-
-风中的飞尘，
-不甘微小而被遗忘，
-经历太多的人事：
-奸佞、忠义或是真情至死不渝。
-飞尘不禁辛酸，
-泪水飘洒尘世，
-又有谁知道
-天降的雨
-是飞尘的哭泣！
-
-风中的飞尘
-没有可寻的踪迹，
-无从知晓起始，
-无法预知终极，
-漫无目的
-注定孤独今世
-</code></pre>
-<p><em>2006年02月16日</em></p>
-</div>
-        </article>
+        <!-- 第三幕：收束于视口深处 -->
+        <section class="verse-cluster cluster-c">
+          <span class="cluster-mark">III</span>
+          <p class="line-1">风中的飞尘</p>
+          <p class="line-2">没有可寻的踪迹，</p>
+          <p class="line-3">无从知晓起始，</p>
+          <p class="line-4">无法预知终极，</p>
+          <p class="line-5">漫无目的</p>
+          <p class="line-6">注定孤独今世</p>
+        </section>
       </main>
-      <div class="githubchart-wrap">
-        <img src="https://kangwuyi.github.io/githubchart-api/githubchart-green.svg" alt="" />
-      </div>
+
+      <!-- 右上角极简环形翻页触发器 -->
+      <nav class="orbit-nav" aria-label="篇章切换">
+        <a href="#prev" class="orbit-btn" title="上一篇：海风起时">PREV</a>
+        <span class="orbit-slash">/</span>
+        <a href="#next" class="orbit-btn" title="下一篇：冬日短章">NEXT</a>
+      </nav>
+
+      <!-- 底部极简翻页栏 -->
       <div class="journal-qrcode-wrap">
         <aside class="journal-code-assets" aria-label="日记物料标识">
   <div class="journal-code-assets__meta">
@@ -215,8 +353,8 @@
     >
     <span class="journal-code-assets__hash">
       哈希:
-      <span class="journal-code-assets__hash-value" title="完整 MD5：31654AA5A24CC6CA74D55DA889400CB4"
-        >31654AA5</span
+      <span class="journal-code-assets__hash-value" title="完整 MD5：196DC0F5D3CE5201225DE94A31C1B9E3"
+        >196DC0F5</span
       >
     </span>
   </div>

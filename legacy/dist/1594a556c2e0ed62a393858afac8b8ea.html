@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
+    <head>
   <!-- 1. 字符编码：必须放在 <head> 最前面，防止中文乱码 -->
   <meta charset="UTF-8" />
   <!-- 2. 移动端视口适配：确保手机浏览器正常缩放，不会出现页面过小 -->
@@ -21,179 +22,404 @@
   <link rel="preconnect" href="https://365.kangwuyi.com" crossorigin />
   <!-- 2. 紧跟其后同步加载基准重置样式（置于 archive.css 等业务样式之前） -->
   <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/modern-normalize.min.css" />
-  <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/github-markdown.min.css" />
   <link rel="stylesheet" href="https://365.kangwuyi.com/assets/styles/root.css" />
-  <link rel="stylesheet" href="../assets/css/journal.css" />
-  <link rel="stylesheet" href="../assets/css/iframe.css" />
-  <style>
-    .page__waterChestnut-container code {
-      color: #c7254e;
-      background-color: #f9f2f4;
-      padding: 0 4px;
-      border-radius: 3px;
-      overflow-wrap: anywhere;
-    }
-
-    .page__waterChestnut-container {
-      font-family: Baskerville, "Goudy Old Style", "Palatino", "Book Antiqua", serif;
-      padding: 50px;
-      margin-bottom: 50px;
-      background: #fff;
-      position: relative;
-      /* box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2); */
-      border-left: 1px solid;
-      border-right: 1px solid;
-      border-image: linear-gradient(
-          180deg,
-          transparent 0%,
-          transparent 30%,
-          rgba(0, 0, 0, 0.1) 100%
-        )
-        1 1 1 1;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-    }
-
-    .page__waterChestnut-container::before,
-    .page__waterChestnut-container::after {
-      content: "";
-      position: absolute;
-      z-index: -2;
-      bottom: 15px;
-      left: 10px;
-      width: 50%;
-      height: 20%;
-      box-shadow: 0 15px 10px rgba(0, 0, 0, 0.7);
-      transform: rotate(-3deg);
-    }
-
-    .page__waterChestnut-container::after {
-      right: 10px;
-      left: auto;
-      -webkit-transform: rotate(3deg);
-      transform: rotate(3deg);
-    }
-
-    .poem-entry {
-      max-width: 900px;
-    }
-
-    .page__waterChestnut-container pre {
-      padding: 20px;
-      position: relative;
-      box-sizing: content-box;
-      display: block;
-      line-height: 1.42857143;
-      word-break: break-all;
-      word-wrap: break-word;
-      border-radius: 0.4em;
-      overflow-x: hidden;
-      font-size: 10pt;
-      white-space: pre;
-      box-shadow: 0 12px 20px -10px rgba(81, 64, 49, 0.6);
-      color: #87968e;
-      /* background: #fff2e3; */
-      text-align: center;
-      width: 700px;
-      margin: 50px auto;
-      z-index: 100;
-      perspective: 700px;
-      backface-visibility: hidden;
-      border: none;
-    }
-
-    .page__waterChestnut-container code {
-      overflow-y: auto;
-      color: #c7254e;
-      background-color: #f9f2f4;
-      padding: 0 4px;
-      border-radius: 3px;
-    }
-
-    .page__waterChestnut-container code.text {
-      white-space: break-spaces;
-      word-break: break-all;
-    }
-
-    @media (max-width: 600px) {
-      .page__waterChestnut-container {
-        padding: 28px 20px;
-        margin: 28px auto 36px;
-      }
-
-      .page__waterChestnut-container pre {
-        margin-bottom: 32px;
-        padding: 16px;
-        font-size: 9pt;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="../assets/css/pome-base.css" />
+  <link rel="stylesheet" href="../assets/css/footer-iframe.css" />
 </head>
 
+
+    <style>
+      /* =========================================
+   纯白日晷诗盘色彩与字体系统（零 JS 纯 CSS）
+   ========================================= */
+      :root {
+        --bg-pure: #ffffff; /* 绝对纯白画布 */
+        --ink-black: #111111; /* 铅印黑墨 */
+        --ink-mid: #5e5e5e; /* 次级灰 */
+        --ink-muted: #a6a6a6; /* 刻度浅灰 */
+        --dial-line: #ececec; /* 极细几何日晷轨道线 */
+        --shadow-hand: #d6d6d6; /* 旋转晷影指针浅灰 */
+
+        --font-serif:
+          "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", "SimSun", Georgia,
+          serif;
+        --font-sans: "Helvetica Neue", Helvetica, Arial, "PingFang SC", sans-serif;
+      }
+
+      /* =========================================
+   基础重置与纯白全屏呈现
+   ========================================= */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        background-color: var(--bg-pure);
+        color: var(--ink-black);
+        font-family: var(--font-serif);
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        overflow-x: hidden;
+      }
+
+      /* =========================================
+   主画布容器
+   ========================================= */
+      .sundial-gallery {
+        max-width: 1180px;
+        min-height: 100vh;
+        margin: 0 auto;
+        padding: 2.75rem 3.5rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      /* =========================================
+   顶部极简坐标栏
+   ========================================= */
+      .astral-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.72rem;
+        letter-spacing: 0.18em;
+        color: var(--ink-muted);
+      }
+
+      .coord-tag {
+        display: inline-flex;
+        gap: 10px;
+      }
+      .coord-tag a {
+        font-family: var(--font-sans);
+        font-size: 14px;
+        letter-spacing: 0.18em;
+        color: var(--ink-muted);
+        text-transform: uppercase;
+      }
+
+      /* =========================================
+   核心日晷诗盘舞台（放射状方位布局）
+   ========================================= */
+      .sundial-stage {
+        position: relative;
+        width: 100%;
+        min-height: 640px;
+        margin: 2rem 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      /* 背景同心圆轨道与子午线 */
+      .dial-geometry {
+        position: absolute;
+        width: 560px;
+        height: 560px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        pointer-events: none;
+      }
+
+      .orbit-outer {
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        border: 0.5px solid var(--dial-line);
+      }
+
+      .orbit-inner {
+        position: absolute;
+        width: 240px;
+        height: 240px;
+        border-radius: 50%;
+        border: 0.5px dashed var(--dial-line);
+      }
+
+      .meridian-v {
+        position: absolute;
+        top: -30px;
+        bottom: -30px;
+        width: 0.5px;
+        background-color: var(--dial-line);
+      }
+
+      .meridian-h {
+        position: absolute;
+        left: -30px;
+        right: -30px;
+        height: 0.5px;
+        background-color: var(--dial-line);
+      }
+
+      /* 匀速缓慢旋转的极细时光晷影 */
+      .gnomon-shadow {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 280px;
+        height: 1px;
+        background: linear-gradient(
+          to right,
+          var(--ink-black) 0%,
+          var(--shadow-hand) 45%,
+          transparent 100%
+        );
+        transform-origin: 0% 50%;
+        animation: sweepShadow 90s linear infinite;
+        opacity: 0.45;
+      }
+
+      @keyframes sweepShadow {
+        from {
+          transform: rotate(-90deg);
+        }
+        to {
+          transform: rotate(270deg);
+        }
+      }
+
+      /* 圆心晷针：竖排诗题雕塑 */
+      .dial-center {
+        position: relative;
+        z-index: 10;
+        background-color: var(--bg-pure);
+        padding: 1.75rem 1.25rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.85rem;
+      }
+
+      .series-mark {
+        font-size: 0.68rem;
+        letter-spacing: 0.24em;
+        color: var(--ink-muted);
+      }
+
+      .poem-title {
+        writing-mode: vertical-rl;
+        text-orientation: upright;
+        font-size: 1.75rem;
+        font-weight: 600;
+        letter-spacing: 0.28em;
+        line-height: 1.2;
+        color: var(--ink-black);
+      }
+
+      /* =========================================
+   三方位散落诗节（西北 / 东北 / 正南）
+   ========================================= */
+      .dial-sector {
+        position: absolute;
+        z-index: 12;
+        background-color: rgba(255, 255, 255, 0.92);
+        padding: 1.25rem 1.5rem;
+        outline: none;
+        transition:
+          opacity 0.35s ease,
+          transform 0.35s ease;
+      }
+
+      .sector-nw {
+        top: 4%;
+        left: 4%;
+      }
+
+      .sector-ne {
+        top: 10%;
+        right: 4%;
+      }
+
+      .sector-s {
+        bottom: 2%;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      .sector-time {
+        display: block;
+        font-family: var(--font-sans);
+        font-size: 0.65rem;
+        letter-spacing: 0.2em;
+        color: var(--ink-muted);
+        margin-bottom: 0.85rem;
+        transition: color 0.25s ease;
+      }
+
+      .sector-verses {
+        font-size: 1rem;
+        line-height: 2.25;
+        letter-spacing: 0.09em;
+        color: var(--ink-black);
+      }
+
+      /* 空间聚焦交互：悬停任意方位诗节，其余两处柔和退淡 */
+      .sundial-stage:hover .dial-sector {
+        opacity: 0.32;
+      }
+
+      .sundial-stage .dial-sector:hover,
+      .sundial-stage .dial-sector:focus {
+        opacity: 1;
+      }
+
+      .dial-sector:hover .sector-time,
+      .dial-sector:focus .sector-time {
+        color: var(--ink-black);
+        font-weight: 600;
+      }
+
+      /* =========================================
+   底部极简翻页栏
+   ========================================= */
+      .astral-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 1.25rem;
+        border-top: 0.5px solid var(--dial-line);
+        font-size: 0.78rem;
+        letter-spacing: 0.14em;
+      }
+
+      .nav-link {
+        text-decoration: none;
+        color: var(--ink-mid);
+        transition: color 0.2s ease;
+      }
+
+      .nav-link:hover {
+        color: var(--ink-black);
+      }
+
+      .folio-code {
+        font-family: var(--font-sans);
+        font-size: 0.68rem;
+        letter-spacing: 0.22em;
+        color: var(--ink-muted);
+      }
+
+      /* =========================================
+   平板与移动端响应式适配（自动转为子午线垂直序列）
+   ========================================= */
+      @media (max-width: 960px) {
+        .sundial-gallery {
+          padding: 2rem 1.5rem;
+        }
+
+        .sundial-stage {
+          min-height: auto;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 2.75rem;
+          padding: 2.5rem 0 3.5rem;
+        }
+
+        .dial-geometry {
+          display: none;
+        }
+
+        .dial-center {
+          padding: 0 0 1.5rem;
+          border-bottom: 0.5px solid var(--dial-line);
+          width: 100%;
+          align-items: flex-start;
+        }
+
+        .poem-title {
+          writing-mode: horizontal-tb;
+          font-size: 1.65rem;
+          letter-spacing: 0.2em;
+        }
+
+        .dial-sector {
+          position: static;
+          padding: 0;
+          background: transparent;
+        }
+
+        .sector-s {
+          transform: none;
+        }
+
+        .sundial-stage:hover .dial-sector {
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
   <body>
 <!-- inter html -->
-    <div class="wrap journal-wrap">
-      <div class="wrap-dot" aria-hidden="true"></div>
-
-      <header class="journal-topbar">
-        <a class="journal-back" href="index.html">
-          <img src="https://365.kangwuyi.com/assets/images/gohome-v1.svg" alt="" />
-        </a>
-        <p class="journal-wordmark">
-          <span>日</span> /
-          月
-        </p>
-        <img
-          class="hero-kangkang"
-          src="https://365.kangwuyi.com/assets/stamp/kangkang-v2.png"
-          data-cubox-image-id="1222674c9e98f1e5c3e917e332f692cf"
-          data-cubox-image-index="1"
-          data-cubox-image-load="false" />
+    <div class="sundial-gallery">
+      <!-- 顶部极简天文坐标栏 -->
+      <header class="astral-header">
+        <span class="coord-tag">
+          <a href="https://365.kangwuyi.com">365</a>•<a href="https://kangwuyi.com">kwy</a>/
+          <a href="https://365.kangwuyi.com/legacy/dist/index.html">index</a>
+        </span>
+        <span class="author-tag">五一 · 五月十七日</span>
       </header>
 
-      <main class="journal-layout">
-        <aside class="journal-aside" aria-label="Journal">
-          <img
-            class="hero-wuyizhiyin"
-            src="https://365.kangwuyi.com/assets/stamp/wuyizhiyin.png"
-            data-cubox-image-id="ef03b3aaad473c8a2e45ab74bbe3f8e4"
-            data-cubox-image-index="0"
-            data-cubox-image-load="false" />
-        </aside>
+      <!-- 核心纯白日晷诗盘舞台 -->
+      <main class="sundial-stage">
+        <!-- 背景几何日晷轨道与缓慢扫过的时光晷影 -->
+        <div class="dial-geometry" aria-hidden="true">
+          <div class="orbit-outer"></div>
+          <div class="orbit-inner"></div>
+          <div class="meridian-v"></div>
+          <div class="meridian-h"></div>
+          <!-- 120秒匀速旋转的极细晷影指针 -->
+          <div class="gnomon-shadow"></div>
+        </div>
 
-        <article class="journal-entry">
-          <header class="journal-entry-header">
-            <h1 class="md-title">
-              桃花尽（歌词）
-              <img
-                class="md-title-img"
-                src="https://365.kangwuyi.com/legacy/assets/images/red-bow.png"
-                alt="" />
-            </h1>
-          </header>
-          <div class="md-content markdown-body"><!-- kk-show true kk-show stop -->
-<!-- kk-mtime 2008-05-17 kk-mtime stop -->
-<h1>陶瓷瓶里的花儿谢</h1>
-<pre><code>花瓣飘飘落在凌乱的酒杯
-街头牵着你的双手坚持一起走
-你洒下泪水说来世再做我的谁
+        <!-- 圆心晷针：竖排诗题雕塑 -->
+        <div class="dial-center">
+          <span class="series-mark">桃花尽</span>
+          <h1 class="poem-title">陶瓷瓶里的花儿谢</h1>
+        </div>
 
-陶瓷瓶里的花儿谢
-花瓣飘飘洒在桌上一封诀别信
-漫漫人海中哪里寻到你
-茫茫命里滚滚红尘
+        <!-- 方位一（左上 · 黄昏）：第一节诗 -->
+        <article class="dial-sector sector-nw" tabindex="0">
+          <span class="sector-time">I · 酉时</span>
+          <div class="sector-verses">
+            <p>花瓣飘飘落在凌乱的酒杯</p>
+            <p>街头牵着你的双手坚持一起走</p>
+            <p>你洒下泪水说来世再做我的谁</p>
+          </div>
+        </article>
 
-陶瓷瓶里的花儿谢
-花瓣飘飘落在凌乱的酒杯
-街头牵着你的双手坚持一起走
-你洒下泪水说来世再做我的谁
-</code></pre>
-<p><em>2008年05月17日</em></p>
-</div>
+        <!-- 方位二（右上 · 蝉鸣）：第二节诗 -->
+        <article class="dial-sector sector-ne" tabindex="0">
+          <span class="sector-time">II · 午后</span>
+          <div class="sector-verses">
+            <p>陶瓷瓶里的花儿谢</p>
+            <p>花瓣飘飘洒在桌上一封诀别信</p>
+            <p>漫漫人海中哪里寻到你</p>
+            <p>茫茫命里滚滚红尘</p>
+          </div>
+        </article>
+
+        <!-- 方位三（正下 · 电车）：第三节诗 -->
+        <article class="dial-sector sector-s" tabindex="0">
+          <span class="sector-time">III · 亥时</span>
+          <div class="sector-verses">
+            <p>陶瓷瓶里的花儿谢</p>
+            <p>花瓣飘飘落在凌乱的酒杯</p>
+            <p>街头牵着你的双手坚持一起走</p>
+            <p>你洒下泪水说来世再做我的谁</p>
+          </div>
         </article>
       </main>
-      <div class="githubchart-wrap">
-        <img src="https://kangwuyi.github.io/githubchart-api/githubchart-green.svg" alt="" />
-      </div>
+
+      <!-- 底部极简翻页栏 -->
       <div class="journal-qrcode-wrap">
         <aside class="journal-code-assets" aria-label="日记物料标识">
   <div class="journal-code-assets__meta">
@@ -204,8 +430,8 @@
     >
     <span class="journal-code-assets__hash">
       哈希:
-      <span class="journal-code-assets__hash-value" title="完整 MD5：A02DECF01A2042AA5754B2DE9A3C0A51"
-        >A02DECF0</span
+      <span class="journal-code-assets__hash-value" title="完整 MD5：BA3108C14E3F01F4E6275C83A2620CAB"
+        >BA3108C1</span
       >
     </span>
   </div>
