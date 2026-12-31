@@ -1,6 +1,230 @@
 <!DOCTYPE html>
 <html lang="en">
   <%- include('poem-header', { journal: journal }) %>
+  <style>
+    /* =========================================
+   纯白雕塑感诗集色彩与字体变量
+   ========================================= */
+    :root {
+      --bg-pure: #ffffff; /* 纯白画布 */
+      --ink-primary: #141414; /* 主文字浓黑墨 */
+      --ink-secondary: #666666; /* 作者与次级灰墨 */
+      --ink-muted: #b0b0b0; /* 极淡辅助浅灰 */
+
+      --font-serif:
+        "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif;
+    }
+
+    /* =========================================
+   全局基础重置
+   ========================================= */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      background-color: var(--bg-pure);
+      color: var(--ink-primary);
+      font-family: var(--font-serif);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* =========================================
+   纯白全屏居中舞台（超大垂直留白）
+   ========================================= */
+    .monograph-canvas {
+      max-width: 720px;
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 4rem 2rem 3.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+    }
+
+    /* =========================================
+   顶部微缩编号
+   ========================================= */
+    .monograph-top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.45rem;
+      color: var(--ink-muted);
+    }
+
+    .chapter-index {
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+    }
+
+    .poem-num {
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      font-style: italic;
+    }
+
+    /* =========================================
+   居中雕塑感诗歌主体
+   ========================================= */
+    .centered-poem {
+      padding: 5.5rem 0 6.5rem;
+      width: 100%;
+    }
+
+    .poem-header {
+      margin-bottom: 3.75rem;
+    }
+
+    .poem-title {
+      font-size: 1.9rem;
+      font-weight: 600;
+      letter-spacing: 0.32em;
+      line-height: 1.45;
+      color: var(--ink-primary);
+      /* 补偿末尾字距带来的视觉偏移，确保绝对居中 */
+      padding-left: 0.32em;
+      margin-bottom: 1rem;
+    }
+
+    .poem-author {
+      font-size: 0.875rem;
+      letter-spacing: 0.28em;
+      color: var(--ink-secondary);
+      padding-left: 0.28em;
+    }
+
+    /* 经典文学排版分隔星号（Asterism 变体） */
+    .ornament-mark {
+      margin-top: 2.25rem;
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+      user-select: none;
+    }
+
+    /* 诗行正文：居中对齐，字字如落石 */
+    .poem-body {
+      font-size: 1.0625rem; /* 17px */
+      line-height: 2.45;
+      letter-spacing: 0.12em;
+      color: var(--ink-primary);
+    }
+
+    .stanza {
+      margin-bottom: 3rem;
+    }
+
+    .stanza:last-child {
+      margin-bottom: 0;
+    }
+
+    .stanza p {
+      transition: opacity 0.3s ease;
+    }
+
+    /* 鼠标悬停阅读时，聚焦当前诗句，其余诗句微微退后（纯视觉呼吸交互） */
+    .poem-body:hover .stanza p {
+      opacity: 0.42;
+    }
+
+    .poem-body .stanza p:hover {
+      opacity: 1;
+    }
+
+    /* 落款纪年 */
+    .poem-colophon {
+      margin-top: 4.5rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.24em;
+      color: var(--ink-muted);
+      padding-left: 0.24em;
+    }
+
+    /* =========================================
+   底部渐隐式浮动翻页导航
+   ========================================= */
+    .monograph-nav {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+    }
+
+    .folio-dot {
+      color: var(--ink-muted);
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      color: var(--ink-muted);
+      transition: color 0.25s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--ink-primary);
+    }
+
+    .arrow {
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      transition: transform 0.25s ease;
+    }
+
+    .nav-link:first-child:hover .arrow {
+      transform: translateX(-3px);
+    }
+
+    .nav-link:last-child:hover .arrow {
+      transform: translateX(3px);
+    }
+
+    /* =========================================
+   移动端响应式适配
+   ========================================= */
+    @media (max-width: 600px) {
+      .monograph-canvas {
+        padding: 2.5rem 1.25rem 2.5rem;
+      }
+
+      .centered-poem {
+        padding: 3.75rem 0 4.5rem;
+      }
+
+      .poem-title {
+        font-size: 1.55rem;
+        letter-spacing: 0.24em;
+        padding-left: 0.24em;
+      }
+
+      .poem-body {
+        font-size: 0.98rem;
+        line-height: 2.25;
+        letter-spacing: 0.08em;
+      }
+
+      .stanza {
+        margin-bottom: 2.35rem;
+      }
+
+      /* 移动端触摸屏关闭悬停淡化效果，避免误触影响阅读 */
+      .poem-body:hover .stanza p {
+        opacity: 1;
+      }
+    }
+  </style>
   <body>
     <div class="wrap">
       <header class="journal-topbar">
@@ -29,14 +253,45 @@
             data-cubox-image-load="false" />
         </aside>
 
-        <article class="journal-entry">
-          <header class="journal-entry-header">
-            <h1 class="md-title">
-              <%= journal.title %>
-            </h1>
+        <main class="monograph-canvas">
+          <!-- 顶部极微篇目编号 -->
+          <header class="monograph-top">
+            <span class="chapter-index">第一辑 · 昼夜集</span>
+            <span class="poem-num">XIV</span>
           </header>
-          <div class="md-content markdown-body"><%- journal.content %></div>
-        </article>
+
+          <!-- 居中雕塑感诗歌主体 -->
+          <article class="centered-poem">
+            <header class="poem-header">
+              <h1 class="poem-title">
+                <%= journal.title %>
+              </h1>
+              <p class="poem-author">林间</p>
+              <div class="ornament-mark" aria-hidden="true">＊</div>
+            </header>
+
+            <div class="poem-body">
+              <div class="md-content markdown-body"><%- journal.content %></div>
+            </div>
+
+            <footer class="poem-colophon">
+              <time datetime="2026-12">二〇二六年十二月</time>
+            </footer>
+          </article>
+
+          <!-- 底部极简双向翻页（默认弱化，悬停显现） -->
+          <nav class="monograph-nav" aria-label="篇章导航">
+            <a href="#prev" class="nav-link" title="上一篇：海风起时">
+              <span class="arrow">←</span>
+              <span class="label">海风起时</span>
+            </a>
+            <span class="folio-dot">·</span>
+            <a href="#next" class="nav-link" title="下一篇：冬日短章">
+              <span class="label">冬日短章</span>
+              <span class="arrow">→</span>
+            </a>
+          </nav>
+        </main>
       </main>
       <div class="journal-qrcode-wrap">
         <%- include('journal-qrcode', { journal: journal }) %>
