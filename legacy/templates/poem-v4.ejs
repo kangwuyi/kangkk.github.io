@@ -30,9 +30,6 @@
       line-height: 1em;
       cursor: default;
     }
-    .wrap {
-      background: transparent !important;
-    }
     .poem-v4-entry {
       letter-spacing: normal;
       margin-left: 220px;
@@ -97,7 +94,7 @@
     }
   </style>
   <body class="poem-v4-body">
-    <div class="wrap">
+    <div class="journal-wrapper">
       <div class="blob-wrapper">
         <canvas
           id="pebbleCanvas"
@@ -132,8 +129,8 @@
             data-cubox-image-load="false" />
         </aside>
 
-        <article class="poem-v4-entry">
-          <header class="poem-v4-entry-header">
+        <article class="journal-entry">
+          <header class="journal-entry-header">
             <h1 class="md-title">
               <%= journal.title %>
             </h1>
