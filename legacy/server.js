@@ -7,10 +7,10 @@ const { marked } = require('marked');
 const {
   getCurrentInterHtml,
   getJournalDateValues,
+  getMarkdownBody,
   insertCurrentInterHtml,
   isJournalVisible,
-  loadJournalTemplate,
-  removeParameter
+  loadJournalTemplate
 } = require('./journal-template');
 const {
   PUBLIC_JOURNAL_BASE_URL,
@@ -129,7 +129,7 @@ async function renderJournal(url) {
   const pageFullHash = createFullPageHash(post.content);
   const currentInterHtml = await getCurrentInterHtml(post.content);
   const { filename, source } = loadJournalTemplate(templatesDirectory, post.content);
-  const content = removeParameter(post.content, 'interhtml');
+  const markdownBody = getMarkdownBody(post.content);
   return insertCurrentInterHtml(
     ejs.render(
       source,
@@ -139,7 +139,8 @@ async function renderJournal(url) {
           assetPrefix: '',
           archiveUrl: '/',
           title: post.title,
-          content: post.contentFormat === 'markdown' ? marked.parse(content) : content,
+          content:
+            post.contentFormat === 'markdown' ? marked.parse(markdownBody) : markdownBody,
           qrCodeSvg,
           barcodeSvg,
           sequenceId,

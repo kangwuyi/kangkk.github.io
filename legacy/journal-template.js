@@ -1,5 +1,6 @@
 const fs = require('node:fs');
 const path = require('node:path');
+const matter = require('gray-matter');
 const dayjs = require('dayjs');
 const advancedFormat = require('dayjs/plugin/advancedFormat');
 const customParseFormat = require('dayjs/plugin/customParseFormat');
@@ -33,26 +34,24 @@ function isWithinDirectory(directory, file) {
   );
 }
 
-function getParameterValue(markdown, parameterName) {
-  const marker = `kk-${parameterName}`;
-  const match = markdown.match(
-    new RegExp(`<!--\\s*${marker}\\b([\\s\\S]*?)\\b${marker}\\s+stop\\s*-->`)
-  );
-  return match ? match[1].trim() : null;
+function getFrontMatter(markdown) {
+  return matter(markdown).data;
 }
 
-function removeParameter(markdown, parameterName) {
-  const marker = `kk-${parameterName}`;
-  const pattern = new RegExp(
-    `<!--\\s*${marker}\\b[\\s\\S]*?\\b${marker}\\s+stop\\s*-->`,
-    'g'
-  );
-  return markdown.replace(pattern, '');
+function getMarkdownBody(markdown) {
+  return matter(markdown).content;
+}
+
+function getParameterValue(markdown, parameterName) {
+  const value = getFrontMatter(markdown)[parameterName];
+  if (value === undefined || value === null) return null;
+  if (value instanceof Date) return value.toISOString().slice(0, 10);
+  return typeof value === 'string' ? value.trim() : value;
 }
 
 function isJournalVisible(markdown) {
   const value = getParameterValue(markdown, 'show');
-  return value === null || value.toLowerCase() === 'true';
+  return value === null || value === true || String(value).toLowerCase() === 'true';
 }
 
 async function getCurrentInterHtml(markdown) {
@@ -93,7 +92,10 @@ function loadJournalTemplate(templatesDirectory, markdown) {
 }
 
 function getJournalDateValues(markdown) {
-  const value = getParameterValue(markdown, 'datetime') ?? '';
+  const value =
+    getParameterValue(markdown, 'datetime') ??
+    getParameterValue(markdown, 'date') ??
+    '';
   const dateValues = {
     datetime: value,
     mtime: getParameterValue(markdown, 'mtime') ?? '年月日',
@@ -120,8 +122,8 @@ function getJournalDateValues(markdown) {
 module.exports = {
   getCurrentInterHtml,
   getJournalDateValues,
+  getMarkdownBody,
   insertCurrentInterHtml,
   isJournalVisible,
-  loadJournalTemplate,
-  removeParameter
+  loadJournalTemplate
 };

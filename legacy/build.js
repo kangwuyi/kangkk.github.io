@@ -6,10 +6,10 @@ const { marked } = require('marked');
 const {
   getCurrentInterHtml,
   getJournalDateValues,
+  getMarkdownBody,
   insertCurrentInterHtml,
   isJournalVisible,
-  loadJournalTemplate,
-  removeParameter
+  loadJournalTemplate
 } = require('./journal-template');
 const {
   PUBLIC_JOURNAL_BASE_URL,
@@ -159,7 +159,7 @@ async function buildSite() {
       const { markdown } = post;
       const currentInterHtml = await getCurrentInterHtml(markdown);
       const content = rewriteMarkdownReferences(
-        marked.parse(removeParameter(markdown, 'interhtml')),
+        marked.parse(getMarkdownBody(markdown)),
         post.sourceFile,
         post.outputPath,
         markdownOutputPaths

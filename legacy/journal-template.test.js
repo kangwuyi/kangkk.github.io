@@ -1,0 +1,62 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const test = require('node:test');
+const {
+  getCurrentInterHtml,
+  getJournalDateValues,
+  getMarkdownBody,
+  isJournalVisible,
+  loadJournalTemplate
+} = require('./journal-template');
+
+test('reads template settings from YAML Front Matter and removes it from the body', () => {
+  const markdown = `---
+template: poem-v4
+show: true
+---
+# Entry
+`;
+
+  assert.equal(getMarkdownBody(markdown), '# Entry\n');
+  assert.equal(isJournalVisible(markdown), true);
+
+  const templatesDirectory = fs.mkdtempSync(path.join(os.tmpdir(), 'journal-templates-'));
+  try {
+    fs.writeFileSync(path.join(templatesDirectory, 'journal.ejs'), 'default');
+    fs.writeFileSync(path.join(templatesDirectory, 'poem-v4.ejs'), 'poem');
+    assert.equal(loadJournalTemplate(templatesDirectory, markdown).source, 'poem');
+  } finally {
+    fs.rmSync(templatesDirectory, { recursive: true, force: true });
+  }
+});
+
+test('uses YAML boolean visibility with a default of visible', () => {
+  assert.equal(isJournalVisible('# No Front Matter\n'), true);
+  assert.equal(isJournalVisible('---\nshow: false\n---\nHidden'), false);
+});
+
+test('reads multiline interhtml from YAML Front Matter', async () => {
+  const markdown = `---
+interhtml: |
+  <div>Inserted markup</div>
+---
+Body`;
+
+  assert.equal(await getCurrentInterHtml(markdown), '<div>Inserted markup</div>');
+});
+
+test('uses Front Matter dates for template values and supports existing date fields', () => {
+  const values = getJournalDateValues(`---
+date: 2008-08-16
+mtime: "2008年08月16日"
+---
+Body`);
+
+  assert.equal(values.datetime, '2008-08-16');
+  assert.equal(values.mtime, '2008年08月16日');
+  assert.equal(values.currentYear, '2008');
+  assert.equal(values.currentShortMonth, 'Aug');
+  assert.equal(values.currentOrdinalDay, '16th');
+});

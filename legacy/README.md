@@ -1,12 +1,17 @@
-# md 文件的自定义模板参数
+# Markdown 自定义模板参数
 
-1. 所有的模板文件都在脚本执行文件所在的当前目录下的 **templates** 文件夹内
+在 Markdown 文件开头使用 YAML Front Matter 配置模板参数：
 
-```html
-<!-- kk-template poem kk-template stop -->
-<!-- kk-show true kk-show stop -->
-<!-- kk-mtime 2008-08-16 kk-mtime stop -->
+```yaml
+---
+template: poem-v4
+show: true
+datetime: 2008-08-16
+mtime: "2008年08月16日"
+---
 ```
+
+参数说明、默认值和 `interhtml` 示例见 [SKILL.md](./SKILL.md)。
 
 ## 脚本使用说明
 
