@@ -1,0 +1,23 @@
+.body-footer {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  margin: 20px auto 0;
+}
+
+.body-footer .footer-iframe,
+.body-footer iframe {
+  display: block;
+  width: 100%;
+}
+
+.body-footer iframe {
+  height: 200px;
+  border: 0;
+}
+
+@media (max-width: 600px) {
+  .body-footer iframe {
+    height: 260px;
+  }
+}
