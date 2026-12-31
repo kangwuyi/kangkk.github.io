@@ -1,8 +1,261 @@
 <!DOCTYPE html>
 <html lang="en">
-  <%- include('journal-header', { journal: journal }) %>
-  <body>
-    <div class="wrap">
+  <%- include('poem-header', { journal: journal }) %>
+  <style>
+    /* =========================================
+   纯白画廊级色彩与字体系统
+   ========================================= */
+    :root {
+      --bg-pure: #ffffff; /* 纯白画布底色 */
+      --ink-primary: #111111; /* 铅印浓黑主墨 */
+      --ink-secondary: #595959; /* 次级灰墨 */
+      --ink-tertiary: #999999; /* 辅助标注浅灰 */
+      --hairline: #eaeaea; /* 极细发丝分割线 */
+
+      /* 书籍级纯衬线 + 瑞士无衬线索引字体栈 */
+      --font-serif:
+        "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif;
+    }
+
+    /* =========================================
+   基础重置与纯白全屏呈现
+   ========================================= */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      background-color: var(--bg-pure);
+      color: var(--ink-primary);
+      font-family: var(--font-serif);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* =========================================
+   画册主容器（大留白呼吸感）
+   ========================================= */
+    .gallery-sheet {
+      max-width: 980px;
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 3.5rem 4rem 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* =========================================
+   顶部极细书眉（Running Header）
+   ========================================= */
+    .editorial-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 1.25rem;
+      border-bottom: 0.5px solid var(--hairline);
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      color: var(--ink-tertiary);
+    }
+
+    .meta-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .index-num {
+      font-family: var(--font-sans);
+      font-weight: 500;
+      color: var(--ink-secondary);
+      letter-spacing: 0.08em;
+    }
+
+    .divider {
+      color: var(--hairline);
+    }
+
+    /* =========================================
+   Figma 高分画册版式：非对称双栏网格
+   左侧 38% 留白标题区 + 右侧 62% 诗歌正文区
+   ========================================= */
+    .editorial-spread {
+      display: grid;
+      grid-template-columns: 38% 62%;
+      padding: 6.5rem 0 7rem;
+      align-items: start;
+    }
+
+    /* 左侧标题与作者信息 */
+    .title-column {
+      padding-right: 3rem;
+    }
+
+    .sticky-title-block {
+      position: sticky;
+      top: 5rem;
+    }
+
+    .poem-title {
+      font-size: 1.85rem;
+      font-weight: 600;
+      line-height: 1.45;
+      letter-spacing: 0.2em;
+      color: var(--ink-primary);
+    }
+
+    /* 极短精装装饰短线 */
+    .title-rule {
+      width: 24px;
+      height: 1px;
+      background-color: var(--ink-primary);
+      margin: 1.75rem 0 1.5rem;
+    }
+
+    .poem-author {
+      font-size: 0.925rem;
+      letter-spacing: 0.22em;
+      color: var(--ink-secondary);
+      margin-bottom: 0.65rem;
+    }
+
+    .poem-date {
+      display: block;
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      color: var(--ink-tertiary);
+    }
+
+    /* 右侧诗歌正文版心（左侧加细微装订留白线） */
+    .verse-column {
+      padding-left: 4.5rem;
+      border-left: 0.5px solid var(--hairline);
+      font-size: 1.0625rem; /* 17px 书籍正文标准字号 */
+      line-height: 2.35;
+      letter-spacing: 0.09em;
+      color: var(--ink-primary);
+    }
+
+    .stanza {
+      margin-bottom: 2.6rem;
+    }
+
+    .stanza:last-of-type {
+      margin-bottom: 0;
+    }
+
+    /* 诗末出版终止符（Endmark） */
+    .verse-endmark {
+      margin-top: 3.5rem;
+    }
+
+    .end-glyph {
+      font-size: 0.45rem;
+      color: var(--ink-primary);
+      opacity: 0.75;
+      user-select: none;
+    }
+
+    /* =========================================
+   底部书籍页码与篇目导航
+   ========================================= */
+    .editorial-bottom {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding-top: 1.75rem;
+      border-top: 0.5px solid var(--hairline);
+    }
+
+    .folio-center {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      color: var(--ink-tertiary);
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      text-decoration: none;
+      color: var(--ink-secondary);
+      transition: color 0.25s ease;
+    }
+
+    .nav-next {
+      text-align: right;
+      align-items: flex-end;
+    }
+
+    .nav-dir {
+      font-family: var(--font-sans);
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      color: var(--ink-tertiary);
+    }
+
+    .nav-title {
+      font-size: 0.875rem;
+      letter-spacing: 0.12em;
+      color: var(--ink-secondary);
+      transition:
+        color 0.25s ease,
+        transform 0.25s ease;
+    }
+
+    .nav-item:hover .nav-title {
+      color: var(--ink-primary);
+    }
+
+    /* =========================================
+   平板与移动端响应式重构
+   ========================================= */
+    @media (max-width: 768px) {
+      .gallery-sheet {
+        padding: 2rem 1.5rem 2rem;
+      }
+
+      .editorial-spread {
+        grid-template-columns: 1fr;
+        padding: 3.5rem 0 4.5rem;
+      }
+
+      .title-column {
+        padding-right: 0;
+        margin-bottom: 3rem;
+      }
+
+      .sticky-title-block {
+        position: static;
+      }
+
+      .poem-title {
+        font-size: 1.55rem;
+      }
+
+      .verse-column {
+        padding-left: 0;
+        border-left: none;
+        font-size: 1rem;
+        line-height: 2.15;
+      }
+
+      .stanza {
+        margin-bottom: 2.1rem;
+      }
+    }
+  </style>
+  <body class="poem-v4-body">
+    <div class="journal-wrapper">
       <header class="journal-topbar">
         <a class="journal-back" href="<%= journal.archiveUrl %>">
           <img src="https://365.kangwuyi.com/assets/images/gohome-v1.svg" alt="" />
@@ -29,14 +282,28 @@
             data-cubox-image-load="false" />
         </aside>
 
-        <article class="journal-entry">
-          <header class="journal-entry-header">
-            <h1 class="md-title">
-              <%= journal.title %>
-            </h1>
-          </header>
-          <div class="md-content markdown-body"><%- journal.content %></div>
-        </article>
+        <!-- 主体非对称画册双栏网格 -->
+        <main class="editorial-spread">
+          <!-- 左侧标题与作者信息列 -->
+          <aside class="title-column">
+            <div class="sticky-title-block">
+              <h1 class="poem-title"><%= journal.title %></h1>
+              <div class="title-rule"></div>
+              <p class="poem-author">康五一</p>
+              <time class="poem-date" datetime="2026-12">二〇二六年十二月</time>
+            </div>
+          </aside>
+
+          <!-- 右侧诗歌正文列 -->
+          <article class="verse-column">
+            <div class="poem-v1-content"><%- journal.content %></div>
+
+            <!-- 诗末极简出版印记 -->
+            <footer class="verse-endmark">
+              <span class="end-glyph">■</span>
+            </footer>
+          </article>
+        </main>
       </main>
       <div class="journal-qrcode-wrap">
         <%- include('journal-qrcode', { journal: journal }) %>
