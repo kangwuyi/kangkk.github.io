@@ -297,62 +297,68 @@
     }
   </style>
   <body>
-    <div class="wrap">
-      <header class="journal-topbar">
-        <a class="journal-back" href="<%= journal.archiveUrl %>">
-          <img src="https://365.kangwuyi.com/assets/images/gohome-v1.svg" alt="" />
-        </a>
-        <p class="journal-wordmark">
-          <span>某<%= currentOrdinalDay %></span> /某
-          <%= currentShortMonth %>
-        </p>
-        <img
-          class="hero-kangkang"
-          src="https://365.kangwuyi.com/assets/stamp/kangkang-v2.png"
-          data-cubox-image-id="1222674c9e98f1e5c3e917e332f692cf"
-          data-cubox-image-index="1"
-          data-cubox-image-load="false" />
-      </header>
-
-      <main class="journal-layout">
-        <!-- 背景巨型刊号艺术水印 -->
-        <div class="bg-monolith-num" aria-hidden="true">14</div>
-        <aside class="journal-aside" aria-label="Journal">
-          <img
-            class="hero-wuyizhiyin"
-            src="https://365.kangwuyi.com/assets/stamp/wuyizhiyin.png"
-            data-cubox-image-id="ef03b3aaad473c8a2e45ab74bbe3f8e4"
-            data-cubox-image-index="0"
-            data-cubox-image-load="false" />
-        </aside>
-
-        <!-- 主体偏移构图 -->
-        <main class="asymmetric-stage">
-          <!-- 标题区：宽字距 + 左侧极细引导线 -->
-          <header class="title-block">
-            <span class="poem-serial">NO. 014</span>
-            <h1 class="poem-title"><%= journal.title %></h1>
-            <div class="author-line">
-              <span class="author-name">五一</span>
-              <span class="dot">·</span>
-              <time datetime="2026-12"><%= journal.datetxt %></time>
-            </div>
+    <div class="page-body">
+      <div class="page-context">
+        <div class="wrap">
+          <header class="journal-topbar">
+            <a class="journal-back" href="<%= journal.archiveUrl %>">
+              <img src="https://365.kangwuyi.com/assets/images/gohome-v1.svg" alt="" />
+            </a>
+            <p class="journal-wordmark">
+              <span>某<%= currentOrdinalDay %></span> /某
+              <%= currentShortMonth %>
+            </p>
+            <img
+              class="hero-kangkang"
+              src="https://365.kangwuyi.com/assets/stamp/kangkang-v2.png"
+              data-cubox-image-id="1222674c9e98f1e5c3e917e332f692cf"
+              data-cubox-image-index="1"
+              data-cubox-image-load="false" />
           </header>
 
-          <!-- 诗行正文：向右大跨度偏移，留出左侧雕塑感空白 -->
-          <article class="verse-stage">
-            <div class="vertical-guide" aria-hidden="true"></div>
+          <main class="journal-layout">
+            <!-- 背景巨型刊号艺术水印 -->
+            <div class="bg-monolith-num" aria-hidden="true">51</div>
+            <aside class="journal-aside" aria-label="Journal">
+              <img
+                class="hero-wuyizhiyin"
+                src="https://365.kangwuyi.com/assets/stamp/wuyizhiyin.png"
+                data-cubox-image-id="ef03b3aaad473c8a2e45ab74bbe3f8e4"
+                data-cubox-image-index="0"
+                data-cubox-image-load="false" />
+            </aside>
 
-            <div class="poem-lines">
-              <div class="md-content markdown-body"><%- journal.content %></div>
-            </div>
-          </article>
-        </main>
-      </main>
-      <div class="journal-qrcode-wrap">
-        <%- include('journal-qrcode', { journal: journal }) %>
+            <!-- 主体偏移构图 -->
+            <main class="asymmetric-stage">
+              <!-- 标题区：宽字距 + 左侧极细引导线 -->
+              <header class="title-block">
+                <span class="poem-serial">NO. 051</span>
+                <h1 class="poem-title"><%= journal.title %></h1>
+                <div class="author-line">
+                  <span class="author-name">五一</span>
+                  <span class="dot">·</span>
+                  <time datetime="2026-12"><%= journal.datetxt %></time>
+                </div>
+              </header>
+
+              <!-- 诗行正文：向右大跨度偏移，留出左侧雕塑感空白 -->
+              <article class="verse-stage">
+                <div class="vertical-guide" aria-hidden="true"></div>
+
+                <div class="poem-lines">
+                  <div class="md-content markdown-body"><%- journal.content %></div>
+                </div>
+              </article>
+            </main>
+          </main>
+        </div>
       </div>
-      <%- include('journal-footer') %>
+      <div class="page-footer">
+        <div class="journal-qrcode-wrap">
+          <%- include('journal-qrcode', { journal: journal }) %>
+        </div>
+        <%- include('journal-footer') %>
+      </div>
     </div>
   </body>
 </html>
