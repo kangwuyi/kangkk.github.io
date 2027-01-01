@@ -22,13 +22,6 @@
       /* =========================================
    基础重置与纯白全屏呈现
    ========================================= */
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
 
       html,
       body {
@@ -49,36 +42,6 @@
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-      }
-
-      /* =========================================
-   顶部建筑图纸比例尺页眉
-   ========================================= */
-      .drafting-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding-bottom: 1.15rem;
-        border-bottom: 0.5px solid var(--line-draft);
-        font-size: 0.7rem;
-        letter-spacing: 0.18em;
-        color: var(--ink-trace);
-      }
-
-      .scale-left {
-        display: flex;
-        align-items: center;
-        gap: 1.5rem;
-      }
-      .scale-left a {
-        font-family: var(--font-sans);
-        letter-spacing: 0.14em;
-        color: var(--ink-trace);
-        text-transform: uppercase;
-      }
-      .scale-mark {
-        padding-left: 1.5rem;
-        border-left: 0.5px solid var(--line-draft);
       }
 
       /* =========================================
@@ -181,41 +144,11 @@
       /* =========================================
    底部图纸坐标翻页栏
    ========================================= */
-      .drafting-footer {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding-top: 1.4rem;
-        border-top: 0.5px solid var(--line-draft);
-        font-size: 0.78rem;
-        letter-spacing: 0.14em;
-      }
-
-      .nav-step {
-        text-decoration: none;
-        color: var(--ink-pencil);
-        transition: color 0.2s ease;
-      }
-
-      .nav-step:hover {
-        color: var(--ink-graphite);
-      }
-
-      /* 建筑图纸圆心基准符号 */
-      .coord-dot {
-        font-size: 0.72rem;
-        color: var(--ink-trace);
-        user-select: none;
-      }
 
       /* =========================================
    平板与移动端响应式适配
    ========================================= */
       @media (max-width: 768px) {
-        .porto-canvas {
-          padding: 2rem 1.5rem;
-        }
-
         .courtyard-stage {
           grid-template-columns: 1fr;
           padding: 3rem 0 4rem;
