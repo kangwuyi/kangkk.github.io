@@ -103,13 +103,6 @@
         text-transform: uppercase;
       }
 
-      /* =========================================
-   主体构成主义力学舞台
-   ========================================= */
-      .dynamic-stage {
-        padding: 4.5rem 0 5.5rem;
-      }
-
       /* 标题悬臂构图 */
       .hero-cantilever {
         display: flex;
@@ -127,6 +120,12 @@
         color: var(--avant-red);
         font-weight: 600;
         margin-bottom: 1rem;
+      }
+      .series-badge a {
+        font-size: 0.72rem;
+        letter-spacing: 0.22em;
+        color: var(--avant-red);
+        font-weight: 600;
       }
 
       .poem-title {
@@ -256,10 +255,6 @@
           padding: 2rem 1.5rem;
         }
 
-        .dynamic-stage {
-          padding: 3rem 0 4rem;
-        }
-
         .hero-cantilever {
           flex-direction: column;
           align-items: flex-start;
@@ -307,48 +302,38 @@
     </style>
   </head>
   <body>
-    <div class="constructivist-canvas">
-      <!-- 顶部结构坐标栏：工业粗黑线 + 构成主义红方块 -->
-      <header class="avant-header">
-        <div class="header-left">
-          <span class="red-block" aria-hidden="true"></span>
-          <span class="manifesto-tag">
-            <a href="https://kangwuyi.com/">kangwuyi</a>•
-            <a href="https://365.kangwuyi.com/">365</a>
-          </span>
+    <div class="page-body">
+      <div class="page-context">
+        <div class="constructivist-canvas">
+          <!-- 标题区：左重右轻的不对称悬臂构图 -->
+          <header class="hero-cantilever">
+            <div class="title-axis">
+              <span class="series-badge">
+                <span class="red-block" aria-hidden="true"></span>
+                <a href="https://365.kangwuyi.com/legacy/dist/index.html">INDEX PAGE</a>
+              </span>
+              <h1 class="poem-title"><%= journal.title %></h1>
+            </div>
+
+            <div class="author-block">
+              <div class="heavy-dash" aria-hidden="true"></div>
+              <p class="poem-author">五一</p>
+              <time class="poem-date" datetime="2026-12"><%= journal.datetxt %></time>
+            </div>
+          </header>
+
+          <!-- 正文阅读区：三级阶梯式位移诗节（Staircase Typography） -->
+          <article class="staircase-verses">
+            <%- journal.content %>
+          </article>
         </div>
-        <div class="header-right">
-          <a href="https://365.kangwuyi.com/legacy/dist/index.html">index</a>
-        </div>
-      </header>
-
-      <!-- 主体构成主义力学舞台 -->
-      <main class="dynamic-stage">
-        <!-- 标题区：左重右轻的不对称悬臂构图 -->
-        <header class="hero-cantilever">
-          <div class="title-axis">
-            <span class="series-badge">第一辑 · </span>
-            <h1 class="poem-title"><%= journal.title %></h1>
-          </div>
-
-          <div class="author-block">
-            <div class="heavy-dash" aria-hidden="true"></div>
-            <p class="poem-author">五一</p>
-            <time class="poem-date" datetime="2026-12"><%= journal.datetxt %></time>
-          </div>
-        </header>
-
-        <!-- 正文阅读区：三级阶梯式位移诗节（Staircase Typography） -->
-        <article class="staircase-verses">
-          <%- journal.content %>
-        </article>
-      </main>
-
-      <!-- 底部硬朗几何翻页栏 -->
-      <div class="journal-qrcode-wrap">
-        <%- include('journal-qrcode', { journal: journal }) %>
       </div>
-      <%- include('journal-footer') %>
+      <div class="page-footer">
+        <div class="journal-qrcode-wrap">
+          <%- include('journal-qrcode', { journal: journal }) %>
+        </div>
+        <%- include('journal-footer') %>
+      </div>
     </div>
   </body>
 </html>
