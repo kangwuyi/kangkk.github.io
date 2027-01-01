@@ -16,6 +16,20 @@
           "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", "SimSun", Georgia,
           serif;
         --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        --gallery-padding: 3rem 4rem;
+        --orbit-top: 3rem;
+        --orbit-right: 3.5rem;
+        --verses-offset: 26%;
+        --verses-padding: 4rem 0 8rem;
+        --cluster-gap: 7.5rem;
+        --line-indent-2: 2.5rem;
+        --line-indent-3: 1rem;
+        --line-indent-4: 4rem;
+        --line-indent-5: 2.5rem;
+        --line-indent-6: 5.5rem;
+        --line-indent-7: 4rem;
+        --line-indent-8: 7rem;
+        --line-indent-9: 5.5rem;
       }
 
       /* =========================================
@@ -45,7 +59,7 @@
         position: relative;
         min-height: 100vh;
         width: 100%;
-        padding: 3rem 4rem;
+        padding: var(--gallery-padding);
       }
 
       /* =========================================
@@ -83,8 +97,8 @@
    ========================================= */
       .orbit-nav {
         position: fixed;
-        top: 3rem;
-        right: 3.5rem;
+        top: var(--orbit-top);
+        right: var(--orbit-right);
         z-index: 20;
         display: flex;
         align-items: center;
@@ -114,11 +128,11 @@
    右侧散落诗行空间（打破所有常规网格对齐）
    ========================================= */
       .floating-verses {
-        margin-left: 26%;
-        padding: 4rem 0 8rem;
+        margin-left: var(--verses-offset);
+        padding: var(--verses-padding);
         display: flex;
         flex-direction: column;
-        gap: 7.5rem;
+        gap: var(--cluster-gap);
       }
 
       .verse-cluster {
@@ -162,33 +176,33 @@
           color 0.3s ease;
       }
       .verse-cluster p:nth-of-type(2) {
-        padding-left: 2.5rem;
+        padding-left: var(--line-indent-2);
       }
 
       .verse-cluster p:nth-of-type(3) {
-        padding-left: 1rem;
+        padding-left: var(--line-indent-3);
       }
 
       .verse-cluster p:nth-of-type(4) {
-        padding-left: 4rem;
+        padding-left: var(--line-indent-4);
       }
 
       .verse-cluster p:nth-of-type(5) {
-        padding-left: 2.5rem;
+        padding-left: var(--line-indent-5);
       }
 
       .verse-cluster p:nth-of-type(6) {
-        padding-left: 5.5rem;
+        padding-left: var(--line-indent-6);
       }
 
       .verse-cluster p:nth-of-type(7) {
-        padding-left: 4rem;
+        padding-left: var(--line-indent-7);
       }
       .verse-cluster p:nth-of-type(8) {
-        padding-left: 7rem;
+        padding-left: var(--line-indent-8);
       }
       .verse-cluster p:nth-of-type(9) {
-        padding-left: 5.5rem;
+        padding-left: var(--line-indent-9);
       }
       /* 纯 CSS 空间聚光灯交互：聚焦当前诗节，其余自动退远 */
       .floating-verses:hover .verse-cluster {
@@ -207,8 +221,16 @@
    平板与移动端响应式适配
    ========================================= */
       @media (max-width: 860px) {
-        .spatial-gallery {
-          padding: 2rem 1.5rem;
+        :root {
+          --gallery-padding: 2rem 1.5rem;
+          --orbit-top: 2rem;
+          --orbit-right: 1.5rem;
+          --verses-offset: 0;
+          --verses-padding: 1rem 0 4rem;
+          --cluster-gap: 4.5rem;
+          --line-indent-2: 1.25rem;
+          --line-indent-3: 0.5rem;
+          --line-indent-4: 2rem;
         }
 
         .monument-title {
@@ -222,35 +244,12 @@
           letter-spacing: 0.16em;
         }
 
-        .orbit-nav {
-          top: 2rem;
-          right: 1.5rem;
-        }
-
-        .floating-verses {
-          margin-left: 0;
-          padding: 1rem 0 4rem;
-          gap: 4.5rem;
-        }
-
         .cluster-a,
         .cluster-b,
         .cluster-c {
           align-self: flex-start;
           margin-left: 0;
           margin-right: 0;
-        }
-
-        .line-2 {
-          padding-left: 1.25rem;
-        }
-
-        .line-3 {
-          padding-left: 0.5rem;
-        }
-
-        .line-4 {
-          padding-left: 2rem;
         }
 
         .floating-verses:hover .verse-cluster {
