@@ -66,7 +66,7 @@
 
       /* 诗题：从 38.2% 纸脊折痕向右悬挑伸出 */
       .title-cantilever {
-        margin-left: 38.2%;
+        margin-left: 37.45%;
         padding-left: 3.2vw;
         margin-bottom: 11vh;
         position: relative;
@@ -283,24 +283,32 @@
   <body>
     <!-- 贯穿画面的 1px 隐形纸脊折痕 -->
     <div class="paper-spine" aria-hidden="true"></div>
+    <div class="page-body">
+      <div class="page-context">
+        <main class="sheet">
+          <figure class="poem-sculpture">
+            <!-- 悬挑诗题：位于折痕右上象限 -->
+            <figcaption class="title-cantilever">
+              <span class="specimen-id"
+                >五一 /
+                <%= journal.datetxt %></span
+              >
+              <h1><%= journal.title %></h1>
+            </figcaption>
 
-    <main class="sheet">
-      <figure class="poem-sculpture">
-        <!-- 悬挑诗题：位于折痕右上象限 -->
-        <figcaption class="title-cantilever">
-          <span class="specimen-id"><%= journal.datetxt %></span>
-          <h1><%= journal.title %></h1>
-        </figcaption>
-
-        <!-- 二十四行诗：依附纸脊左右悬挑的建筑拓扑结构 -->
-        <div class="verse-architecture">
-          <%- journal.content %>
-        </div>
-      </figure>
-      <div class="journal-qrcode-wrap">
-        <%- include('journal-qrcode', { journal: journal }) %>
+            <!-- 二十四行诗：依附纸脊左右悬挑的建筑拓扑结构 -->
+            <div class="verse-architecture">
+              <%- journal.content %>
+            </div>
+          </figure>
+        </main>
       </div>
-      <%- include('journal-footer') %>
-    </main>
+      <div class="page-footer">
+        <div class="journal-qrcode-wrap">
+          <%- include('journal-qrcode', { journal: journal }) %>
+        </div>
+        <%- include('journal-footer') %>
+      </div>
+    </div>
   </body>
 </html>
