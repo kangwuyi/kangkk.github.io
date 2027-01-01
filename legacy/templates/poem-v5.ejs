@@ -3,7 +3,7 @@
   <%- include('poem-header', { journal: journal }) %>
   <style>
     .wrap {
-      padding: 10px 80px;
+      padding: var(--wrap-padding);
     }
     .journal-topbar {
       position: relative;
@@ -76,10 +76,22 @@
       --ink-light: #a3a3a3; /* 浅灰注释 */
       --watermark-gray: #f5f5f5; /* 巨型背景数字极浅灰 */
       --line-subtle: #e6e6e6; /* 细微参考线 */
-
       --font-serif:
         "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
       --font-sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif;
+      --wrap-padding: 10px 80px;
+      --canvas-max-width: 1080px;
+      --canvas-padding: 3rem 4.5rem 2.75rem;
+      --watermark-top: 6vh;
+      --watermark-left: 6vw;
+      --watermark-size: clamp(14rem, 26vw, 24rem);
+      --stage-padding: 5.5rem 0 6rem;
+      --title-spacing: 4.5rem;
+      --verse-indent: 34%;
+      --guide-gap: 3rem;
+      --title-letter-spacing: 0.28em;
+      --poem-line-size: 1.0625rem;
+      --poem-line-height: 2.4;
     }
 
     /* =========================================
@@ -108,10 +120,10 @@
    ========================================= */
     .exhibition-canvas {
       position: relative;
-      max-width: 1080px;
+      max-width: var(--canvas-max-width);
       min-height: 100vh;
       margin: 0 auto;
-      padding: 3rem 4.5rem 2.75rem;
+      padding: var(--canvas-padding);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -120,10 +132,10 @@
     /* Figma 经典视觉锚点：纯白底上的超巨型极浅灰索引数字 */
     .bg-monolith-num {
       position: fixed;
-      top: 6vh;
-      left: 6vw;
+      top: var(--watermark-top);
+      left: var(--watermark-left);
       font-family: var(--font-sans);
-      font-size: clamp(14rem, 26vw, 24rem);
+      font-size: var(--watermark-size);
       font-weight: 700;
       line-height: 0.85;
       letter-spacing: -0.04em;
@@ -133,33 +145,14 @@
       z-index: 0;
     }
 
-    /* =========================================
-   顶部极简坐标栏
-   ========================================= */
-    .top-index {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: var(--font-sans);
-      font-size: 0.7rem;
-      letter-spacing: 0.2em;
-      color: var(--ink-light);
-    }
-
-    /* =========================================
-   非对称艺术舞台（核心结构）
-   ========================================= */
     .asymmetric-stage {
       position: relative;
       z-index: 1;
-      padding: 5.5rem 0 6rem;
+      padding: var(--stage-padding);
     }
 
-    /* 标题区块：靠左悬停于巨型水印前方 */
     .title-block {
-      margin-bottom: 4.5rem;
+      margin-bottom: var(--title-spacing);
     }
 
     .poem-serial {
@@ -175,7 +168,7 @@
     .poem-title {
       font-size: clamp(2rem, 4vw, 2.75rem);
       font-weight: 600;
-      letter-spacing: 0.28em;
+      letter-spacing: var(--title-letter-spacing);
       line-height: 1.3;
       color: var(--ink-black);
       margin-bottom: 1.25rem;
@@ -194,106 +187,43 @@
       color: var(--ink-light);
     }
 
-    /* 正文舞台：整体向右深度缩进（34%），形成强烈负空间对比 */
     .verse-stage {
       display: flex;
       align-items: stretch;
-      margin-left: 34%;
+      margin-left: var(--verse-indent);
     }
 
     /* 左侧垂直引导细线 */
     .vertical-guide {
       width: 1px;
       background-color: var(--line-subtle);
-      margin-right: 3rem;
+      margin-right: var(--guide-gap);
       flex-shrink: 0;
     }
 
     .poem-lines {
-      font-size: 1.0625rem; /* 17px */
-      line-height: 2.4;
+      font-size: var(--poem-line-size);
+      line-height: var(--poem-line-height);
       letter-spacing: 0.1em;
       color: var(--ink-black);
     }
 
-    .stanza {
-      margin-bottom: 2.8rem;
-    }
-
-    .stanza:last-child {
-      margin-bottom: 0;
-    }
-
-    /* =========================================
-   底部极简页码与切换
-   ========================================= */
-    .bottom-bar {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-top: 1.5rem;
-      border-top: 0.5px solid var(--line-subtle);
-      font-size: 0.8rem;
-      letter-spacing: 0.12em;
-    }
-
-    .turn-btn {
-      text-decoration: none;
-      color: var(--ink-mid);
-      transition: color 0.2s ease;
-    }
-
-    .turn-btn:hover {
-      color: var(--ink-black);
-    }
-
-    .page-fraction {
-      font-family: var(--font-sans);
-      font-size: 0.72rem;
-      letter-spacing: 0.25em;
-      color: var(--ink-light);
-    }
-
-    /* =========================================
-   移动端响应式适配
-   ========================================= */
     @media (max-width: 768px) {
-      .exhibition-canvas {
-        padding: 2rem 1.5rem 2rem;
+      :root {
+        --wrap-padding: 10px 20px;
+        --canvas-padding: 2rem 1.5rem 2rem;
+        --watermark-top: 4rem;
+        --watermark-left: 1rem;
+        --watermark-size: 11rem;
+        --stage-padding: 3.5rem 0 4.5rem;
+        --title-spacing: 3rem;
+        --verse-indent: 1.25rem;
+        --guide-gap: 1.5rem;
+        --title-letter-spacing: 0.18em;
+        --poem-line-size: 1rem;
+        --poem-line-height: 2.15;
       }
 
-      .bg-monolith-num {
-        top: 4rem;
-        left: 1rem;
-        font-size: 11rem;
-      }
-
-      .asymmetric-stage {
-        padding: 3.5rem 0 4.5rem;
-      }
-
-      .title-block {
-        margin-bottom: 3rem;
-      }
-
-      .poem-title {
-        letter-spacing: 0.18em;
-      }
-
-      .verse-stage {
-        margin-left: 1.25rem;
-      }
-
-      .vertical-guide {
-        margin-right: 1.5rem;
-      }
-
-      .poem-lines {
-        font-size: 1rem;
-        line-height: 2.15;
-      }
     }
   </style>
   <body>
