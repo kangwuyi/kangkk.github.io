@@ -266,7 +266,10 @@
       <!-- 极简微缩标题栏 -->
       <header class="poem-header">
         <h1 class="poem-title"><%= journal.title %></h1>
-        <span class="poem-author">—— 现代诗习作</span>
+        <span class="poem-author"
+          >——
+          <%= journal.datetxt %></span
+        >
       </header>
 
       <%- journal.content %>
