@@ -153,59 +153,65 @@
     }
   </style>
   <body>
-    <div class="wrap">
-      <div class="kwy-links-v2">
-        <a href="">kangwuyi</a>
-        <a href="" style="text-orientation: upright">365</a>
-        <a href="">legacy</a>
-      </div>
-      <div class="kwy-links-v3">
-        <div class="bg"></div>
-        <p>
-          <a href="https://365.kangwuyi.com/legacy/dist/index.html"
-            >此处返回<br />上一页<br />Index<span> / </span>Menu</a
-          >
-        </p>
-      </div>
-      <header class="journal-topbar">
-        <p class="journal-wordmark" style="margin-left: auto">
-          <span style="color: #d60d21; font-weight: bold"><%= currentOrdinalDay %></span> /
-          <%= currentShortMonth %>
-        </p>
-        <img
-          class="hero-kangkang"
-          src="https://365.kangwuyi.com/assets/stamp/kangkang-v2.png"
-          data-cubox-image-id="1222674c9e98f1e5c3e917e332f692cf"
-          data-cubox-image-index="1"
-          data-cubox-image-load="false" />
-      </header>
-
-      <main class="journal-layout">
-        <aside class="journal-aside" aria-label="Journal">
-          <img
-            class="hero-wuyizhiyin"
-            src="https://365.kangwuyi.com/assets/stamp/wuyizhiyin.png"
-            data-cubox-image-id="ef03b3aaad473c8a2e45ab74bbe3f8e4"
-            data-cubox-image-index="0"
-            data-cubox-image-load="false" />
-        </aside>
-
-        <article class="journal-entry">
-          <header class="poem-v2-entry-header">
-            <h1 class="poem-v2-md-title"><%= journal.title %></h1>
-          </header>
-          <div class="poem-v2-md-content">
-            <div class="vertical-container">
-              <h2 style="margin-right: 40px">《<%= journal.title %>》</h2>
-              <%- journal.content %>
-            </div>
+    <div class="page-body">
+      <div class="page-context">
+        <div class="wrap">
+          <div class="kwy-links-v2">
+            <a href="">kangwuyi</a>
+            <a href="" style="text-orientation: upright">365</a>
+            <a href="">legacy</a>
           </div>
-        </article>
-      </main>
-      <div class="journal-qrcode-wrap">
-        <%- include('journal-qrcode', { journal: journal }) %>
+          <div class="kwy-links-v3">
+            <div class="bg"></div>
+            <p>
+              <a href="https://365.kangwuyi.com/legacy/dist/index.html"
+                >此处返回<br />上一页<br />Index<span> / </span>Menu</a
+              >
+            </p>
+          </div>
+          <header class="journal-topbar">
+            <p class="journal-wordmark" style="margin-left: auto">
+              <span style="color: #d60d21; font-weight: bold"><%= currentOrdinalDay %></span> /
+              <%= currentShortMonth %>
+            </p>
+            <img
+              class="hero-kangkang"
+              src="https://365.kangwuyi.com/assets/stamp/kangkang-v2.png"
+              data-cubox-image-id="1222674c9e98f1e5c3e917e332f692cf"
+              data-cubox-image-index="1"
+              data-cubox-image-load="false" />
+          </header>
+
+          <main class="journal-layout">
+            <aside class="journal-aside" aria-label="Journal">
+              <img
+                class="hero-wuyizhiyin"
+                src="https://365.kangwuyi.com/assets/stamp/wuyizhiyin.png"
+                data-cubox-image-id="ef03b3aaad473c8a2e45ab74bbe3f8e4"
+                data-cubox-image-index="0"
+                data-cubox-image-load="false" />
+            </aside>
+
+            <article class="journal-entry">
+              <header class="poem-v2-entry-header">
+                <h1 class="poem-v2-md-title"><%= journal.title %></h1>
+              </header>
+              <div class="poem-v2-md-content">
+                <div class="vertical-container">
+                  <h2 style="margin-right: 40px">《<%= journal.title %>》</h2>
+                  <%- journal.content %>
+                </div>
+              </div>
+            </article>
+          </main>
+        </div>
       </div>
-      <%- include('journal-footer') %>
+      <div class="page-footer">
+        <div class="journal-qrcode-wrap">
+          <%- include('journal-qrcode', { journal: journal }) %>
+        </div>
+        <%- include('journal-footer') %>
+      </div>
     </div>
   </body>
 </html>
