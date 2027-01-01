@@ -275,53 +275,16 @@
         <section class="wall-title-col">
           <div class="plinth-block">
             <span class="sketch-num">N.º 017</span>
-            <h1 class="poem-title">转眼（歌词）</h1>
+            <h1 class="poem-title"><%= journal.title %></h1>
             <div class="draft-rule" aria-hidden="true"></div>
             <div class="author-credits">
               <span class="author">五一</span>
-              <time class="date" datetime="2026-12">十月二十四日</time>
+              <time class="date" datetime="2026-12"><%= journal.datetxt %></time>
             </div>
           </div>
         </section>
 
-        <!-- 右侧：穿过天井光影的阶梯诗节 -->
-        <article class="lightwell-verses">
-          <section class="stanza">
-            <span class="elevation-tag">+0.00</span>
-            <div class="lines">
-              <p>树梢的月亮映着红颜</p>
-              <p>你一笑让我像在梦间</p>
-              <p>从相识到相恋</p>
-              <p>什么阻隔都不算难</p>
-              <p>只有永远记得昨天</p>
-              <p>忘却了永恒的誓言</p>
-              <p>让快乐布满你憔悴的脸</p>
-              <p>就算让我死也无怨</p>
-              <p>只有永远记得昨天</p>
-            </div>
-          </section>
-
-          <section class="stanza stanza-offset">
-            <span class="elevation-tag">+3.20</span>
-            <div class="lines">
-              <p>星空下一转眼一万年</p>
-              <p>当沧海变成桑田</p>
-              <p>我依然留着对你的恋</p>
-              <p>当风儿吹醒了尘埃的悲</p>
-              <p>当阳光洒在山上三生石边</p>
-              <p>一切都是那么美好天气不再多变</p>
-            </div>
-          </section>
-
-          <section class="stanza">
-            <span class="elevation-tag">+6.40</span>
-            <div class="lines">
-              <p>星空下一转眼一万年</p>
-              <p>一万年里我化作顽石</p>
-              <p>陪着你的泪水发酸</p>
-            </div>
-          </section>
-        </article>
+        <%- journal.content %>
       </main>
 
       <!-- 底部图纸坐标翻页栏 -->
