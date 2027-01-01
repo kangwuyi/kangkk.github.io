@@ -371,73 +371,67 @@
     </style>
   </head>
   <body>
-    <!-- 顶部极细画册页眉（非导航，仅作版面刊头） -->
-    <header class="monograph-topbar">
-      <div class="topbar-inner">
-        <span class="archive-code">
-          <a href="https://365.kangwuyi.com/legacy/dist/index.html">index</a>
-        </span>
-        <span class="topbar-center">
-          <a href="https://kangwuyi.com/">kangwuyi</a>•
-          <a href="https://365.kangwuyi.com/">365</a>
-        </span>
-        <span class="reading-meta">405 字 · 约 3 分钟</span>
+    <div class="page-body">
+      <div class="page-context">
+        <main class="canvas">
+          <!-- 作品题头区：非对称建筑比例 -->
+          <article class="essay-sheet">
+            <header class="sheet-header">
+              <div class="header-kicker">
+                <span class="dot"></span>
+                <span
+                  ><a href="https://365.kangwuyi.com/legacy/dist/index.html">INDEX PAGE</a></span
+                >
+              </div>
+
+              <h1 class="essay-title">
+                <%= (journal.title || '').slice(0, 6) %><br />
+                <%= (journal.title || '').slice(6) %>
+              </h1>
+
+              <!-- 题头导语与作者署名横向对位 -->
+              <div class="header-lead-grid">
+                <div class="author-block">
+                  <span class="label">文 / AUTHOR</span>
+                  <p class="author-name">五一</p>
+                  <time class="publish-date" datetime="2027-01-01"><%= journal.datetxt %></time>
+                </div>
+
+                <p class="essay-abstract">
+                  <%= journal.abstract %>
+                </p>
+              </div>
+            </header>
+
+            <!-- 精密标尺分割线 -->
+            <div class="architectural-rule" aria-hidden="true">
+              <span class="rule-line"></span>
+              <span class="rule-mark">§ I</span>
+            </div>
+
+            <!-- 正文单栏：右偏置画册流 -->
+            <div class="essay-stream">
+              <%- journal.content %>
+
+              <!-- 篇末落款与朱砂印章 -->
+              <footer class="essay-colophon">
+                <div class="colophon-text">
+                  <p class="sign-off">记于雨时南窗.</p>
+                </div>
+                <div class="seal-stamp" aria-label="印章：时雨">
+                  <span>时雨</span>
+                </div>
+              </footer>
+            </div>
+          </article>
+        </main>
       </div>
-    </header>
-
-    <main class="canvas">
-      <!-- 作品题头区：非对称建筑比例 -->
-      <article class="essay-sheet">
-        <header class="sheet-header">
-          <div class="header-kicker">
-            <span class="dot"></span>
-            <span><%= subtitle %></span>
-          </div>
-
-          <h1 class="essay-title">
-            <%= (journal.title || '').slice(0, 6) %><br />
-            <%= (journal.title || '').slice(6) %>
-          </h1>
-
-          <!-- 题头导语与作者署名横向对位 -->
-          <div class="header-lead-grid">
-            <div class="author-block">
-              <span class="label">文 / AUTHOR</span>
-              <p class="author-name">五一</p>
-              <time class="publish-date" datetime="2027-01-01"><%= journal.datetxt %></time>
-            </div>
-
-            <p class="essay-abstract">
-              <%= journal.abstract %>
-            </p>
-          </div>
-        </header>
-
-        <!-- 精密标尺分割线 -->
-        <div class="architectural-rule" aria-hidden="true">
-          <span class="rule-line"></span>
-          <span class="rule-mark">§ I</span>
+      <div class="page-footer">
+        <div class="journal-qrcode-wrap">
+          <%- include('journal-qrcode', { journal: journal }) %>
         </div>
-
-        <!-- 正文单栏：右偏置画册流 -->
-        <div class="essay-stream">
-          <%- journal.content %>
-
-          <!-- 篇末落款与朱砂印章 -->
-          <footer class="essay-colophon">
-            <div class="colophon-text">
-              <p class="sign-off">记于雨时南窗.</p>
-            </div>
-            <div class="seal-stamp" aria-label="印章：时雨">
-              <span>时雨</span>
-            </div>
-          </footer>
-        </div>
-      </article>
-      <div class="journal-qrcode-wrap">
-        <%- include('journal-qrcode', { journal: journal }) %>
+        <%- include('journal-footer') %>
       </div>
-      <%- include('journal-footer') %>
-    </main>
+    </div>
   </body>
 </html>
