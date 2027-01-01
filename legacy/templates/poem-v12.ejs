@@ -23,13 +23,6 @@
       /* =========================================
    基础重置与纯白全屏呈现
    ========================================= */
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
 
       html,
       body {
@@ -115,6 +108,10 @@
       .date-v {
         color: var(--ink-muted);
         font-size: 0.72rem;
+      }
+      .series-v {
+        writing-mode: vertical-rl;
+        text-orientation: sideways; /* 整行侧放 */
       }
 
       /* 正文阅读区：向右内缩 14% 留出呼吸左边白 */
@@ -209,42 +206,37 @@
     </style>
   </head>
   <body>
-    <div class="tokyo-canvas">
-      <!-- 顶部极简页码坐标 -->
-      <header class="tokyo-header">
-        <span class="folio-num">
-          <a href="https://365.kangwuyi.com/legacy/dist/index.html">index</a>
-        </span>
-        <span class="issue-en">
-          <a href="https://kangwuyi.com/">kangwuyi</a> /
-          <a href="https://365.kangwuyi.com/">365</a></span
-        >
-      </header>
+    <div class="page-body">
+      <div class="page-context">
+        <div class="tokyo-canvas">
+          <!-- 主体非对称余白舞台 -->
+          <main class="tokyo-stage">
+            <!-- 标题区：左侧宽字距横排诗题 + 右侧竖排题签（纵横对比） -->
+            <header class="poem-header">
+              <h1 class="poem-title"><%= journal.title %></h1>
 
-      <!-- 主体非对称余白舞台 -->
-      <main class="tokyo-stage">
-        <!-- 标题区：左侧宽字距横排诗题 + 右侧竖排题签（纵横对比） -->
-        <header class="poem-header">
-          <h1 class="poem-title"><%= journal.title %></h1>
+              <aside class="vertical-colophon" aria-label="作品题签">
+                <span class="series-v">
+                  <a href="https://365.kangwuyi.com/legacy/dist/index.html">INDEX PAGE</a>
+                </span>
+                <span class="author-v">五一</span>
+                <time class="date-v" datetime="2026-12"><%= journal.datetxt %></time>
+              </aside>
+            </header>
 
-          <aside class="vertical-colophon" aria-label="作品题签">
-            <span class="series-v">第一辑 · </span>
-            <span class="author-v">五一</span>
-            <time class="date-v" datetime="2026-12"><%= journal.datetxt %></time>
-          </aside>
-        </header>
-
-        <!-- 正文阅读区：左悬垂留白 + 极细短线分节 -->
-        <article class="poem-verses">
-          <%- journal.content %>
-        </article>
-      </main>
-
-      <!-- 底部极简翻页栏 -->
-      <div class="journal-qrcode-wrap">
-        <%- include('journal-qrcode', { journal: journal }) %>
+            <!-- 正文阅读区：左悬垂留白 + 极细短线分节 -->
+            <article class="poem-verses">
+              <%- journal.content %>
+            </article>
+          </main>
+        </div>
       </div>
-      <%- include('journal-footer') %>
+      <div class="page-footer">
+        <div class="journal-qrcode-wrap">
+          <%- include('journal-qrcode', { journal: journal }) %>
+        </div>
+        <%- include('journal-footer') %>
+      </div>
     </div>
   </body>
 </html>
