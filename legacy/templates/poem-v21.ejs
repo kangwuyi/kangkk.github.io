@@ -339,7 +339,10 @@
           <a href="https://365.kangwuyi.com">365</a>•<a href="https://kangwuyi.com">kwy</a>/
           <a href="https://365.kangwuyi.com/legacy/dist/index.html">index</a>
         </span>
-        <span class="author-tag">五一 · 五月十七日</span>
+        <span class="author-tag"
+          >五一 ·
+          <%= journal.datetxt %></span
+        >
       </header>
 
       <!-- 核心纯白日晷诗盘舞台 -->
@@ -356,41 +359,11 @@
 
         <!-- 圆心晷针：竖排诗题雕塑 -->
         <div class="dial-center">
-          <span class="series-mark">桃花尽</span>
-          <h1 class="poem-title">陶瓷瓶里的花儿谢</h1>
+          <span class="series-mark"><%= journal.title %></span>
+          <h1 class="poem-title"><%= journal.subtitle %></h1>
         </div>
 
-        <!-- 方位一（左上 · 黄昏）：第一节诗 -->
-        <article class="dial-sector sector-nw" tabindex="0">
-          <span class="sector-time">I · 酉时</span>
-          <div class="sector-verses">
-            <p>花瓣飘飘落在凌乱的酒杯</p>
-            <p>街头牵着你的双手坚持一起走</p>
-            <p>你洒下泪水说来世再做我的谁</p>
-          </div>
-        </article>
-
-        <!-- 方位二（右上 · 蝉鸣）：第二节诗 -->
-        <article class="dial-sector sector-ne" tabindex="0">
-          <span class="sector-time">II · 午后</span>
-          <div class="sector-verses">
-            <p>陶瓷瓶里的花儿谢</p>
-            <p>花瓣飘飘洒在桌上一封诀别信</p>
-            <p>漫漫人海中哪里寻到你</p>
-            <p>茫茫命里滚滚红尘</p>
-          </div>
-        </article>
-
-        <!-- 方位三（正下 · 电车）：第三节诗 -->
-        <article class="dial-sector sector-s" tabindex="0">
-          <span class="sector-time">III · 亥时</span>
-          <div class="sector-verses">
-            <p>陶瓷瓶里的花儿谢</p>
-            <p>花瓣飘飘落在凌乱的酒杯</p>
-            <p>街头牵着你的双手坚持一起走</p>
-            <p>你洒下泪水说来世再做我的谁</p>
-          </div>
-        </article>
+        <%- journal.content %>
       </main>
 
       <!-- 底部极简翻页栏 -->
