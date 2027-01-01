@@ -2,6 +2,17 @@
 <html lang="en">
   <%- include('poem-header', { journal: journal }) %>
   <style type="text/css">
+    .journal-topbar {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 1240px);
+      margin-right: auto;
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
     .kwy-links-v2 {
       writing-mode: vertical-rl;
       transform: rotate(-45deg);
