@@ -10,7 +10,6 @@
       :root {
         --bg-pure: #ffffff; /* 绝对纯白画布 */
         --ink-black: #111111; /* 铅印黑墨 */
-        --ink-mid: #5e5e5e; /* 次级灰 */
         --ink-muted: #a6a6a6; /* 刻度浅灰 */
         --dial-line: #ececec; /* 极细几何日晷轨道线 */
         --shadow-hand: #d6d6d6; /* 旋转晷影指针浅灰 */
@@ -19,6 +18,11 @@
           "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", "SimSun", Georgia,
           serif;
         --font-sans: "Helvetica Neue", Helvetica, Arial, "PingFang SC", sans-serif;
+        --gallery-max-width: 1180px;
+        --gallery-padding: 2.75rem 3.5rem;
+        --dial-size: 560px;
+        --inner-orbit-size: 240px;
+        --meridian-overhang: -30px;
       }
 
       /* =========================================
@@ -46,10 +50,10 @@
    主画布容器
    ========================================= */
       .sundial-gallery {
-        max-width: 1180px;
+        max-width: var(--gallery-max-width);
         min-height: 100vh;
         margin: 0 auto;
-        padding: 2.75rem 3.5rem;
+        padding: var(--gallery-padding);
         display: flex;
         flex-direction: column;
         justify-content: space-between;
@@ -72,11 +76,15 @@
         gap: 10px;
       }
       .coord-tag a {
-        font-family: var(--font-sans);
         font-size: 14px;
         letter-spacing: 0.18em;
         color: var(--ink-muted);
         text-transform: uppercase;
+      }
+
+      .coord-tag a,
+      .sector-time {
+        font-family: var(--font-sans);
       }
 
       /* =========================================
@@ -95,11 +103,8 @@
       /* 背景同心圆轨道与子午线 */
       .dial-geometry {
         position: absolute;
-        width: 560px;
-        height: 560px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
+        width: var(--dial-size);
+        height: var(--dial-size);
         pointer-events: none;
       }
 
@@ -112,24 +117,24 @@
 
       .orbit-inner {
         position: absolute;
-        width: 240px;
-        height: 240px;
+        width: var(--inner-orbit-size);
+        height: var(--inner-orbit-size);
         border-radius: 50%;
         border: 0.5px dashed var(--dial-line);
       }
 
       .meridian-v {
         position: absolute;
-        top: -30px;
-        bottom: -30px;
+        top: var(--meridian-overhang);
+        bottom: var(--meridian-overhang);
         width: 0.5px;
         background-color: var(--dial-line);
       }
 
       .meridian-h {
         position: absolute;
-        left: -30px;
-        right: -30px;
+        left: var(--meridian-overhang);
+        right: var(--meridian-overhang);
         height: 0.5px;
         background-color: var(--dial-line);
       }
@@ -221,7 +226,6 @@
 
       .sector-time {
         display: block;
-        font-family: var(--font-sans);
         font-size: 0.65rem;
         letter-spacing: 0.2em;
         color: var(--ink-muted);
@@ -253,41 +257,11 @@
       }
 
       /* =========================================
-   底部极简翻页栏
-   ========================================= */
-      .astral-footer {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding-top: 1.25rem;
-        border-top: 0.5px solid var(--dial-line);
-        font-size: 0.78rem;
-        letter-spacing: 0.14em;
-      }
-
-      .nav-link {
-        text-decoration: none;
-        color: var(--ink-mid);
-        transition: color 0.2s ease;
-      }
-
-      .nav-link:hover {
-        color: var(--ink-black);
-      }
-
-      .folio-code {
-        font-family: var(--font-sans);
-        font-size: 0.68rem;
-        letter-spacing: 0.22em;
-        color: var(--ink-muted);
-      }
-
-      /* =========================================
    平板与移动端响应式适配（自动转为子午线垂直序列）
    ========================================= */
       @media (max-width: 960px) {
-        .sundial-gallery {
-          padding: 2rem 1.5rem;
+        :root {
+          --gallery-padding: 2rem 1.5rem;
         }
 
         .sundial-stage {
