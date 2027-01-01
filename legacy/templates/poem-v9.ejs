@@ -232,41 +232,44 @@
     </style>
   </head>
   <body>
-    <main class="monograph-canvas">
-      <!-- 顶部极微篇目编号 -->
-      <header class="monograph-top">
-        <span class="chapter-index">
-          <a href="https://kangwuyi.com/">kangwuyi</a>·
-          <a href="https://365.kangwuyi.com/">365</a>
-        </span>
-        <span class="poem-num">
-          <a href="https://365.kangwuyi.com/legacy/dist/index.html">index</a>
-        </span>
-      </header>
+    <div class="page-body">
+      <div class="page-context">
+        <main class="monograph-canvas">
+          <!-- 顶部极微篇目编号 -->
+          <header class="monograph-top">
+            <span class="chapter-index">
+              <a href="https://kangwuyi.com/">kangwuyi</a>·
+              <a href="https://365.kangwuyi.com/">365</a>
+            </span>
+            <span class="poem-num">
+              <a href="https://365.kangwuyi.com/legacy/dist/index.html">index page</a>
+            </span>
+          </header>
 
-      <!-- 居中雕塑感诗歌主体 -->
-      <article class="centered-poem">
-        <header class="poem-header">
-          <h1 class="poem-title"><%= journal.title %></h1>
-          <p class="poem-author">五一</p>
-          <div class="ornament-mark" aria-hidden="true">＊</div>
-        </header>
+          <!-- 居中雕塑感诗歌主体 -->
+          <article class="centered-poem">
+            <header class="poem-header">
+              <h1 class="poem-title"><%= journal.title %></h1>
+              <p class="poem-author">五一</p>
+              <div class="ornament-mark" aria-hidden="true">＊</div>
+            </header>
 
-        <div class="poem-body">
-          <%- journal.content %>
-        </div>
+            <div class="poem-body">
+              <%- journal.content %>
+            </div>
 
-        <footer class="poem-colophon">
-          <time datetime="2026-12"><%= journal.datetxt %> </time>
-        </footer>
-      </article>
-
-      <!-- 底部极简双向翻页（默认弱化，悬停显现） -->
-
-      <div class="journal-qrcode-wrap">
-        <%- include('journal-qrcode', { journal: journal }) %>
+            <footer class="poem-colophon">
+              <time datetime="2026-12"><%= journal.datetxt %> </time>
+            </footer>
+          </article>
+        </main>
       </div>
-      <%- include('journal-footer') %>
-    </main>
+      <div class="page-footer">
+        <div class="journal-qrcode-wrap">
+          <%- include('journal-qrcode', { journal: journal }) %>
+        </div>
+        <%- include('journal-footer') %>
+      </div>
+    </div>
   </body>
 </html>
