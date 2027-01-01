@@ -182,6 +182,7 @@ async function buildSite() {
                 title: post.title,
                 datetxt: templateDateValues.datetxt,
                 author: templateDateValues.author,
+                description: templateDateValues.description,
                 content,
                 qrCodeSvg,
                 barcodeSvg,

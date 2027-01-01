@@ -10,6 +10,7 @@ datetime: 2008-08-16
 mtime: "2008年08月16日"
 datetxt: "二〇〇八年八月十六日"
 author: "作者名"
+description: "文章简介"
 ---
 ```
 
