@@ -97,7 +97,12 @@
         margin-bottom: 4rem;
       }
 
-      .louver-slat {
+      /* 节与节之间的呼吸空隙 */
+      .louver-stack section {
+        margin-bottom: 1.75rem;
+      }
+
+      .louver-stack section > div {
         display: grid;
         grid-template-columns: 56px 1fr;
         align-items: baseline;
@@ -110,12 +115,7 @@
           border-color 0.3s ease;
       }
 
-      /* 节与节之间的呼吸空隙 */
-      .stanza-gap {
-        margin-bottom: 1.75rem;
-      }
-
-      .slat-num {
+      .louver-stack section > div > span {
         font-family: var(--font-sans);
         font-size: 0.65rem;
         letter-spacing: 0.16em;
@@ -124,7 +124,7 @@
       }
 
       /* 初始状态：后续文字隐藏在银灰纱幕中，仅首字保持深黑清晰（构成首字藏头诗视觉） */
-      .slat-verse {
+      .louver-stack section > div > p {
         font-size: 1.08rem;
         letter-spacing: 0.11em;
         line-height: 1.8;
@@ -136,34 +136,34 @@
           letter-spacing 0.35s ease;
       }
 
-      .lead-char {
+      .louver-stack section > div > b {
         color: var(--ink-black);
         font-weight: 600;
         filter: blur(0px);
       }
 
       /* 拨开帘幕状态（悬停、键盘聚焦或相邻行波纹联动） */
-      .louver-slat:hover,
-      .louver-slat:focus {
+      .louver-stack section > div:hover,
+      .louver-stack section > div:focus {
         padding-left: 1.25rem;
         border-bottom-color: var(--ink-black);
       }
 
-      .louver-slat:hover .slat-num,
-      .louver-slat:focus .slat-num {
+      .louver-stack section > div:hover span,
+      .louver-stack section > div:focus span {
         color: var(--ink-black);
         font-weight: 600;
       }
 
-      .louver-slat:hover .slat-verse,
-      .louver-slat:focus .slat-verse {
+      .louver-stack section > div:hover p,
+      .louver-stack section > div:focus p {
         color: var(--ink-black);
         filter: blur(0px);
         letter-spacing: 0.14em;
       }
 
       /* 相邻下一行产生微妙的半透呼应（模拟百叶窗叶片联动） */
-      .louver-slat:hover + .louver-slat .slat-verse {
+      .louver-stack section > div:hover + .louver-stack section > div p {
         color: #888888;
         filter: blur(0px);
       }
@@ -216,12 +216,12 @@
           font-size: 1.5rem;
         }
 
-        .louver-slat {
+        .louver-stack section > div {
           grid-template-columns: 36px 1fr;
           padding: 0.75rem 0;
         }
 
-        .slat-verse {
+        .louver-stack section > div p {
           font-size: 0.98rem;
           letter-spacing: 0.08em;
         }
@@ -249,89 +249,7 @@
 
       <!-- 核心百叶窗帘幕诗行舞台（纯 CSS 悬停/聚焦逐行拨开） -->
       <main class="louver-stack" aria-label="仙狐">
-        <!-- 第一节 -->
-        <div class="louver-slat" tabindex="0">
-          <span class="slat-num">01</span>
-          <p class="slat-verse"><span class="lead-char">往</span>事逾千年</p>
-        </div>
-        <div class="louver-slat" tabindex="0">
-          <span class="slat-num">02</span>
-          <p class="slat-verse"><span class="lead-char">曾</span>经的白狐已成仙</p>
-        </div>
-        <div class="louver-slat" tabindex="0">
-          <span class="slat-num">03</span>
-          <p class="slat-verse"><span class="lead-char">凄</span>清幽美的深山</p>
-        </div>
-        <div class="louver-slat stanza-gap" tabindex="0">
-          <span class="slat-num">04</span>
-          <p class="slat-verse"><span class="lead-char">凄</span>清的岁月在孤独修炼</p>
-        </div>
-
-        <!-- 第二节 -->
-        <div class="louver-slat" tabindex="0">
-          <span class="slat-num">05</span>
-          <p class="slat-verse"><span class="lead-char">偶</span>尔想起人间事</p>
-        </div>
-        <div class="louver-slat" tabindex="0">
-          <span class="slat-num">06</span>
-          <p class="slat-verse"><span class="lead-char">已</span>作古的记忆中他的背叛</p>
-        </div>
-        <div class="louver-slat" tabindex="0">
-          <span class="slat-num">07</span>
-          <p class="slat-verse"><span class="lead-char">心</span>在滴血因为迷途的爱情茫然</p>
-        </div>
-        <div class="louver-slat" tabindex="0">
-          <span class="slat-num">08</span>
-          <p class="slat-verse"><span class="lead-char">当</span>年我成全了走出命运的你</p>
-        </div>
-        <div class="louver-slat stanza-gap" tabindex="0">
-          <span class="slat-num">08</span>
-          <p class="slat-verse"><span class="lead-char">可</span>是又有谁还牵挂昔日的愉欢</p>
-        </div>
-
-        <!-- 第三节 -->
-        <div class="louver-slat" tabindex="0">
-          <span class="slat-num">09</span>
-          <p class="slat-verse"><span class="lead-char">跳</span>一支舞吧</p>
-        </div>
-        <div class="louver-slat" tabindex="0">
-          <span class="slat-num">10</span>
-          <p class="slat-verse"><span class="lead-char">曾</span>经千年</p>
-        </div>
-        <div class="louver-slat" tabindex="0">
-          <span class="slat-num">11</span>
-          <p class="slat-verse"><span class="lead-char">誓</span>言将最美的旋姿留在心间</p>
-        </div>
-        <div class="louver-slat" tabindex="0">
-          <span class="slat-num">12</span>
-          <p class="slat-verse"><span class="lead-char">世</span>上不再那优美的幻舞</p>
-        </div>
-        <div class="louver-slat stanza-gap" tabindex="0">
-          <span class="slat-num">13</span>
-          <p class="slat-verse"><span class="lead-char">只</span>有我意想的梦园</p>
-        </div>
-
-        <!-- 第四节 -->
-        <div class="louver-slat" tabindex="0">
-          <span class="slat-num">14</span>
-          <p class="slat-verse"><span class="lead-char">往</span>事逾千年</p>
-        </div>
-        <div class="louver-slat" tabindex="0">
-          <span class="slat-num">15</span>
-          <p class="slat-verse"><span class="lead-char">曾</span>经的白狐已成仙</p>
-        </div>
-        <div class="louver-slat" tabindex="0">
-          <span class="slat-num">16</span>
-          <p class="slat-verse"><span class="lead-char">凄</span>清幽美的深山</p>
-        </div>
-        <div class="louver-slat" tabindex="0">
-          <span class="slat-num">17</span>
-          <p class="slat-verse"><span class="lead-char">凄</span>清的岁月在孤独修炼</p>
-        </div>
-        <div class="louver-slat" tabindex="0">
-          <span class="slat-num">18</span>
-          <p class="slat-verse"><span class="lead-char">偶</span>尔梦中记得人间</p>
-        </div>
+        <%- journal.content %>
       </main>
 
       <!-- 底部极简翻页栏 -->
