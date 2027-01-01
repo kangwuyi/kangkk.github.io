@@ -61,6 +61,21 @@ Body`);
   assert.equal(values.currentOrdinalDay, "16th");
 });
 
+test("passes datetxt and author strings from Front Matter to templates", () => {
+  const values = getJournalDateValues(`---
+datetxt: "2008年08月16日"
+author: "五一"
+---
+Body`);
+
+  assert.equal(values.datetxt, "2008年08月16日");
+  assert.equal(values.author, "五一");
+
+  const defaults = getJournalDateValues("---\ndatetxt: 123\nauthor: null\n---\nBody");
+  assert.equal(defaults.datetxt, "");
+  assert.equal(defaults.author, "");
+});
+
 test("uses Markdown source articles for template settings and visibility", () => {
   const sourceDirectory = path.join(__dirname, "markdown/waterChestnut/other");
   const poem = fs.readFileSync(path.join(sourceDirectory, "命运的捉弄.md"), "utf8");

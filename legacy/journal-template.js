@@ -49,6 +49,11 @@ function getParameterValue(markdown, parameterName) {
   return typeof value === 'string' ? value.trim() : value;
 }
 
+function getStringParameterValue(markdown, parameterName) {
+  const value = getParameterValue(markdown, parameterName);
+  return typeof value === 'string' ? value : '';
+}
+
 function isJournalVisible(markdown) {
   const value = getParameterValue(markdown, 'show');
   return value === null || value === true || String(value).toLowerCase() === 'true';
@@ -99,6 +104,8 @@ function getJournalDateValues(markdown) {
   const dateValues = {
     datetime: value,
     mtime: getParameterValue(markdown, 'mtime') ?? '年月日',
+    datetxt: getStringParameterValue(markdown, 'datetxt'),
+    author: getStringParameterValue(markdown, 'author'),
     ...defaultJournalDate
   };
   const currentDatetime = dayjs(value, 'YYYY-MM-DD', true);
