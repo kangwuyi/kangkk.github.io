@@ -3,21 +3,15 @@
   <head>
     <%- include('poem-header', { journal: journal }) %>
     <style>
-      /* ==========================================================================
-   Awwwards / Swiss Monograph Style — 单篇散文纯白展陈样式
-   ========================================================================== */
-
       :root {
-        /* 色彩系统：纯白展厅墙壁 + 墨黑阶梯 + 朱砂红点缀 */
         --bg-canvas: #ffffff;
         --ink-primary: #111111;
         --ink-body: #242424;
         --ink-secondary: #68686d;
         --ink-muted: #9e9ea4;
+        --ink-hover: #4a4a4f;
         --accent-vermilion: #b91c1c;
         --rule-hairline: #e6e6e6;
-
-        /* 零外部依赖高雅中文衬线/无衬线字体栈 */
         --font-serif:
           "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", Georgia,
           serif;
@@ -25,12 +19,16 @@
           -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
           sans-serif;
         --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-
-        /* 空间度量 */
         --max-canvas: 1080px;
+        --canvas-padding: 96px 40px 140px;
+        --author-column-width: 240px;
+        --header-column-gap: 64px;
+        --essay-title-margin: 56px;
+        --essay-body-font-size: 1.15rem;
+        --essay-body-line-height: 2.15;
+        --quote-font-size: 1.42rem;
       }
 
-      /* 基础重置与平滑排版 */
       *,
       *::before,
       *::after {
@@ -58,12 +56,17 @@
         color: var(--ink-primary);
       }
 
-      /* ==========================================================================
-   顶部画册标尺页眉（无导航，纯粹的刊号信息）
-   ========================================================================== */
       .monograph-topbar {
         border-bottom: 1px solid var(--rule-hairline);
         padding: 18px 40px;
+      }
+
+      .topbar-inner,
+      .archive-code a {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.14em;
+        color: var(--ink-muted);
       }
 
       .topbar-inner {
@@ -72,16 +75,9 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
-        font-family: var(--font-mono);
-        font-size: 0.72rem;
-        letter-spacing: 0.14em;
-        color: var(--ink-muted);
       }
+
       .archive-code a {
-        font-family: var(--font-mono);
-        font-size: 0.72rem;
-        letter-spacing: 0.14em;
-        color: var(--ink-muted);
         text-transform: uppercase;
       }
 
@@ -95,13 +91,10 @@
         text-transform: uppercase;
       }
 
-      /* ==========================================================================
-   主画布与题头建筑网格
-   ========================================================================== */
       .canvas {
         max-width: var(--max-canvas);
         margin: 0 auto;
-        padding: 96px 40px 140px;
+        padding: var(--canvas-padding);
       }
 
       .sheet-header {
@@ -132,15 +125,14 @@
         line-height: 1.26;
         letter-spacing: 0.02em;
         color: var(--ink-primary);
-        margin-bottom: 56px;
+        margin-bottom: var(--essay-title-margin);
         max-width: 18em;
       }
 
-      /* 题头下方非对称信息带：左侧作者署名 + 右侧导语 */
       .header-lead-grid {
         display: grid;
-        grid-template-columns: 240px minmax(0, 1fr);
-        gap: 64px;
+        grid-template-columns: var(--author-column-width) minmax(0, 1fr);
+        gap: var(--header-column-gap);
         align-items: start;
       }
 
@@ -176,9 +168,6 @@
         max-width: 56ch;
       }
 
-      /* ==========================================================================
-   建筑标尺分割线
-   ========================================================================== */
       .architectural-rule {
         display: flex;
         align-items: center;
@@ -199,18 +188,15 @@
         color: var(--ink-muted);
       }
 
-      /* ==========================================================================
-   正文单栏流（右偏置画册留白，左侧留出呼吸走廊）
-   ========================================================================== */
       .essay-stream {
-        margin-left: 304px; /* 与上方 240px + 64px 严格对齐，形成垂直建筑轴线 */
+        margin-left: calc(var(--author-column-width) + var(--header-column-gap));
         max-width: 62ch;
       }
 
       .essay-stream p {
         font-family: var(--font-serif);
-        font-size: 1.15rem;
-        line-height: 2.15;
+        font-size: var(--essay-body-font-size);
+        line-height: var(--essay-body-line-height);
         letter-spacing: 0.035em;
         color: var(--ink-body);
         margin-bottom: 34px;
@@ -218,16 +204,14 @@
         transition: color 0.35s ease;
       }
 
-      /* 细腻的阅读聚焦效果：鼠标悬停段落时微提对比度 */
       .essay-stream:hover p {
-        color: #4a4a4f;
+        color: var(--ink-hover);
       }
 
       .essay-stream p:hover {
         color: var(--ink-primary);
       }
 
-      /* 首字下沉：大比例艺术画册风格 */
       .essay-stream > p:first-of-type::first-letter {
         float: left;
         font-family: var(--font-serif);
@@ -238,7 +222,6 @@
         font-weight: 700;
       }
 
-      /* 悬挑式大字引文：向左突破正文轴线，制造视觉张力 */
       .cantilever-quote {
         margin: 64px 0 64px -120px;
         padding: 12px 0 12px 28px;
@@ -247,7 +230,7 @@
 
       .cantilever-quote blockquote {
         font-family: var(--font-serif);
-        font-size: 1.42rem;
+        font-size: var(--quote-font-size);
         line-height: 1.75;
         font-weight: 600;
         color: var(--ink-primary);
@@ -262,7 +245,6 @@
         color: var(--ink-muted);
       }
 
-      /* 章节星号留白分隔 */
       .section-break {
         display: flex;
         justify-content: center;
@@ -274,9 +256,6 @@
         user-select: none;
       }
 
-      /* ==========================================================================
-   文末落款与朱砂印章
-   ========================================================================== */
       .essay-colophon {
         margin-top: 88px;
         padding-top: 36px;
@@ -316,21 +295,18 @@
 
       .seal-stamp:hover {
         background-color: var(--accent-vermilion);
-        color: #ffffff;
+        color: var(--bg-canvas);
         transform: rotate(-3deg);
       }
 
-      /* ==========================================================================
-   响应式适配（平板与移动端）
-   ========================================================================== */
       @media (max-width: 960px) {
-        .canvas {
-          padding: 64px 28px 100px;
+        :root {
+          --header-column-gap: 28px;
+          --canvas-padding: 64px 28px 100px;
         }
 
         .header-lead-grid {
           grid-template-columns: 1fr;
-          gap: 28px;
         }
 
         .essay-stream {
@@ -343,6 +319,14 @@
       }
 
       @media (max-width: 600px) {
+        :root {
+          --canvas-padding: 48px 20px 80px;
+          --essay-title-margin: 36px;
+          --essay-body-font-size: 1.06rem;
+          --essay-body-line-height: 2;
+          --quote-font-size: 1.2rem;
+        }
+
         .monograph-topbar {
           padding: 14px 20px;
         }
@@ -351,22 +335,6 @@
           display: none;
         }
 
-        .canvas {
-          padding: 48px 20px 80px;
-        }
-
-        .essay-title {
-          margin-bottom: 36px;
-        }
-
-        .essay-stream p {
-          font-size: 1.06rem;
-          line-height: 2;
-        }
-
-        .cantilever-quote blockquote {
-          font-size: 1.2rem;
-        }
       }
     </style>
   </head>
