@@ -17,6 +17,21 @@
           "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", "SimSun", Georgia,
           serif;
         --font-sans: "Helvetica Neue", Helvetica, Arial, "PingFang SC", sans-serif;
+        --stage-columns: 36% 64%;
+        --stage-padding: 5.5rem 0 6rem;
+        --stage-alignment: end;
+        --title-column-padding-right: 3rem;
+        --title-column-padding-bottom: 1.5rem;
+        --title-column-margin-bottom: 0;
+        --poem-title-size: 1.95rem;
+        --poem-title-spacing: 0.24em;
+        --article-padding-left: 4rem;
+        --article-border-left: 0.5px solid var(--line-draft);
+        --article-section-gap: 3rem;
+        --section-index-width: 54px;
+        --section-content-size: 1.0625rem;
+        --section-content-line-height: 2.4;
+        --second-section-indent: 2.25rem;
       }
 
       /* =========================================
@@ -49,15 +64,16 @@
    ========================================= */
       .courtyard-stage {
         display: grid;
-        grid-template-columns: 36% 64%;
-        padding: 5.5rem 0 6rem;
-        align-items: end; /* 标题块如低矮白墙沉稳座落于底部基准线 */
+        grid-template-columns: var(--stage-columns);
+        padding: var(--stage-padding);
+        align-items: var(--stage-alignment);
       }
 
       /* 左侧：白墙台基式诗题块 */
       .wall-title-col {
-        padding-right: 3rem;
-        padding-bottom: 1.5rem;
+        padding-right: var(--title-column-padding-right);
+        padding-bottom: var(--title-column-padding-bottom);
+        margin-bottom: var(--title-column-margin-bottom);
       }
 
       .sketch-num {
@@ -70,11 +86,10 @@
       }
 
       .poem-title {
-        font-size: 1.95rem;
+        font-size: var(--poem-title-size);
         font-weight: 600;
-        letter-spacing: 0.24em;
+        letter-spacing: var(--poem-title-spacing);
         line-height: 1.4;
-        color: var(--ink-graphite);
       }
 
       /* 手稿铅笔细横线 */
@@ -100,28 +115,27 @@
       }
 
       /* 右侧：带标高刻度的光影诗节 */
-      article {
-        padding-left: 4rem;
-        border-left: 0.5px solid var(--line-draft);
+      .courtyard-stage > article {
+        padding-left: var(--article-padding-left);
+        border-left: var(--article-border-left);
         display: flex;
         flex-direction: column;
-        gap: 3rem;
+        gap: var(--article-section-gap);
       }
 
-      article section {
+      .courtyard-stage > article > section {
         display: grid;
-        grid-template-columns: 54px 1fr;
+        grid-template-columns: var(--section-index-width) 1fr;
         align-items: baseline;
-        transition: transform 0.3s ease;
       }
 
       /* 第二节微幅向右推移，模拟建筑体块错动与光影折射 */
-      article section:nth-of-type(2) {
-        padding-left: 2.25rem;
+      .courtyard-stage > article > section:nth-of-type(2) {
+        padding-left: var(--second-section-indent);
       }
 
       /* 建筑图纸标高刻度（+0.00 / +3.20 / +6.40） */
-      article section > span {
+      .courtyard-stage > article > section > span {
         font-family: var(--font-sans);
         font-size: 0.64rem;
         letter-spacing: 0.1em;
@@ -130,65 +144,43 @@
         transition: color 0.2s ease;
       }
 
-      article section:hover span {
+      .courtyard-stage > article > section:hover > span {
         color: var(--ink-graphite);
       }
 
-      article section div {
-        font-size: 1.0625rem; /* 17px */
-        line-height: 2.4;
+      .courtyard-stage > article > section > div {
+        font-size: var(--section-content-size);
+        line-height: var(--section-content-line-height);
         letter-spacing: 0.1em;
         color: var(--ink-graphite);
       }
 
       /* =========================================
-   底部图纸坐标翻页栏
-   ========================================= */
-
-      /* =========================================
    平板与移动端响应式适配
    ========================================= */
       @media (max-width: 768px) {
-        .courtyard-stage {
-          grid-template-columns: 1fr;
-          padding: 3rem 0 4rem;
-          align-items: start;
-        }
-
-        .wall-title-col {
-          padding-right: 0;
-          padding-bottom: 0;
-          margin-bottom: 3rem;
-        }
-
-        .poem-title {
-          font-size: 1.65rem;
-          letter-spacing: 0.18em;
+        :root {
+          --stage-columns: 1fr;
+          --stage-padding: 3rem 0 4rem;
+          --stage-alignment: start;
+          --title-column-padding-right: 0;
+          --title-column-padding-bottom: 0;
+          --title-column-margin-bottom: 3rem;
+          --poem-title-size: 1.65rem;
+          --poem-title-spacing: 0.18em;
+          --article-padding-left: 0;
+          --article-border-left: none;
+          --article-section-gap: 2.35rem;
+          --section-index-width: 44px;
+          --section-content-size: 1rem;
+          --section-content-line-height: 2.2;
+          --second-section-indent: 0;
         }
 
         .author-credits {
           flex-direction: row;
           align-items: center;
           gap: 1rem;
-        }
-
-        article {
-          padding-left: 0;
-          border-left: none;
-          gap: 2.35rem;
-        }
-
-        article section {
-          grid-template-columns: 44px 1fr;
-        }
-
-        article section:nth-of-type(2) {
-          padding-left: 0;
-        }
-
-        article section div {
-          font-size: 1rem;
-          line-height: 2.2;
         }
       }
     </style>
