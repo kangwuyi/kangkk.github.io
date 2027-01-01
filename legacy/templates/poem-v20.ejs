@@ -3,25 +3,26 @@
   <head>
     <%- include('poem-header', { journal: journal }) %>
     <style>
-      /* =========================================
-   纯白百叶帘幕诗笺色彩与字体系统（零 JS 纯 CSS）
-   ========================================= */
+      /* 主题变量 */
       :root {
-        --bg-pure: #ffffff; /* 绝对纯白画布 */
-        --ink-black: #0d0d0d; /* 拨开帘幕后的铅印黑墨 */
-        --ink-veil: #dfdfdf; /* 未拨开时的若隐若现银灰纱幕 */
-        --ink-muted: #a3a3a3; /* 序码与提示浅灰 */
-        --slat-line: #f0f0f0; /* 百叶帘条极细分隔线 */
-
+        --bg-pure: #ffffff;
+        --ink-black: #0d0d0d;
+        --ink-veil: #dfdfdf;
+        --ink-muted: #a3a3a3;
+        --ink-ripple: #888888;
+        --slat-line: #f0f0f0;
         --font-serif:
           "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", "SimSun", Georgia,
           serif;
         --font-sans: "Helvetica Neue", Helvetica, Arial, "PingFang SC", sans-serif;
+        --gallery-max-width: 880px;
+        --gallery-padding: 3.25rem 4rem 2.75rem;
+        --title-font-size: 1.65rem;
+        --line-number-width: 56px;
+        --line-padding: 0.85rem 0;
+        --verse-font-size: 1.08rem;
+        --verse-letter-spacing: 0.11em;
       }
-
-      /* =========================================
-   基础重置与纯白全屏呈现
-   ========================================= */
 
       html,
       body {
@@ -32,22 +33,16 @@
         text-rendering: optimizeLegibility;
       }
 
-      /* =========================================
-   主画布容器
-   ========================================= */
       .louver-gallery {
-        max-width: 880px;
+        max-width: var(--gallery-max-width);
         min-height: 100vh;
         margin: 0 auto;
-        padding: 3.25rem 4rem 2.75rem;
+        padding: var(--gallery-padding);
         display: flex;
         flex-direction: column;
         justify-content: space-between;
       }
 
-      /* =========================================
-   顶部极简展签栏
-   ========================================= */
       .louver-header {
         display: flex;
         justify-content: space-between;
@@ -69,20 +64,22 @@
       .code {
         display: inline-flex;
         gap: 10px;
-        font-family: var(--font-sans);
         letter-spacing: 0.14em;
       }
 
       .poem-title {
-        font-size: 1.65rem;
+        font-size: var(--title-font-size);
         font-weight: 600;
         letter-spacing: 0.24em;
         color: var(--ink-black);
       }
 
-      /* =========================================
-   百叶窗帘幕诗行堆栈（逐行交互翻转显影）
-   ========================================= */
+      .code,
+      .louver-stack section > div > span,
+      .hint-label {
+        font-family: var(--font-sans);
+      }
+
       .louver-stack {
         flex: 1;
         display: flex;
@@ -90,16 +87,15 @@
         margin-bottom: 4rem;
       }
 
-      /* 节与节之间的呼吸空隙 */
       .louver-stack section {
         margin-bottom: 1.75rem;
       }
 
       .louver-stack section > div {
         display: grid;
-        grid-template-columns: 56px 1fr;
+        grid-template-columns: var(--line-number-width) 1fr;
         align-items: baseline;
-        padding: 0.85rem 0;
+        padding: var(--line-padding);
         border-bottom: 0.5px solid var(--slat-line);
         cursor: pointer;
         outline: none;
@@ -109,17 +105,15 @@
       }
 
       .louver-stack section > div > span {
-        font-family: var(--font-sans);
         font-size: 0.65rem;
         letter-spacing: 0.16em;
         color: var(--ink-muted);
         transition: color 0.25s ease;
       }
 
-      /* 初始状态：后续文字隐藏在银灰纱幕中，仅首字保持深黑清晰（构成首字藏头诗视觉） */
       .louver-stack section > div > p {
-        font-size: 1.08rem;
-        letter-spacing: 0.11em;
+        font-size: var(--verse-font-size);
+        letter-spacing: var(--verse-letter-spacing);
         line-height: 1.8;
         color: var(--ink-veil);
         filter: blur(0.6px);
@@ -135,7 +129,6 @@
         filter: blur(0px);
       }
 
-      /* 拨开帘幕状态（悬停、键盘聚焦或相邻行波纹联动） */
       .louver-stack section > div:hover,
       .louver-stack section > div:focus {
         padding-left: 1.25rem;
@@ -155,15 +148,11 @@
         letter-spacing: 0.14em;
       }
 
-      /* 相邻下一行产生微妙的半透呼应（模拟百叶窗叶片联动） */
-      .louver-stack section > div:hover + .louver-stack section > div p {
-        color: #888888;
+      .louver-stack section > div:hover + div p {
+        color: var(--ink-ripple);
         filter: blur(0px);
       }
 
-      /* =========================================
-   底部极简翻页栏
-   ========================================= */
       .louver-footer {
         display: flex;
         justify-content: space-between;
@@ -185,38 +174,25 @@
       }
 
       .hint-label {
-        font-family: var(--font-sans);
         font-size: 0.68rem;
         letter-spacing: 0.18em;
         color: var(--ink-muted);
       }
 
-      /* =========================================
-   移动端响应式适配
-   ========================================= */
       @media (max-width: 680px) {
-        .louver-gallery {
-          padding: 2rem 1.5rem;
+        :root {
+          --gallery-padding: 2rem 1.5rem;
+          --title-font-size: 1.5rem;
+          --line-number-width: 36px;
+          --line-padding: 0.75rem 0;
+          --verse-font-size: 0.98rem;
+          --verse-letter-spacing: 0.08em;
         }
 
         .louver-header {
           flex-direction: column-reverse;
           gap: 0.85rem;
           margin-bottom: 2.5rem;
-        }
-
-        .poem-title {
-          font-size: 1.5rem;
-        }
-
-        .louver-stack section > div {
-          grid-template-columns: 36px 1fr;
-          padding: 0.75rem 0;
-        }
-
-        .louver-stack section > div p {
-          font-size: 0.98rem;
-          letter-spacing: 0.08em;
         }
 
         .hint-label {
