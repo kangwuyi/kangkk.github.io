@@ -384,7 +384,10 @@
             <span>随笔 / 器物与光阴</span>
           </div>
 
-          <h1 class="essay-title">南窗记事：<br />在慢下来的午后听见时间</h1>
+          <h1 class="essay-title">
+            <%= (journal.title || '').slice(0, 6) %><br />
+            <%= (journal.title || '').slice(6) %>
+          </h1>
 
           <!-- 题头导语与作者署名横向对位 -->
           <div class="header-lead-grid">
