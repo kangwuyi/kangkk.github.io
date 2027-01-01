@@ -6,6 +6,7 @@
 ---
 template: poem-v4
 show: true
+title: "文章标题"
 datetime: 2008-08-16
 mtime: "2008年08月16日"
 datetxt: "二〇〇八年八月十六日"

@@ -54,6 +54,10 @@ function getStringParameterValue(markdown, parameterName) {
   return typeof value === 'string' ? value : '';
 }
 
+function getJournalTitle(markdown, fallbackTitle) {
+  return getStringParameterValue(markdown, 'title') || fallbackTitle;
+}
+
 function isJournalVisible(markdown) {
   const value = getParameterValue(markdown, 'show');
   return value === null || value === true || String(value).toLowerCase() === 'true';
@@ -129,6 +133,7 @@ function getJournalDateValues(markdown) {
 module.exports = {
   getCurrentInterHtml,
   getJournalDateValues,
+  getJournalTitle,
   getMarkdownBody,
   insertCurrentInterHtml,
   isJournalVisible,

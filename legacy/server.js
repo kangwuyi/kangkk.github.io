@@ -7,6 +7,7 @@ const { marked } = require('marked');
 const {
   getCurrentInterHtml,
   getJournalDateValues,
+  getJournalTitle,
   getMarkdownBody,
   insertCurrentInterHtml,
   isJournalVisible,
@@ -76,14 +77,19 @@ function loadMarkdownData() {
       slug: entry.name
     }));
   const posts = categories.flatMap((category) =>
-    listMarkdownFiles(path.join(markdownDirectory, category.slug)).map((sourceFile) => ({
-      id: path.relative(markdownDirectory, sourceFile).split(path.sep).join('/'),
-      sourceFile,
-      title: path.basename(sourceFile, path.extname(sourceFile)),
-      category: category.slug,
-      content: fs.readFileSync(sourceFile, 'utf8'),
-      contentFormat: 'markdown'
-    }))
+    listMarkdownFiles(path.join(markdownDirectory, category.slug)).map((sourceFile) => {
+      const filenameTitle = path.basename(sourceFile, path.extname(sourceFile));
+      const content = fs.readFileSync(sourceFile, 'utf8');
+      return {
+        id: path.relative(markdownDirectory, sourceFile).split(path.sep).join('/'),
+        sourceFile,
+        title: getJournalTitle(content, filenameTitle),
+        filenameTitle,
+        category: category.slug,
+        content,
+        contentFormat: 'markdown'
+      };
+    })
   );
 
   return { categories, posts };
@@ -196,7 +202,7 @@ async function renderJournal(url) {
   const sequenceIndex = postIndex + 1;
   const sequenceSortId = String(sequenceIndex);
   const sequenceId = createSequenceId(sequenceIndex);
-  const outputPath = `${crypto.createHash('md5').update(`${post.category}${post.title}`, 'utf8').digest('hex')}.html`;
+  const outputPath = `${crypto.createHash('md5').update(`${post.category}${post.filenameTitle}`, 'utf8').digest('hex')}.html`;
   const qrCodeSvg = await createQrCodeSvg(`${PUBLIC_JOURNAL_BASE_URL}${outputPath}`);
   const barcodeSvg = createBarcodeSvg(sequenceId);
   const pageHash = createPageHash(post.content);

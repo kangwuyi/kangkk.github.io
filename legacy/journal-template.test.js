@@ -6,6 +6,7 @@ const test = require("node:test");
 const {
   getCurrentInterHtml,
   getJournalDateValues,
+  getJournalTitle,
   getMarkdownBody,
   isJournalVisible,
   loadJournalTemplate,
@@ -35,6 +36,12 @@ show: true
 test("uses YAML boolean visibility with a default of visible", () => {
   assert.equal(isJournalVisible("# No Front Matter\n"), true);
   assert.equal(isJournalVisible("---\nshow: false\n---\nHidden"), false);
+});
+
+test("uses the Front Matter title and falls back to the filename title", () => {
+  assert.equal(getJournalTitle("---\ntitle: YAML title\n---\nBody", "filename"), "YAML title");
+  assert.equal(getJournalTitle("---\ntitle: 123\n---\nBody", "filename"), "filename");
+  assert.equal(getJournalTitle("# No Front Matter\n", "filename"), "filename");
 });
 
 test("reads multiline interhtml from YAML Front Matter", async () => {

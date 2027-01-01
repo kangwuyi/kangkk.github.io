@@ -15,6 +15,7 @@ description: 执行构建静态页面脚本或者运行调试模板服务时触�
 ---
 template: poem-v4
 show: true
+title: "文章标题"
 datetime: 2009-07-02
 mtime: "2009年07月02日.初夏"
 datetxt: "二〇〇九年七月二日"
@@ -33,6 +34,7 @@ interhtml: |
 | --- | --- | --- |
 | `template` | `journal` | 指定详情页模板，值对应 `templates/<值>.ejs`。 |
 | `show` | `true` | 是否生成或加载此 Markdown 页面；使用 YAML 布尔值。 |
+| `title` | Markdown 文件名 | 页面标题；设置后传入详情页模板及归档列表。 |
 | `mtime` | `年月日` | 页面中展示的日期文本；需要保留特定格式时请使用引号。 |
 | `datetime` | 空 | 用于日期模板变量的日期，格式为 `YYYY-MM-DD`。 |
 | `datetxt` | 空字符串 | 传递给详情页模板的日期文本字符串。 |

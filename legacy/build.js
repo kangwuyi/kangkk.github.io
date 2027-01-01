@@ -6,6 +6,7 @@ const { marked } = require('marked');
 const {
   getCurrentInterHtml,
   getJournalDateValues,
+  getJournalTitle,
   getMarkdownBody,
   insertCurrentInterHtml,
   isJournalVisible,
@@ -126,8 +127,9 @@ async function buildSite() {
       const markdown = fs.readFileSync(sourceFile, 'utf8');
       if (!isJournalVisible(markdown)) return [];
 
-      const title = path.basename(sourceFile, path.extname(sourceFile));
-      const outputPath = createHashedPageName(`${categoryName}${title}`);
+      const filenameTitle = path.basename(sourceFile, path.extname(sourceFile));
+      const title = getJournalTitle(markdown, filenameTitle);
+      const outputPath = createHashedPageName(`${categoryName}${filenameTitle}`);
       const sequenceIndex = allPosts.length + 1;
       const sequenceSortId = String(sequenceIndex);
       const sequenceId = createSequenceId(sequenceIndex);
