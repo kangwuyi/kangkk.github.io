@@ -12,7 +12,7 @@ datetxt: "二〇〇八年八月十六日"
 author: "作者名"
 description: "文章简介"
 subtitle: "副标题"
-introduction: "文章导语"
+abstract: "文章摘要"
 ---
 ```
 

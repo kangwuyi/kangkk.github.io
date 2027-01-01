@@ -218,7 +218,7 @@ async function renderJournal(url) {
           author: templateDateValues.author,
           description: templateDateValues.description,
           subtitle: templateDateValues.subtitle,
-          introduction: templateDateValues.introduction,
+          abstract: templateDateValues.abstract,
           content: rewriteMarkdownReferences(marked.parse(markdownBody), post.sourceFile, posts),
           qrCodeSvg,
           barcodeSvg,

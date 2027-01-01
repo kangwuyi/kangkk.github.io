@@ -184,7 +184,7 @@ async function buildSite() {
                 author: templateDateValues.author,
                 description: templateDateValues.description,
                 subtitle: templateDateValues.subtitle,
-                introduction: templateDateValues.introduction,
+                abstract: templateDateValues.abstract,
                 content,
                 qrCodeSvg,
                 barcodeSvg,

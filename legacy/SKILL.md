@@ -21,7 +21,7 @@ datetxt: "二〇〇九年七月二日"
 author: "作者名"
 description: "文章简介"
 subtitle: "副标题"
-introduction: "文章导语"
+abstract: "文章摘要"
 interhtml: |
   <div>这是一个 HTML 标签</div>
 ---
@@ -40,7 +40,7 @@ interhtml: |
 | `author` | 空字符串 | 传递给详情页模板的作者字符串。 |
 | `description` | 空字符串 | 传递给详情页模板的描述字符串。 |
 | `subtitle` | 空字符串 | 传递给详情页模板的副标题字符串。 |
-| `introduction` | 空字符串 | 传递给详情页模板的文章导语字符串。 |
+| `abstract` | 空字符串 | 传递给详情页模板的摘要字符串。 |
 | `interhtml` | `<!-- inter html -->` | 要插入到 HTML `<body>` 开始处的 HTML 片段，使用 YAML 多行字符串。 |
 
 ### 参数规则
@@ -49,7 +49,7 @@ interhtml: |
 2. 未设置 `show` 时默认显示；`show: false` 时不生成或加载页面。
 3. `datetime` 优先于 `date`。日期必须符合 `YYYY-MM-DD`；有效时会生成 `currentYear`、`currentMonth`、`currentFullMonth`、`currentShortMonth`、`currentOrdinalDay`、`currentPaddedDay`、`currentPlainDay`、`currentFullWeekday`、`currentShortWeekday` 和 `currentUsFormat` 模板变量。
 4. `datetime`/`date` 缺失或格式无效时，日期模板变量使用占位默认值：年月为“年/月”，日期为“日”，星期为空，`currentUsFormat` 为“年月日”。
-5. `datetxt`、`author`、`description`、`subtitle` 和 `introduction` 作为字符串模板变量传入详情页模板；缺失或不是字符串时为空字符串。
+5. `datetxt`、`author`、`description`、`subtitle` 和 `abstract` 作为字符串模板变量传入详情页模板；缺失或不是字符串时为空字符串。
 6. `interhtml` 缺失或为空时使用 `<!-- inter html -->`。存在内容时通过 `html-validate` 校验；无效内容也回退到该默认值。
 7. Front Matter 不会作为正文输出；只将结束分隔符之后的 Markdown 内容渲染为页面正文。
 

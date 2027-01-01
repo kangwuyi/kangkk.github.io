@@ -108,7 +108,7 @@ function getJournalDateValues(markdown) {
     author: getStringParameterValue(markdown, 'author'),
     description: getStringParameterValue(markdown, 'description'),
     subtitle: getStringParameterValue(markdown, 'subtitle'),
-    introduction: getStringParameterValue(markdown, 'introduction'),
+    abstract: getStringParameterValue(markdown, 'abstract'),
     ...defaultJournalDate
   };
   const currentDatetime = dayjs(value, 'YYYY-MM-DD', true);
