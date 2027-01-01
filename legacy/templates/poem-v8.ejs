@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <%- include('poem-header', { journal: journal }) %>
+    <style>
+      :root {
+        --bg: #ffffff;
+        --ink: #0f0f0f;
+        --ink-dim: #cccccc;
+        --ink-mid: #737373;
+        --hairline: #ebebeb;
+        --font-serif: "Noto Serif SC", "Songti SC", serif;
+        --font-sans: "Noto Sans SC", sans-serif;
+        --font-mono: "JetBrains Mono", monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        width: 100%;
+        min-height: 100vh;
+        background-color: var(--bg);
+        color: var(--ink);
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+
+      /* 瑞士结构主义背景参考线（极淡，构建建筑网格感） */
+      .grid-guides {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        display: grid;
+        grid-template-columns: 8vw 1fr 1fr 8vw;
+        z-index: 0;
+      }
+
+      .grid-guides span {
+        border-right: 1px solid var(--hairline);
+        height: 100%;
+      }
+
+      .grid-guides span:first-child {
+        border-left: 1px solid var(--hairline);
+      }
+
+      /* 视口四角精密坐标标注（获奖设计标志性微排版） */
+      .corner-meta {
+        position: fixed;
+        font-family: var(--font-mono);
+        font-size: 10px;
+        letter-spacing: 0.14em;
+        color: var(--ink-mid);
+        z-index: 10;
+        text-transform: uppercase;
+      }
+
+      .top-left {
+        top: 28px;
+        left: 32px;
+      }
+      .top-right {
+        top: 28px;
+        right: 32px;
+        text-align: right;
+      }
+      .bottom-left {
+        bottom: 28px;
+        left: 32px;
+      }
+      .bottom-right {
+        bottom: 28px;
+        right: 32px;
+        text-align: right;
+      }
+
+      /* 主展陈舞台 */
+      .stage {
+        position: relative;
+        z-index: 1;
+        min-height: 100vh;
+        padding: 14vh 8vw 16vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      /* 诗题区：反常理的微缩处理，将视觉重心完全让渡给六行诗句 */
+      .poem-header {
+        display: flex;
+        align-items: baseline;
+        gap: 20px;
+        margin-bottom: 10vh;
+      }
+
+      .poem-title {
+        font-family: var(--font-sans);
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.28em;
+        color: var(--ink);
+      }
+
+      .poem-author {
+        font-family: var(--font-serif);
+        font-size: 12px;
+        font-weight: 300;
+        color: var(--ink-mid);
+        letter-spacing: 0.12em;
+      }
+
+      /* 核心：六行诗“空间乐谱”矩阵 */
+      .stage section {
+        display: flex;
+        flex-direction: column;
+        gap: 3.4vh;
+        width: 100%;
+      }
+
+      .stage section > div {
+        display: grid;
+        grid-template-columns: 48px 1fr;
+        align-items: baseline;
+        cursor: default;
+        transition:
+          opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+          transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      /* 交互核心：当鼠标悬停某一行时，其余五行自动退隐为浅灰，制造剧场聚光灯效果 */
+      .stage section:hover div {
+        opacity: 0.22;
+      }
+
+      .stage section div:hover {
+        opacity: 1;
+        transform: translateX(8px);
+      }
+
+      .stage section div span {
+        font-family: var(--font-mono);
+        font-size: 10px;
+        color: var(--ink-mid);
+        letter-spacing: 0.08em;
+        user-select: none;
+      }
+
+      .stage section div p {
+        font-family: var(--font-serif);
+        font-size: clamp(1.35rem, 2.5vw, 2.15rem);
+        font-weight: 400;
+        line-height: 1.5;
+        letter-spacing: 0.14em;
+        color: var(--ink);
+        /* 利用 CSS 变量控制每一行的水平呼吸位移，形成视觉韵律 */
+        padding-left: var(--indent, 0%);
+      }
+
+      /* 打破单调的音律阶梯缩进（模拟呼吸与停顿） */
+      .stage section div:nth-child(1) {
+        --indent: 0%;
+      }
+      .stage section div:nth-child(2) {
+        --indent: 14%;
+      }
+      .stage section div:nth-child(3) {
+        --indent: 6%;
+      }
+      .stage section div:nth-child(4) {
+        --indent: 28%;
+      }
+      .stage section div:nth-child(5) {
+        --indent: 18%;
+      }
+      .stage section div:nth-child(6) {
+        --indent: 42%;
+      }
+      .stage section div:nth-child(7) {
+        --indent: 36%;
+      }
+
+      /* 底部阅读节奏指示条 */
+      .footer-note {
+        margin-top: 12vh;
+        display: flex;
+        justify-content: flex-end;
+      }
+
+      .poetic-breath {
+        font-family: var(--font-serif);
+        font-size: 12px;
+        font-weight: 300;
+        color: var(--ink-mid);
+        letter-spacing: 0.16em;
+        border-top: 1px solid var(--ink);
+        padding-top: 10px;
+        width: 220px;
+      }
+
+      /* 移动端自适应：收敛阶梯幅度，保证小屏阅读完整性 */
+      @media (max-width: 768px) {
+        .grid-guides {
+          grid-template-columns: 24px 1fr 24px;
+        }
+        .grid-guides span:nth-child(3) {
+          display: none;
+        }
+        .corner-meta {
+          display: none;
+        }
+        .stage {
+          padding: 48px 24px;
+        }
+        .stage section div {
+          grid-template-columns: 32px 1fr;
+        }
+        .stage section div p {
+          font-size: 1.25rem;
+          letter-spacing: 0.08em;
+        }
+        .stage section div:nth-child(1) {
+          --indent: 0%;
+        }
+        .stage section div:nth-child(2) {
+          --indent: 6%;
+        }
+        .stage section div:nth-child(3) {
+          --indent: 2%;
+        }
+        .stage section div:nth-child(4) {
+          --indent: 12%;
+        }
+        .stage section div:nth-child(5) {
+          --indent: 6%;
+        }
+        .stage section div:nth-child(6) {
+          --indent: 18%;
+        }
+        .stage section div:nth-child(7) {
+          --indent: 12%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 极细建筑网格线 -->
+    <div class="grid-guides" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <!-- 视口四角瑞士排印坐标 -->
+    <div class="corner-meta top-left">SIX LINES / 01</div>
+    <div class="corner-meta top-right">PURE WHITE · #FFFFFF</div>
+    <div class="corner-meta bottom-left">HOVER TO ISOLATE VERSE</div>
+    <div class="corner-meta bottom-right">35°01′N 135°46′E</div>
+
+    <main class="stage">
+      <!-- 极简微缩标题栏 -->
+      <header class="poem-header">
+        <h1 class="poem-title"><%= journal.title %></h1>
+        <span class="poem-author"
+          >——
+          <%= journal.datetxt %></span
+        >
+      </header>
+
+      <%- journal.content %>
+
+      <footer class="footer-note">
+        <div class="poetic-breath">七行止 · 余白皆声</div>
+      </footer>
+
+      <div class="journal-qrcode-wrap">
+        <%- include('journal-qrcode', { journal: journal }) %>
+      </div>
+      <%- include('journal-footer') %>
+    </main>
+  </body>
+</html>
