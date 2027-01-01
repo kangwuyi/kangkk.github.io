@@ -9,6 +9,26 @@ body {
   margin: 0;
   overflow-x: hidden;
 }
+/* 最外边距 */
+.page-body {
+  width: 100vw;
+  height: auto;
+  padding: 20px 40px;
+}
+/* 上下文内容框 */
+.page-context {
+  width: 100%;
+  min-height: 100vh;
+}
+/* 绝对定位图片 */
+.page-other {
+}
+.page-header {
+}
+.page-footer {
+  margin-top: 20px;
+}
+/* ============================================== */
 
 /* footer */
 .githubchart-wrap {

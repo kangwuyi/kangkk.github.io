@@ -42,11 +42,10 @@
       /* =========================================
    主画布容器
    ========================================= */
-      .porto-canvas {
+      .page-context {
         max-width: 1040px;
         min-height: 100vh;
         margin: 0 auto;
-        padding: 3rem 4.5rem 2.75rem;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
@@ -262,44 +261,31 @@
     </style>
   </head>
   <body>
-    <div class="porto-canvas">
-      <!-- 顶部图纸比例尺页眉 -->
-      <header class="drafting-header">
-        <div class="scale-left">
-          <span class="project-code">
-            <a href="https://kangwuyi.com">kangwuyi</a>
-            <a href="https://365.kangwuyi.com/">365</a>
-          </span>
-          <span class="scale-mark">
-            <a href="https://365.kangwuyi.com/legacy/dist/index.html">index</a>
-          </span>
-        </div>
-        <div class="scale-right">第一辑 ·</div>
-      </header>
-
-      <!-- 主体建筑院落式阅读舞台 -->
-      <main class="courtyard-stage">
-        <!-- 左侧：如白色矮墙般沉稳的诗题与建筑落款块 -->
-        <section class="wall-title-col">
-          <div class="plinth-block">
-            <span class="sketch-num">N.º 017</span>
-            <h1 class="poem-title"><%= journal.title %></h1>
-            <div class="draft-rule" aria-hidden="true"></div>
-            <div class="author-credits">
-              <span class="author">五一</span>
-              <time class="date" datetime="2026-12"><%= journal.datetxt %></time>
+    <div class="page-body">
+      <div class="page-context">
+        <main class="courtyard-stage">
+          <!-- 左侧：如白色矮墙般沉稳的诗题与建筑落款块 -->
+          <section class="wall-title-col">
+            <div class="plinth-block">
+              <span class="sketch-num">N.º 017</span>
+              <h1 class="poem-title"><%= journal.title %></h1>
+              <div class="draft-rule" aria-hidden="true"></div>
+              <div class="author-credits">
+                <span class="author">五一</span>
+                <time class="date" datetime="2026-12"><%= journal.datetxt %></time>
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        <%- journal.content %>
-      </main>
-
-      <!-- 底部图纸坐标翻页栏 -->
-      <div class="journal-qrcode-wrap">
-        <%- include('journal-qrcode', { journal: journal }) %>
+          <%- journal.content %>
+        </main>
       </div>
-      <%- include('journal-footer') %>
+      <div class="page-footer">
+        <div class="journal-qrcode-wrap">
+          <%- include('journal-qrcode', { journal: journal }) %>
+        </div>
+        <%- include('journal-footer') %>
+      </div>
     </div>
   </body>
 </html>
