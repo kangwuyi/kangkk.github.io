@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>六行诗 — 空间排印装置</title>
+    <link rel="preconnect" href="https://googleapis.com" />
+    <link rel="preconnect" href="https://gstatic.com" crossorigin />
+    <link href="https://googleapis.com" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #ffffff;
+        --ink: #0f0f0f;
+        --ink-dim: #cccccc;
+        --ink-mid: #737373;
+        --hairline: #ebebeb;
+        --font-serif: "Noto Serif SC", "Songti SC", serif;
+        --font-sans: "Noto Sans SC", sans-serif;
+        --font-mono: "JetBrains Mono", monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        width: 100%;
+        min-height: 100vh;
+        background-color: var(--bg);
+        color: var(--ink);
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+
+      /* 瑞士结构主义背景参考线（极淡，构建建筑网格感） */
+      .grid-guides {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        display: grid;
+        grid-template-columns: 8vw 1fr 1fr 8vw;
+        z-index: 0;
+      }
+
+      .grid-guides span {
+        border-right: 1px solid var(--hairline);
+        height: 100%;
+      }
+
+      .grid-guides span:first-child {
+        border-left: 1px solid var(--hairline);
+      }
+
+      /* 视口四角精密坐标标注（获奖设计标志性微排版） */
+      .corner-meta {
+        position: fixed;
+        font-family: var(--font-mono);
+        font-size: 10px;
+        letter-spacing: 0.14em;
+        color: var(--ink-mid);
+        z-index: 10;
+        text-transform: uppercase;
+      }
+
+      .top-left {
+        top: 28px;
+        left: 32px;
+      }
+      .top-right {
+        top: 28px;
+        right: 32px;
+        text-align: right;
+      }
+      .bottom-left {
+        bottom: 28px;
+        left: 32px;
+      }
+      .bottom-right {
+        bottom: 28px;
+        right: 32px;
+        text-align: right;
+      }
+
+      /* 主展陈舞台 */
+      .stage {
+        position: relative;
+        z-index: 1;
+        min-height: 100vh;
+        padding: 14vh 8vw 16vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      /* 诗题区：反常理的微缩处理，将视觉重心完全让渡给六行诗句 */
+      .poem-header {
+        display: flex;
+        align-items: baseline;
+        gap: 20px;
+        margin-bottom: 10vh;
+      }
+
+      .poem-title {
+        font-family: var(--font-sans);
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.28em;
+        color: var(--ink);
+      }
+
+      .poem-author {
+        font-family: var(--font-serif);
+        font-size: 12px;
+        font-weight: 300;
+        color: var(--ink-mid);
+        letter-spacing: 0.12em;
+      }
+
+      /* 核心：六行诗“空间乐谱”矩阵 */
+      .stanza-score {
+        display: flex;
+        flex-direction: column;
+        gap: 3.4vh;
+        width: 100%;
+      }
+
+      .verse-row {
+        display: grid;
+        grid-template-columns: 48px 1fr;
+        align-items: baseline;
+        cursor: default;
+        transition:
+          opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+          transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      /* 交互核心：当鼠标悬停某一行时，其余五行自动退隐为浅灰，制造剧场聚光灯效果 */
+      .stanza-score:hover .verse-row {
+        opacity: 0.22;
+      }
+
+      .stanza-score .verse-row:hover {
+        opacity: 1;
+        transform: translateX(8px);
+      }
+
+      .verse-index {
+        font-family: var(--font-mono);
+        font-size: 10px;
+        color: var(--ink-mid);
+        letter-spacing: 0.08em;
+        user-select: none;
+      }
+
+      .verse-text {
+        font-family: var(--font-serif);
+        font-size: clamp(1.35rem, 2.5vw, 2.15rem);
+        font-weight: 400;
+        line-height: 1.5;
+        letter-spacing: 0.14em;
+        color: var(--ink);
+        /* 利用 CSS 变量控制每一行的水平呼吸位移，形成视觉韵律 */
+        padding-left: var(--indent, 0%);
+      }
+
+      /* 打破单调的音律阶梯缩进（模拟呼吸与停顿） */
+      .verse-row:nth-child(1) {
+        --indent: 0%;
+      }
+      .verse-row:nth-child(2) {
+        --indent: 14%;
+      }
+      .verse-row:nth-child(3) {
+        --indent: 6%;
+      }
+      .verse-row:nth-child(4) {
+        --indent: 28%;
+      }
+      .verse-row:nth-child(5) {
+        --indent: 18%;
+      }
+      .verse-row:nth-child(6) {
+        --indent: 42%;
+      }
+
+      /* 底部阅读节奏指示条 */
+      .footer-note {
+        margin-top: 12vh;
+        display: flex;
+        justify-content: flex-end;
+      }
+
+      .poetic-breath {
+        font-family: var(--font-serif);
+        font-size: 12px;
+        font-weight: 300;
+        color: var(--ink-mid);
+        letter-spacing: 0.16em;
+        border-top: 1px solid var(--ink);
+        padding-top: 10px;
+        width: 220px;
+      }
+
+      /* 移动端自适应：收敛阶梯幅度，保证小屏阅读完整性 */
+      @media (max-width: 768px) {
+        .grid-guides {
+          grid-template-columns: 24px 1fr 24px;
+        }
+        .grid-guides span:nth-child(3) {
+          display: none;
+        }
+        .corner-meta {
+          display: none;
+        }
+        .stage {
+          padding: 48px 24px;
+        }
+        .verse-row {
+          grid-template-columns: 32px 1fr;
+        }
+        .verse-text {
+          font-size: 1.25rem;
+          letter-spacing: 0.08em;
+        }
+        .verse-row:nth-child(1) {
+          --indent: 0%;
+        }
+        .verse-row:nth-child(2) {
+          --indent: 6%;
+        }
+        .verse-row:nth-child(3) {
+          --indent: 2%;
+        }
+        .verse-row:nth-child(4) {
+          --indent: 12%;
+        }
+        .verse-row:nth-child(5) {
+          --indent: 6%;
+        }
+        .verse-row:nth-child(6) {
+          --indent: 18%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 极细建筑网格线 -->
+    <div class="grid-guides" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <!-- 视口四角瑞士排印坐标 -->
+    <div class="corner-meta top-left">SIX LINES / 01</div>
+    <div class="corner-meta top-right">PURE WHITE · #FFFFFF</div>
+    <div class="corner-meta bottom-left">HOVER TO ISOLATE VERSE</div>
+    <div class="corner-meta bottom-right">35°01′N 135°46′E</div>
+
+    <main class="stage">
+      <!-- 极简微缩标题栏 -->
+      <header class="poem-header">
+        <h1 class="poem-title">无题六行</h1>
+        <span class="poem-author">—— 现代诗习作</span>
+      </header>
+
+      <!-- 六行诗空间乐谱 -->
+      <section class="stanza-score" aria-label="六行诗正文">
+        <div class="verse-row">
+          <span class="verse-index">01</span>
+          <p class="verse-text">雪落在尚未命名的屋顶上</p>
+        </div>
+        <div class="verse-row">
+          <span class="verse-index">02</span>
+          <p class="verse-text">烟囱把整个黄昏译成白色</p>
+        </div>
+        <div class="verse-row">
+          <span class="verse-index">03</span>
+          <p class="verse-text">我们交换过一只冷掉的陶杯</p>
+        </div>
+        <div class="verse-row">
+          <span class="verse-index">04</span>
+          <p class="verse-text">却谁也没有先说出那个词</p>
+        </div>
+        <div class="verse-row">
+          <span class="verse-index">05</span>
+          <p class="verse-text">直到钟声从河对岸漫过来</p>
+        </div>
+        <div class="verse-row">
+          <span class="verse-index">06</span>
+          <p class="verse-text">把所有脚印收进同一场寂静</p>
+        </div>
+      </section>
+
+      <footer class="footer-note">
+        <div class="poetic-breath">六行止 · 余白皆声</div>
+      </footer>
+    </main>
+  </body>
+</html>
