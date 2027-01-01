@@ -12,12 +12,22 @@
         --ink-secondary: #5e5e5e; /* 淡墨灰 */
         --ink-muted: #a3a3a3; /* 银灰辅助文字 */
         --line-ma: #e5e5e5; /* 极细分节丝线 */
-        --accent-red: #b82925; /* 微缩朱砂点（全页唯一色彩） */
 
         --font-serif:
           "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", "SimSun", Georgia,
           serif;
-        --font-sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif;
+        --canvas-max-width: 880px;
+        --canvas-padding: 3.25rem 4rem 2.75rem;
+        --stage-padding: 4.5rem 0 5.5rem;
+        --poem-header-margin-bottom: 4.5rem;
+        --poem-title-size: clamp(2rem, 3.8vw, 2.5rem);
+        --poem-title-spacing: 0.28em;
+        --colophon-font-size: 0.78rem;
+        --colophon-gap: 0.85rem;
+        --verses-padding-left: 14%;
+        --verses-font-size: 1.0625rem;
+        --verses-line-height: 2.45;
+        --divider-margin: 2.25rem 0;
       }
 
       /* =========================================
@@ -37,41 +47,14 @@
    主画布容器
    ========================================= */
       .tokyo-canvas {
-        max-width: 880px;
+        max-width: var(--canvas-max-width);
         min-height: 100vh;
         margin: 0 auto;
-        padding: 3.25rem 4rem 2.75rem;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
+        padding: var(--canvas-padding);
       }
 
-      /* =========================================
-   顶部极简页码坐标
-   ========================================= */
-      .tokyo-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-      }
-      .tokyo-header a {
-        font-size: 0.72rem;
-        letter-spacing: 0.22em;
-        color: var(--ink-muted);
-        text-transform: uppercase;
-      }
-
-      .issue-en a {
-        font-family: var(--font-sans);
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-      }
-
-      /* =========================================
-   主体非对称余白舞台
-   ========================================= */
       .tokyo-stage {
-        padding: 4.5rem 0 5.5rem;
+        padding: var(--stage-padding);
       }
 
       /* 诗题行：左侧横排主标题 + 右侧竖排题签 */
@@ -79,15 +62,14 @@
         display: flex;
         justify-content: space-between;
         align-items: flex-start;
-        margin-bottom: 4.5rem;
+        margin-bottom: var(--poem-header-margin-bottom);
       }
 
       .poem-title {
-        font-size: clamp(2rem, 3.8vw, 2.5rem);
+        font-size: var(--poem-title-size);
         font-weight: 600;
-        letter-spacing: 0.28em;
+        letter-spacing: var(--poem-title-spacing);
         line-height: 1.4;
-        color: var(--ink-sumi);
         padding-top: 0.35rem;
       }
 
@@ -97,8 +79,8 @@
         text-orientation: upright;
         display: flex;
         flex-direction: column;
-        gap: 0.85rem;
-        font-size: 0.78rem;
+        gap: var(--colophon-gap);
+        font-size: var(--colophon-font-size);
         letter-spacing: 0.24em;
         color: var(--ink-secondary);
         padding-right: 0.25rem;
@@ -110,17 +92,15 @@
         font-size: 0.72rem;
       }
       .series-v {
-        writing-mode: vertical-rl;
         text-orientation: sideways; /* 整行侧放 */
       }
 
       /* 正文阅读区：向右内缩 14% 留出呼吸左边白 */
       .poem-verses {
-        padding-left: 14%;
-        font-size: 1.0625rem; /* 17px */
-        line-height: 2.45;
+        padding-left: var(--verses-padding-left);
+        font-size: var(--verses-font-size);
+        line-height: var(--verses-line-height);
         letter-spacing: 0.1em;
-        color: var(--ink-sumi);
       }
 
       .poem-verses section {
@@ -132,75 +112,25 @@
         width: 18px;
         height: 0.5px;
         background-color: var(--line-ma);
-        margin: 2.25rem 0;
-      }
-
-      /* =========================================
-   底部极简翻页栏
-   ========================================= */
-      .tokyo-footer {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding-top: 1.5rem;
-        border-top: 0.5px solid var(--line-ma);
-        font-size: 0.78rem;
-        letter-spacing: 0.14em;
-      }
-
-      .nav-link {
-        text-decoration: none;
-        color: var(--ink-secondary);
-        transition: color 0.2s ease;
-      }
-
-      .nav-link:hover {
-        color: var(--ink-sumi);
-      }
-
-      /* 底部正中 4px 朱砂圆点 */
-      .vermilion-dot {
-        display: inline-block;
-        width: 4px;
-        height: 4px;
-        border-radius: 50%;
-        background-color: var(--accent-red);
+        margin: var(--divider-margin);
       }
 
       /* =========================================
    移动端响应式适配
    ========================================= */
       @media (max-width: 680px) {
-        .tokyo-canvas {
-          padding: 2rem 1.5rem;
-        }
-
-        .tokyo-stage {
-          padding: 3rem 0 4rem;
-        }
-
-        .poem-header {
-          margin-bottom: 3rem;
-        }
-
-        .poem-title {
-          font-size: 1.65rem;
-          letter-spacing: 0.2em;
-        }
-
-        .vertical-colophon {
-          font-size: 0.72rem;
-          gap: 0.6rem;
-        }
-
-        .poem-verses {
-          padding-left: 0;
-          font-size: 1rem;
-          line-height: 2.2;
-        }
-
-        .ma-divider {
-          margin: 1.85rem 0;
+        :root {
+          --canvas-padding: 2rem 1.5rem;
+          --stage-padding: 3rem 0 4rem;
+          --poem-header-margin-bottom: 3rem;
+          --poem-title-size: 1.65rem;
+          --poem-title-spacing: 0.2em;
+          --colophon-font-size: 0.72rem;
+          --colophon-gap: 0.6rem;
+          --verses-padding-left: 0;
+          --verses-font-size: 1rem;
+          --verses-line-height: 2.2;
+          --divider-margin: 1.85rem 0;
         }
       }
     </style>
