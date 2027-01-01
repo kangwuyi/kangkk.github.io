@@ -1,9 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>雨后与旧信 —— 日式纯白诗集</title>
+    <%- include('poem-header', { journal: journal }) %>
     <style>
       /* =========================================
    日本当代纯白诗集色彩与字体系统
@@ -62,14 +60,18 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
+      }
+      .tokyo-header a {
         font-size: 0.72rem;
         letter-spacing: 0.22em;
         color: var(--ink-muted);
+        text-transform: uppercase;
       }
 
-      .issue-en {
+      .issue-en a {
         font-family: var(--font-sans);
         letter-spacing: 0.16em;
+        text-transform: uppercase;
       }
 
       /* =========================================
@@ -124,7 +126,7 @@
         color: var(--ink-sumi);
       }
 
-      .stanza {
+      .poem-verses section {
         padding: 0.25rem 0;
       }
 
@@ -210,58 +212,39 @@
     <div class="tokyo-canvas">
       <!-- 顶部极简页码坐标 -->
       <header class="tokyo-header">
-        <span class="folio-num">一四</span>
-        <span class="issue-en">NO. 014 / 036</span>
+        <span class="folio-num">
+          <a href="https://365.kangwuyi.com/legacy/dist/index.html">index</a>
+        </span>
+        <span class="issue-en">
+          <a href="https://kangwuyi.com/">kangwuyi</a> /
+          <a href="https://365.kangwuyi.com/">365</a></span
+        >
       </header>
 
       <!-- 主体非对称余白舞台 -->
       <main class="tokyo-stage">
         <!-- 标题区：左侧宽字距横排诗题 + 右侧竖排题签（纵横对比） -->
         <header class="poem-header">
-          <h1 class="poem-title">雨后与旧信</h1>
+          <h1 class="poem-title"><%= journal.title %></h1>
 
           <aside class="vertical-colophon" aria-label="作品题签">
-            <span class="series-v">第一辑 · 昼夜集</span>
-            <span class="author-v">林间</span>
-            <time class="date-v" datetime="2026-12">二〇二六年十二月</time>
+            <span class="series-v">第一辑 · </span>
+            <span class="author-v">五一</span>
+            <time class="date-v" datetime="2026-12"><%= journal.datetxt %></time>
           </aside>
         </header>
 
         <!-- 正文阅读区：左悬垂留白 + 极细短线分节 -->
         <article class="poem-verses">
-          <section class="stanza">
-            <p>檐角的雨滴还在数着黄昏，</p>
-            <p>石阶微凉，苔藓刚刚苏醒。</p>
-            <p>风穿过空荡的长廊，</p>
-            <p>翻动桌上未曾寄出的信笺。</p>
-          </section>
-
-          <div class="ma-divider" aria-hidden="true"></div>
-
-          <section class="stanza">
-            <p>纸页边缘泛起淡淡的潮气，</p>
-            <p>像某年夏天遗落的蝉鸣。</p>
-            <p>我们总在等一场彻底的放晴，</p>
-            <p>却忘了，云层本身就是天空的注脚。</p>
-          </section>
-
-          <div class="ma-divider" aria-hidden="true"></div>
-
-          <section class="stanza">
-            <p>灯火一盏接一盏亮起，</p>
-            <p>远处传来末班电车的轻响。</p>
-            <p>把折痕重新抚平，</p>
-            <p>让所有的字句，都回到安静的地方。</p>
-          </section>
+          <%- journal.content %>
         </article>
       </main>
 
       <!-- 底部极简翻页栏 -->
-      <footer class="tokyo-footer">
-        <a href="#prev" class="nav-link">← 上一篇 · 海风起时</a>
-        <span class="vermilion-dot" aria-hidden="true"></span>
-        <a href="#next" class="nav-link">下一篇 · 冬日短章 →</a>
-      </footer>
+      <div class="journal-qrcode-wrap">
+        <%- include('journal-qrcode', { journal: journal }) %>
+      </div>
+      <%- include('journal-footer') %>
     </div>
   </body>
 </html>
