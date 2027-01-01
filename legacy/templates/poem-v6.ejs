@@ -254,6 +254,10 @@
           <%- journal.content %>
         </div>
       </article>
+      <div class="journal-qrcode-wrap">
+        <%- include('journal-qrcode', { journal: journal }) %>
+      </div>
+      <%- include('journal-footer') %>
     </main>
   </body>
 </html>

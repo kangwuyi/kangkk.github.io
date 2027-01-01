@@ -1,9 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>雨后与旧信 —— 纯白诗选</title>
+    <%- include('poem-header', { journal: journal }) %>
     <style>
       /* =========================================
    纯白雕塑感诗集色彩与字体变量
@@ -66,15 +64,19 @@
         color: var(--ink-muted);
       }
 
-      .chapter-index {
+      .chapter-index a {
         font-size: 0.72rem;
         letter-spacing: 0.25em;
+        color: var(--ink-muted);
+        text-transform: uppercase;
       }
 
-      .poem-num {
+      .poem-num a {
         font-size: 0.8rem;
         letter-spacing: 0.2em;
         font-style: italic;
+        color: var(--ink-muted);
+        text-transform: uppercase;
       }
 
       /* =========================================
@@ -122,25 +124,24 @@
         letter-spacing: 0.12em;
         color: var(--ink-primary);
       }
-
-      .stanza {
+      .poem-body section {
         margin-bottom: 3rem;
       }
 
-      .stanza:last-child {
+      .poem-body section:last-child {
         margin-bottom: 0;
       }
 
-      .stanza p {
+      .poem-body section p {
         transition: opacity 0.3s ease;
       }
 
       /* 鼠标悬停阅读时，聚焦当前诗句，其余诗句微微退后（纯视觉呼吸交互） */
-      .poem-body:hover .stanza p {
+      .poem-body:hover section p {
         opacity: 0.42;
       }
 
-      .poem-body .stanza p:hover {
+      .poem-body section p:hover {
         opacity: 1;
       }
 
@@ -219,12 +220,12 @@
           letter-spacing: 0.08em;
         }
 
-        .stanza {
+        .poem-body section {
           margin-bottom: 2.35rem;
         }
 
         /* 移动端触摸屏关闭悬停淡化效果，避免误触影响阅读 */
-        .poem-body:hover .stanza p {
+        .poem-body:hover section p {
           opacity: 1;
         }
       }
@@ -234,58 +235,38 @@
     <main class="monograph-canvas">
       <!-- 顶部极微篇目编号 -->
       <header class="monograph-top">
-        <span class="chapter-index">第一辑 · 昼夜集</span>
-        <span class="poem-num">XIV</span>
+        <span class="chapter-index">
+          <a href="https://kangwuyi.com/">kangwuyi</a>·
+          <a href="https://365.kangwuyi.com/">365</a>
+        </span>
+        <span class="poem-num">
+          <a href="https://365.kangwuyi.com/legacy/dist/index.html">index</a>
+        </span>
       </header>
 
       <!-- 居中雕塑感诗歌主体 -->
       <article class="centered-poem">
         <header class="poem-header">
-          <h1 class="poem-title">雨后与旧信</h1>
-          <p class="poem-author">林间</p>
+          <h1 class="poem-title"><%= journal.title %></h1>
+          <p class="poem-author">五一</p>
           <div class="ornament-mark" aria-hidden="true">＊</div>
         </header>
 
         <div class="poem-body">
-          <section class="stanza">
-            <p>檐角的雨滴还在数着黄昏，</p>
-            <p>石阶微凉，苔藓刚刚苏醒。</p>
-            <p>风穿过空荡的长廊，</p>
-            <p>翻动桌上未曾寄出的信笺。</p>
-          </section>
-
-          <section class="stanza">
-            <p>纸页边缘泛起淡淡的潮气，</p>
-            <p>像某年夏天遗落的蝉鸣。</p>
-            <p>我们总在等一场彻底的放晴，</p>
-            <p>却忘了，云层本身就是天空的注脚。</p>
-          </section>
-
-          <section class="stanza">
-            <p>灯火一盏接一盏亮起，</p>
-            <p>远处传来末班电车的轻响。</p>
-            <p>把折痕重新抚平，</p>
-            <p>让所有的字句，都回到安静的地方。</p>
-          </section>
+          <%- journal.content %>
         </div>
 
         <footer class="poem-colophon">
-          <time datetime="2026-12">二〇二六年十二月</time>
+          <time datetime="2026-12"><%= journal.datetxt %> </time>
         </footer>
       </article>
 
       <!-- 底部极简双向翻页（默认弱化，悬停显现） -->
-      <nav class="monograph-nav" aria-label="篇章导航">
-        <a href="#prev" class="nav-link" title="上一篇：海风起时">
-          <span class="arrow">←</span>
-          <span class="label">海风起时</span>
-        </a>
-        <span class="folio-dot">·</span>
-        <a href="#next" class="nav-link" title="下一篇：冬日短章">
-          <span class="label">冬日短章</span>
-          <span class="arrow">→</span>
-        </a>
-      </nav>
+
+      <div class="journal-qrcode-wrap">
+        <%- include('journal-qrcode', { journal: journal }) %>
+      </div>
+      <%- include('journal-footer') %>
     </main>
   </body>
 </html>
