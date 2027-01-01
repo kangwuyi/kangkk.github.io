@@ -85,7 +85,9 @@
       font-family: serif;
     }
     .journal-layout {
-      margin-bottom: 60px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
     }
     .poem-v4-body {
       padding: 0px;
@@ -99,8 +101,6 @@
     /* 外层信纸容器保持不变 */
     .poem-v4-entry {
       letter-spacing: normal;
-      margin-left: 220px;
-      margin-bottom: auto;
       width: 841px;
       height: 430px;
       margin-top: 132px;
@@ -179,42 +179,46 @@
     }
   </style>
   <body class="poem-v4-body">
-    <div class="journal-wrapper">
-      <div class="blob-wrapper">
-        <canvas
-          id="pebbleCanvas"
-          width="200"
-          height="200"
-          style="position: absolute; inset: 0"></canvas>
-        <span> 首页 </span>
-      </div>
-      <header class="journal-topbar">
-        <p class="journal-wordmark">
-          <span><%= currentOrdinalDay %></span> /
-          <%= currentShortMonth %>
-        </p>
-        <img
-          class="hero-kangkang"
-          src="https://365.kangwuyi.com/assets/stamp/kangkang-v2.png"
-          data-cubox-image-id="1222674c9e98f1e5c3e917e332f692cf"
-          data-cubox-image-index="1"
-          data-cubox-image-load="false" />
-      </header>
+    <div class="page-body">
+      <img
+        class="hero-kangkang"
+        src="https://365.kangwuyi.com/assets/stamp/kangkang-v2.png"
+        data-cubox-image-id="1222674c9e98f1e5c3e917e332f692cf"
+        data-cubox-image-index="1"
+        data-cubox-image-load="false" />
+      <div class="page-context">
+        <div class="journal-wrapper">
+          <div class="blob-wrapper">
+            <canvas
+              id="pebbleCanvas"
+              width="200"
+              height="200"
+              style="position: absolute; inset: 0"></canvas>
+            <span>
+              <a style="color: white" href="https://365.kangwuyi.com/legacy/dist/index.html"
+                >INDEX</a
+              >
+            </span>
+          </div>
 
-      <main class="journal-layout">
-        <article class="poem-v4-entry">
-          <header class="poem-v4-entry-header">
-            <h1 class="md-title">
-              <%= journal.title %>
-            </h1>
-          </header>
-          <div class="poem-v4-content"><%- journal.content %></div>
-        </article>
-      </main>
-      <div class="journal-qrcode-wrap">
-        <%- include('journal-qrcode', { journal: journal }) %>
+          <main class="journal-layout">
+            <article class="poem-v4-entry">
+              <header class="poem-v4-entry-header">
+                <h1 class="md-title">
+                  <%= journal.title %>
+                </h1>
+              </header>
+              <div class="poem-v4-content"><%- journal.content %></div>
+            </article>
+          </main>
+        </div>
       </div>
-      <%- include('journal-footer') %>
+      <div class="page-footer">
+        <div class="journal-qrcode-wrap">
+          <%- include('journal-qrcode', { journal: journal }) %>
+        </div>
+        <%- include('journal-footer') %>
+      </div>
     </div>
 
     <script>
