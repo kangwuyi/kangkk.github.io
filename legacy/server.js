@@ -204,15 +204,18 @@ async function renderJournal(url) {
   const currentInterHtml = await getCurrentInterHtml(post.content);
   const { filename, source } = loadJournalTemplate(templatesDirectory, post.content);
   const markdownBody = getMarkdownBody(post.content);
+  const templateDateValues = getJournalDateValues(post.content);
   return insertCurrentInterHtml(
     ejs.render(
       source,
       {
-        ...getJournalDateValues(post.content),
+        ...templateDateValues,
         journal: {
           assetPrefix: '',
           archiveUrl: '/',
           title: post.title,
+          datetxt: templateDateValues.datetxt,
+          author: templateDateValues.author,
           content: rewriteMarkdownReferences(marked.parse(markdownBody), post.sourceFile, posts),
           qrCodeSvg,
           barcodeSvg,

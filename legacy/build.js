@@ -167,6 +167,7 @@ async function buildSite() {
       const { filename, source } = loadJournalTemplate(templatesDirectory, markdown);
       const qrCodeSvg = await createQrCodeSvg(`${PUBLIC_JOURNAL_BASE_URL}${post.outputPath}`);
       const barcodeSvg = createBarcodeSvg(post.sequenceId);
+      const templateDateValues = getJournalDateValues(markdown);
 
       pages.push({
         outputPath: post.outputPath,
@@ -174,11 +175,13 @@ async function buildSite() {
           ejs.render(
             source,
             {
-              ...getJournalDateValues(markdown),
+              ...templateDateValues,
               journal: {
                 assetPrefix: '../',
                 archiveUrl: 'index.html',
                 title: post.title,
+                datetxt: templateDateValues.datetxt,
+                author: templateDateValues.author,
                 content,
                 qrCodeSvg,
                 barcodeSvg,
