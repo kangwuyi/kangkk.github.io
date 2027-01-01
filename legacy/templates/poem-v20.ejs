@@ -22,13 +22,6 @@
       /* =========================================
    基础重置与纯白全屏呈现
    ========================================= */
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
 
       html,
       body {
@@ -233,30 +226,37 @@
     </style>
   </head>
   <body>
-    <div class="louver-gallery">
-      <!-- 顶部极简展签栏 -->
-      <header class="louver-header">
-        <div class="header-meta">
-          <span class="code">
-            <a href="https://365.kangwuyi.com">365</a>•<a href="https://kangwuyi.com">kwy</a>/
-            <a href="https://365.kangwuyi.com/legacy/dist/index.html">index</a>
-          </span>
-          <span class="sep">/</span>
-          <span>五一 · 十二月十六日</span>
+    <div class="page-body">
+      <div class="page-context">
+        <div class="louver-gallery">
+          <!-- 顶部极简展签栏 -->
+          <header class="louver-header">
+            <div class="header-meta">
+              <span class="code">
+                <a href="https://365.kangwuyi.com">365</a>•<a href="https://kangwuyi.com">kwy</a>/
+                <a href="https://365.kangwuyi.com/legacy/dist/index.html">index</a>
+              </span>
+              <span class="sep">/</span>
+              <span
+                >五一 •
+                <%= journal.datetxt %></span
+              >
+            </div>
+            <h1 class="poem-title"><%= journal.title %></h1>
+          </header>
+
+          <!-- 核心百叶窗帘幕诗行舞台（纯 CSS 悬停/聚焦逐行拨开） -->
+          <main class="louver-stack" aria-label="仙狐">
+            <%- journal.content %>
+          </main>
         </div>
-        <h1 class="poem-title">仙狐</h1>
-      </header>
-
-      <!-- 核心百叶窗帘幕诗行舞台（纯 CSS 悬停/聚焦逐行拨开） -->
-      <main class="louver-stack" aria-label="仙狐">
-        <%- journal.content %>
-      </main>
-
-      <!-- 底部极简翻页栏 -->
-      <div class="journal-qrcode-wrap">
-        <%- include('journal-qrcode', { journal: journal }) %>
       </div>
-      <%- include('journal-footer') %>
+      <div class="page-footer">
+        <div class="journal-qrcode-wrap">
+          <%- include('journal-qrcode', { journal: journal }) %>
+        </div>
+        <%- include('journal-footer') %>
+      </div>
     </div>
   </body>
 </html>
