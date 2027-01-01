@@ -90,8 +90,12 @@
       align-items: center;
     }
     .poem-v4-body {
-      padding: 0px;
-      margin: 0px;
+      --poem-v4-sheet-width: 841px;
+      --poem-v4-sheet-height: 430px;
+      --poem-v4-grid-unit: 30px;
+      --poem-v4-header-inset: 61px;
+      padding: 0;
+      margin: 0;
       background-color: #e2e2e2;
       background-image: url(https://365.kangwuyi.com/legacy/assets/images/poem/poem-v4-bg-base.webp);
       font-size: 15px;
@@ -101,8 +105,8 @@
     /* 外层信纸容器保持不变 */
     .poem-v4-entry {
       letter-spacing: normal;
-      width: 841px;
-      height: 430px;
+      width: var(--poem-v4-sheet-width);
+      height: var(--poem-v4-sheet-height);
       margin-top: 132px;
       writing-mode: vertical-rl;
       background-image: url(https://365.kangwuyi.com/legacy/assets/images/poem/poem-v4-baseline.png);
@@ -110,24 +114,23 @@
     }
     /* 标题栏：右侧留白与网格对齐 */
     .poem-v4-entry-header {
-      margin-left: 61px;
-      width: 30px;
+      margin-left: var(--poem-v4-header-inset);
+      width: var(--poem-v4-grid-unit);
       height: 100%;
     }
     .poem-v4-entry-header * {
-      line-height: 30px;
+      line-height: var(--poem-v4-grid-unit);
       font-size: 1.4em;
       font-weight: 600;
       letter-spacing: 0.1em;
       margin: 0;
     }
     .poem-v4-content {
-      margin-left: 0px;
+      margin-left: 0;
       margin-top: 2px;
       display: block;
       color: #333;
     }
-    /* 1. 彻底隐藏动态内容里夹杂的 <br>，消除多出来的空白列 */
     .poem-v4-content br {
       display: none;
     }
@@ -141,8 +144,7 @@
     }
     .poem-v4-content p {
       font-size: 15px;
-      height: 430px;
-      /* margin: 0 30px auto 30px; */
+      height: var(--poem-v4-sheet-height);
       letter-spacing: 0.15em;
       line-height: 2em;
     }
@@ -151,31 +153,32 @@
       font-size: 12px;
       font-style: italic !important;
     }
-    /* 日期前空出一整格（60px），保持网格对齐 */
     .poem-v4-content p:last-of-type {
       margin-right: 60px;
     }
-    .poem-v4-content h1 {
-      line-height: 30px;
-      font-size: 1.4em;
-      letter-spacing: 0.1em;
-    }
-    .poem-v4-content h2 {
-      line-height: 30px;
-      font-size: 1.2em;
-      letter-spacing: 0.1em;
-    }
+
+    .poem-v4-content h1,
+    .poem-v4-content h2,
     .poem-v4-content h3 {
-      line-height: 30px;
-      font-size: 1.2em;
+      line-height: var(--poem-v4-grid-unit);
       letter-spacing: 0.1em;
     }
+
+    .poem-v4-content h1 {
+      font-size: 1.4em;
+    }
+
+    .poem-v4-content h2,
+    .poem-v4-content h3 {
+      font-size: 1.2em;
+    }
+
     .poem-v4-content li {
       font-size: 12px;
       line-height: 2.5em;
       letter-spacing: 0.09em;
       margin: 0 20px auto 20px;
-      height: 430px;
+      height: var(--poem-v4-sheet-height);
     }
   </style>
   <body class="poem-v4-body">
