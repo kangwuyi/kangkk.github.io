@@ -2,6 +2,67 @@
 <html lang="en">
   <%- include('poem-header', { journal: journal }) %>
   <style type="text/css">
+    .journal-topbar {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 1240px);
+      margin-right: auto;
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .journal-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #595752;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      transition: color 160ms ease;
+      width: 40px;
+      height: 40px;
+    }
+
+    .journal-back img {
+      width: 100%;
+      height: 100%;
+    }
+
+    .journal-back img:hover {
+      color: #171615;
+      animation: shake-x 0.4s ease-in-out;
+    }
+    @keyframes shake-x {
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+      20%,
+      60% {
+        transform: translateX(-5px);
+      }
+      40%,
+      80% {
+        transform: translateX(5px);
+      }
+    }
+
+    .journal-wordmark {
+      margin: 0;
+      color: #77746e;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+    }
+
+    .journal-wordmark span {
+      color: #242321;
+      font-size: 15px;
+      letter-spacing: 0.04em;
+    }
+
     .poem-v3-body {
       padding: 0px;
       margin: 0px;
