@@ -1,9 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>白纸上的测绘学</title>
+    <%- include('poem-header', { journal: journal }) %>
     <style>
       :root {
         --bg: #ffffff;
@@ -299,6 +297,10 @@
           <%- journal.content %>
         </div>
       </figure>
+      <div class="journal-qrcode-wrap">
+        <%- include('journal-qrcode', { journal: journal }) %>
+      </div>
+      <%- include('journal-footer') %>
     </main>
   </body>
 </html>
