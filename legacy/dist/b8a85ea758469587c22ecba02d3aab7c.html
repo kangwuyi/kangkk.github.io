@@ -27,12 +27,68 @@
 </head>
 
   <style type="text/css">
+    :root {
+      --poem-v3-content-size: 650px;
+    }
+
+    .journal-topbar {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 1240px);
+      margin-right: auto;
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .journal-back {
+      display: inline-flex;
+      align-items: center;
+      width: 40px;
+      height: 40px;
+    }
+
+    .journal-back img {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .journal-back img:hover {
+      animation: shake-x 0.4s ease-in-out;
+    }
+    @keyframes shake-x {
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+      20%,
+      60% {
+        transform: translateX(-5px);
+      }
+      40%,
+      80% {
+        transform: translateX(5px);
+      }
+    }
+
+    .journal-wordmark {
+      margin: 0;
+      color: #77746e;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+    }
+
+    .journal-wordmark span {
+      color: #242321;
+      font-size: 15px;
+      letter-spacing: 0.04em;
+    }
     .poem-v3-body {
-      padding: 0px;
-      margin: 0px;
-      outline: 0;
-      vertical-align: baseline;
-      background: rgba(0, 0, 0, 0);
+      padding: 0;
+      margin: 0;
+      background-color: transparent;
       background-image: url(https://365.kangwuyi.com/legacy/assets/images/poem/poem-v3-bg-base.webp);
       cursor: default;
     }
@@ -51,55 +107,63 @@
       font-size: 16px;
       font-weight: 500;
       letter-spacing: 1.12px;
-      margin: 0px 20px;
+      margin: 0 20px;
       position: relative;
       transform: translateX(-50%);
       left: 50%;
-      top: 0px;
-      width: 650px;
-      height: 650px;
+      width: var(--poem-v3-content-size);
+      height: var(--poem-v3-content-size);
       line-height: 2.65;
       writing-mode: vertical-rl;
       column-width: 15em;
       column-gap: 80px;
     }
+
+    @media (max-width: 690px) {
+      .poem-v3-content {
+        width: 100%;
+        margin: 0;
+      }
+    }
   </style>
   <body class="poem-v3-body">
 <!-- inter html -->
-    <div class="wrap">
-      <header class="journal-topbar">
-        <a class="journal-back" href="index.html">
-          <img src="https://365.kangwuyi.com/assets/images/gohome-v1.svg" alt="" />
-        </a>
-        <p class="journal-wordmark">
-          <span>13th</span> /
-          Apr
-        </p>
-        <img
-          class="hero-kangkang"
-          src="https://365.kangwuyi.com/assets/stamp/kangkang-v2.png"
-          data-cubox-image-id="1222674c9e98f1e5c3e917e332f692cf"
-          data-cubox-image-index="1"
-          data-cubox-image-load="false" />
-      </header>
-
-      <main class="journal-layout">
-        <aside class="journal-aside" aria-label="Journal">
-          <img
-            class="hero-wuyizhiyin"
-            src="https://365.kangwuyi.com/assets/stamp/wuyizhiyin.png"
-            data-cubox-image-id="ef03b3aaad473c8a2e45ab74bbe3f8e4"
-            data-cubox-image-index="0"
-            data-cubox-image-load="false" />
-        </aside>
-
-        <article class="journal-entry">
-          <header class="journal-entry-header">
-            <h1 class="poem-v3-title">
-              看不见的绳索
-            </h1>
+    <div class="page-body">
+      <div class="page-context">
+        <div class="wrap">
+          <header class="journal-topbar">
+            <a class="journal-back" href="index.html">
+              <img src="https://365.kangwuyi.com/assets/images/gohome-v1.svg" alt="" />
+            </a>
+            <p class="journal-wordmark">
+              <span>13th</span> /
+              Apr
+            </p>
+            <img
+              class="hero-kangkang"
+              src="https://365.kangwuyi.com/assets/stamp/kangkang-v2.png"
+              data-cubox-image-id="1222674c9e98f1e5c3e917e332f692cf"
+              data-cubox-image-index="1"
+              data-cubox-image-load="false" />
           </header>
-          <div class="poem-v3-content"><p>清凉的秋风吹落了一地的红叶，随着脚步踩碎的不只是干枯的叶子，还有我们不愿回旋的记忆。</p>
+
+          <main class="journal-layout">
+            <aside class="journal-aside" aria-label="Journal">
+              <img
+                class="hero-wuyizhiyin"
+                src="https://365.kangwuyi.com/assets/stamp/wuyizhiyin.png"
+                data-cubox-image-id="ef03b3aaad473c8a2e45ab74bbe3f8e4"
+                data-cubox-image-index="0"
+                data-cubox-image-load="false" />
+            </aside>
+
+            <article class="journal-entry">
+              <header class="journal-entry-header">
+                <h1 class="poem-v3-title">
+                  看不见的绳索
+                </h1>
+              </header>
+              <div class="poem-v3-content"><p>清凉的秋风吹落了一地的红叶，随着脚步踩碎的不只是干枯的叶子，还有我们不愿回旋的记忆。</p>
 <p>也许，我会去感伤岁月的无情，用一根根看不见的绳索牵长了我们的身影，也牵白了我们的双鬓一缕、发髻一丝。光阴流逝，不复童邪。</p>
 <p>命运的脚步就这样牵着我的双手，顺着它的足迹前行，一步步，回首时是辛酸甜美的万千童趣、细腻亲情，再回身已是千言万语，一切尽在不言中，也许，这就是成熟，流伤的岁月以此做结，把我们与回忆无情的割断，延着这根绳索，除去前方隐约的灯火，我们已经丢掉了来时的道路，无奈使我们只有顺着绳索，看着灯火。</p>
 <p>我们就这样走着，不知道前面的风是否凄冷，也不清楚会不会遇上彻骨的冰雨，延着这条看不见的绳索，我们万千人在彼此应当相遇的地方相遇，又在离散的时刻离散。</p>
@@ -109,10 +173,13 @@
 <p>只是想要告别却迟于告别，想要割断又难以割断。</p>
 <p>谁又能告诉我，怎样做才是真的正确，因为，我们彼此迷惑。</p>
 </div>
-        </article>
-      </main>
-      <div class="journal-qrcode-wrap">
-        <aside class="journal-code-assets" aria-label="日记物料标识">
+            </article>
+          </main>
+        </div>
+      </div>
+      <div class="page-footer">
+        <div class="journal-qrcode-wrap">
+          <aside class="journal-code-assets" aria-label="日记物料标识">
   <div class="journal-code-assets__meta">
     <strong class="journal-code-assets__heading">頁麵物料標識</strong>
     <span class="journal-code-assets__title"
@@ -121,8 +188,8 @@
     >
     <span class="journal-code-assets__hash">
       哈希:
-      <span class="journal-code-assets__hash-value" title="完整 MD5：D9FB0544DA63C9873330E35B4938D5A5"
-        >D9FB0544</span
+      <span class="journal-code-assets__hash-value" title="完整 MD5：3EA18951910F6FBB3C9389F5A1540023"
+        >3EA18951</span
       >
     </span>
   </div>
@@ -148,8 +215,8 @@
   </div>
 </aside>
 
-      </div>
-      <footer class="body-footer">
+        </div>
+        <footer class="body-footer">
   <div class="footer-iframe">
     <iframe src="https://365.kangwuyi.com/footer.html" title="网站页脚"></iframe>
   </div>
@@ -183,6 +250,7 @@
   })();
 </script>
 
+      </div>
     </div>
     <script>
       (() => {

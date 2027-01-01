@@ -17,7 +17,7 @@
   <!-- 防止页面防盗链导致外链图片加载失败 -->
   <meta name="referrer" content="no-referrer-when-downgrade" />
   <link rel="icon" href="https://365.kangwuyi.com/favicon.ico" type="image/x-icon" />
-  <title>桃花尽（歌词）</title>
+  <title>桃花尽</title>
   <!-- 1. 若资源在独立子域名（365.kangwuyi.com），提前建立 DNS + TLS 连接 -->
   <link rel="preconnect" href="https://365.kangwuyi.com" crossorigin />
   <!-- 2. 紧跟其后同步加载基准重置样式（置于 archive.css 等业务样式之前） -->
@@ -35,7 +35,6 @@
       :root {
         --bg-pure: #ffffff; /* 绝对纯白画布 */
         --ink-black: #111111; /* 铅印黑墨 */
-        --ink-mid: #5e5e5e; /* 次级灰 */
         --ink-muted: #a6a6a6; /* 刻度浅灰 */
         --dial-line: #ececec; /* 极细几何日晷轨道线 */
         --shadow-hand: #d6d6d6; /* 旋转晷影指针浅灰 */
@@ -44,6 +43,11 @@
           "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", "SimSun", Georgia,
           serif;
         --font-sans: "Helvetica Neue", Helvetica, Arial, "PingFang SC", sans-serif;
+        --gallery-max-width: 1180px;
+        --gallery-padding: 2.75rem 3.5rem;
+        --dial-size: 560px;
+        --inner-orbit-size: 240px;
+        --meridian-overhang: -30px;
       }
 
       /* =========================================
@@ -71,10 +75,10 @@
    主画布容器
    ========================================= */
       .sundial-gallery {
-        max-width: 1180px;
+        max-width: var(--gallery-max-width);
         min-height: 100vh;
         margin: 0 auto;
-        padding: 2.75rem 3.5rem;
+        padding: var(--gallery-padding);
         display: flex;
         flex-direction: column;
         justify-content: space-between;
@@ -97,11 +101,15 @@
         gap: 10px;
       }
       .coord-tag a {
-        font-family: var(--font-sans);
         font-size: 14px;
         letter-spacing: 0.18em;
         color: var(--ink-muted);
         text-transform: uppercase;
+      }
+
+      .coord-tag a,
+      .sector-time {
+        font-family: var(--font-sans);
       }
 
       /* =========================================
@@ -120,11 +128,8 @@
       /* 背景同心圆轨道与子午线 */
       .dial-geometry {
         position: absolute;
-        width: 560px;
-        height: 560px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
+        width: var(--dial-size);
+        height: var(--dial-size);
         pointer-events: none;
       }
 
@@ -137,24 +142,24 @@
 
       .orbit-inner {
         position: absolute;
-        width: 240px;
-        height: 240px;
+        width: var(--inner-orbit-size);
+        height: var(--inner-orbit-size);
         border-radius: 50%;
         border: 0.5px dashed var(--dial-line);
       }
 
       .meridian-v {
         position: absolute;
-        top: -30px;
-        bottom: -30px;
+        top: var(--meridian-overhang);
+        bottom: var(--meridian-overhang);
         width: 0.5px;
         background-color: var(--dial-line);
       }
 
       .meridian-h {
         position: absolute;
-        left: -30px;
-        right: -30px;
+        left: var(--meridian-overhang);
+        right: var(--meridian-overhang);
         height: 0.5px;
         background-color: var(--dial-line);
       }
@@ -246,7 +251,6 @@
 
       .sector-time {
         display: block;
-        font-family: var(--font-sans);
         font-size: 0.65rem;
         letter-spacing: 0.2em;
         color: var(--ink-muted);
@@ -278,41 +282,11 @@
       }
 
       /* =========================================
-   底部极简翻页栏
-   ========================================= */
-      .astral-footer {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding-top: 1.25rem;
-        border-top: 0.5px solid var(--dial-line);
-        font-size: 0.78rem;
-        letter-spacing: 0.14em;
-      }
-
-      .nav-link {
-        text-decoration: none;
-        color: var(--ink-mid);
-        transition: color 0.2s ease;
-      }
-
-      .nav-link:hover {
-        color: var(--ink-black);
-      }
-
-      .folio-code {
-        font-family: var(--font-sans);
-        font-size: 0.68rem;
-        letter-spacing: 0.22em;
-        color: var(--ink-muted);
-      }
-
-      /* =========================================
    平板与移动端响应式适配（自动转为子午线垂直序列）
    ========================================= */
       @media (max-width: 960px) {
-        .sundial-gallery {
-          padding: 2rem 1.5rem;
+        :root {
+          --gallery-padding: 2rem 1.5rem;
         }
 
         .sundial-stage {
@@ -358,80 +332,82 @@
   </head>
   <body>
 <!-- inter html -->
-    <div class="sundial-gallery">
-      <!-- 顶部极简天文坐标栏 -->
-      <header class="astral-header">
-        <span class="coord-tag">
-          <a href="https://365.kangwuyi.com">365</a>•<a href="https://kangwuyi.com">kwy</a>/
-          <a href="https://365.kangwuyi.com/legacy/dist/index.html">index</a>
-        </span>
-        <span class="author-tag">五一 · 五月十七日</span>
-      </header>
+    <div class="page-body">
+      <div class="page-context">
+        <div class="sundial-gallery">
+          <!-- 顶部极简天文坐标栏 -->
+          <header class="astral-header">
+            <span class="coord-tag">
+              <a href="https://365.kangwuyi.com/legacy/dist/index.html">index page</a>
+            </span>
+            <span class="author-tag"
+              >五一 •
+              五月十七日</span
+            >
+          </header>
 
-      <!-- 核心纯白日晷诗盘舞台 -->
-      <main class="sundial-stage">
-        <!-- 背景几何日晷轨道与缓慢扫过的时光晷影 -->
-        <div class="dial-geometry" aria-hidden="true">
-          <div class="orbit-outer"></div>
-          <div class="orbit-inner"></div>
-          <div class="meridian-v"></div>
-          <div class="meridian-h"></div>
-          <!-- 120秒匀速旋转的极细晷影指针 -->
-          <div class="gnomon-shadow"></div>
+          <!-- 核心纯白日晷诗盘舞台 -->
+          <main class="sundial-stage">
+            <!-- 背景几何日晷轨道与缓慢扫过的时光晷影 -->
+            <div class="dial-geometry" aria-hidden="true">
+              <div class="orbit-outer"></div>
+              <div class="orbit-inner"></div>
+              <div class="meridian-v"></div>
+              <div class="meridian-h"></div>
+              <!-- 120秒匀速旋转的极细晷影指针 -->
+              <div class="gnomon-shadow"></div>
+            </div>
+
+            <!-- 圆心晷针：竖排诗题雕塑 -->
+            <div class="dial-center">
+              <span class="series-mark">桃花尽</span>
+              <h1 class="poem-title">陶瓷瓶里的花儿谢</h1>
+            </div>
+
+            <!-- 方位一（左上 · 黄昏）：第一节诗 -->
+<article class="dial-sector sector-nw" tabindex="0">
+<span class="sector-time">I · 酉时</span>
+<div class="sector-verses">
+<p>花瓣飘飘落在凌乱的酒杯</p>
+<p>街头牵着你的双手坚持一起走</p>
+<p>你洒下泪水说来世再做我的谁</p>
+</div>
+</article><!-- 方位二（右上 · 蝉鸣）：第二节诗 -->
+<article class="dial-sector sector-ne" tabindex="0">
+<span class="sector-time">II · 午后</span>
+<div class="sector-verses">
+<p>陶瓷瓶里的花儿谢</p>
+<p>花瓣飘飘洒在桌上一封诀别信</p>
+<p>漫漫人海中哪里寻到你</p>
+<p>茫茫命里滚滚红尘</p>
+</div>
+</article><!-- 方位三（正下 · 电车）：第三节诗 -->
+<article class="dial-sector sector-s" tabindex="0">
+<span class="sector-time">III · 亥时</span>
+<div class="sector-verses">
+<p>陶瓷瓶里的花儿谢</p>
+<p>花瓣飘飘落在凌乱的酒杯</p>
+<p>街头牵着你的双手坚持一起走</p>
+<p>你洒下泪水说来世再做我的谁</p>
+</div>
+</article>
+
+          </main>
         </div>
-
-        <!-- 圆心晷针：竖排诗题雕塑 -->
-        <div class="dial-center">
-          <span class="series-mark">桃花尽</span>
-          <h1 class="poem-title">陶瓷瓶里的花儿谢</h1>
-        </div>
-
-        <!-- 方位一（左上 · 黄昏）：第一节诗 -->
-        <article class="dial-sector sector-nw" tabindex="0">
-          <span class="sector-time">I · 酉时</span>
-          <div class="sector-verses">
-            <p>花瓣飘飘落在凌乱的酒杯</p>
-            <p>街头牵着你的双手坚持一起走</p>
-            <p>你洒下泪水说来世再做我的谁</p>
-          </div>
-        </article>
-
-        <!-- 方位二（右上 · 蝉鸣）：第二节诗 -->
-        <article class="dial-sector sector-ne" tabindex="0">
-          <span class="sector-time">II · 午后</span>
-          <div class="sector-verses">
-            <p>陶瓷瓶里的花儿谢</p>
-            <p>花瓣飘飘洒在桌上一封诀别信</p>
-            <p>漫漫人海中哪里寻到你</p>
-            <p>茫茫命里滚滚红尘</p>
-          </div>
-        </article>
-
-        <!-- 方位三（正下 · 电车）：第三节诗 -->
-        <article class="dial-sector sector-s" tabindex="0">
-          <span class="sector-time">III · 亥时</span>
-          <div class="sector-verses">
-            <p>陶瓷瓶里的花儿谢</p>
-            <p>花瓣飘飘落在凌乱的酒杯</p>
-            <p>街头牵着你的双手坚持一起走</p>
-            <p>你洒下泪水说来世再做我的谁</p>
-          </div>
-        </article>
-      </main>
-
-      <!-- 底部极简翻页栏 -->
-      <div class="journal-qrcode-wrap">
-        <aside class="journal-code-assets" aria-label="日记物料标识">
+      </div>
+      <div class="page-footer">
+        <div class="journal-qrcode-wrap">
+          <aside class="journal-code-assets" aria-label="日记物料标识">
   <div class="journal-code-assets__meta">
     <strong class="journal-code-assets__heading">頁麵物料標識</strong>
     <span class="journal-code-assets__title"
       >標題:
-      桃花尽（歌词）</span
+      桃花尽</span
     >
     <span class="journal-code-assets__hash">
       哈希:
-      <span class="journal-code-assets__hash-value" title="完整 MD5：1E0B00F667D559DD91F2417E78E9B871"
-        >1E0B00F6</span
+      <span class="journal-code-assets__hash-value" title="完整 MD5：FAF90640BC3011E08F823AFE1DC7032C"
+        >FAF90640</span
       >
     </span>
   </div>
@@ -457,8 +433,8 @@
   </div>
 </aside>
 
-      </div>
-      <footer class="body-footer">
+        </div>
+        <footer class="body-footer">
   <div class="footer-iframe">
     <iframe src="https://365.kangwuyi.com/footer.html" title="网站页脚"></iframe>
   </div>
@@ -492,6 +468,7 @@
   })();
 </script>
 
+      </div>
     </div>
   </body>
 </html>

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
+    <head>
   <!-- 1. 字符编码：必须放在 <head> 最前面，防止中文乱码 -->
   <meta charset="UTF-8" />
   <!-- 2. 移动端视口适配：确保手机浏览器正常缩放，不会出现页面过小 -->
@@ -21,165 +22,176 @@
   <link rel="preconnect" href="https://365.kangwuyi.com" crossorigin />
   <!-- 2. 紧跟其后同步加载基准重置样式（置于 archive.css 等业务样式之前） -->
   <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/modern-normalize.min.css" />
-  <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/github-markdown.min.css" />
   <link rel="stylesheet" href="https://365.kangwuyi.com/assets/styles/root.css" />
-  <link rel="stylesheet" href="../assets/css/journal.css" />
-  <link rel="stylesheet" href="../assets/css/iframe.css" />
-  <style>
-    .page__waterChestnut-container code {
-      color: #c7254e;
-      background-color: #f9f2f4;
-      padding: 0 4px;
-      border-radius: 3px;
-      overflow-wrap: anywhere;
-    }
-
-    .page__waterChestnut-container {
-      font-family: Baskerville, "Goudy Old Style", "Palatino", "Book Antiqua", serif;
-      padding: 50px;
-      margin-bottom: 50px;
-      background: #fff;
-      position: relative;
-      /* box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2); */
-      border-left: 1px solid;
-      border-right: 1px solid;
-      border-image: linear-gradient(
-          180deg,
-          transparent 0%,
-          transparent 30%,
-          rgba(0, 0, 0, 0.1) 100%
-        )
-        1 1 1 1;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-    }
-
-    .page__waterChestnut-container::before,
-    .page__waterChestnut-container::after {
-      content: "";
-      position: absolute;
-      z-index: -2;
-      bottom: 15px;
-      left: 10px;
-      width: 50%;
-      height: 20%;
-      box-shadow: 0 15px 10px rgba(0, 0, 0, 0.7);
-      transform: rotate(-3deg);
-    }
-
-    .page__waterChestnut-container::after {
-      right: 10px;
-      left: auto;
-      -webkit-transform: rotate(3deg);
-      transform: rotate(3deg);
-    }
-
-    .poem-entry {
-      max-width: 900px;
-    }
-
-    .page__waterChestnut-container pre {
-      padding: 20px;
-      position: relative;
-      box-sizing: content-box;
-      display: block;
-      line-height: 1.42857143;
-      word-break: break-all;
-      word-wrap: break-word;
-      border-radius: 0.4em;
-      overflow-x: hidden;
-      font-size: 10pt;
-      white-space: pre;
-      box-shadow: 0 12px 20px -10px rgba(81, 64, 49, 0.6);
-      color: #87968e;
-      /* background: #fff2e3; */
-      text-align: center;
-      width: 700px;
-      margin: 50px auto;
-      z-index: 100;
-      perspective: 700px;
-      backface-visibility: hidden;
-      border: none;
-    }
-
-    .page__waterChestnut-container code {
-      overflow-y: auto;
-      color: #c7254e;
-      background-color: #f9f2f4;
-      padding: 0 4px;
-      border-radius: 3px;
-    }
-
-    .page__waterChestnut-container code.text {
-      white-space: break-spaces;
-      word-break: break-all;
-    }
-
-    @media (max-width: 600px) {
-      .page__waterChestnut-container {
-        padding: 28px 20px;
-        margin: 28px auto 36px;
-      }
-
-      .page__waterChestnut-container pre {
-        margin-bottom: 32px;
-        padding: 16px;
-        font-size: 9pt;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="../assets/css/pome-base.css" />
+  <link rel="stylesheet" href="../assets/css/footer-iframe.css" />
 </head>
 
+    <style>
+      /* =========================================
+   日本当代纯白诗集色彩与字体系统
+   ========================================= */
+      :root {
+        --bg-pure: #ffffff; /* 纯白画布 */
+        --ink-sumi: #171717; /* 温润松烟墨黑 */
+        --ink-secondary: #5e5e5e; /* 淡墨灰 */
+        --ink-muted: #a3a3a3; /* 银灰辅助文字 */
+        --line-ma: #e5e5e5; /* 极细分节丝线 */
+
+        --font-serif:
+          "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", "SimSun", Georgia,
+          serif;
+        --canvas-max-width: 880px;
+        --canvas-padding: 3.25rem 4rem 2.75rem;
+        --stage-padding: 4.5rem 0 5.5rem;
+        --poem-header-margin-bottom: 4.5rem;
+        --poem-title-size: clamp(2rem, 3.8vw, 2.5rem);
+        --poem-title-spacing: 0.28em;
+        --colophon-font-size: 0.78rem;
+        --colophon-gap: 0.85rem;
+        --verses-padding-left: 14%;
+        --verses-font-size: 1.0625rem;
+        --verses-line-height: 2.45;
+        --divider-margin: 2.25rem 0;
+      }
+
+      /* =========================================
+   基础重置与纯白全屏呈现
+   ========================================= */
+
+      html,
+      body {
+        background-color: var(--bg-pure);
+        color: var(--ink-sumi);
+        font-family: var(--font-serif);
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      /* =========================================
+   主画布容器
+   ========================================= */
+      .tokyo-canvas {
+        max-width: var(--canvas-max-width);
+        min-height: 100vh;
+        margin: 0 auto;
+        padding: var(--canvas-padding);
+      }
+
+      .tokyo-stage {
+        padding: var(--stage-padding);
+      }
+
+      /* 诗题行：左侧横排主标题 + 右侧竖排题签 */
+      .poem-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: var(--poem-header-margin-bottom);
+      }
+
+      .poem-title {
+        font-size: var(--poem-title-size);
+        font-weight: 600;
+        letter-spacing: var(--poem-title-spacing);
+        line-height: 1.4;
+        padding-top: 0.35rem;
+      }
+
+      /* 右侧竖排题签（日系现代诗集标志性元素） */
+      .vertical-colophon {
+        writing-mode: vertical-rl;
+        text-orientation: upright;
+        display: flex;
+        flex-direction: column;
+        gap: var(--colophon-gap);
+        font-size: var(--colophon-font-size);
+        letter-spacing: 0.24em;
+        color: var(--ink-secondary);
+        padding-right: 0.25rem;
+      }
+
+      .series-v,
+      .date-v {
+        color: var(--ink-muted);
+        font-size: 0.72rem;
+      }
+      .series-v {
+        text-orientation: sideways; /* 整行侧放 */
+      }
+
+      /* 正文阅读区：向右内缩 14% 留出呼吸左边白 */
+      .poem-verses {
+        padding-left: var(--verses-padding-left);
+        font-size: var(--verses-font-size);
+        line-height: var(--verses-line-height);
+        letter-spacing: 0.1em;
+      }
+
+      .poem-verses section {
+        padding: 0.25rem 0;
+      }
+
+      /* 日式“间（Ma）”短横呼吸停顿符 */
+      .ma-divider {
+        width: 18px;
+        height: 0.5px;
+        background-color: var(--line-ma);
+        margin: var(--divider-margin);
+      }
+
+      /* =========================================
+   移动端响应式适配
+   ========================================= */
+      @media (max-width: 680px) {
+        :root {
+          --canvas-padding: 2rem 1.5rem;
+          --stage-padding: 3rem 0 4rem;
+          --poem-header-margin-bottom: 3rem;
+          --poem-title-size: 1.65rem;
+          --poem-title-spacing: 0.2em;
+          --colophon-font-size: 0.72rem;
+          --colophon-gap: 0.6rem;
+          --verses-padding-left: 0;
+          --verses-font-size: 1rem;
+          --verses-line-height: 2.2;
+          --divider-margin: 1.85rem 0;
+        }
+      }
+    </style>
+  </head>
   <body>
 <!-- inter html -->
-    <div class="wrap journal-wrap">
-      <div class="wrap-dot" aria-hidden="true"></div>
+    <div class="page-body">
+      <div class="page-context">
+        <div class="tokyo-canvas">
+          <!-- 主体非对称余白舞台 -->
+          <main class="tokyo-stage">
+            <!-- 标题区：左侧宽字距横排诗题 + 右侧竖排题签（纵横对比） -->
+            <header class="poem-header">
+              <h1 class="poem-title">生意经</h1>
 
-      <header class="journal-topbar">
-        <a class="journal-back" href="index.html">
-          <img src="https://365.kangwuyi.com/assets/images/gohome-v1.svg" alt="" />
-        </a>
-        <p class="journal-wordmark">
-          <span>17th</span> /
-          Aug
-        </p>
-        <img
-          class="hero-kangkang"
-          src="https://365.kangwuyi.com/assets/stamp/kangkang-v2.png"
-          data-cubox-image-id="1222674c9e98f1e5c3e917e332f692cf"
-          data-cubox-image-index="1"
-          data-cubox-image-load="false" />
-      </header>
+              <aside class="vertical-colophon" aria-label="作品题签">
+                <span class="series-v">
+                  <a href="https://365.kangwuyi.com/legacy/dist/index.html">INDEX PAGE</a>
+                </span>
+                <span class="author-v">五一</span>
+                <time class="date-v" datetime="2026-12">八月十七日</time>
+              </aside>
+            </header>
 
-      <main class="journal-layout">
-        <aside class="journal-aside" aria-label="Journal">
-          <img
-            class="hero-wuyizhiyin"
-            src="https://365.kangwuyi.com/assets/stamp/wuyizhiyin.png"
-            data-cubox-image-id="ef03b3aaad473c8a2e45ab74bbe3f8e4"
-            data-cubox-image-index="0"
-            data-cubox-image-load="false" />
-        </aside>
+            <!-- 正文阅读区：左悬垂留白 + 极细短线分节 -->
+            <article class="poem-verses">
+              <p>所谓生意不过是经营人生，</p>
+<div class="ma-divider" aria-hidden="true"></div><p>脚踏实地的做好眼下最需要做好的事情，才会是人生真正的赢家。</p>
 
-        <article class="journal-entry">
-          <header class="journal-entry-header">
-            <h1 class="md-title">
-              生意经
-              <img
-                class="md-title-img"
-                src="https://365.kangwuyi.com/legacy/assets/images/red-bow.png"
-                alt="" />
-            </h1>
-          </header>
-          <div class="md-content markdown-body"><p>所谓生意不过是经营人生，</p>
-<p>脚踏实地的做好眼下最需要做好的事情，才会是人生真正的赢家。</p>
-</div>
-        </article>
-      </main>
-      <div class="githubchart-wrap">
-        <img src="https://kangwuyi.github.io/githubchart-api/githubchart-green.svg" alt="" />
+            </article>
+          </main>
+        </div>
       </div>
-      <div class="journal-qrcode-wrap">
-        <aside class="journal-code-assets" aria-label="日记物料标识">
+      <div class="page-footer">
+        <div class="journal-qrcode-wrap">
+          <aside class="journal-code-assets" aria-label="日记物料标识">
   <div class="journal-code-assets__meta">
     <strong class="journal-code-assets__heading">頁麵物料標識</strong>
     <span class="journal-code-assets__title"
@@ -188,8 +200,8 @@
     >
     <span class="journal-code-assets__hash">
       哈希:
-      <span class="journal-code-assets__hash-value" title="完整 MD5：058524859A2E57DFFFC30C83AD0F3614"
-        >05852485</span
+      <span class="journal-code-assets__hash-value" title="完整 MD5：B93DDE347B3F027FDE2B02BB5BCCF3E0"
+        >B93DDE34</span
       >
     </span>
   </div>
@@ -215,8 +227,8 @@
   </div>
 </aside>
 
-      </div>
-      <footer class="body-footer">
+        </div>
+        <footer class="body-footer">
   <div class="footer-iframe">
     <iframe src="https://365.kangwuyi.com/footer.html" title="网站页脚"></iframe>
   </div>
@@ -250,6 +262,7 @@
   })();
 </script>
 
+      </div>
     </div>
   </body>
 </html>

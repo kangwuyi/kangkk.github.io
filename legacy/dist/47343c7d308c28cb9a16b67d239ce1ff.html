@@ -41,6 +41,20 @@
           "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", "SimSun", Georgia,
           serif;
         --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        --gallery-padding: 3rem 4rem;
+        --orbit-top: 3rem;
+        --orbit-right: 3.5rem;
+        --verses-offset: 26%;
+        --verses-padding: 4rem 0 8rem;
+        --cluster-gap: 7.5rem;
+        --line-indent-2: 2.5rem;
+        --line-indent-3: 1rem;
+        --line-indent-4: 4rem;
+        --line-indent-5: 2.5rem;
+        --line-indent-6: 5.5rem;
+        --line-indent-7: 4rem;
+        --line-indent-8: 7rem;
+        --line-indent-9: 5.5rem;
       }
 
       /* =========================================
@@ -70,7 +84,7 @@
         position: relative;
         min-height: 100vh;
         width: 100%;
-        padding: 3rem 4rem;
+        padding: var(--gallery-padding);
       }
 
       /* =========================================
@@ -108,8 +122,8 @@
    ========================================= */
       .orbit-nav {
         position: fixed;
-        top: 3rem;
-        right: 3.5rem;
+        top: var(--orbit-top);
+        right: var(--orbit-right);
         z-index: 20;
         display: flex;
         align-items: center;
@@ -139,11 +153,11 @@
    右侧散落诗行空间（打破所有常规网格对齐）
    ========================================= */
       .floating-verses {
-        margin-left: 26%;
-        padding: 4rem 0 8rem;
+        margin-left: var(--verses-offset);
+        padding: var(--verses-padding);
         display: flex;
         flex-direction: column;
-        gap: 7.5rem;
+        gap: var(--cluster-gap);
       }
 
       .verse-cluster {
@@ -186,35 +200,34 @@
           transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
           color 0.3s ease;
       }
-
-      .line-2 {
-        padding-left: 2.5rem;
+      .verse-cluster p:nth-of-type(2) {
+        padding-left: var(--line-indent-2);
       }
 
-      .line-3 {
-        padding-left: 1rem;
+      .verse-cluster p:nth-of-type(3) {
+        padding-left: var(--line-indent-3);
       }
 
-      .line-4 {
-        padding-left: 4rem;
+      .verse-cluster p:nth-of-type(4) {
+        padding-left: var(--line-indent-4);
       }
 
-      .line-5 {
-        padding-left: 2.5rem;
+      .verse-cluster p:nth-of-type(5) {
+        padding-left: var(--line-indent-5);
       }
 
-      .line-6 {
-        padding-left: 5.5rem;
+      .verse-cluster p:nth-of-type(6) {
+        padding-left: var(--line-indent-6);
       }
 
-      .line-7 {
-        padding-left: 4rem;
+      .verse-cluster p:nth-of-type(7) {
+        padding-left: var(--line-indent-7);
       }
-      .line-8 {
-        padding-left: 7rem;
+      .verse-cluster p:nth-of-type(8) {
+        padding-left: var(--line-indent-8);
       }
-      .line-9 {
-        padding-left: 5.5rem;
+      .verse-cluster p:nth-of-type(9) {
+        padding-left: var(--line-indent-9);
       }
       /* 纯 CSS 空间聚光灯交互：聚焦当前诗节，其余自动退远 */
       .floating-verses:hover .verse-cluster {
@@ -233,8 +246,16 @@
    平板与移动端响应式适配
    ========================================= */
       @media (max-width: 860px) {
-        .spatial-gallery {
-          padding: 2rem 1.5rem;
+        :root {
+          --gallery-padding: 2rem 1.5rem;
+          --orbit-top: 2rem;
+          --orbit-right: 1.5rem;
+          --verses-offset: 0;
+          --verses-padding: 1rem 0 4rem;
+          --cluster-gap: 4.5rem;
+          --line-indent-2: 1.25rem;
+          --line-indent-3: 0.5rem;
+          --line-indent-4: 2rem;
         }
 
         .monument-title {
@@ -248,35 +269,12 @@
           letter-spacing: 0.16em;
         }
 
-        .orbit-nav {
-          top: 2rem;
-          right: 1.5rem;
-        }
-
-        .floating-verses {
-          margin-left: 0;
-          padding: 1rem 0 4rem;
-          gap: 4.5rem;
-        }
-
         .cluster-a,
         .cluster-b,
         .cluster-c {
           align-self: flex-start;
           margin-left: 0;
           margin-right: 0;
-        }
-
-        .line-2 {
-          padding-left: 1.25rem;
-        }
-
-        .line-3 {
-          padding-left: 0.5rem;
-        }
-
-        .line-4 {
-          padding-left: 2rem;
         }
 
         .floating-verses:hover .verse-cluster {
@@ -287,64 +285,64 @@
   </head>
   <body>
 <!-- inter html -->
-    <!-- 全屏纯白艺术展厅 -->
-    <div class="spatial-gallery">
-      <!-- 左下角固定锚点：超巨型垂直诗题雕塑 -->
-      <aside class="monument-title">
-        <div class="meta-badge">014 / 五一 · 二月十六日</div>
-        <h1 class="giant-title">飘尘</h1>
-      </aside>
+    <div class="page-body">
+      <div class="page-context">
+        <!-- 全屏纯白艺术展厅 -->
+        <div class="spatial-gallery">
+          <!-- 左下角固定锚点：超巨型垂直诗题雕塑 -->
+          <aside class="monument-title">
+            <div class="meta-badge">014 / 五一 · 二月十六日</div>
+            <h1 class="giant-title">飘尘</h1>
+          </aside>
 
-      <!-- 右侧可自由呼吸的散落诗行空间 -->
-      <main class="floating-verses">
-        <!-- 第一幕：悬浮于左上空域 -->
-        <section class="verse-cluster cluster-a">
-          <span class="cluster-mark">I</span>
-          <p class="line-1">风中的飞尘，</p>
-          <p class="line-2">断想它的梦，</p>
-          <p class="line-3">梦中是桃园仙境：</p>
-          <p class="line-4">女织男耕，</p>
-          <p class="line-5">老怡童庆，</p>
-          <p class="line-6">没有烽燧的硝烟，</p>
-          <p class="line-7">没有勾心斗角的残破心灵</p>
-        </section>
+          <!-- 右侧可自由呼吸的散落诗行空间 -->
+          <main class="floating-verses">
+            <!-- 第一幕：悬浮于左上空域 -->
+<section class="verse-cluster cluster-a">
+<span class="cluster-mark">I</span>
+<p>风中的飞尘，</p>
+<p>断想它的梦，</p>
+<p>梦中是桃园仙境：</p>
+<p>女织男耕，</p>
+<p>老怡童庆，</p>
+<p>没有烽燧的硝烟，</p>
+<p>没有勾心斗角的残破心灵</p>
+</section><!-- 第二幕：向右下大幅度漂移，制造空气感 -->
+<section class="verse-cluster cluster-b">
+<span class="cluster-mark">II</span>
+<p>风中的飞尘，</p>
+<p>不甘微小而被遗忘，</p>
+<p>经历太多的人事：</p>
+<p>奸佞、忠义或是真情至死不渝。</p>
+<p>飞尘不禁辛酸，</p>
+<p>泪水飘洒尘世，</p>
+<p>又有谁知道</p>
+<p>天降的雨</p>
+<p>是飞尘的哭泣！</p>
+</section><!-- 第三幕：收束于视口深处 -->
+<section class="verse-cluster cluster-c">
+<span class="cluster-mark">III</span>
+<p>风中的飞尘</p>
+<p>没有可寻的踪迹，</p>
+<p>无从知晓起始，</p>
+<p>无法预知终极，</p>
+<p>漫无目的</p>
+<p>注定孤独今世</p>
+</section>
 
-        <!-- 第二幕：向右下大幅度漂移，制造空气感 -->
-        <section class="verse-cluster cluster-b">
-          <span class="cluster-mark">II</span>
-          <p class="line-1">风中的飞尘，</p>
-          <p class="line-2">不甘微小而被遗忘，</p>
-          <p class="line-3">经历太多的人事：</p>
-          <p class="line-4">奸佞、忠义或是真情至死不渝。</p>
-          <p class="line-5">飞尘不禁辛酸，</p>
-          <p class="line-6">泪水飘洒尘世，</p>
-          <p class="line-7">又有谁知道</p>
-          <p class="line-8">天降的雨</p>
-          <p class="line-9">是飞尘的哭泣！</p>
-        </section>
+          </main>
 
-        <!-- 第三幕：收束于视口深处 -->
-        <section class="verse-cluster cluster-c">
-          <span class="cluster-mark">III</span>
-          <p class="line-1">风中的飞尘</p>
-          <p class="line-2">没有可寻的踪迹，</p>
-          <p class="line-3">无从知晓起始，</p>
-          <p class="line-4">无法预知终极，</p>
-          <p class="line-5">漫无目的</p>
-          <p class="line-6">注定孤独今世</p>
-        </section>
-      </main>
-
-      <!-- 右上角极简环形翻页触发器 -->
-      <nav class="orbit-nav" aria-label="篇章切换">
-        <a href="#prev" class="orbit-btn" title="上一篇：海风起时">PREV</a>
-        <span class="orbit-slash">/</span>
-        <a href="#next" class="orbit-btn" title="下一篇：冬日短章">NEXT</a>
-      </nav>
-
-      <!-- 底部极简翻页栏 -->
-      <div class="journal-qrcode-wrap">
-        <aside class="journal-code-assets" aria-label="日记物料标识">
+          <!-- 右上角极简环形翻页触发器 -->
+          <nav class="orbit-nav" aria-label="">
+            <a href="https://365.kangwuyi.com/legacy/dist/index.html" class="orbit-btn"
+              >INDEX PAGE</a
+            >
+          </nav>
+        </div>
+      </div>
+      <div class="page-footer">
+        <div class="journal-qrcode-wrap">
+          <aside class="journal-code-assets" aria-label="日记物料标识">
   <div class="journal-code-assets__meta">
     <strong class="journal-code-assets__heading">頁麵物料標識</strong>
     <span class="journal-code-assets__title"
@@ -353,8 +351,8 @@
     >
     <span class="journal-code-assets__hash">
       哈希:
-      <span class="journal-code-assets__hash-value" title="完整 MD5：9163FC721A4AD1D3A045A147FA7F16F9"
-        >9163FC72</span
+      <span class="journal-code-assets__hash-value" title="完整 MD5：230C331BBFB3EA0ECC8A4C8002567074"
+        >230C331B</span
       >
     </span>
   </div>
@@ -380,8 +378,8 @@
   </div>
 </aside>
 
-      </div>
-      <footer class="body-footer">
+        </div>
+        <footer class="body-footer">
   <div class="footer-iframe">
     <iframe src="https://365.kangwuyi.com/footer.html" title="网站页脚"></iframe>
   </div>
@@ -415,6 +413,7 @@
   })();
 </script>
 
+      </div>
     </div>
   </body>
 </html>

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
+    <head>
   <!-- 1. 字符编码：必须放在 <head> 最前面，防止中文乱码 -->
   <meta charset="UTF-8" />
   <!-- 2. 移动端视口适配：确保手机浏览器正常缩放，不会出现页面过小 -->
@@ -26,307 +27,269 @@
   <link rel="stylesheet" href="../assets/css/footer-iframe.css" />
 </head>
 
-  <style>
-    /* =========================================
-   纯白画廊级色彩与字体系统
+    <style>
+      /* =========================================
+   俄罗斯先锋派构成主义纯白色彩与字体系统
    ========================================= */
-    :root {
-      --bg-pure: #ffffff; /* 纯白画布底色 */
-      --ink-primary: #111111; /* 铅印浓黑主墨 */
-      --ink-secondary: #595959; /* 次级灰墨 */
-      --ink-tertiary: #999999; /* 辅助标注浅灰 */
-      --hairline: #eaeaea; /* 极细发丝分割线 */
+      :root {
+        --bg-pure: #ffffff; /* 绝对纯白画布 */
+        --ink-black: #0d0d0d; /* 铅印浓黑墨 */
+        --ink-muted: #999999; /* 辅助浅灰 */
+        --avant-red: #d62828; /* 构成主义先锋朱砂红（克制点缀） */
+        --rule-heavy: #0d0d0d; /* 建筑感粗黑结构线 */
+        --rule-hair: #e5e5e5; /* 辅助细分割线 */
 
-      /* 书籍级纯衬线 + 瑞士无衬线索引字体栈 */
-      --font-serif:
-        "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
-      --font-sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif;
-    }
+        --font-serif:
+          "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", "SimSun", Georgia,
+          serif;
+        --font-sans: "Helvetica Neue", Helvetica, Arial, "PingFang SC", sans-serif;
+        --canvas-max-width: 1020px;
+        --canvas-padding: 3rem 4rem 2.75rem;
+        --poem-title-size: clamp(2.15rem, 4.2vw, 2.75rem);
+        --poem-title-spacing: 0.22em;
+        --staircase-gap: 3.25rem;
+        --stanza-index-width: 44px;
+        --step-2-offset: 22%;
+        --step-3-offset: 44%;
+      }
 
-    /* =========================================
+      /* =========================================
    基础重置与纯白全屏呈现
    ========================================= */
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html,
-    body {
-      background-color: var(--bg-pure);
-      color: var(--ink-primary);
-      font-family: var(--font-serif);
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      text-rendering: optimizeLegibility;
-    }
-
-    /* =========================================
-   画册主容器（大留白呼吸感）
-   ========================================= */
-    .gallery-sheet {
-      max-width: 980px;
-      min-height: 100vh;
-      margin: 0 auto;
-      padding: 3.5rem 4rem 3rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    /* =========================================
-   顶部极细书眉（Running Header）
-   ========================================= */
-    .editorial-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 1.25rem;
-      border-bottom: 0.5px solid var(--hairline);
-      font-size: 0.75rem;
-      letter-spacing: 0.16em;
-      color: var(--ink-tertiary);
-    }
-
-    .meta-left {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .index-num {
-      font-family: var(--font-sans);
-      font-weight: 500;
-      color: var(--ink-secondary);
-      letter-spacing: 0.08em;
-    }
-
-    .divider {
-      color: var(--hairline);
-    }
-
-    /* =========================================
-   Figma 高分画册版式：非对称双栏网格
-   左侧 38% 留白标题区 + 右侧 62% 诗歌正文区
-   ========================================= */
-    .editorial-spread {
-      display: grid;
-      grid-template-columns: 38% 62%;
-      padding: 6.5rem 0 7rem;
-      align-items: start;
-    }
-
-    /* 左侧标题与作者信息 */
-    .title-column {
-      padding-right: 3rem;
-    }
-
-    .sticky-title-block {
-      position: sticky;
-      top: 5rem;
-    }
-
-    .poem-title {
-      font-size: 1.85rem;
-      font-weight: 600;
-      line-height: 1.45;
-      letter-spacing: 0.2em;
-      color: var(--ink-primary);
-    }
-
-    /* 极短精装装饰短线 */
-    .title-rule {
-      width: 24px;
-      height: 1px;
-      background-color: var(--ink-primary);
-      margin: 1.75rem 0 1.5rem;
-    }
-
-    .poem-author {
-      font-size: 0.925rem;
-      letter-spacing: 0.22em;
-      color: var(--ink-secondary);
-      margin-bottom: 0.65rem;
-    }
-
-    .poem-date {
-      display: block;
-      font-size: 0.75rem;
-      letter-spacing: 0.18em;
-      color: var(--ink-tertiary);
-    }
-
-    /* 右侧诗歌正文版心（左侧加细微装订留白线） */
-    .verse-column {
-      padding-left: 4.5rem;
-      border-left: 0.5px solid var(--hairline);
-      font-size: 1.0625rem; /* 17px 书籍正文标准字号 */
-      line-height: 2.35;
-      letter-spacing: 0.09em;
-      color: var(--ink-primary);
-    }
-
-    .stanza {
-      margin-bottom: 2.6rem;
-    }
-
-    .stanza:last-of-type {
-      margin-bottom: 0;
-    }
-
-    /* 诗末出版终止符（Endmark） */
-    .verse-endmark {
-      margin-top: 3.5rem;
-    }
-
-    .end-glyph {
-      font-size: 0.45rem;
-      color: var(--ink-primary);
-      opacity: 0.75;
-      user-select: none;
-    }
-
-    /* =========================================
-   底部书籍页码与篇目导航
-   ========================================= */
-    .editorial-bottom {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      padding-top: 1.75rem;
-      border-top: 0.5px solid var(--hairline);
-    }
-
-    .folio-center {
-      font-family: var(--font-sans);
-      font-size: 0.75rem;
-      letter-spacing: 0.2em;
-      color: var(--ink-tertiary);
-    }
-
-    .nav-item {
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
-      text-decoration: none;
-      color: var(--ink-secondary);
-      transition: color 0.25s ease;
-    }
-
-    .nav-next {
-      text-align: right;
-      align-items: flex-end;
-    }
-
-    .nav-dir {
-      font-family: var(--font-sans);
-      font-size: 0.68rem;
-      letter-spacing: 0.16em;
-      color: var(--ink-tertiary);
-    }
-
-    .nav-title {
-      font-size: 0.875rem;
-      letter-spacing: 0.12em;
-      color: var(--ink-secondary);
-      transition:
-        color 0.25s ease,
-        transform 0.25s ease;
-    }
-
-    .nav-item:hover .nav-title {
-      color: var(--ink-primary);
-    }
-
-    /* =========================================
-   平板与移动端响应式重构
-   ========================================= */
-    @media (max-width: 768px) {
-      .gallery-sheet {
-        padding: 2rem 1.5rem 2rem;
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
       }
 
-      .editorial-spread {
-        grid-template-columns: 1fr;
-        padding: 3.5rem 0 4.5rem;
+      html,
+      body {
+        background-color: var(--bg-pure);
+        color: var(--ink-black);
+        font-family: var(--font-serif);
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
       }
 
-      .title-column {
-        padding-right: 0;
-        margin-bottom: 3rem;
+      /* =========================================
+   主画布容器
+   ========================================= */
+      .constructivist-canvas {
+        max-width: var(--canvas-max-width);
+        min-height: 100vh;
+        margin: 0 auto;
+        padding: var(--canvas-padding);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
       }
 
-      .sticky-title-block {
-        position: static;
+      /* =========================================
+   顶部结构坐标栏
+   ========================================= */
+      .avant-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 1rem;
+        border-bottom: 3px solid var(--rule-heavy);
+        font-family: var(--font-sans);
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        color: var(--ink-black);
+      }
+
+      .step-index {
+        font-family: var(--font-sans);
+      }
+
+      /* 构成主义经典红方块几何符号 */
+      .red-block {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        background-color: var(--avant-red);
+      }
+
+      /* 标题悬臂构图 */
+      .hero-cantilever {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        padding-bottom: 3.5rem;
+        margin-bottom: 4.5rem;
+        border-bottom: 0.5px solid var(--rule-hair);
+      }
+
+      .series-badge {
+        display: inline-block;
+        font-size: 0.72rem;
+        letter-spacing: 0.22em;
+        color: var(--avant-red);
+        font-weight: 600;
+        margin-bottom: 1rem;
+      }
+      .series-badge a {
+        color: inherit;
       }
 
       .poem-title {
-        font-size: 1.55rem;
+        font-size: var(--poem-title-size);
+        font-weight: 700;
+        letter-spacing: var(--poem-title-spacing);
+        line-height: 1.25;
+        color: var(--ink-black);
       }
 
-      .verse-column {
-        padding-left: 0;
-        border-left: none;
-        font-size: 1rem;
-        line-height: 2.15;
+      .author-block {
+        text-align: right;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+      }
+
+      .heavy-dash {
+        width: 36px;
+        height: 3px;
+        background-color: var(--ink-black);
+        margin-bottom: 1rem;
+      }
+
+      .poem-author {
+        font-size: 0.95rem;
+        font-weight: 600;
+        letter-spacing: 0.2em;
+        color: var(--ink-black);
+        margin-bottom: 0.35rem;
+      }
+
+      .poem-date {
+        font-size: 0.75rem;
+        letter-spacing: 0.16em;
+        color: var(--ink-muted);
+      }
+
+      /* =========================================
+   三级阶梯式位移诗节（Staircase Typography）
+   ========================================= */
+      .staircase-verses {
+        display: flex;
+        flex-direction: column;
+        gap: var(--staircase-gap);
       }
 
       .stanza {
-        margin-bottom: 2.1rem;
+        display: grid;
+        grid-template-columns: var(--stanza-index-width) 1fr;
+        align-items: baseline;
+        max-width: 520px;
       }
-    }
-  </style>
-  <body class="poem-v4-body">
+
+      /* 三段式递进位移，形成强烈的几何阶梯动势 */
+      .step-2 {
+        margin-left: var(--step-2-offset);
+      }
+
+      .step-3 {
+        margin-left: var(--step-3-offset);
+      }
+
+      .step-index {
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        color: var(--avant-red);
+        padding-top: 0.3rem;
+        border-top: 1.5px solid var(--ink-black);
+        width: 22px;
+      }
+
+      .step-lines {
+        font-size: 1.0625rem; /* 17px */
+        line-height: 2.35;
+        letter-spacing: 0.1em;
+        color: var(--ink-black);
+      }
+
+      /* =========================================
+   平板与移动端响应式适配
+   ========================================= */
+      @media (max-width: 820px) {
+        :root {
+          --canvas-padding: 2rem 1.5rem;
+          --poem-title-size: 1.75rem;
+          --poem-title-spacing: 0.18em;
+          --staircase-gap: 2.5rem;
+          --stanza-index-width: 36px;
+          --step-2-offset: 1.5rem;
+          --step-3-offset: 3rem;
+        }
+
+        .hero-cantilever {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 2rem;
+          padding-bottom: 2.5rem;
+          margin-bottom: 3rem;
+        }
+
+        .author-block {
+          align-items: flex-start;
+          text-align: left;
+        }
+
+        .stanza {
+          max-width: 100%;
+          grid-template-columns: var(--stanza-index-width) 1fr;
+        }
+
+        .step-lines {
+          font-size: 1rem;
+          line-height: 2.15;
+        }
+      }
+    </style>
+  </head>
+  <body>
 <!-- inter html -->
-    <div class="journal-wrapper">
-      <header class="journal-topbar">
-        <a class="journal-back" href="index.html">
-          <img src="https://365.kangwuyi.com/assets/images/gohome-v1.svg" alt="" />
-        </a>
-        <p class="journal-wordmark">
-          <span>日</span> /
-          月
-        </p>
-        <img
-          class="hero-kangkang"
-          src="https://365.kangwuyi.com/assets/stamp/kangkang-v2.png"
-          data-cubox-image-id="1222674c9e98f1e5c3e917e332f692cf"
-          data-cubox-image-index="1"
-          data-cubox-image-load="false" />
-      </header>
-
-      <main class="journal-layout">
-        <aside class="journal-aside" aria-label="Journal">
-          <img
-            class="hero-wuyizhiyin"
-            src="https://365.kangwuyi.com/assets/stamp/wuyizhiyin.png"
-            data-cubox-image-id="ef03b3aaad473c8a2e45ab74bbe3f8e4"
-            data-cubox-image-index="0"
-            data-cubox-image-load="false" />
-        </aside>
-
-        <!-- 主体非对称画册双栏网格 -->
-        <main class="editorial-spread">
-          <!-- 左侧标题与作者信息列 -->
-          <aside class="title-column">
-            <div class="sticky-title-block">
+    <div class="page-body">
+      <div class="page-context">
+        <div class="constructivist-canvas">
+          <!-- 标题区：左重右轻的不对称悬臂构图 -->
+          <header class="hero-cantilever">
+            <div class="title-axis">
+              <span class="series-badge">
+                <span class="red-block" aria-hidden="true"></span>
+                <a href="https://365.kangwuyi.com/legacy/dist/index.html">INDEX PAGE</a>
+              </span>
               <h1 class="poem-title">沧海淹没了悲的尘埃</h1>
-              <div class="title-rule"></div>
-              <p class="poem-author">康五一</p>
-              <time class="poem-date" datetime="2026-12">二〇二六年十二月</time>
             </div>
-          </aside>
 
-          <!-- 右侧诗歌正文列 -->
-          <article class="verse-column">
-            <div class="poem-v1-content"><section>
+            <div class="author-block">
+              <div class="heavy-dash" aria-hidden="true"></div>
+              <p class="poem-author">五一</p>
+              <time class="poem-date" datetime="2026-12">八月十六日</time>
+            </div>
+          </header>
+
+          <!-- 正文阅读区：三级阶梯式位移诗节（Staircase Typography） -->
+          <article class="staircase-verses">
+            <!-- 第一阶梯：靠左起势 -->
+<section class="stanza step-1">
+<div class="step-index">01</div>
+<div class="step-lines">
 <p>沧海淹没了悲的尘埃</p>
 <p>海鸟从何处飞来</p>
 <p>衔走的是谁的青丝</p>
 <p>将它投身大海</p>
+</div>
+</section><!-- 第二阶梯：向中轴大跨度跃迁（构成主义动态张力） -->
+<section class="stanza step-2">
+<div class="step-index">02</div>
+<div class="step-lines">
 <p>当一缕月光洒在波浪</p>
 <p>是星星人间天上</p>
 <p>鲛女的泪珠连成线</p>
@@ -335,23 +298,25 @@
 <p>看不见红颜老去</p>
 <p>一株相思树上花儿等几时开</p>
 <p>唤来的烟雨朦胧了眼泪</p>
+</div>
+</section><!-- 第三阶梯：向右侧收束落定 -->
+<section class="stanza step-3">
+<div class="step-index">03</div>
+<div class="step-lines">
 <p>古老传说的缘</p>
 <p>刻画在海底神秘的石板岩</p>
 <p>当第一颗夜明珠照亮了石版画</p>
 <p>悄悄写入轮回的</p>
 <p>又是谁的青春与命运</p>
-</section>
 </div>
+</section>
 
-            <!-- 诗末极简出版印记 -->
-            <footer class="verse-endmark">
-              <span class="end-glyph">■</span>
-            </footer>
           </article>
-        </main>
-      </main>
-      <div class="journal-qrcode-wrap">
-        <aside class="journal-code-assets" aria-label="日记物料标识">
+        </div>
+      </div>
+      <div class="page-footer">
+        <div class="journal-qrcode-wrap">
+          <aside class="journal-code-assets" aria-label="日记物料标识">
   <div class="journal-code-assets__meta">
     <strong class="journal-code-assets__heading">頁麵物料標識</strong>
     <span class="journal-code-assets__title"
@@ -360,8 +325,8 @@
     >
     <span class="journal-code-assets__hash">
       哈希:
-      <span class="journal-code-assets__hash-value" title="完整 MD5：21CFDEE1FFE15971901675B91D6934A2"
-        >21CFDEE1</span
+      <span class="journal-code-assets__hash-value" title="完整 MD5：915EC61190948492B91039DBC9BF2A87"
+        >915EC611</span
       >
     </span>
   </div>
@@ -387,8 +352,8 @@
   </div>
 </aside>
 
-      </div>
-      <footer class="body-footer">
+        </div>
+        <footer class="body-footer">
   <div class="footer-iframe">
     <iframe src="https://365.kangwuyi.com/footer.html" title="网站页脚"></iframe>
   </div>
@@ -422,6 +387,7 @@
   })();
 </script>
 
+      </div>
     </div>
   </body>
 </html>

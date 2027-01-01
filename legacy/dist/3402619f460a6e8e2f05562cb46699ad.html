@@ -42,18 +42,26 @@
           "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", "SimSun", Georgia,
           serif;
         --font-sans: "Helvetica Neue", Helvetica, Arial, "PingFang SC", sans-serif;
+        --stage-columns: 36% 64%;
+        --stage-padding: 5.5rem 0 6rem;
+        --stage-alignment: end;
+        --title-column-padding-right: 3rem;
+        --title-column-padding-bottom: 1.5rem;
+        --title-column-margin-bottom: 0;
+        --poem-title-size: 1.95rem;
+        --poem-title-spacing: 0.24em;
+        --article-padding-left: 4rem;
+        --article-border-left: 0.5px solid var(--line-draft);
+        --article-section-gap: 3rem;
+        --section-index-width: 54px;
+        --section-content-size: 1.0625rem;
+        --section-content-line-height: 2.4;
+        --second-section-indent: 2.25rem;
       }
 
       /* =========================================
    基础重置与纯白全屏呈现
    ========================================= */
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
 
       html,
       body {
@@ -67,41 +75,13 @@
       /* =========================================
    主画布容器
    ========================================= */
-      .porto-canvas {
+      .page-context {
         max-width: 1040px;
         min-height: 100vh;
         margin: 0 auto;
-        padding: 3rem 4.5rem 2.75rem;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-      }
-
-      /* =========================================
-   顶部建筑图纸比例尺页眉
-   ========================================= */
-      .drafting-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding-bottom: 1.15rem;
-        border-bottom: 0.5px solid var(--line-draft);
-        font-size: 0.7rem;
-        letter-spacing: 0.18em;
-        color: var(--ink-trace);
-      }
-
-      .scale-left {
-        display: flex;
-        align-items: center;
-        gap: 1.5rem;
-        font-family: var(--font-sans);
-        letter-spacing: 0.14em;
-      }
-
-      .scale-mark {
-        padding-left: 1.5rem;
-        border-left: 0.5px solid var(--line-draft);
       }
 
       /* =========================================
@@ -109,15 +89,16 @@
    ========================================= */
       .courtyard-stage {
         display: grid;
-        grid-template-columns: 36% 64%;
-        padding: 5.5rem 0 6rem;
-        align-items: end; /* 标题块如低矮白墙沉稳座落于底部基准线 */
+        grid-template-columns: var(--stage-columns);
+        padding: var(--stage-padding);
+        align-items: var(--stage-alignment);
       }
 
       /* 左侧：白墙台基式诗题块 */
       .wall-title-col {
-        padding-right: 3rem;
-        padding-bottom: 1.5rem;
+        padding-right: var(--title-column-padding-right);
+        padding-bottom: var(--title-column-padding-bottom);
+        margin-bottom: var(--title-column-margin-bottom);
       }
 
       .sketch-num {
@@ -130,11 +111,10 @@
       }
 
       .poem-title {
-        font-size: 1.95rem;
+        font-size: var(--poem-title-size);
         font-weight: 600;
-        letter-spacing: 0.24em;
+        letter-spacing: var(--poem-title-spacing);
         line-height: 1.4;
-        color: var(--ink-graphite);
       }
 
       /* 手稿铅笔细横线 */
@@ -160,28 +140,27 @@
       }
 
       /* 右侧：带标高刻度的光影诗节 */
-      .lightwell-verses {
-        padding-left: 4rem;
-        border-left: 0.5px solid var(--line-draft);
+      .courtyard-stage > article {
+        padding-left: var(--article-padding-left);
+        border-left: var(--article-border-left);
         display: flex;
         flex-direction: column;
-        gap: 3rem;
+        gap: var(--article-section-gap);
       }
 
-      .stanza {
+      .courtyard-stage > article > section {
         display: grid;
-        grid-template-columns: 54px 1fr;
+        grid-template-columns: var(--section-index-width) 1fr;
         align-items: baseline;
-        transition: transform 0.3s ease;
       }
 
       /* 第二节微幅向右推移，模拟建筑体块错动与光影折射 */
-      .stanza-offset {
-        padding-left: 2.25rem;
+      .courtyard-stage > article > section:nth-of-type(2) {
+        padding-left: var(--second-section-indent);
       }
 
       /* 建筑图纸标高刻度（+0.00 / +3.20 / +6.40） */
-      .elevation-tag {
+      .courtyard-stage > article > section > span {
         font-family: var(--font-sans);
         font-size: 0.64rem;
         letter-spacing: 0.1em;
@@ -190,70 +169,37 @@
         transition: color 0.2s ease;
       }
 
-      .stanza:hover .elevation-tag {
+      .courtyard-stage > article > section:hover > span {
         color: var(--ink-graphite);
       }
 
-      .lines {
-        font-size: 1.0625rem; /* 17px */
-        line-height: 2.4;
+      .courtyard-stage > article > section > div {
+        font-size: var(--section-content-size);
+        line-height: var(--section-content-line-height);
         letter-spacing: 0.1em;
         color: var(--ink-graphite);
-      }
-
-      /* =========================================
-   底部图纸坐标翻页栏
-   ========================================= */
-      .drafting-footer {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding-top: 1.4rem;
-        border-top: 0.5px solid var(--line-draft);
-        font-size: 0.78rem;
-        letter-spacing: 0.14em;
-      }
-
-      .nav-step {
-        text-decoration: none;
-        color: var(--ink-pencil);
-        transition: color 0.2s ease;
-      }
-
-      .nav-step:hover {
-        color: var(--ink-graphite);
-      }
-
-      /* 建筑图纸圆心基准符号 */
-      .coord-dot {
-        font-size: 0.72rem;
-        color: var(--ink-trace);
-        user-select: none;
       }
 
       /* =========================================
    平板与移动端响应式适配
    ========================================= */
       @media (max-width: 768px) {
-        .porto-canvas {
-          padding: 2rem 1.5rem;
-        }
-
-        .courtyard-stage {
-          grid-template-columns: 1fr;
-          padding: 3rem 0 4rem;
-          align-items: start;
-        }
-
-        .wall-title-col {
-          padding-right: 0;
-          padding-bottom: 0;
-          margin-bottom: 3rem;
-        }
-
-        .poem-title {
-          font-size: 1.65rem;
-          letter-spacing: 0.18em;
+        :root {
+          --stage-columns: 1fr;
+          --stage-padding: 3rem 0 4rem;
+          --stage-alignment: start;
+          --title-column-padding-right: 0;
+          --title-column-padding-bottom: 0;
+          --title-column-margin-bottom: 3rem;
+          --poem-title-size: 1.65rem;
+          --poem-title-spacing: 0.18em;
+          --article-padding-left: 0;
+          --article-border-left: none;
+          --article-section-gap: 2.35rem;
+          --section-index-width: 44px;
+          --section-content-size: 1rem;
+          --section-content-line-height: 2.2;
+          --second-section-indent: 0;
         }
 
         .author-credits {
@@ -261,98 +207,69 @@
           align-items: center;
           gap: 1rem;
         }
-
-        .lightwell-verses {
-          padding-left: 0;
-          border-left: none;
-          gap: 2.35rem;
-        }
-
-        .stanza {
-          grid-template-columns: 44px 1fr;
-        }
-
-        .stanza-offset {
-          padding-left: 0;
-        }
-
-        .lines {
-          font-size: 1rem;
-          line-height: 2.2;
-        }
       }
     </style>
   </head>
   <body>
 <!-- inter html -->
-    <div class="porto-canvas">
-      <!-- 顶部图纸比例尺页眉 -->
-      <header class="drafting-header">
-        <div class="scale-left">
-          <span class="project-code">PORTO ARCHIVE · FOLIO 017</span>
-          <span class="scale-mark">ESC. 1:100</span>
-        </div>
-        <div class="scale-right">第一辑 · 昼夜集</div>
-      </header>
-
-      <!-- 主体建筑院落式阅读舞台 -->
-      <main class="courtyard-stage">
-        <!-- 左侧：如白色矮墙般沉稳的诗题与建筑落款块 -->
-        <section class="wall-title-col">
-          <div class="plinth-block">
-            <span class="sketch-num">N.º 017</span>
-            <h1 class="poem-title">转眼（歌词）</h1>
-            <div class="draft-rule" aria-hidden="true"></div>
-            <div class="author-credits">
-              <span class="author">五一</span>
-              <time class="date" datetime="2026-12">十月二十四日</time>
-            </div>
-          </div>
-        </section>
-
-        <!-- 右侧：穿过天井光影的阶梯诗节 -->
-        <article class="lightwell-verses">
-          <section class="stanza">
-            <span class="elevation-tag">+0.00</span>
-            <div class="lines">
-              <p>树梢的月亮映着红颜</p>
-              <p>你一笑让我像在梦间</p>
-              <p>从相识到相恋</p>
-              <p>什么阻隔都不算难</p>
-              <p>只有永远记得昨天</p>
-              <p>忘却了永恒的誓言</p>
-              <p>让快乐布满你憔悴的脸</p>
-              <p>就算让我死也无怨</p>
-              <p>只有永远记得昨天</p>
+    <div class="page-body">
+      <div class="page-context">
+        <main class="courtyard-stage">
+          <!-- 左侧：如白色矮墙般沉稳的诗题与建筑落款块 -->
+          <section class="wall-title-col">
+            <div class="plinth-block">
+              <span class="sketch-num">
+                <a href="https://365.kangwuyi.com/legacy/dist/index.html">INDEX PAGE</a>
+              </span>
+              <h1 class="poem-title">转眼（歌词）</h1>
+              <div class="draft-rule" aria-hidden="true"></div>
+              <div class="author-credits">
+                <span class="author">五一</span>
+                <time class="date" datetime="2026-12">十月二十四日</time>
+              </div>
             </div>
           </section>
 
-          <section class="stanza stanza-offset">
-            <span class="elevation-tag">+3.20</span>
-            <div class="lines">
-              <p>星空下一转眼一万年</p>
-              <p>当沧海变成桑田</p>
-              <p>我依然留着对你的恋</p>
-              <p>当风儿吹醒了尘埃的悲</p>
-              <p>当阳光洒在山上三生石边</p>
-              <p>一切都是那么美好天气不再多变</p>
-            </div>
-          </section>
+          <!-- 右侧：穿过天井光影的阶梯诗节 -->
+<article>
+<section>
+<span>+0.00</span>
+<div>
+<p>树梢的月亮映着红颜</p>
+<p>你一笑让我像在梦间</p>
+<p>从相识到相恋</p>
+<p>什么阻隔都不算难</p>
+<p>只有永远记得昨天</p>
+<p>忘却了永恒的誓言</p>
+<p>让快乐布满你憔悴的脸</p>
+<p>就算让我死也无怨</p>
+<p>只有永远记得昨天</p>
+</div>
+</section><section>
+<span>+3.20</span>
+<div>
+<p>星空下一转眼一万年</p>
+<p>当沧海变成桑田</p>
+<p>我依然留着对你的恋</p>
+<p>当风儿吹醒了尘埃的悲</p>
+<p>当阳光洒在山上三生石边</p>
+<p>一切都是那么美好天气不再多变</p>
+</div>
+</section><section>
+<span>+6.40</span>
+<div>
+<p>星空下一转眼一万年</p>
+<p>一万年里我化作顽石</p>
+<p>陪着你的泪水发酸</p>
+</div>
+</section>
+</article>
 
-          <section class="stanza">
-            <span class="elevation-tag">+6.40</span>
-            <div class="lines">
-              <p>星空下一转眼一万年</p>
-              <p>一万年里我化作顽石</p>
-              <p>陪着你的泪水发酸</p>
-            </div>
-          </section>
-        </article>
-      </main>
-
-      <!-- 底部图纸坐标翻页栏 -->
-      <div class="journal-qrcode-wrap">
-        <aside class="journal-code-assets" aria-label="日记物料标识">
+        </main>
+      </div>
+      <div class="page-footer">
+        <div class="journal-qrcode-wrap">
+          <aside class="journal-code-assets" aria-label="日记物料标识">
   <div class="journal-code-assets__meta">
     <strong class="journal-code-assets__heading">頁麵物料標識</strong>
     <span class="journal-code-assets__title"
@@ -361,8 +278,8 @@
     >
     <span class="journal-code-assets__hash">
       哈希:
-      <span class="journal-code-assets__hash-value" title="完整 MD5：E8ABA6A2C08361B5ED030957BC2CF79E"
-        >E8ABA6A2</span
+      <span class="journal-code-assets__hash-value" title="完整 MD5：E026DD00DE428B33E6356CDA39AFFAA8"
+        >E026DD00</span
       >
     </span>
   </div>
@@ -388,8 +305,8 @@
   </div>
 </aside>
 
-      </div>
-      <footer class="body-footer">
+        </div>
+        <footer class="body-footer">
   <div class="footer-iframe">
     <iframe src="https://365.kangwuyi.com/footer.html" title="网站页脚"></iframe>
   </div>
@@ -423,6 +340,7 @@
   })();
 </script>
 
+      </div>
     </div>
   </body>
 </html>

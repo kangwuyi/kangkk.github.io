@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
+    <head>
   <!-- 1. 字符编码：必须放在 <head> 最前面，防止中文乱码 -->
   <meta charset="UTF-8" />
   <!-- 2. 移动端视口适配：确保手机浏览器正常缩放，不会出现页面过小 -->
@@ -21,187 +22,339 @@
   <link rel="preconnect" href="https://365.kangwuyi.com" crossorigin />
   <!-- 2. 紧跟其后同步加载基准重置样式（置于 archive.css 等业务样式之前） -->
   <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/modern-normalize.min.css" />
-  <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/github-markdown.min.css" />
   <link rel="stylesheet" href="https://365.kangwuyi.com/assets/styles/root.css" />
-  <link rel="stylesheet" href="../assets/css/journal.css" />
-  <link rel="stylesheet" href="../assets/css/iframe.css" />
-  <style>
-    .page__waterChestnut-container code {
-      color: #c7254e;
-      background-color: #f9f2f4;
-      padding: 0 4px;
-      border-radius: 3px;
-      overflow-wrap: anywhere;
-    }
-
-    .page__waterChestnut-container {
-      font-family: Baskerville, "Goudy Old Style", "Palatino", "Book Antiqua", serif;
-      padding: 50px;
-      margin-bottom: 50px;
-      background: #fff;
-      position: relative;
-      /* box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2); */
-      border-left: 1px solid;
-      border-right: 1px solid;
-      border-image: linear-gradient(
-          180deg,
-          transparent 0%,
-          transparent 30%,
-          rgba(0, 0, 0, 0.1) 100%
-        )
-        1 1 1 1;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-    }
-
-    .page__waterChestnut-container::before,
-    .page__waterChestnut-container::after {
-      content: "";
-      position: absolute;
-      z-index: -2;
-      bottom: 15px;
-      left: 10px;
-      width: 50%;
-      height: 20%;
-      box-shadow: 0 15px 10px rgba(0, 0, 0, 0.7);
-      transform: rotate(-3deg);
-    }
-
-    .page__waterChestnut-container::after {
-      right: 10px;
-      left: auto;
-      -webkit-transform: rotate(3deg);
-      transform: rotate(3deg);
-    }
-
-    .poem-entry {
-      max-width: 900px;
-    }
-
-    .page__waterChestnut-container pre {
-      padding: 20px;
-      position: relative;
-      box-sizing: content-box;
-      display: block;
-      line-height: 1.42857143;
-      word-break: break-all;
-      word-wrap: break-word;
-      border-radius: 0.4em;
-      overflow-x: hidden;
-      font-size: 10pt;
-      white-space: pre;
-      box-shadow: 0 12px 20px -10px rgba(81, 64, 49, 0.6);
-      color: #87968e;
-      /* background: #fff2e3; */
-      text-align: center;
-      width: 700px;
-      margin: 50px auto;
-      z-index: 100;
-      perspective: 700px;
-      backface-visibility: hidden;
-      border: none;
-    }
-
-    .page__waterChestnut-container code {
-      overflow-y: auto;
-      color: #c7254e;
-      background-color: #f9f2f4;
-      padding: 0 4px;
-      border-radius: 3px;
-    }
-
-    .page__waterChestnut-container code.text {
-      white-space: break-spaces;
-      word-break: break-all;
-    }
-
-    @media (max-width: 600px) {
-      .page__waterChestnut-container {
-        padding: 28px 20px;
-        margin: 28px auto 36px;
-      }
-
-      .page__waterChestnut-container pre {
-        margin-bottom: 32px;
-        padding: 16px;
-        font-size: 9pt;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="../assets/css/pome-base.css" />
+  <link rel="stylesheet" href="../assets/css/footer-iframe.css" />
 </head>
 
+    <style>
+      :root {
+        --bg: #ffffff;
+        --ink: #111111;
+        --ink-soft: #8c8c8c;
+        --spine: rgba(0, 0, 0, 0.065);
+        --vermilion: #cc2929;
+        --font-serif: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+        --font-mono: "SFMono-Regular", Consolas, Menlo, monospace;
+        --spine-position: 38.2%;
+        --spine-clearance: 3.2vw;
+        --title-offset: 37.45%;
+        --title-bottom-margin: 11vh;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        background-color: var(--bg);
+        color: var(--ink);
+        font-family: var(--font-serif);
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+
+      ::selection {
+        background: var(--ink);
+        color: var(--bg);
+      }
+
+      /* 贯穿整张纯白画面的极微纸脊折痕（黄金分割偏左 38.2% 处） */
+      .paper-spine {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: var(--spine-position);
+        width: 1px;
+        background: linear-gradient(
+          to bottom,
+          transparent 0%,
+          var(--spine) 12%,
+          var(--spine) 88%,
+          transparent 100%
+        );
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      .sheet {
+        width: 100%;
+        min-height: 100vh;
+        padding: 14vh 0 22vh;
+        position: relative;
+        z-index: 2;
+      }
+
+      .poem-sculpture {
+        width: 100%;
+        margin: 0;
+      }
+
+      /* 诗题：从 38.2% 纸脊折痕向右悬挑伸出 */
+      .title-cantilever {
+        margin-left: var(--title-offset);
+        padding-left: var(--spine-clearance);
+        margin-bottom: var(--title-bottom-margin);
+        position: relative;
+      }
+
+      /* 折痕交点处的微缩朱红印记 */
+      .title-cantilever::before {
+        content: "";
+        position: absolute;
+        left: -3px;
+        top: 0.45em;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background-color: var(--vermilion);
+      }
+
+      .specimen-id {
+        display: block;
+        font-family: var(--font-mono);
+        font-size: 10px;
+        letter-spacing: 0.28em;
+        color: var(--ink-soft);
+        margin-bottom: 0.9rem;
+      }
+
+      .title-cantilever h1 {
+        font-size: clamp(1.85rem, 3.1vw, 2.75rem);
+        font-weight: 400;
+        letter-spacing: 0.26em;
+        line-height: 1.3;
+        color: var(--ink);
+      }
+
+      /* 二十四行诗的空间建筑流 */
+      .verse-architecture {
+        display: flex;
+        flex-direction: column;
+        gap: 8.5vh;
+      }
+
+      /* 每一行诗句基础排版 */
+      .verse-architecture p {
+        position: relative;
+        font-size: clamp(1.02rem, 1.28vw, 1.22rem);
+        line-height: 2.35;
+        letter-spacing: 0.16em;
+        color: var(--ink);
+        transition:
+          opacity 0.45s ease,
+          transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      /* 悬停时隐现的极细行号坐标 */
+      .verse-architecture p::after {
+        content: attr(data-n);
+        font-family: var(--font-mono);
+        font-size: 9px;
+        letter-spacing: 0.1em;
+        color: var(--vermilion);
+        margin-left: 1.2em;
+        opacity: 0;
+        transition: opacity 0.35s ease;
+      }
+
+      .verse-architecture p:hover::after {
+        opacity: 0.85;
+      }
+
+      /* 悬停焦点隔离：整首诗静默退隐，唯独目光所及之句清晰浮现 */
+      .verse-architecture:hover p {
+        opacity: 0.24;
+      }
+
+      .verse-architecture p:hover {
+        opacity: 1;
+      }
+
+      /* =========================================================
+   四重空间象限构成：让 24 行字在纯白纸面上形成雕塑般的重力平衡
+   ========================================================= */
+
+      /* 第一节（01-06）：紧贴 38.2% 纸脊左侧，右对齐向折痕靠拢 */
+      .s-west {
+        width: var(--spine-position);
+        padding-right: var(--spine-clearance);
+        text-align: right;
+      }
+      .s-west p::after {
+        margin-left: 0;
+        margin-right: 1.2em;
+        float: left;
+        line-height: 2.8;
+      }
+
+      /* 第二节（07-12）：跨过纸脊，从 38.2% 向右悬挑生长 */
+      .s-east {
+        margin-left: var(--spine-position);
+        padding-left: var(--spine-clearance);
+      }
+
+      .s-west p:hover {
+        transform: translateX(-6px);
+      }
+
+      .s-east p:hover,
+      .s-drift p:hover,
+      .s-axis p:hover {
+        transform: translateX(6px);
+      }
+
+      /* 第三节（13-18）：向画面右侧远端漂移（54%），字距微展如风过水面 */
+      .s-drift {
+        margin-left: 54%;
+        padding-right: 4vw;
+      }
+      .s-drift p {
+        letter-spacing: 0.22em;
+      }
+      /* 第四节（19-24）：回落至 26% 处横跨纸脊，成为整首诗最稳固的基座 */
+      .s-axis {
+        margin-left: 26%;
+      }
+      .s-axis p:nth-child(even) {
+        padding-left: 4.5vw;
+      }
+      /* =========================================================
+   纯 CSS 滚动驱动风动微视差（Zero-JS Scroll-Driven Drift）
+   随滚轮缓缓经过视口时，四节诗产生极克制的水平呼吸位移
+   ========================================================= */
+      @supports (animation-timeline: view()) {
+        @keyframes breeze-west {
+          from {
+            transform: translateX(-22px);
+            opacity: 0.35;
+          }
+          35%,
+          65% {
+            transform: translateX(0);
+            opacity: 1;
+          }
+          to {
+            transform: translateX(12px);
+            opacity: 0.45;
+          }
+        }
+
+        @keyframes breeze-east {
+          from {
+            transform: translateX(26px);
+            opacity: 0.35;
+          }
+          35%,
+          65% {
+            transform: translateX(0);
+            opacity: 1;
+          }
+          to {
+            transform: translateX(-14px);
+            opacity: 0.45;
+          }
+        }
+
+        .s-west,
+        .s-axis {
+          animation: breeze-west linear both;
+          animation-timeline: view();
+          animation-range: cover 0% cover 100%;
+        }
+
+        .s-east,
+        .s-drift {
+          animation: breeze-east linear both;
+          animation-timeline: view();
+          animation-range: cover 0% cover 100%;
+        }
+      }
+
+      /* 移动端自适应：保留纸脊左侧单轴韵律 */
+      @media (max-width: 820px) {
+        :root {
+          --spine-position: 28px;
+          --spine-clearance: 24px;
+          --title-offset: 28px;
+          --title-bottom-margin: 7vh;
+        }
+
+        .s-west,
+        .s-east,
+        .s-drift,
+        .s-axis {
+          width: auto;
+          margin-left: var(--spine-position);
+          padding-left: var(--spine-clearance);
+          padding-right: var(--spine-clearance);
+          text-align: left;
+        }
+        .s-west p::after {
+          float: none;
+          margin-right: 0;
+          margin-left: 1em;
+        }
+        .s-axis p:nth-child(even) {
+          padding-left: 1.5rem;
+        }
+      }
+    </style>
+  </head>
   <body>
 <!-- inter html -->
-    <div class="wrap journal-wrap">
-      <div class="wrap-dot" aria-hidden="true"></div>
+    <!-- 贯穿画面的 1px 隐形纸脊折痕 -->
+    <div class="paper-spine" aria-hidden="true"></div>
+    <div class="page-body">
+      <div class="page-context">
+        <main class="sheet">
+          <figure class="poem-sculpture">
+            <!-- 悬挑诗题：位于折痕右上象限 -->
+            <figcaption class="title-cantilever">
+              <span class="specimen-id"
+                >五一 /
+                六月五日</span
+              >
+              <h1>青草香</h1>
+            </figcaption>
 
-      <header class="journal-topbar">
-        <a class="journal-back" href="index.html">
-          <img src="https://365.kangwuyi.com/assets/images/gohome-v1.svg" alt="" />
-        </a>
-        <p class="journal-wordmark">
-          <span>5th</span> /
-          Jun
-        </p>
-        <img
-          class="hero-kangkang"
-          src="https://365.kangwuyi.com/assets/stamp/kangkang-v2.png"
-          data-cubox-image-id="1222674c9e98f1e5c3e917e332f692cf"
-          data-cubox-image-index="1"
-          data-cubox-image-load="false" />
-      </header>
+            <!-- 二十四行诗：依附纸脊左右悬挑的建筑拓扑结构 -->
+            <div class="verse-architecture">
+              <section class="s-west">
+<p data-n="01">青草香，</p>
+<p data-n="02">花依旧，</p>
+<p data-n="03">过眼事如烟，</p>
+<p data-n="04">只有人如故。</p>
+</section>
+<section class="s-east">
+<p data-n="05">漫蝶飞，</p>
+<p data-n="06">七彩木，</p>
+<p data-n="07">怎见鹊桥边，</p>
+<p data-n="08">牛郎织女遇。</p>
+</section>
+<section class="s-drift">
+<p data-n="09">瓜藤下，</p>
+<p data-n="10">细雨绵，</p>
+<p data-n="11">几昼夜无眠，</p>
+<p data-n="12">挂念心肠穿。</p>
+</section>
+<section class="s-axis">
+<p data-n="13">思绪飞，</p>
+<p data-n="14">盼祈愿，</p>
+<p data-n="15">两人依两人伴，</p>
+<p data-n="16">水月镜花梦里缘...</p>
+</section>
 
-      <main class="journal-layout">
-        <aside class="journal-aside" aria-label="Journal">
-          <img
-            class="hero-wuyizhiyin"
-            src="https://365.kangwuyi.com/assets/stamp/wuyizhiyin.png"
-            data-cubox-image-id="ef03b3aaad473c8a2e45ab74bbe3f8e4"
-            data-cubox-image-index="0"
-            data-cubox-image-load="false" />
-        </aside>
-
-        <article class="journal-entry">
-          <header class="journal-entry-header">
-            <h1 class="md-title">
-              青草香
-              <img
-                class="md-title-img"
-                src="https://365.kangwuyi.com/legacy/assets/images/red-bow.png"
-                alt="" />
-            </h1>
-          </header>
-          <div class="md-content markdown-body"><section>
-<p>青草香，</p>
-<p>花依旧，</p>
-<p>过眼事如烟，</p>
-<p>只有人如故。</p>
-</section>
-<section>
-<p>漫蝶飞，</p>
-<p>七彩木，</p>
-<p>怎见鹊桥边，</p>
-<p>牛郎织女遇。</p>
-</section>
-<section>
-<p>瓜藤下，</p>
-<p>细雨绵，</p>
-<p>几昼夜无眠，</p>
-<p>挂念心肠穿。</p>
-</section>
-<section>
-<p>思绪飞，</p>
-<p>盼祈愿，</p>
-<p>两人依两人伴，</p>
-<p>水月镜花梦里缘...</p>
-</section>
-</div>
-        </article>
-      </main>
-      <div class="githubchart-wrap">
-        <img src="https://kangwuyi.github.io/githubchart-api/githubchart-green.svg" alt="" />
+            </div>
+          </figure>
+        </main>
       </div>
-      <div class="journal-qrcode-wrap">
-        <aside class="journal-code-assets" aria-label="日记物料标识">
+      <div class="page-footer">
+        <div class="journal-qrcode-wrap">
+          <aside class="journal-code-assets" aria-label="日记物料标识">
   <div class="journal-code-assets__meta">
     <strong class="journal-code-assets__heading">頁麵物料標識</strong>
     <span class="journal-code-assets__title"
@@ -210,8 +363,8 @@
     >
     <span class="journal-code-assets__hash">
       哈希:
-      <span class="journal-code-assets__hash-value" title="完整 MD5：36458899C4495DAC1C65C960763F5E12"
-        >36458899</span
+      <span class="journal-code-assets__hash-value" title="完整 MD5：CEDEA637560C8669E112FB02F95ECFA0"
+        >CEDEA637</span
       >
     </span>
   </div>
@@ -237,8 +390,8 @@
   </div>
 </aside>
 
-      </div>
-      <footer class="body-footer">
+        </div>
+        <footer class="body-footer">
   <div class="footer-iframe">
     <iframe src="https://365.kangwuyi.com/footer.html" title="网站页脚"></iframe>
   </div>
@@ -272,6 +425,7 @@
   })();
 </script>
 
+      </div>
     </div>
   </body>
 </html>

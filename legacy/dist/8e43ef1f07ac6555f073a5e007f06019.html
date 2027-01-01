@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
+    <head>
   <!-- 1. 字符编码：必须放在 <head> 最前面，防止中文乱码 -->
   <meta charset="UTF-8" />
   <!-- 2. 移动端视口适配：确保手机浏览器正常缩放，不会出现页面过小 -->
@@ -21,172 +22,287 @@
   <link rel="preconnect" href="https://365.kangwuyi.com" crossorigin />
   <!-- 2. 紧跟其后同步加载基准重置样式（置于 archive.css 等业务样式之前） -->
   <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/modern-normalize.min.css" />
-  <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/github-markdown.min.css" />
   <link rel="stylesheet" href="https://365.kangwuyi.com/assets/styles/root.css" />
-  <link rel="stylesheet" href="../assets/css/journal.css" />
-  <link rel="stylesheet" href="../assets/css/iframe.css" />
-  <style>
-    .page__waterChestnut-container code {
-      color: #c7254e;
-      background-color: #f9f2f4;
-      padding: 0 4px;
-      border-radius: 3px;
-      overflow-wrap: anywhere;
-    }
-
-    .page__waterChestnut-container {
-      font-family: Baskerville, "Goudy Old Style", "Palatino", "Book Antiqua", serif;
-      padding: 50px;
-      margin-bottom: 50px;
-      background: #fff;
-      position: relative;
-      /* box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2); */
-      border-left: 1px solid;
-      border-right: 1px solid;
-      border-image: linear-gradient(
-          180deg,
-          transparent 0%,
-          transparent 30%,
-          rgba(0, 0, 0, 0.1) 100%
-        )
-        1 1 1 1;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-    }
-
-    .page__waterChestnut-container::before,
-    .page__waterChestnut-container::after {
-      content: "";
-      position: absolute;
-      z-index: -2;
-      bottom: 15px;
-      left: 10px;
-      width: 50%;
-      height: 20%;
-      box-shadow: 0 15px 10px rgba(0, 0, 0, 0.7);
-      transform: rotate(-3deg);
-    }
-
-    .page__waterChestnut-container::after {
-      right: 10px;
-      left: auto;
-      -webkit-transform: rotate(3deg);
-      transform: rotate(3deg);
-    }
-
-    .poem-entry {
-      max-width: 900px;
-    }
-
-    .page__waterChestnut-container pre {
-      padding: 20px;
-      position: relative;
-      box-sizing: content-box;
-      display: block;
-      line-height: 1.42857143;
-      word-break: break-all;
-      word-wrap: break-word;
-      border-radius: 0.4em;
-      overflow-x: hidden;
-      font-size: 10pt;
-      white-space: pre;
-      box-shadow: 0 12px 20px -10px rgba(81, 64, 49, 0.6);
-      color: #87968e;
-      /* background: #fff2e3; */
-      text-align: center;
-      width: 700px;
-      margin: 50px auto;
-      z-index: 100;
-      perspective: 700px;
-      backface-visibility: hidden;
-      border: none;
-    }
-
-    .page__waterChestnut-container code {
-      overflow-y: auto;
-      color: #c7254e;
-      background-color: #f9f2f4;
-      padding: 0 4px;
-      border-radius: 3px;
-    }
-
-    .page__waterChestnut-container code.text {
-      white-space: break-spaces;
-      word-break: break-all;
-    }
-
-    @media (max-width: 600px) {
-      .page__waterChestnut-container {
-        padding: 28px 20px;
-        margin: 28px auto 36px;
-      }
-
-      .page__waterChestnut-container pre {
-        margin-bottom: 32px;
-        padding: 16px;
-        font-size: 9pt;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="../assets/css/pome-base.css" />
+  <link rel="stylesheet" href="../assets/css/footer-iframe.css" />
 </head>
 
+    <style>
+      :root {
+        --bg: #ffffff;
+        --ink: #0f0f0f;
+        --ink-dim: #cccccc;
+        --ink-mid: #737373;
+        --hairline: #ebebeb;
+        --font-serif: "Noto Serif SC", "Songti SC", serif;
+        --font-sans: "Noto Sans SC", sans-serif;
+        --font-mono: "JetBrains Mono", monospace;
+        --guide-columns: 8vw 1fr 1fr 8vw;
+        --stage-padding: 14vh 8vw 16vh;
+        --line-index-width: 48px;
+        --verse-font-size: clamp(1.35rem, 2.5vw, 2.15rem);
+        --verse-letter-spacing: 0.14em;
+        --verse-indent-2: 14%;
+        --verse-indent-3: 6%;
+        --verse-indent-4: 28%;
+        --verse-indent-5: 18%;
+        --verse-indent-6: 42%;
+        --verse-indent-7: 36%;
+      }
+
+      html,
+      body {
+        width: 100%;
+        min-height: 100vh;
+        background-color: var(--bg);
+        color: var(--ink);
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+
+      /* 瑞士结构主义背景参考线（极淡，构建建筑网格感） */
+      .grid-guides {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        display: grid;
+        grid-template-columns: var(--guide-columns);
+        z-index: 0;
+      }
+
+      .grid-guides span {
+        border-right: 1px solid var(--hairline);
+      }
+
+      .grid-guides span:first-child {
+        border-left: 1px solid var(--hairline);
+      }
+
+      /* 视口四角精密坐标标注（获奖设计标志性微排版） */
+      .corner-meta {
+        position: fixed;
+        font-family: var(--font-mono);
+        font-size: 10px;
+        letter-spacing: 0.14em;
+        color: var(--ink-mid);
+        z-index: 10;
+        text-transform: uppercase;
+      }
+
+      .top-left,
+      .top-right {
+        top: 28px;
+      }
+
+      .bottom-left,
+      .bottom-right {
+        bottom: 28px;
+      }
+
+      .top-left,
+      .bottom-left {
+        left: 32px;
+      }
+
+      .top-right,
+      .bottom-right {
+        right: 32px;
+        text-align: right;
+      }
+
+      /* 主展陈舞台 */
+      .stage {
+        position: relative;
+        z-index: 1;
+        min-height: 100vh;
+        padding: var(--stage-padding);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      /* 诗题区：反常理的微缩处理，将视觉重心完全让渡给六行诗句 */
+      .poem-header {
+        display: flex;
+        align-items: baseline;
+        gap: 20px;
+        margin-bottom: 10vh;
+      }
+
+      .poem-title {
+        font-family: var(--font-sans);
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.28em;
+        color: var(--ink);
+      }
+
+      .poem-author {
+        font-family: var(--font-serif);
+        font-size: 12px;
+        font-weight: 300;
+        color: var(--ink-mid);
+        letter-spacing: 0.12em;
+      }
+
+      /* 核心：六行诗“空间乐谱”矩阵 */
+      .stage section {
+        display: flex;
+        flex-direction: column;
+        gap: 3.4vh;
+        width: 100%;
+      }
+
+      .stage section > div {
+        display: grid;
+        grid-template-columns: var(--line-index-width) 1fr;
+        align-items: baseline;
+        cursor: default;
+        transition:
+          opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+          transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      /* 交互核心：当鼠标悬停某一行时，其余五行自动退隐为浅灰，制造剧场聚光灯效果 */
+      .stage section:hover div {
+        opacity: 0.22;
+      }
+
+      .stage section div:hover {
+        opacity: 1;
+        transform: translateX(8px);
+      }
+
+      .stage section div span {
+        font-family: var(--font-mono);
+        font-size: 10px;
+        color: var(--ink-mid);
+        letter-spacing: 0.08em;
+        user-select: none;
+      }
+
+      .stage section div p {
+        font-family: var(--font-serif);
+        font-size: var(--verse-font-size);
+        font-weight: 400;
+        line-height: 1.5;
+        letter-spacing: var(--verse-letter-spacing);
+        color: var(--ink);
+        /* 利用 CSS 变量控制每一行的水平呼吸位移，形成视觉韵律 */
+        padding-left: var(--indent, 0%);
+      }
+
+      /* 打破单调的音律阶梯缩进（模拟呼吸与停顿） */
+      .stage section div:nth-child(2) {
+        --indent: var(--verse-indent-2);
+      }
+      .stage section div:nth-child(3) {
+        --indent: var(--verse-indent-3);
+      }
+      .stage section div:nth-child(4) {
+        --indent: var(--verse-indent-4);
+      }
+      .stage section div:nth-child(5) {
+        --indent: var(--verse-indent-5);
+      }
+      .stage section div:nth-child(6) {
+        --indent: var(--verse-indent-6);
+      }
+      .stage section div:nth-child(7) {
+        --indent: var(--verse-indent-7);
+      }
+
+      /* 底部阅读节奏指示条 */
+      .footer-note {
+        margin-top: 12vh;
+        display: flex;
+        justify-content: flex-end;
+      }
+
+      .poetic-breath {
+        font-family: var(--font-serif);
+        font-size: 12px;
+        font-weight: 300;
+        color: var(--ink-mid);
+        letter-spacing: 0.16em;
+        border-top: 1px solid var(--ink);
+        padding-top: 10px;
+        width: 220px;
+      }
+
+      /* 移动端自适应：收敛阶梯幅度，保证小屏阅读完整性 */
+      @media (max-width: 768px) {
+        :root {
+          --guide-columns: 24px 1fr 24px;
+          --stage-padding: 48px 24px;
+          --line-index-width: 32px;
+          --verse-font-size: 1.25rem;
+          --verse-letter-spacing: 0.08em;
+          --verse-indent-2: 6%;
+          --verse-indent-3: 2%;
+          --verse-indent-4: 12%;
+          --verse-indent-5: 6%;
+          --verse-indent-6: 18%;
+          --verse-indent-7: 12%;
+        }
+
+        .grid-guides span:nth-child(3) {
+          display: none;
+        }
+        .corner-meta {
+          display: none;
+        }
+      }
+    </style>
+  </head>
   <body>
 <!-- inter html -->
-    <div class="wrap journal-wrap">
-      <div class="wrap-dot" aria-hidden="true"></div>
+    <!-- 极细建筑网格线 -->
+    <div class="grid-guides" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
 
-      <header class="journal-topbar">
-        <a class="journal-back" href="index.html">
-          <img src="https://365.kangwuyi.com/assets/images/gohome-v1.svg" alt="" />
-        </a>
-        <p class="journal-wordmark">
-          <span>29th</span> /
-          May
-        </p>
-        <img
-          class="hero-kangkang"
-          src="https://365.kangwuyi.com/assets/stamp/kangkang-v2.png"
-          data-cubox-image-id="1222674c9e98f1e5c3e917e332f692cf"
-          data-cubox-image-index="1"
-          data-cubox-image-load="false" />
-      </header>
+    <!-- 视口四角瑞士排印坐标 -->
+    <div class="corner-meta top-left">SIX LINES / 01</div>
+    <div class="corner-meta top-right">PURE WHITE · #FFFFFF</div>
+    <div class="corner-meta bottom-left">HOVER TO ISOLATE VERSE</div>
+    <div class="corner-meta bottom-right">35°01′N 135°46′E</div>
 
-      <main class="journal-layout">
-        <aside class="journal-aside" aria-label="Journal">
-          <img
-            class="hero-wuyizhiyin"
-            src="https://365.kangwuyi.com/assets/stamp/wuyizhiyin.png"
-            data-cubox-image-id="ef03b3aaad473c8a2e45ab74bbe3f8e4"
-            data-cubox-image-index="0"
-            data-cubox-image-load="false" />
-        </aside>
-
-        <article class="journal-entry">
-          <header class="journal-entry-header">
-            <h1 class="md-title">
-              笑美如颜
-              <img
-                class="md-title-img"
-                src="https://365.kangwuyi.com/legacy/assets/images/red-bow.png"
-                alt="" />
-            </h1>
+    <!-- body -->
+    <div class="page-body">
+      <div class="page-context">
+        <main class="stage">
+          <!-- 极简微缩标题栏 -->
+          <header class="poem-header">
+            <h1 class="poem-title">笑美如颜</h1>
+            <span class="poem-author"
+              >——
+              五月二十九日</span
+            >
           </header>
-          <div class="md-content markdown-body"><section>
-<p>风尘绝，只把相思泪情牵</p>
-<p>过往事，了如无悔恨不来</p>
-<p>念何处，听雨今夜无眠</p>
-<p>箫声断，嘶哑两眼云烟</p>
-<p>错已错，一行刻字心上</p>
-<p>乱已乱，一缕旧日难猜</p>
-<p>一抹断肠天，只愿你永远笑美如颜</p>
+
+          <section>
+<div><span>01</span><p>风尘绝，只把相思泪情牵</p></div>
+<div><span>02</span><p>过往事，了如无悔恨不来</p></div>
+<div><span>03</span><p>念何处，听雨今夜无眠</p></div>
+<div><span>04</span><p>箫声断，嘶哑两眼云烟</p></div>
+<div><span>05</span><p>错已错，一行刻字心上</p></div>
+<div><span>06</span><p>乱已乱，一缕旧日难猜</p></div>
+<div><span>07</span><p>一抹断肠天，只愿你永远笑美如颜</p></div>
 </section>
-</div>
-        </article>
-      </main>
-      <div class="githubchart-wrap">
-        <img src="https://kangwuyi.github.io/githubchart-api/githubchart-green.svg" alt="" />
+
+
+          <footer class="footer-note">
+            <div class="poetic-breath">七行止 · 余白皆声</div>
+          </footer>
+        </main>
       </div>
-      <div class="journal-qrcode-wrap">
-        <aside class="journal-code-assets" aria-label="日记物料标识">
+      <div class="page-footer">
+        <div class="journal-qrcode-wrap">
+          <aside class="journal-code-assets" aria-label="日记物料标识">
   <div class="journal-code-assets__meta">
     <strong class="journal-code-assets__heading">頁麵物料標識</strong>
     <span class="journal-code-assets__title"
@@ -195,8 +311,8 @@
     >
     <span class="journal-code-assets__hash">
       哈希:
-      <span class="journal-code-assets__hash-value" title="完整 MD5：0F9D44EDFF50B4CE7321E28BEF5BB76F"
-        >0F9D44ED</span
+      <span class="journal-code-assets__hash-value" title="完整 MD5：274DF7209D5EE5A72A31FBBD4C4CAA76"
+        >274DF720</span
       >
     </span>
   </div>
@@ -222,8 +338,8 @@
   </div>
 </aside>
 
-      </div>
-      <footer class="body-footer">
+        </div>
+        <footer class="body-footer">
   <div class="footer-iframe">
     <iframe src="https://365.kangwuyi.com/footer.html" title="网站页脚"></iframe>
   </div>
@@ -257,6 +373,7 @@
   })();
 </script>
 
+      </div>
     </div>
   </body>
 </html>

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
+    <head>
   <!-- 1. 字符编码：必须放在 <head> 最前面，防止中文乱码 -->
   <meta charset="UTF-8" />
   <!-- 2. 移动端视口适配：确保手机浏览器正常缩放，不会出现页面过小 -->
@@ -21,169 +22,270 @@
   <link rel="preconnect" href="https://365.kangwuyi.com" crossorigin />
   <!-- 2. 紧跟其后同步加载基准重置样式（置于 archive.css 等业务样式之前） -->
   <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/modern-normalize.min.css" />
-  <link rel="stylesheet" href="https://365.kangwuyi.com/assets/libs/github-markdown.min.css" />
   <link rel="stylesheet" href="https://365.kangwuyi.com/assets/styles/root.css" />
-  <link rel="stylesheet" href="../assets/css/journal.css" />
-  <link rel="stylesheet" href="../assets/css/iframe.css" />
-  <style>
-    .page__waterChestnut-container code {
-      color: #c7254e;
-      background-color: #f9f2f4;
-      padding: 0 4px;
-      border-radius: 3px;
-      overflow-wrap: anywhere;
-    }
-
-    .page__waterChestnut-container {
-      font-family: Baskerville, "Goudy Old Style", "Palatino", "Book Antiqua", serif;
-      padding: 50px;
-      margin-bottom: 50px;
-      background: #fff;
-      position: relative;
-      /* box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2); */
-      border-left: 1px solid;
-      border-right: 1px solid;
-      border-image: linear-gradient(
-          180deg,
-          transparent 0%,
-          transparent 30%,
-          rgba(0, 0, 0, 0.1) 100%
-        )
-        1 1 1 1;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-    }
-
-    .page__waterChestnut-container::before,
-    .page__waterChestnut-container::after {
-      content: "";
-      position: absolute;
-      z-index: -2;
-      bottom: 15px;
-      left: 10px;
-      width: 50%;
-      height: 20%;
-      box-shadow: 0 15px 10px rgba(0, 0, 0, 0.7);
-      transform: rotate(-3deg);
-    }
-
-    .page__waterChestnut-container::after {
-      right: 10px;
-      left: auto;
-      -webkit-transform: rotate(3deg);
-      transform: rotate(3deg);
-    }
-
-    .poem-entry {
-      max-width: 900px;
-    }
-
-    .page__waterChestnut-container pre {
-      padding: 20px;
-      position: relative;
-      box-sizing: content-box;
-      display: block;
-      line-height: 1.42857143;
-      word-break: break-all;
-      word-wrap: break-word;
-      border-radius: 0.4em;
-      overflow-x: hidden;
-      font-size: 10pt;
-      white-space: pre;
-      box-shadow: 0 12px 20px -10px rgba(81, 64, 49, 0.6);
-      color: #87968e;
-      /* background: #fff2e3; */
-      text-align: center;
-      width: 700px;
-      margin: 50px auto;
-      z-index: 100;
-      perspective: 700px;
-      backface-visibility: hidden;
-      border: none;
-    }
-
-    .page__waterChestnut-container code {
-      overflow-y: auto;
-      color: #c7254e;
-      background-color: #f9f2f4;
-      padding: 0 4px;
-      border-radius: 3px;
-    }
-
-    .page__waterChestnut-container code.text {
-      white-space: break-spaces;
-      word-break: break-all;
-    }
-
-    @media (max-width: 600px) {
-      .page__waterChestnut-container {
-        padding: 28px 20px;
-        margin: 28px auto 36px;
-      }
-
-      .page__waterChestnut-container pre {
-        margin-bottom: 32px;
-        padding: 16px;
-        font-size: 9pt;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="../assets/css/pome-base.css" />
+  <link rel="stylesheet" href="../assets/css/footer-iframe.css" />
 </head>
 
+    <style>
+      :root {
+        --bg: #ffffff;
+        --ink: #141414;
+        --ink-secondary: #595959;
+        --ink-faint: #999999;
+        --line: #e5e5e5;
+        --font-serif: "Noto Serif SC", "Songti SC", serif;
+        --font-sans: "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+        --layout-max-width: 1200px;
+        --canvas-padding-top: 110px;
+        --canvas-padding-bottom: 160px;
+        --grid-column-gap: 32px;
+        --quote-left-inset: -64px;
+      }
+
+      .header-ruler,
+      .meta-tag a,
+      .meta-abstract,
+      .bottom-colophon,
+      .article-title,
+      .cantilever-quote span,
+      .chapter-mark {
+        font-family: var(--font-sans);
+      }
+
+      body {
+        background-color: var(--bg);
+        color: var(--ink);
+        font-family: var(--font-serif);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .header-ruler,
+      .canvas-grid {
+        max-width: var(--layout-max-width);
+        margin: 0 auto;
+      }
+
+      .header-ruler {
+        padding-top: 36px;
+        border-bottom: 1px solid var(--ink);
+        padding-bottom: 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .header-ruler .index-num {
+        font-weight: 700;
+      }
+
+      .canvas-grid {
+        display: grid;
+        grid-template-columns: 3fr 1fr 5fr; /* 黄金比例非对称切分 */
+        column-gap: var(--grid-column-gap);
+        padding-top: var(--canvas-padding-top);
+        padding-bottom: var(--canvas-padding-bottom);
+      }
+
+      .marginalia-col {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding-right: 24px;
+      }
+
+      .meta-block {
+        position: sticky;
+        top: 48px;
+      }
+
+      .meta-tag {
+        margin-bottom: 24px;
+        display: block;
+      }
+      .meta-tag a {
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.15em;
+        color: var(--ink-faint);
+      }
+
+      .meta-abstract {
+        font-size: 13px;
+        line-height: 1.8;
+        color: var(--ink-secondary);
+        font-weight: 300;
+        max-width: 240px;
+        border-top: 1px solid var(--line);
+        padding-top: 16px;
+      }
+
+      .bottom-colophon {
+        font-size: 11px;
+        line-height: 1.9;
+        color: var(--ink-faint);
+        letter-spacing: 0.08em;
+      }
+
+      .gutter-space {
+        pointer-events: none;
+      }
+
+      .article-col {
+        max-width: 560px;
+      }
+
+      .article-title {
+        font-size: clamp(2.2rem, 4vw, 3.2rem);
+        font-weight: 700;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+        margin-bottom: 16px;
+      }
+
+      .article-subtitle {
+        font-family: var(--font-serif);
+        font-size: 1.1rem;
+        font-weight: 300;
+        color: var(--ink-secondary);
+        margin-bottom: 72px;
+        letter-spacing: 0.06em;
+      }
+
+      .prose p {
+        font-size: 1.05rem;
+        font-weight: 400;
+        line-height: 2.05;
+        color: var(--ink);
+        margin-bottom: 2.2em;
+        letter-spacing: 0.03em;
+        text-align: justify;
+      }
+
+      .prose p:first-of-type::first-letter {
+        font-size: 2.8em;
+        float: left;
+        line-height: 1;
+        padding-right: 12px;
+        padding-top: 4px;
+        font-weight: 600;
+      }
+
+      .cantilever-quote {
+        margin: 56px 0 56px var(--quote-left-inset);
+        padding-left: 24px;
+        border-left: 1px solid var(--ink);
+        font-family: var(--font-serif);
+        font-size: 1.15rem;
+        font-weight: 300;
+        line-height: 1.85;
+        color: var(--ink);
+        max-width: 480px;
+      }
+
+      .cantilever-quote span {
+        display: block;
+        margin-top: 12px;
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        color: var(--ink-faint);
+      }
+
+      .chapter-mark {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        color: var(--ink);
+        margin: 64px 0 28px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .chapter-mark::after {
+        content: "";
+        width: 24px;
+        height: 1px;
+        background-color: var(--ink);
+      }
+
+      @media (max-width: 900px) {
+        :root {
+          --canvas-padding-top: 56px;
+          --canvas-padding-bottom: 80px;
+          --quote-left-inset: 0;
+        }
+
+        .canvas-grid {
+          grid-template-columns: 1fr;
+        }
+        .gutter-space {
+          display: none;
+        }
+        .marginalia-col {
+          margin-bottom: 48px;
+        }
+        .meta-block {
+          position: static;
+        }
+        .bottom-colophon {
+          display: none;
+        }
+      }
+    </style>
+  </head>
   <body>
 <!-- inter html -->
-    <div class="wrap journal-wrap">
-      <div class="wrap-dot" aria-hidden="true"></div>
+    <div class="page-body">
+      <div class="page-context">
+        <main class="canvas-grid">
+          <!-- 左侧：边注与负空间 -->
+          <aside class="marginalia-col">
+            <div class="meta-block">
+              <span class="meta-tag">
+                <a href="https://365.kangwuyi.com/legacy/dist/index.html">INDEX — PAGE</a>
+              </span>
+              <p class="meta-abstract">
+                
+              </p>
+            </div>
 
-      <header class="journal-topbar">
-        <a class="journal-back" href="index.html">
-          <img src="https://365.kangwuyi.com/assets/images/gohome-v1.svg" alt="" />
-        </a>
-        <p class="journal-wordmark">
-          <span>19th</span> /
-          Mar
-        </p>
-        <img
-          class="hero-kangkang"
-          src="https://365.kangwuyi.com/assets/stamp/kangkang-v2.png"
-          data-cubox-image-id="1222674c9e98f1e5c3e917e332f692cf"
-          data-cubox-image-index="1"
-          data-cubox-image-load="false" />
-      </header>
+            <div class="bottom-colophon">
+              <div>TEXT / 五一</div>
+              <div>三月十九日</div>
+            </div>
+          </aside>
 
-      <main class="journal-layout">
-        <aside class="journal-aside" aria-label="Journal">
-          <img
-            class="hero-wuyizhiyin"
-            src="https://365.kangwuyi.com/assets/stamp/wuyizhiyin.png"
-            data-cubox-image-id="ef03b3aaad473c8a2e45ab74bbe3f8e4"
-            data-cubox-image-index="0"
-            data-cubox-image-load="false" />
-        </aside>
+          <!-- 中间：刻意留出的纯白隔离带 -->
+          <div class="gutter-space"></div>
 
-        <article class="journal-entry">
-          <header class="journal-entry-header">
-            <h1 class="md-title">
-              我们的好奇
-              <img
-                class="md-title-img"
-                src="https://365.kangwuyi.com/legacy/assets/images/red-bow.png"
-                alt="" />
-            </h1>
-          </header>
-          <div class="md-content markdown-body"><p>清晨的雾气还没有散去，天却以清明，新鲜的空气中弥漫着潮湿的味道，风又吹着你满身干爽，有些事就是这样矛盾，就如同我骑着车子从某条小道穿过，看见了路旁树上纷纷飘下的叶子，而自己却明明在昨天遇见过它们---在树枝上随着风摇摇摆摆并且是一身的绿色。</p>
+          <!-- 右侧：偏置正文流 -->
+          <article class="article-col">
+            <h1 class="article-title">我们的好奇</h1>
+            <div class="article-subtitle"></div>
+
+            <div class="prose">
+              <p>清晨的雾气还没有散去，天却以清明，新鲜的空气中弥漫着潮湿的味道，风又吹着你满身干爽，有些事就是这样矛盾，就如同我骑着车子从某条小道穿过，看见了路旁树上纷纷飘下的叶子，而自己却明明在昨天遇见过它们---在树枝上随着风摇摇摆摆并且是一身的绿色。</p>
 <p>虽然一地的黄叶就铺在我的脚下，我却仍在诧异秋天来的迅急，不过才朝夕间世界竟换了一个颜色，以至从前那深沉、晶莹的绿还在我的眼底留着影子。我好奇夏天是什么时候悄然遁去，而秋天又是什么时候悄然而来隐藏在昨晚明朗的月光下，然后在我们对视觉放松警惕时又忽然出现使我们对它措手不及。</p>
-<p>或许是因为秋风前些天在忙着吹熟麦子而忘了这里；或许是因为秋日一直在催落果子而无暇顾及；更或许秋天有意这样安排好捉弄我们这些早已对时间失去概念的人。我，好奇，好奇自己什么时候开始忘记了日历；我，好奇，好奇自己什么时候开始只记得这座城市里的这一段道路；不过，我更好奇从小就爱观察的自己从什么时候起竟只知道下雨是春绿色夏落叶是秋白雪是冬。</p>
-<p>时间在举足间流逝，随着越来越凝重的空气由万木的苏醒到大地的沉睡，其间经历多少又失去了多少，人也许不再愚昧，但不见得会从此高尚。自然在变，其间的种种缤纷色彩，你不经历过永远也想象不到它的美丽。我好奇，为什么儿时的记忆始终印在我的脑海里，是因为那里有花中飞舞的蝴蝶和懒散的蜗牛吗？</p>
+<blockquote class="cantilever-quote">
+“人闲桂花落，夜静春山空。月出惊山鸟，时鸣春涧中。”
+<span>Google Gemini 4 Hydrogen · 关联上下文生成片段</span>
+</blockquote><p>或许是因为秋风前些天在忙着吹熟麦子而忘了这里；或许是因为秋日一直在催落果子而无暇顾及；更或许秋天有意这样安排好捉弄我们这些早已对时间失去概念的人。我，好奇，好奇自己什么时候开始忘记了日历；我，好奇，好奇自己什么时候开始只记得这座城市里的这一段道路；不过，我更好奇从小就爱观察的自己从什么时候起竟只知道下雨是春绿色夏落叶是秋白雪是冬。</p>
+<div class="chapter-mark">II</div><p>时间在举足间流逝，随着越来越凝重的空气由万木的苏醒到大地的沉睡，其间经历多少又失去了多少，人也许不再愚昧，但不见得会从此高尚。自然在变，其间的种种缤纷色彩，你不经历过永远也想象不到它的美丽。我好奇，为什么儿时的记忆始终印在我的脑海里，是因为那里有花中飞舞的蝴蝶和懒散的蜗牛吗？</p>
 <p>一路走过去又一路走回来，空中飘起了雨丝，柳枝在风中摇摆，我边走边听这难得的宁静，月光渐渐从云头洒下，星星也探出头脚，此时人家的灯光早已熄灭，这一路的孤寂怕只有自己才懂，朝不见旭日，晚不见夕阳，一路陪着星星伴着月亮，慢慢地在路上。</p>
-<p>也许有一天，我会不再好奇，因为我已做了秋天飘落的叶子，等待我的将是重归尘土。我的疑惑就写在黄叶铺成的路上吧，好让后来的人知道珍惜自己眼中的生活。。。</p>
-</div>
-        </article>
-      </main>
-      <div class="githubchart-wrap">
-        <img src="https://kangwuyi.github.io/githubchart-api/githubchart-green.svg" alt="" />
+<p>也许有一天，我会不再好奇，因为我已做了秋天飘落的叶子，等待我的将是重归尘土。我的疑惑就写在黄叶铺成的路上吧，好让后来的人知道珍惜自己眼中的生活...</p>
+
+            </div>
+          </article>
+        </main>
       </div>
-      <div class="journal-qrcode-wrap">
-        <aside class="journal-code-assets" aria-label="日记物料标识">
+      <div class="page-footer">
+        <div class="journal-qrcode-wrap">
+          <aside class="journal-code-assets" aria-label="日记物料标识">
   <div class="journal-code-assets__meta">
     <strong class="journal-code-assets__heading">頁麵物料標識</strong>
     <span class="journal-code-assets__title"
@@ -192,8 +294,8 @@
     >
     <span class="journal-code-assets__hash">
       哈希:
-      <span class="journal-code-assets__hash-value" title="完整 MD5：3D9C03E24E8821B86DB129EEC86957E0"
-        >3D9C03E2</span
+      <span class="journal-code-assets__hash-value" title="完整 MD5：1ED6D8D9AA8A4D6E8C257A611034C0E2"
+        >1ED6D8D9</span
       >
     </span>
   </div>
@@ -220,8 +322,8 @@
   </div>
 </aside>
 
-      </div>
-      <footer class="body-footer">
+        </div>
+        <footer class="body-footer">
   <div class="footer-iframe">
     <iframe src="https://365.kangwuyi.com/footer.html" title="网站页脚"></iframe>
   </div>
@@ -255,6 +357,7 @@
   })();
 </script>
 
+      </div>
     </div>
   </body>
 </html>
