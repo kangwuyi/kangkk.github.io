@@ -1,12 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>六行诗 — 空间排印装置</title>
-    <link rel="preconnect" href="https://googleapis.com" />
-    <link rel="preconnect" href="https://gstatic.com" crossorigin />
-    <link href="https://googleapis.com" rel="stylesheet" />
+    <%- include('poem-header', { journal: journal }) %>
     <style>
       :root {
         --bg: #ffffff;
@@ -120,14 +115,14 @@
       }
 
       /* 核心：六行诗“空间乐谱”矩阵 */
-      .stanza-score {
+      .stage section {
         display: flex;
         flex-direction: column;
         gap: 3.4vh;
         width: 100%;
       }
 
-      .verse-row {
+      .stage section > div {
         display: grid;
         grid-template-columns: 48px 1fr;
         align-items: baseline;
@@ -138,16 +133,16 @@
       }
 
       /* 交互核心：当鼠标悬停某一行时，其余五行自动退隐为浅灰，制造剧场聚光灯效果 */
-      .stanza-score:hover .verse-row {
+      .stage section:hover div {
         opacity: 0.22;
       }
 
-      .stanza-score .verse-row:hover {
+      .stage section div:hover {
         opacity: 1;
         transform: translateX(8px);
       }
 
-      .verse-index {
+      .stage section div span {
         font-family: var(--font-mono);
         font-size: 10px;
         color: var(--ink-mid);
@@ -155,7 +150,7 @@
         user-select: none;
       }
 
-      .verse-text {
+      .stage section div p {
         font-family: var(--font-serif);
         font-size: clamp(1.35rem, 2.5vw, 2.15rem);
         font-weight: 400;
@@ -167,23 +162,26 @@
       }
 
       /* 打破单调的音律阶梯缩进（模拟呼吸与停顿） */
-      .verse-row:nth-child(1) {
+      .stage section div:nth-child(1) {
         --indent: 0%;
       }
-      .verse-row:nth-child(2) {
+      .stage section div:nth-child(2) {
         --indent: 14%;
       }
-      .verse-row:nth-child(3) {
+      .stage section div:nth-child(3) {
         --indent: 6%;
       }
-      .verse-row:nth-child(4) {
+      .stage section div:nth-child(4) {
         --indent: 28%;
       }
-      .verse-row:nth-child(5) {
+      .stage section div:nth-child(5) {
         --indent: 18%;
       }
-      .verse-row:nth-child(6) {
+      .stage section div:nth-child(6) {
         --indent: 42%;
+      }
+      .stage section div:nth-child(7) {
+        --indent: 36%;
       }
 
       /* 底部阅读节奏指示条 */
@@ -218,30 +216,33 @@
         .stage {
           padding: 48px 24px;
         }
-        .verse-row {
+        .stage section div {
           grid-template-columns: 32px 1fr;
         }
-        .verse-text {
+        .stage section div p {
           font-size: 1.25rem;
           letter-spacing: 0.08em;
         }
-        .verse-row:nth-child(1) {
+        .stage section div:nth-child(1) {
           --indent: 0%;
         }
-        .verse-row:nth-child(2) {
+        .stage section div:nth-child(2) {
           --indent: 6%;
         }
-        .verse-row:nth-child(3) {
+        .stage section div:nth-child(3) {
           --indent: 2%;
         }
-        .verse-row:nth-child(4) {
+        .stage section div:nth-child(4) {
           --indent: 12%;
         }
-        .verse-row:nth-child(5) {
+        .stage section div:nth-child(5) {
           --indent: 6%;
         }
-        .verse-row:nth-child(6) {
+        .stage section div:nth-child(6) {
           --indent: 18%;
+        }
+        .stage section div:nth-child(7) {
+          --indent: 12%;
         }
       }
     </style>
@@ -264,41 +265,20 @@
     <main class="stage">
       <!-- 极简微缩标题栏 -->
       <header class="poem-header">
-        <h1 class="poem-title">无题六行</h1>
+        <h1 class="poem-title"><%= journal.title %></h1>
         <span class="poem-author">—— 现代诗习作</span>
       </header>
 
-      <!-- 六行诗空间乐谱 -->
-      <section class="stanza-score" aria-label="六行诗正文">
-        <div class="verse-row">
-          <span class="verse-index">01</span>
-          <p class="verse-text">雪落在尚未命名的屋顶上</p>
-        </div>
-        <div class="verse-row">
-          <span class="verse-index">02</span>
-          <p class="verse-text">烟囱把整个黄昏译成白色</p>
-        </div>
-        <div class="verse-row">
-          <span class="verse-index">03</span>
-          <p class="verse-text">我们交换过一只冷掉的陶杯</p>
-        </div>
-        <div class="verse-row">
-          <span class="verse-index">04</span>
-          <p class="verse-text">却谁也没有先说出那个词</p>
-        </div>
-        <div class="verse-row">
-          <span class="verse-index">05</span>
-          <p class="verse-text">直到钟声从河对岸漫过来</p>
-        </div>
-        <div class="verse-row">
-          <span class="verse-index">06</span>
-          <p class="verse-text">把所有脚印收进同一场寂静</p>
-        </div>
-      </section>
+      <%- journal.content %>
 
       <footer class="footer-note">
-        <div class="poetic-breath">六行止 · 余白皆声</div>
+        <div class="poetic-breath">七行止 · 余白皆声</div>
       </footer>
+
+      <div class="journal-qrcode-wrap">
+        <%- include('journal-qrcode', { journal: journal }) %>
+      </div>
+      <%- include('journal-footer') %>
     </main>
   </body>
 </html>
