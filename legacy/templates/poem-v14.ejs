@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SPECIMEN NO. 24 — 短诗田野档案</title>
+    <style>
+      :root {
+        --bg: #ffffff;
+        --ink: #111111;
+        --ink-muted: #999999;
+        --ink-ghost: #e2e2e2;
+        --vermilion: #c8281e;
+        --font-serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+        --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        background-color: var(--bg);
+        color: var(--ink);
+        font-family: var(--font-serif);
+        -webkit-font-smoothing: antialiased;
+        min-height: 100vh;
+      }
+
+      ::selection {
+        background: var(--ink);
+        color: var(--bg);
+      }
+
+      /* 顶部极细测绘标尺 */
+      .ruler-top {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 10px;
+        background-image: repeating-linear-gradient(
+          to right,
+          var(--ink-ghost) 0,
+          var(--ink-ghost) 1px,
+          transparent 1px,
+          transparent 16px
+        );
+        z-index: 10;
+        pointer-events: none;
+      }
+
+      /* 画布主容器：非对称黄金留白 */
+      .canvas {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 7vh 6vw 10vh 8vw;
+        display: grid;
+        grid-template-columns: 180px 1fr;
+        gap: 6vw;
+        position: relative;
+      }
+
+      /* 左侧：作品档案元数据（竖向固定锚点） */
+      .meta-rail {
+        position: sticky;
+        top: 8vh;
+        height: fit-content;
+        display: flex;
+        flex-direction: column;
+        gap: 2.5rem;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        color: var(--ink-muted);
+        text-transform: uppercase;
+      }
+
+      .meta-block span {
+        display: block;
+        color: var(--ink);
+        margin-top: 4px;
+        font-weight: 500;
+      }
+
+      /* 实时行号坐标显示器 */
+      .live-tracker {
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--ink-ghost);
+      }
+
+      .live-tracker .num {
+        font-size: 28px;
+        font-family: var(--font-serif);
+        font-style: italic;
+        color: var(--ink);
+        line-height: 1;
+        margin-top: 6px;
+      }
+
+      /* 主体：使用 figure 语义包裹诗歌标本 */
+      figure.poem-specimen {
+        margin: 0;
+        width: 100%;
+      }
+
+      /* 诗题区：悬挑式排版 */
+      figcaption.poem-header {
+        margin-bottom: 5.5rem;
+        position: relative;
+      }
+
+      .poem-tag {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 0.16em;
+        color: var(--vermilion);
+        margin-bottom: 1rem;
+        display: block;
+      }
+
+      .poem-title {
+        font-size: clamp(2rem, 3.6vw, 3.2rem);
+        font-weight: 400;
+        letter-spacing: 0.18em;
+        line-height: 1.3;
+        color: var(--ink);
+      }
+
+      .poem-subtitle {
+        margin-top: 0.8rem;
+        font-size: 0.9rem;
+        color: var(--ink-muted);
+        letter-spacing: 0.12em;
+      }
+
+      /* 双联折叠书页结构（左右两叠错落诗栏） */
+      .diptych-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5vw;
+        align-items: start;
+      }
+
+      /* 右栏自然下沉，制造视觉呼吸与阶梯韵律 */
+      .stanza-column.right-folio {
+        margin-top: 4.5rem;
+      }
+
+      .stanza-group {
+        margin-bottom: 2.8rem;
+      }
+
+      /* 每一行诗句 */
+      .verse {
+        display: flex;
+        align-items: baseline;
+        gap: 1.4rem;
+        padding: 0.42rem 0;
+        cursor: default;
+        transition:
+          opacity 0.35s ease,
+          transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+          color 0.3s ease;
+      }
+
+      .verse-num {
+        font-family: var(--font-mono);
+        font-size: 10px;
+        color: var(--ink-ghost);
+        min-width: 18px;
+        user-select: none;
+        transition: color 0.3s ease;
+      }
+
+      .verse-text {
+        font-size: clamp(1.02rem, 1.25vw, 1.18rem);
+        line-height: 1.9;
+        letter-spacing: 0.14em;
+        color: var(--ink);
+      }
+
+      /* 悬停焦点隔离 */
+      .diptych-grid:hover .verse {
+        opacity: 0.28;
+      }
+
+      .diptych-grid .verse:hover {
+        opacity: 1;
+        transform: translateX(6px);
+      }
+
+      .diptych-grid .verse:hover .verse-num {
+        color: var(--vermilion);
+        font-weight: 600;
+      }
+
+      /* 落款与微缩勘误印记 */
+      .colophon {
+        margin-top: 5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--ink-ghost);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--ink-muted);
+        letter-spacing: 0.06em;
+      }
+
+      .stamp-dot {
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        background-color: var(--vermilion);
+        margin-right: 8px;
+      }
+
+      /* 响应式适配 */
+      @media (max-width: 900px) {
+        .canvas {
+          grid-template-columns: 1fr;
+          gap: 3rem;
+          padding: 5vh 7vw 8vh;
+        }
+        .meta-rail {
+          position: static;
+          flex-direction: row;
+          justify-content: space-between;
+          border-bottom: 1px solid var(--ink-ghost);
+          padding-bottom: 1.2rem;
+        }
+        .live-tracker {
+          display: none;
+        }
+        .diptych-grid {
+          grid-template-columns: 1fr;
+          gap: 0;
+        }
+        .stanza-column.right-folio {
+          margin-top: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="ruler-top" aria-hidden="true"></div>
+
+    <main class="canvas">
+      <!-- 左侧档案索引栏 -->
+      <aside class="meta-rail">
+        <div class="meta-block">
+          ARCHIVE NO.
+          <span>FN-2027 / 24L</span>
+        </div>
+        <div class="meta-block">
+          PAPER / INK
+          <span>PURE WHITE #FFF<br />CARBON BLACK</span>
+        </div>
+        <div class="meta-block">
+          STRUCTURE
+          <span>24 LINES · 4 STANZAS</span>
+        </div>
+        <div class="live-tracker">
+          ACTIVE LINE
+          <div class="num" id="lineIndicator">01 / 24</div>
+        </div>
+      </aside>
+
+      <!-- 右侧诗歌主体标本 -->
+      <figure class="poem-specimen">
+        <figcaption class="poem-header">
+          <span class="poem-tag">FIELD OBSERVATION · POEM</span>
+          <h1 class="poem-title">白纸上的测绘学</h1>
+          <p class="poem-subtitle">二十四行短诗练习 · 2027</p>
+        </figcaption>
+
+        <!-- 双栏折叠诗笺：前12行在左，后12行在右并下沉 -->
+        <div class="diptych-grid" id="poemGrid">
+          <!-- 左页：01 - 12 行 -->
+          <div class="stanza-column left-folio">
+            <div class="stanza-group">
+              <div class="verse" data-line="01">
+                <span class="verse-num">01</span
+                ><span class="verse-text">风在北纬四十度停下脚步</span>
+              </div>
+              <div class="verse" data-line="02">
+                <span class="verse-num">02</span
+                ><span class="verse-text">把整座山谷折进牛皮纸袋</span>
+              </div>
+              <div class="verse" data-line="03">
+                <span class="verse-num">03</span
+                ><span class="verse-text">我们用铅笔测量影子的长度</span>
+              </div>
+              <div class="verse" data-line="04">
+                <span class="verse-num">04</span
+                ><span class="verse-text">却漏掉了光穿过松针的间隙</span>
+              </div>
+              <div class="verse" data-line="05">
+                <span class="verse-num">05</span
+                ><span class="verse-text">午后的水洼里浮着半枚邮票</span>
+              </div>
+              <div class="verse" data-line="06">
+                <span class="verse-num">06</span
+                ><span class="verse-text">邮戳已经模糊，日期仍旧锋利</span>
+              </div>
+            </div>
+
+            <div class="stanza-group">
+              <div class="verse" data-line="07">
+                <span class="verse-num">07</span
+                ><span class="verse-text">有人在页边写下极小的批注</span>
+              </div>
+              <div class="verse" data-line="08">
+                <span class="verse-num">08</span
+                ><span class="verse-text">说石头沉默是因为内部太拥挤</span>
+              </div>
+              <div class="verse" data-line="09">
+                <span class="verse-num">09</span
+                ><span class="verse-text">每一道裂纹都是未寄出的信</span>
+              </div>
+              <div class="verse" data-line="10">
+                <span class="verse-num">10</span
+                ><span class="verse-text">顺着等高线缓慢地向南迁徙</span>
+              </div>
+              <div class="verse" data-line="11">
+                <span class="verse-num">11</span
+                ><span class="verse-text">铁轨在远处收束成一个句点</span>
+              </div>
+              <div class="verse" data-line="12">
+                <span class="verse-num">12</span
+                ><span class="verse-text">而所有未说完的话留在站台</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 右页：13 - 24 行（视觉下沉错落） -->
+          <div class="stanza-column right-folio">
+            <div class="stanza-group">
+              <div class="verse" data-line="13">
+                <span class="verse-num">13</span
+                ><span class="verse-text">黄昏把窗户裁成标准的比例</span>
+              </div>
+              <div class="verse" data-line="14">
+                <span class="verse-num">14</span
+                ><span class="verse-text">留白处正好放下一盏冷掉的茶</span>
+              </div>
+              <div class="verse" data-line="15">
+                <span class="verse-num">15</span
+                ><span class="verse-text">我翻开随身携带的空白手记</span>
+              </div>
+              <div class="verse" data-line="16">
+                <span class="verse-num">16</span
+                ><span class="verse-text">三枚骑马钉在掌心微微发凉</span>
+              </div>
+              <div class="verse" data-line="17">
+                <span class="verse-num">17</span
+                ><span class="verse-text">不需要宏大的叙事或修辞</span>
+              </div>
+              <div class="verse" data-line="18">
+                <span class="verse-num">18</span
+                ><span class="verse-text">只需记录一片叶子的下落角度</span>
+              </div>
+            </div>
+
+            <div class="stanza-group">
+              <div class="verse" data-line="19">
+                <span class="verse-num">19</span
+                ><span class="verse-text">当夜色漫过最后一条基准线</span>
+              </div>
+              <div class="verse" data-line="20">
+                <span class="verse-num">20</span
+                ><span class="verse-text">所有的标点都撤出了这页纸</span>
+              </div>
+              <div class="verse" data-line="21">
+                <span class="verse-num">21</span
+                ><span class="verse-text">只剩下二十四行平行的呼吸</span>
+              </div>
+              <div class="verse" data-line="22">
+                <span class="verse-num">22</span
+                ><span class="verse-text">在纯白之中彼此保持着距离</span>
+              </div>
+              <div class="verse" data-line="23">
+                <span class="verse-num">23</span
+                ><span class="verse-text">直到明早第一束光重新校准</span>
+              </div>
+              <div class="verse" data-line="24">
+                <span class="verse-num">24</span
+                ><span class="verse-text">这片安静而辽阔的无人之境</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 底部勘误与印记 -->
+        <footer class="colophon">
+          <div><span class="stamp-dot"></span>SPECIMEN VERIFIED · 24 LINES COMPLETE</div>
+          <div>EDITION 01 / 01</div>
+        </footer>
+      </figure>
+    </main>
+
+    <script>
+      const verses = document.querySelectorAll(".verse");
+      const indicator = document.getElementById("lineIndicator");
+      const total = String(verses.length).padStart(2, "0");
+
+      indicator.textContent = `01 / ${total}`;
+
+      verses.forEach((verse) => {
+        verse.addEventListener("mouseenter", () => {
+          const current = verse.getAttribute("data-line");
+          indicator.textContent = `${current} / ${total}`;
+        });
+      });
+    </script>
+  </body>
+</html>
