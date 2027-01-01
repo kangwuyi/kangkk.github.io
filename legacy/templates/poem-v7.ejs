@@ -14,12 +14,6 @@
         --font-mono: "JetBrains Mono", monospace;
       }
 
-      * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
-
       html,
       body {
         width: 100%;
@@ -248,40 +242,50 @@
     </style>
   </head>
   <body>
-    <!-- 极细建筑网格线 -->
-    <div class="grid-guides" aria-hidden="true">
-      <span></span>
-      <span></span>
-      <span></span>
-      <span></span>
-    </div>
+    <div class="page-body">
+      <div class="page-context">
+        <!-- 极细建筑网格线 -->
+        <div class="grid-guides" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
 
-    <!-- 视口四角瑞士排印坐标 -->
-    <div class="corner-meta top-left">SIX LINES / 01</div>
-    <div class="corner-meta top-right">PURE WHITE · #FFFFFF</div>
-    <div class="corner-meta bottom-left">HOVER TO ISOLATE VERSE</div>
-    <div class="corner-meta bottom-right">35°01′N 135°46′E</div>
+        <!-- 视口四角瑞士排印坐标 -->
+        <div class="corner-meta top-left">SIX LINES / 01</div>
+        <div class="corner-meta top-right">PURE WHITE · #FFFFFF</div>
+        <div class="corner-meta bottom-left">HOVER TO ISOLATE VERSE</div>
+        <div class="corner-meta bottom-right">35°01′N 135°46′E</div>
 
-    <main class="stage">
-      <!-- 极简微缩标题栏 -->
-      <header class="poem-header">
-        <h1 class="poem-title"><%= journal.title %></h1>
-        <span class="poem-author"
-          >——
-          <%= journal.datetxt %></span
-        >
-      </header>
+        <main class="stage">
+          <!-- 极简微缩标题栏 -->
+          <header class="poem-header">
+            <h1 class="poem-title"><%= journal.title %></h1>
+            <span class="poem-author"
+              >——
+              <%= journal.datetxt %></span
+            >
+          </header>
 
-      <%- journal.content %>
+          <%- journal.content %>
 
-      <footer class="footer-note">
-        <div class="poetic-breath">七行止 · 余白皆声</div>
-      </footer>
+          <footer class="footer-note">
+            <div class="poetic-breath">七行止 · 余白皆声</div>
+          </footer>
 
-      <div class="journal-qrcode-wrap">
-        <%- include('journal-qrcode', { journal: journal }) %>
+          <div class="journal-qrcode-wrap">
+            <%- include('journal-qrcode', { journal: journal }) %>
+          </div>
+          <%- include('journal-footer') %>
+        </main>
       </div>
-      <%- include('journal-footer') %>
-    </main>
+      <div class="page-footer">
+        <div class="journal-qrcode-wrap">
+          <%- include('journal-qrcode', { journal: journal }) %>
+        </div>
+        <%- include('journal-footer') %>
+      </div>
+    </div>
   </body>
 </html>

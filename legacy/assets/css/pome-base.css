@@ -17,12 +17,14 @@ body {
 }
 /* 最外边距 */
 .page-body {
+  position: relative;
   width: 100vw;
   height: auto;
   padding: 20px 40px;
 }
 /* 上下文内容框 */
 .page-context {
+  position: relative;
   width: 100%;
   min-height: 100vh;
 }
@@ -32,6 +34,7 @@ body {
 .page-header {
 }
 .page-footer {
+  position: relative;
   margin-top: 20px;
 }
 /* ============================================== */
