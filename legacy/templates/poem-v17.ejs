@@ -70,10 +70,13 @@
         display: flex;
         align-items: center;
         gap: 1.5rem;
+      }
+      .scale-left a {
         font-family: var(--font-sans);
         letter-spacing: 0.14em;
+        color: var(--ink-trace);
+        text-transform: uppercase;
       }
-
       .scale-mark {
         padding-left: 1.5rem;
         border-left: 0.5px solid var(--line-draft);
@@ -263,10 +266,15 @@
       <!-- 顶部图纸比例尺页眉 -->
       <header class="drafting-header">
         <div class="scale-left">
-          <span class="project-code">PORTO ARCHIVE · FOLIO 017</span>
-          <span class="scale-mark">ESC. 1:100</span>
+          <span class="project-code">
+            <a href="https://kangwuyi.com">kangwuyi</a>
+            <a href="https://365.kangwuyi.com/">365</a>
+          </span>
+          <span class="scale-mark">
+            <a href="https://365.kangwuyi.com/legacy/dist/index.html">index</a>
+          </span>
         </div>
-        <div class="scale-right">第一辑 · 昼夜集</div>
+        <div class="scale-right">第一辑 ·</div>
       </header>
 
       <!-- 主体建筑院落式阅读舞台 -->
