@@ -144,12 +144,7 @@
                 alt="" />
               <span class="hero-contact-copy">
                 <span class="hero-contact-label">Email</span>
-                <span class="hero-contact-value"
-                  ><span class="hero-contact-deprecated-value"
-                    >kj@kangjian.xyz</span
-                  >
-                  <span class="hero-contact-status">已弃用</span></span
-                >
+                <span class="hero-contact-value">3.14@kangwuyi.com</span>
               </span>
             </li>
           </ul>
@@ -302,8 +297,9 @@
       const footerFrame = document.querySelector(".footer-iframe iframe");
 
       footerFrame.addEventListener("load", () => {
-        const footer =
-          footerFrame.contentDocument?.querySelector(".inside-iframe-footer");
+        const footer = footerFrame.contentDocument?.querySelector(
+          ".inside-iframe-footer",
+        );
         if (!footer) return;
 
         const resizeFooterFrame = () => {
