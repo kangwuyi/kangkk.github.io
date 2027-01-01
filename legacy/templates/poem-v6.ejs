@@ -11,6 +11,21 @@
         --line: #e5e5e5;
         --font-serif: "Noto Serif SC", "Songti SC", serif;
         --font-sans: "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+        --layout-max-width: 1200px;
+        --canvas-padding-top: 110px;
+        --canvas-padding-bottom: 160px;
+        --grid-column-gap: 32px;
+        --quote-left-inset: -64px;
+      }
+
+      .header-ruler,
+      .meta-tag a,
+      .meta-abstract,
+      .bottom-colophon,
+      .article-title,
+      .cantilever-quote span,
+      .chapter-mark {
+        font-family: var(--font-sans);
       }
 
       body {
@@ -20,17 +35,19 @@
         -webkit-font-smoothing: antialiased;
       }
 
-      /* 1. 顶部建筑感标尺线（替代传统导航栏） */
-      .header-ruler {
-        max-width: 1200px;
+      .header-ruler,
+      .canvas-grid {
+        max-width: var(--layout-max-width);
         margin: 0 auto;
+      }
+
+      .header-ruler {
         padding-top: 36px;
         border-bottom: 1px solid var(--ink);
         padding-bottom: 12px;
         display: flex;
         justify-content: space-between;
         align-items: baseline;
-        font-family: var(--font-sans);
         font-size: 11px;
         letter-spacing: 0.14em;
         text-transform: uppercase;
@@ -40,18 +57,14 @@
         font-weight: 700;
       }
 
-      /* 2. 核心非对称网格：左侧大面积留白 + 边注，右侧偏置正文 */
       .canvas-grid {
-        max-width: 1200px;
-        margin: 0 auto;
         display: grid;
         grid-template-columns: 3fr 1fr 5fr; /* 黄金比例非对称切分 */
-        column-gap: 32px;
-        padding-top: 110px;
-        padding-bottom: 160px;
+        column-gap: var(--grid-column-gap);
+        padding-top: var(--canvas-padding-top);
+        padding-bottom: var(--canvas-padding-bottom);
       }
 
-      /* 左侧边栏：负责提供节奏与元数据，刻意留出大块纯白负空间 */
       .marginalia-col {
         display: flex;
         flex-direction: column;
@@ -69,7 +82,6 @@
         display: block;
       }
       .meta-tag a {
-        font-family: var(--font-sans);
         font-size: 11px;
         font-weight: 500;
         letter-spacing: 0.15em;
@@ -77,7 +89,6 @@
       }
 
       .meta-abstract {
-        font-family: var(--font-sans);
         font-size: 13px;
         line-height: 1.8;
         color: var(--ink-secondary);
@@ -87,28 +98,22 @@
         padding-top: 16px;
       }
 
-      /* 左侧底部落款：沉在页面左下角 */
       .bottom-colophon {
-        font-family: var(--font-sans);
         font-size: 11px;
         line-height: 1.9;
         color: var(--ink-faint);
         letter-spacing: 0.08em;
       }
 
-      /* 中间呼吸通道（留空，仅作结构隔离） */
       .gutter-space {
         pointer-events: none;
       }
 
-      /* 右侧主阅读区 */
       .article-col {
         max-width: 560px;
       }
 
-      /* 黑体大标题 + 极细衬线正文（现代出版物典型反差） */
       .article-title {
-        font-family: var(--font-sans);
         font-size: clamp(2.2rem, 4vw, 3.2rem);
         font-weight: 700;
         line-height: 1.2;
@@ -126,7 +131,6 @@
         letter-spacing: 0.06em;
       }
 
-      /* 正文排版：微细字重配合宽松行距 */
       .prose p {
         font-size: 1.05rem;
         font-weight: 400;
@@ -137,7 +141,6 @@
         text-align: justify;
       }
 
-      /* 首段无缩进，现代杂志起首 */
       .prose p:first-of-type::first-letter {
         font-size: 2.8em;
         float: left;
@@ -147,9 +150,8 @@
         font-weight: 600;
       }
 
-      /* 悬挑引文：向左突破正文边界，刺入中间留白区 */
       .cantilever-quote {
-        margin: 56px 0 56px -64px;
+        margin: 56px 0 56px var(--quote-left-inset);
         padding-left: 24px;
         border-left: 1px solid var(--ink);
         font-family: var(--font-serif);
@@ -163,15 +165,12 @@
       .cantilever-quote span {
         display: block;
         margin-top: 12px;
-        font-family: var(--font-sans);
         font-size: 11px;
         letter-spacing: 0.12em;
         color: var(--ink-faint);
       }
 
-      /* 极简章节序号：替代俗套的 *** */
       .chapter-mark {
-        font-family: var(--font-sans);
         font-size: 11px;
         font-weight: 700;
         letter-spacing: 0.2em;
@@ -189,12 +188,15 @@
         background-color: var(--ink);
       }
 
-      /* 响应式折叠：移动端恢复单栏并保留比例感 */
       @media (max-width: 900px) {
+        :root {
+          --canvas-padding-top: 56px;
+          --canvas-padding-bottom: 80px;
+          --quote-left-inset: 0;
+        }
+
         .canvas-grid {
           grid-template-columns: 1fr;
-          padding-top: 56px;
-          padding-bottom: 80px;
         }
         .gutter-space {
           display: none;
@@ -207,9 +209,6 @@
         }
         .bottom-colophon {
           display: none;
-        }
-        .cantilever-quote {
-          margin-left: 0;
         }
       }
     </style>
