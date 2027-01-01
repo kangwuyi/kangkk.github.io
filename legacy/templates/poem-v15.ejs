@@ -1,9 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>雨后与旧信 —— 构成主义先锋诗刊</title>
+    <%- include('poem-header', { journal: journal }) %>
     <style>
       /* =========================================
    俄罗斯先锋派构成主义纯白色彩与字体系统
@@ -77,7 +75,20 @@
         align-items: center;
         gap: 0.75rem;
       }
+      .manifesto-tag {
+        display: inline-flex;
+        gap: 10px;
+        align-items: center;
+      }
 
+      .manifesto-tag a {
+        font-family: var(--font-sans);
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        color: var(--ink-black);
+        text-transform: uppercase;
+      }
       /* 构成主义经典红方块几何符号 */
       .red-block {
         display: inline-block;
@@ -86,9 +97,10 @@
         background-color: var(--avant-red);
       }
 
-      .header-right {
+      .header-right a {
         font-weight: 400;
         color: var(--ink-muted);
+        text-transform: uppercase;
       }
 
       /* =========================================
@@ -300,9 +312,14 @@
       <header class="avant-header">
         <div class="header-left">
           <span class="red-block" aria-hidden="true"></span>
-          <span class="manifesto-tag">КОНСТРУКТИВИЗМ · 2026</span>
+          <span class="manifesto-tag">
+            <a href="https://kangwuyi.com/">kangwuyi</a>•
+            <a href="https://365.kangwuyi.com/">365</a>
+          </span>
         </div>
-        <div class="header-right">NO. 015 / 036</div>
+        <div class="header-right">
+          <a href="https://365.kangwuyi.com/legacy/dist/index.html">index</a>
+        </div>
       </header>
 
       <!-- 主体构成主义力学舞台 -->
@@ -328,13 +345,10 @@
       </main>
 
       <!-- 底部硬朗几何翻页栏 -->
-      <footer class="avant-footer">
-        <a href="#prev" class="nav-cell nav-prev">← 上一篇 · 海风起时</a>
-        <div class="nav-center" aria-hidden="true">
-          <span class="geo-circle"></span>
-        </div>
-        <a href="#next" class="nav-cell nav-next">下一篇 · 冬日短章 →</a>
-      </footer>
+      <div class="journal-qrcode-wrap">
+        <%- include('journal-qrcode', { journal: journal }) %>
+      </div>
+      <%- include('journal-footer') %>
     </div>
   </body>
 </html>
