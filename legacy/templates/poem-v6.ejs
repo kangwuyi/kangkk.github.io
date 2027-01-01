@@ -13,18 +13,11 @@
         --font-sans: "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
       }
 
-      * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
-
       body {
         background-color: var(--bg);
         color: var(--ink);
         font-family: var(--font-serif);
         -webkit-font-smoothing: antialiased;
-        padding: 0 5vw;
       }
 
       /* 1. 顶部建筑感标尺线（替代传统导航栏） */
@@ -72,13 +65,15 @@
       }
 
       .meta-tag {
+        margin-bottom: 24px;
+        display: block;
+      }
+      .meta-tag a {
         font-family: var(--font-sans);
         font-size: 11px;
         font-weight: 500;
         letter-spacing: 0.15em;
         color: var(--ink-faint);
-        margin-bottom: 24px;
-        display: block;
       }
 
       .meta-abstract {
@@ -220,44 +215,46 @@
     </style>
   </head>
   <body>
-    <!-- 顶部极细结构线 -->
-    <header class="header-ruler">
-      <span class="index-num">NO. 04 / ESSAY</span>
-      <span>ARCHIVE · 2026</span>
-    </header>
+    <div class="page-body">
+      <div class="page-context">
+        <main class="canvas-grid">
+          <!-- 左侧：边注与负空间 -->
+          <aside class="marginalia-col">
+            <div class="meta-block">
+              <span class="meta-tag">
+                <a href="https://365.kangwuyi.com/legacy/dist/index.html">INDEX — PAGE</a>
+              </span>
+              <p class="meta-abstract">
+                <%= journal.abstract %>
+              </p>
+            </div>
 
-    <main class="canvas-grid">
-      <!-- 左侧：边注与负空间 -->
-      <aside class="marginalia-col">
-        <div class="meta-block">
-          <span class="meta-tag">FIELD NOTES — 山居</span>
-          <p class="meta-abstract">
-            <%= journal.abstract %>
-          </p>
-        </div>
+            <div class="bottom-colophon">
+              <div>TEXT / 五一</div>
+              <div><%= journal.datetxt %></div>
+            </div>
+          </aside>
 
-        <div class="bottom-colophon">
-          <div>TEXT / 五一</div>
-          <div><%= journal.datetxt %></div>
-        </div>
-      </aside>
+          <!-- 中间：刻意留出的纯白隔离带 -->
+          <div class="gutter-space"></div>
 
-      <!-- 中间：刻意留出的纯白隔离带 -->
-      <div class="gutter-space"></div>
+          <!-- 右侧：偏置正文流 -->
+          <article class="article-col">
+            <h1 class="article-title"><%= journal.title %></h1>
+            <div class="article-subtitle"><%= journal.subtitle %></div>
 
-      <!-- 右侧：偏置正文流 -->
-      <article class="article-col">
-        <h1 class="article-title"><%= journal.title %></h1>
-        <div class="article-subtitle"><%= journal.subtitle %></div>
-
-        <div class="prose">
-          <%- journal.content %>
-        </div>
-      </article>
-      <div class="journal-qrcode-wrap">
-        <%- include('journal-qrcode', { journal: journal }) %>
+            <div class="prose">
+              <%- journal.content %>
+            </div>
+          </article>
+        </main>
       </div>
-      <%- include('journal-footer') %>
-    </main>
+      <div class="page-footer">
+        <div class="journal-qrcode-wrap">
+          <%- include('journal-qrcode', { journal: journal }) %>
+        </div>
+        <%- include('journal-footer') %>
+      </div>
+    </div>
   </body>
 </html>
