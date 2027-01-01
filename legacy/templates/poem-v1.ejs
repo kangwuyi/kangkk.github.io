@@ -77,11 +77,22 @@
         letter-spacing: 0.14em;
         color: var(--ink-muted);
       }
+      .archive-code a {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.14em;
+        color: var(--ink-muted);
+        text-transform: uppercase;
+      }
 
       .topbar-center {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
         font-family: var(--font-sans);
         letter-spacing: 0.2em;
         color: var(--ink-secondary);
+        text-transform: uppercase;
       }
 
       /* ==========================================================================
@@ -363,9 +374,14 @@
     <!-- 顶部极细画册页眉（非导航，仅作版面刊头） -->
     <header class="monograph-topbar">
       <div class="topbar-inner">
-        <span class="archive-code">MONOGRAPH NO. 019</span>
-        <span class="topbar-center">单篇散文 · 纸上展陈</span>
-        <span class="reading-meta">1,120 字 · 约 4 分钟</span>
+        <span class="archive-code">
+          <a href="https://365.kangwuyi.com/legacy/dist/index.html">index</a>
+        </span>
+        <span class="topbar-center">
+          <a href="https://kangwuyi.com/">kangwuyi</a>•
+          <a href="https://365.kangwuyi.com/">365</a>
+        </span>
+        <span class="reading-meta">405 字 · 约 3 分钟</span>
       </div>
     </header>
 
