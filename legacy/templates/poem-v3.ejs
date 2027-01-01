@@ -101,46 +101,52 @@
     }
   </style>
   <body class="poem-v3-body">
-    <div class="wrap">
-      <header class="journal-topbar">
-        <a class="journal-back" href="<%= journal.archiveUrl %>">
-          <img src="https://365.kangwuyi.com/assets/images/gohome-v1.svg" alt="" />
-        </a>
-        <p class="journal-wordmark">
-          <span><%= currentOrdinalDay %></span> /
-          <%= currentShortMonth %>
-        </p>
-        <img
-          class="hero-kangkang"
-          src="https://365.kangwuyi.com/assets/stamp/kangkang-v2.png"
-          data-cubox-image-id="1222674c9e98f1e5c3e917e332f692cf"
-          data-cubox-image-index="1"
-          data-cubox-image-load="false" />
-      </header>
-
-      <main class="journal-layout">
-        <aside class="journal-aside" aria-label="Journal">
-          <img
-            class="hero-wuyizhiyin"
-            src="https://365.kangwuyi.com/assets/stamp/wuyizhiyin.png"
-            data-cubox-image-id="ef03b3aaad473c8a2e45ab74bbe3f8e4"
-            data-cubox-image-index="0"
-            data-cubox-image-load="false" />
-        </aside>
-
-        <article class="journal-entry">
-          <header class="journal-entry-header">
-            <h1 class="poem-v3-title">
-              <%= journal.title %>
-            </h1>
+    <div class="page-body">
+      <div class="page-context">
+        <div class="wrap">
+          <header class="journal-topbar">
+            <a class="journal-back" href="<%= journal.archiveUrl %>">
+              <img src="https://365.kangwuyi.com/assets/images/gohome-v1.svg" alt="" />
+            </a>
+            <p class="journal-wordmark">
+              <span><%= currentOrdinalDay %></span> /
+              <%= currentShortMonth %>
+            </p>
+            <img
+              class="hero-kangkang"
+              src="https://365.kangwuyi.com/assets/stamp/kangkang-v2.png"
+              data-cubox-image-id="1222674c9e98f1e5c3e917e332f692cf"
+              data-cubox-image-index="1"
+              data-cubox-image-load="false" />
           </header>
-          <div class="poem-v3-content"><%- journal.content %></div>
-        </article>
-      </main>
-      <div class="journal-qrcode-wrap">
-        <%- include('journal-qrcode', { journal: journal }) %>
+
+          <main class="journal-layout">
+            <aside class="journal-aside" aria-label="Journal">
+              <img
+                class="hero-wuyizhiyin"
+                src="https://365.kangwuyi.com/assets/stamp/wuyizhiyin.png"
+                data-cubox-image-id="ef03b3aaad473c8a2e45ab74bbe3f8e4"
+                data-cubox-image-index="0"
+                data-cubox-image-load="false" />
+            </aside>
+
+            <article class="journal-entry">
+              <header class="journal-entry-header">
+                <h1 class="poem-v3-title">
+                  <%= journal.title %>
+                </h1>
+              </header>
+              <div class="poem-v3-content"><%- journal.content %></div>
+            </article>
+          </main>
+        </div>
       </div>
-      <%- include('journal-footer') %>
+      <div class="page-footer">
+        <div class="journal-qrcode-wrap">
+          <%- include('journal-qrcode', { journal: journal }) %>
+        </div>
+        <%- include('journal-footer') %>
+      </div>
     </div>
     <script>
       (() => {
