@@ -217,7 +217,7 @@
       }
 
       /* 首字下沉：大比例艺术画册风格 */
-      .drop-cap::first-letter {
+      .essay-stream > p:first-of-type::first-letter {
         float: left;
         font-family: var(--font-serif);
         font-size: 4.1rem;
@@ -280,12 +280,6 @@
         font-size: 0.95rem;
         color: var(--ink-primary);
         margin-bottom: 4px;
-        letter-spacing: 0.08em;
-      }
-
-      .copyright {
-        font-size: 0.76rem;
-        color: var(--ink-muted);
         letter-spacing: 0.08em;
       }
 
@@ -411,46 +405,15 @@
 
         <!-- 正文单栏：右偏置画册流 -->
         <div class="essay-stream">
-          <p class="drop-cap">
-            冬日的午后，阳光总是斜斜地切过南窗的木棂，在摊开的稿纸上投下一道明暗分明的界线。我习惯在这个时候把手机调成静音，倒扣在书桌最远的角落，只留一盏刚沏好的白茶在手边。白瓷杯壁微微发烫，细小的水汽升腾起来，在逆光里像极了某种转瞬即逝的念头。
-          </p>
-
-          <p>
-            现代人似乎越来越害怕“空白”。日程表要填满，信息流要刷新，连走路的间隙也要塞进几分钟的播客。可真正滋养人心的，往往是那些无所事事的缝隙——就像一幅水墨画里大片的宣纸底色，没有它，再浓重的焦墨也失去了呼吸的余地。
-          </p>
-
-          <!-- 悬挑式大字引文（超出正文左边界，营造空间张力） -->
-          <figure class="cantilever-quote">
-            <blockquote>
-              “我们总以为自己在追赶时间，其实只是在喧嚣里弄丢了感受四季变化的刻度。”
-            </blockquote>
-            <figcaption>—— 摘自《南窗杂记》手稿</figcaption>
-          </figure>
-
-          <div class="section-break" aria-hidden="true">
-            <span>*</span><span>*</span><span>*</span>
-          </div>
-
-          <p>
-            书架第二层放着一只老式机械座钟，发条上满后能走整整七天。它的滴答声极轻，白天淹没在车水马龙的背景音里，只有到了下午两点半，整栋楼安静下来，那规律而温厚的节拍才会重新浮出水面。
-          </p>
-
-          <p>
-            写散文和调校老钟有些相似，急不得。文字一旦带着赶路的焦躁，读起来便会生硬、局促。必须等心绪像茶叶一样在热水里慢慢舒展、沉落，句子才会自然地流淌出来，带着纸张纤维的温度。
-          </p>
-
-          <p>
-            傍晚五点，最后一抹橘红色的光从书脊上退去，房间渐渐沉入靛青色的暮色之中。合上笔记本，今日不过写下寥寥千字，却觉得格外踏实。原来所谓“好好生活”，并非去往多么遥远的远方，而是在每一个寻常的昼夜交替之间，为自己保留一方纯白、安静且不被打扰的桌面。
-          </p>
+          <%- journal.content %>
 
           <!-- 篇末落款与朱砂印章 -->
           <footer class="essay-colophon">
             <div class="colophon-text">
-              <p class="sign-off">谨记于南窗书案</p>
-              <p class="copyright">全文完 · 版权所有</p>
+              <p class="sign-off">记于雨时南窗.</p>
             </div>
-            <div class="seal-stamp" aria-label="印章：南窗">
-              <span>南窗</span>
+            <div class="seal-stamp" aria-label="印章：时雨">
+              <span>时雨</span>
             </div>
           </footer>
         </div>
