@@ -2,6 +2,10 @@
 <html lang="en">
   <%- include('poem-header', { journal: journal }) %>
   <style type="text/css">
+    :root {
+      --poem-v3-content-size: 650px;
+    }
+
     .journal-topbar {
       position: relative;
       z-index: 1;
@@ -16,23 +20,17 @@
     .journal-back {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      color: #595752;
-      font-size: 13px;
-      letter-spacing: 0.04em;
-      text-decoration: none;
-      transition: color 160ms ease;
       width: 40px;
       height: 40px;
     }
 
     .journal-back img {
+      display: block;
       width: 100%;
       height: 100%;
     }
 
     .journal-back img:hover {
-      color: #171615;
       animation: shake-x 0.4s ease-in-out;
     }
     @keyframes shake-x {
@@ -62,13 +60,10 @@
       font-size: 15px;
       letter-spacing: 0.04em;
     }
-
     .poem-v3-body {
-      padding: 0px;
-      margin: 0px;
-      outline: 0;
-      vertical-align: baseline;
-      background: rgba(0, 0, 0, 0);
+      padding: 0;
+      margin: 0;
+      background-color: transparent;
       background-image: url(https://365.kangwuyi.com/legacy/assets/images/poem/poem-v3-bg-base.webp);
       cursor: default;
     }
@@ -87,17 +82,23 @@
       font-size: 16px;
       font-weight: 500;
       letter-spacing: 1.12px;
-      margin: 0px 20px;
+      margin: 0 20px;
       position: relative;
       transform: translateX(-50%);
       left: 50%;
-      top: 0px;
-      width: 650px;
-      height: 650px;
+      width: var(--poem-v3-content-size);
+      height: var(--poem-v3-content-size);
       line-height: 2.65;
       writing-mode: vertical-rl;
       column-width: 15em;
       column-gap: 80px;
+    }
+
+    @media (max-width: 690px) {
+      .poem-v3-content {
+        width: 100%;
+        margin: 0;
+      }
     }
   </style>
   <body class="poem-v3-body">
