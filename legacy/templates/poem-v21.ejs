@@ -332,45 +332,48 @@
     </style>
   </head>
   <body>
-    <div class="sundial-gallery">
-      <!-- 顶部极简天文坐标栏 -->
-      <header class="astral-header">
-        <span class="coord-tag">
-          <a href="https://365.kangwuyi.com">365</a>•<a href="https://kangwuyi.com">kwy</a>/
-          <a href="https://365.kangwuyi.com/legacy/dist/index.html">index</a>
-        </span>
-        <span class="author-tag"
-          >五一 ·
-          <%= journal.datetxt %></span
-        >
-      </header>
+    <div class="page-body">
+      <div class="page-context">
+        <div class="sundial-gallery">
+          <!-- 顶部极简天文坐标栏 -->
+          <header class="astral-header">
+            <span class="coord-tag">
+              <a href="https://365.kangwuyi.com/legacy/dist/index.html">index page</a>
+            </span>
+            <span class="author-tag"
+              >五一 •
+              <%= journal.datetxt %></span
+            >
+          </header>
 
-      <!-- 核心纯白日晷诗盘舞台 -->
-      <main class="sundial-stage">
-        <!-- 背景几何日晷轨道与缓慢扫过的时光晷影 -->
-        <div class="dial-geometry" aria-hidden="true">
-          <div class="orbit-outer"></div>
-          <div class="orbit-inner"></div>
-          <div class="meridian-v"></div>
-          <div class="meridian-h"></div>
-          <!-- 120秒匀速旋转的极细晷影指针 -->
-          <div class="gnomon-shadow"></div>
+          <!-- 核心纯白日晷诗盘舞台 -->
+          <main class="sundial-stage">
+            <!-- 背景几何日晷轨道与缓慢扫过的时光晷影 -->
+            <div class="dial-geometry" aria-hidden="true">
+              <div class="orbit-outer"></div>
+              <div class="orbit-inner"></div>
+              <div class="meridian-v"></div>
+              <div class="meridian-h"></div>
+              <!-- 120秒匀速旋转的极细晷影指针 -->
+              <div class="gnomon-shadow"></div>
+            </div>
+
+            <!-- 圆心晷针：竖排诗题雕塑 -->
+            <div class="dial-center">
+              <span class="series-mark"><%= journal.title %></span>
+              <h1 class="poem-title"><%= journal.subtitle %></h1>
+            </div>
+
+            <%- journal.content %>
+          </main>
         </div>
-
-        <!-- 圆心晷针：竖排诗题雕塑 -->
-        <div class="dial-center">
-          <span class="series-mark"><%= journal.title %></span>
-          <h1 class="poem-title"><%= journal.subtitle %></h1>
-        </div>
-
-        <%- journal.content %>
-      </main>
-
-      <!-- 底部极简翻页栏 -->
-      <div class="journal-qrcode-wrap">
-        <%- include('journal-qrcode', { journal: journal }) %>
       </div>
-      <%- include('journal-footer') %>
+      <div class="page-footer">
+        <div class="journal-qrcode-wrap">
+          <%- include('journal-qrcode', { journal: journal }) %>
+        </div>
+        <%- include('journal-footer') %>
+      </div>
     </div>
   </body>
 </html>
