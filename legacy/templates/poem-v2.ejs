@@ -2,6 +2,9 @@
 <html lang="en">
   <%- include('poem-header', { journal: journal }) %>
   <style type="text/css">
+    .wrap {
+      padding: 10px 40px;
+    }
     .journal-topbar {
       position: relative;
       z-index: 1;
@@ -189,10 +192,11 @@
 
         <article class="journal-entry">
           <header class="poem-v2-entry-header">
-            <h1 class="poem-v2-md-title">《<%= journal.title %>》</h1>
+            <h1 class="poem-v2-md-title"><%= journal.title %></h1>
           </header>
           <div class="poem-v2-md-content">
             <div class="vertical-container">
+              <h2 style="margin-right: 40px">《<%= journal.title %>》</h2>
               <%- journal.content %>
             </div>
           </div>
