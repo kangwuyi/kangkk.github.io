@@ -260,31 +260,35 @@
     </style>
   </head>
   <body>
-    <!-- 全屏纯白艺术展厅 -->
-    <div class="spatial-gallery">
-      <!-- 左下角固定锚点：超巨型垂直诗题雕塑 -->
-      <aside class="monument-title">
-        <div class="meta-badge">014 / 五一 · 二月十六日</div>
-        <h1 class="giant-title">飘尘</h1>
-      </aside>
+    <div class="page-body">
+      <div class="page-context">
+        <!-- 全屏纯白艺术展厅 -->
+        <div class="spatial-gallery">
+          <!-- 左下角固定锚点：超巨型垂直诗题雕塑 -->
+          <aside class="monument-title">
+            <div class="meta-badge">014 / 五一 · 二月十六日</div>
+            <h1 class="giant-title">飘尘</h1>
+          </aside>
 
-      <!-- 右侧可自由呼吸的散落诗行空间 -->
-      <main class="floating-verses">
-        <%- journal.content %>
-      </main>
+          <!-- 右侧可自由呼吸的散落诗行空间 -->
+          <main class="floating-verses">
+            <%- journal.content %>
+          </main>
 
-      <!-- 右上角极简环形翻页触发器 -->
-      <nav class="orbit-nav" aria-label="篇章切换">
-        <a href="#prev" class="orbit-btn" title="上一篇：海风起时">PREV</a>
-        <span class="orbit-slash">/</span>
-        <a href="#next" class="orbit-btn" title="下一篇：冬日短章">NEXT</a>
-      </nav>
-
-      <!-- 底部极简翻页栏 -->
-      <div class="journal-qrcode-wrap">
-        <%- include('journal-qrcode', { journal: journal }) %>
+          <!-- 右上角极简环形翻页触发器 -->
+          <nav class="orbit-nav" aria-label="">
+            <a href="https://365.kangwuyi.com/legacy/dist/index.html" class="orbit-btn"
+              >INDEX PAGE</a
+            >
+          </nav>
+        </div>
       </div>
-      <%- include('journal-footer') %>
+      <div class="page-footer">
+        <div class="journal-qrcode-wrap">
+          <%- include('journal-qrcode', { journal: journal }) %>
+        </div>
+        <%- include('journal-footer') %>
+      </div>
     </div>
   </body>
 </html>
