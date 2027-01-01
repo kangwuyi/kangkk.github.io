@@ -12,6 +12,17 @@
         --font-serif: "Noto Serif SC", "Songti SC", serif;
         --font-sans: "Noto Sans SC", sans-serif;
         --font-mono: "JetBrains Mono", monospace;
+        --guide-columns: 8vw 1fr 1fr 8vw;
+        --stage-padding: 14vh 8vw 16vh;
+        --line-index-width: 48px;
+        --verse-font-size: clamp(1.35rem, 2.5vw, 2.15rem);
+        --verse-letter-spacing: 0.14em;
+        --verse-indent-2: 14%;
+        --verse-indent-3: 6%;
+        --verse-indent-4: 28%;
+        --verse-indent-5: 18%;
+        --verse-indent-6: 42%;
+        --verse-indent-7: 36%;
       }
 
       html,
@@ -30,13 +41,12 @@
         inset: 0;
         pointer-events: none;
         display: grid;
-        grid-template-columns: 8vw 1fr 1fr 8vw;
+        grid-template-columns: var(--guide-columns);
         z-index: 0;
       }
 
       .grid-guides span {
         border-right: 1px solid var(--hairline);
-        height: 100%;
       }
 
       .grid-guides span:first-child {
@@ -54,21 +64,23 @@
         text-transform: uppercase;
       }
 
-      .top-left {
-        top: 28px;
-        left: 32px;
-      }
+      .top-left,
       .top-right {
         top: 28px;
-        right: 32px;
-        text-align: right;
       }
-      .bottom-left {
-        bottom: 28px;
-        left: 32px;
-      }
+
+      .bottom-left,
       .bottom-right {
         bottom: 28px;
+      }
+
+      .top-left,
+      .bottom-left {
+        left: 32px;
+      }
+
+      .top-right,
+      .bottom-right {
         right: 32px;
         text-align: right;
       }
@@ -78,7 +90,7 @@
         position: relative;
         z-index: 1;
         min-height: 100vh;
-        padding: 14vh 8vw 16vh;
+        padding: var(--stage-padding);
         display: flex;
         flex-direction: column;
         justify-content: space-between;
@@ -118,7 +130,7 @@
 
       .stage section > div {
         display: grid;
-        grid-template-columns: 48px 1fr;
+        grid-template-columns: var(--line-index-width) 1fr;
         align-items: baseline;
         cursor: default;
         transition:
@@ -146,36 +158,33 @@
 
       .stage section div p {
         font-family: var(--font-serif);
-        font-size: clamp(1.35rem, 2.5vw, 2.15rem);
+        font-size: var(--verse-font-size);
         font-weight: 400;
         line-height: 1.5;
-        letter-spacing: 0.14em;
+        letter-spacing: var(--verse-letter-spacing);
         color: var(--ink);
         /* 利用 CSS 变量控制每一行的水平呼吸位移，形成视觉韵律 */
         padding-left: var(--indent, 0%);
       }
 
       /* 打破单调的音律阶梯缩进（模拟呼吸与停顿） */
-      .stage section div:nth-child(1) {
-        --indent: 0%;
-      }
       .stage section div:nth-child(2) {
-        --indent: 14%;
+        --indent: var(--verse-indent-2);
       }
       .stage section div:nth-child(3) {
-        --indent: 6%;
+        --indent: var(--verse-indent-3);
       }
       .stage section div:nth-child(4) {
-        --indent: 28%;
+        --indent: var(--verse-indent-4);
       }
       .stage section div:nth-child(5) {
-        --indent: 18%;
+        --indent: var(--verse-indent-5);
       }
       .stage section div:nth-child(6) {
-        --indent: 42%;
+        --indent: var(--verse-indent-6);
       }
       .stage section div:nth-child(7) {
-        --indent: 36%;
+        --indent: var(--verse-indent-7);
       }
 
       /* 底部阅读节奏指示条 */
@@ -198,45 +207,25 @@
 
       /* 移动端自适应：收敛阶梯幅度，保证小屏阅读完整性 */
       @media (max-width: 768px) {
-        .grid-guides {
-          grid-template-columns: 24px 1fr 24px;
+        :root {
+          --guide-columns: 24px 1fr 24px;
+          --stage-padding: 48px 24px;
+          --line-index-width: 32px;
+          --verse-font-size: 1.25rem;
+          --verse-letter-spacing: 0.08em;
+          --verse-indent-2: 6%;
+          --verse-indent-3: 2%;
+          --verse-indent-4: 12%;
+          --verse-indent-5: 6%;
+          --verse-indent-6: 18%;
+          --verse-indent-7: 12%;
         }
+
         .grid-guides span:nth-child(3) {
           display: none;
         }
         .corner-meta {
           display: none;
-        }
-        .stage {
-          padding: 48px 24px;
-        }
-        .stage section div {
-          grid-template-columns: 32px 1fr;
-        }
-        .stage section div p {
-          font-size: 1.25rem;
-          letter-spacing: 0.08em;
-        }
-        .stage section div:nth-child(1) {
-          --indent: 0%;
-        }
-        .stage section div:nth-child(2) {
-          --indent: 6%;
-        }
-        .stage section div:nth-child(3) {
-          --indent: 2%;
-        }
-        .stage section div:nth-child(4) {
-          --indent: 12%;
-        }
-        .stage section div:nth-child(5) {
-          --indent: 6%;
-        }
-        .stage section div:nth-child(6) {
-          --indent: 18%;
-        }
-        .stage section div:nth-child(7) {
-          --indent: 12%;
         }
       }
     </style>
