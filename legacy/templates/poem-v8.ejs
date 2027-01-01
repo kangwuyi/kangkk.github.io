@@ -111,7 +111,7 @@
       }
 
       /* 每一行诗句基础排版 */
-      .v {
+      .verse-architecture p {
         position: relative;
         font-size: clamp(1.02rem, 1.28vw, 1.22rem);
         line-height: 2.35;
@@ -123,7 +123,7 @@
       }
 
       /* 悬停时隐现的极细行号坐标 */
-      .v::after {
+      .verse-architecture p::after {
         content: attr(data-n);
         font-family: var(--font-mono);
         font-size: 9px;
@@ -134,16 +134,16 @@
         transition: opacity 0.35s ease;
       }
 
-      .v:hover::after {
+      .verse-architecture p:hover::after {
         opacity: 0.85;
       }
 
       /* 悬停焦点隔离：整首诗静默退隐，唯独目光所及之句清晰浮现 */
-      .verse-architecture:hover .v {
+      .verse-architecture:hover p {
         opacity: 0.24;
       }
 
-      .verse-architecture .v:hover {
+      .verse-architecture p:hover {
         opacity: 1;
       }
 
@@ -157,13 +157,13 @@
         padding-right: 3.2vw;
         text-align: right;
       }
-      .s-west .v::after {
+      .s-west p::after {
         margin-left: 0;
         margin-right: 1.2em;
         float: left;
         line-height: 2.8;
       }
-      .s-west .v:hover {
+      .s-west p:hover {
         transform: translateX(-6px);
       }
 
@@ -172,7 +172,7 @@
         margin-left: 38.2%;
         padding-left: 3.2vw;
       }
-      .s-east .v:hover {
+      .s-east p:hover {
         transform: translateX(6px);
       }
 
@@ -181,10 +181,10 @@
         margin-left: 54%;
         padding-right: 4vw;
       }
-      .s-drift .v {
+      .s-drift p {
         letter-spacing: 0.22em;
       }
-      .s-drift .v:hover {
+      .s-drift p:hover {
         transform: translateX(6px);
       }
 
@@ -192,10 +192,10 @@
       .s-axis {
         margin-left: 26%;
       }
-      .s-axis .v:nth-child(even) {
+      .s-axis p:nth-child(even) {
         padding-left: 4.5vw;
       }
-      .s-axis .v:hover {
+      .s-axis p:hover {
         transform: translateX(6px);
       }
 
@@ -271,12 +271,12 @@
           padding-right: 24px;
           text-align: left;
         }
-        .s-west .v::after {
+        .s-west p::after {
           float: none;
           margin-right: 0;
           margin-left: 1em;
         }
-        .s-axis .v:nth-child(even) {
+        .s-axis p:nth-child(even) {
           padding-left: 1.5rem;
         }
       }
@@ -290,51 +290,13 @@
       <figure class="poem-sculpture">
         <!-- 悬挑诗题：位于折痕右上象限 -->
         <figcaption class="title-cantilever">
-          <span class="specimen-id">XXIV</span>
-          <h1>白纸上的测绘学</h1>
+          <span class="specimen-id"><%= journal.datetxt %></span>
+          <h1><%= journal.title %></h1>
         </figcaption>
 
         <!-- 二十四行诗：依附纸脊左右悬挑的建筑拓扑结构 -->
         <div class="verse-architecture">
-          <!-- 第一节：贴近折痕左侧向内收敛（01 - 06） -->
-          <section class="stanza s-west">
-            <p class="v" data-n="01">风在北纬四十度停下脚步</p>
-            <p class="v" data-n="02">把整座山谷折进牛皮纸袋</p>
-            <p class="v" data-n="03">我们用铅笔测量影子的长度</p>
-            <p class="v" data-n="04">却漏掉了光穿过松针的间隙</p>
-            <p class="v" data-n="05">午后的水洼里浮着半枚邮票</p>
-            <p class="v" data-n="06">邮戳已经模糊，日期仍旧锋利</p>
-          </section>
-
-          <!-- 第二节：跨过折痕向右悬挑延伸（07 - 12） -->
-          <section class="stanza s-east">
-            <p class="v" data-n="07">有人在页边写下极小的批注</p>
-            <p class="v" data-n="08">说石头沉默是因为内部太拥挤</p>
-            <p class="v" data-n="09">每一道裂纹都是未寄出的信</p>
-            <p class="v" data-n="10">顺着等高线缓慢地向南迁徙</p>
-            <p class="v" data-n="11">铁轨在远处收束成一个句点</p>
-            <p class="v" data-n="12">而所有未说完的话留在站台</p>
-          </section>
-
-          <!-- 第三节：大留白后的远端孤岛，拉宽字距呼吸（13 - 18） -->
-          <section class="stanza s-drift">
-            <p class="v" data-n="13">黄昏把窗户裁成标准的比例</p>
-            <p class="v" data-n="14">留白处正好放下一盏冷掉的茶</p>
-            <p class="v" data-n="15">我翻开随身携带的空白手记</p>
-            <p class="v" data-n="16">三枚骑马钉在掌心微微发凉</p>
-            <p class="v" data-n="17">不需要宏大的叙事或修辞</p>
-            <p class="v" data-n="18">只需记录一片叶子的下落角度</p>
-          </section>
-
-          <!-- 第四节：回归折痕中轴，逐行收束至寂静（19 - 24） -->
-          <section class="stanza s-axis">
-            <p class="v" data-n="19">当夜色漫过最后一条基准线</p>
-            <p class="v" data-n="20">所有的标点都撤出了这页纸</p>
-            <p class="v" data-n="21">只剩下二十四行平行的呼吸</p>
-            <p class="v" data-n="22">在纯白之中彼此保持着距离</p>
-            <p class="v" data-n="23">直到明早第一束光重新校准</p>
-            <p class="v" data-n="24">这片安静而辽阔的无人之境</p>
-          </section>
+          <%- journal.content %>
         </div>
       </figure>
     </main>
