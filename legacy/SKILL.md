@@ -35,7 +35,6 @@ interhtml: |
 | `show` | `true` | 是否生成或加载此 Markdown 页面；使用 YAML 布尔值。 |
 | `mtime` | `年月日` | 页面中展示的日期文本；需要保留特定格式时请使用引号。 |
 | `datetime` | 空 | 用于日期模板变量的日期，格式为 `YYYY-MM-DD`。 |
-| `date` | 无 | 兼容现有文章的日期字段；仅当未设置 `datetime` 时作为日期来源。 |
 | `datetxt` | 空字符串 | 传递给详情页模板的日期文本字符串。 |
 | `author` | 空字符串 | 传递给详情页模板的作者字符串。 |
 | `description` | 空字符串 | 传递给详情页模板的描述字符串。 |
@@ -47,8 +46,8 @@ interhtml: |
 
 1. 未设置 `template`、值为空或对应模板文件不存在时，使用 `journal.ejs`。
 2. 未设置 `show` 时默认显示；`show: false` 时不生成或加载页面。
-3. `datetime` 优先于 `date`。日期必须符合 `YYYY-MM-DD`；有效时会生成 `currentYear`、`currentMonth`、`currentFullMonth`、`currentShortMonth`、`currentOrdinalDay`、`currentPaddedDay`、`currentPlainDay`、`currentFullWeekday`、`currentShortWeekday` 和 `currentUsFormat` 模板变量。
-4. `datetime`/`date` 缺失或格式无效时，日期模板变量使用占位默认值：年月为“年/月”，日期为“日”，星期为空，`currentUsFormat` 为“年月日”。
+3. `datetime` 必须符合 `YYYY-MM-DD`；有效时会生成 `currentYear`、`currentMonth`、`currentFullMonth`、`currentShortMonth`、`currentOrdinalDay`、`currentPaddedDay`、`currentPlainDay`、`currentFullWeekday`、`currentShortWeekday` 和 `currentUsFormat` 模板变量。
+4. `datetime` 缺失或格式无效时，日期模板变量使用占位默认值：年月为“年/月”，日期为“日”，星期为空，`currentUsFormat` 为“年月日”。
 5. `datetxt`、`author`、`description`、`subtitle` 和 `abstract` 作为字符串模板变量传入详情页模板；缺失或不是字符串时为空字符串。
 6. `interhtml` 缺失或为空时使用 `<!-- inter html -->`。存在内容时通过 `html-validate` 校验；无效内容也回退到该默认值。
 7. Front Matter 不会作为正文输出；只将结束分隔符之后的 Markdown 内容渲染为页面正文。

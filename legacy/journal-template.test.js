@@ -47,9 +47,9 @@ Body`;
   assert.equal(await getCurrentInterHtml(markdown), "<div>Inserted markup</div>");
 });
 
-test("uses Front Matter dates for template values and supports existing date fields", () => {
+test("uses the datetime Front Matter field for template values", () => {
   const values = getJournalDateValues(`---
-date: 2008-08-16
+datetime: 2008-08-16
 mtime: "2008年08月16日"
 ---
 Body`);
@@ -59,6 +59,10 @@ Body`);
   assert.equal(values.currentYear, "2008");
   assert.equal(values.currentShortMonth, "Aug");
   assert.equal(values.currentOrdinalDay, "16th");
+
+  const legacyDate = getJournalDateValues("---\ndate: 2008-08-16\n---\nBody");
+  assert.equal(legacyDate.datetime, "");
+  assert.equal(legacyDate.currentYear, "年");
 });
 
 test("passes datetxt and author strings from Front Matter to templates", () => {

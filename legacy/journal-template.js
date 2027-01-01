@@ -97,10 +97,7 @@ function loadJournalTemplate(templatesDirectory, markdown) {
 }
 
 function getJournalDateValues(markdown) {
-  const value =
-    getParameterValue(markdown, 'datetime') ??
-    getParameterValue(markdown, 'date') ??
-    '';
+  const value = getParameterValue(markdown, 'datetime') ?? '';
   const dateValues = {
     datetime: value,
     mtime: getParameterValue(markdown, 'mtime') ?? '年月日',
