@@ -66,19 +66,25 @@ test("passes datetxt and author strings from Front Matter to templates", () => {
 datetxt: "2008年08月16日"
 author: "五一"
 description: "一段简短介绍"
+subtitle: "一个副标题"
+introduction: "文章导语"
 ---
 Body`);
 
   assert.equal(values.datetxt, "2008年08月16日");
   assert.equal(values.author, "五一");
   assert.equal(values.description, "一段简短介绍");
+  assert.equal(values.subtitle, "一个副标题");
+  assert.equal(values.introduction, "文章导语");
 
   const defaults = getJournalDateValues(
-    "---\ndatetxt: 123\nauthor: null\ndescription: false\n---\nBody"
+    "---\ndatetxt: 123\nauthor: null\ndescription: false\nsubtitle: 123\nintroduction: 123\n---\nBody"
   );
   assert.equal(defaults.datetxt, "");
   assert.equal(defaults.author, "");
   assert.equal(defaults.description, "");
+  assert.equal(defaults.subtitle, "");
+  assert.equal(defaults.introduction, "");
 });
 
 test("uses Markdown source articles for template settings and visibility", () => {
